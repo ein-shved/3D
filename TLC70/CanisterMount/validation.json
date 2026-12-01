@@ -4,17 +4,17 @@
     "UpperA": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 23355.638291209507
+      "volume_mm3": 23081.94273922877
     },
     "UpperB": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 96110.50273922874
+      "volume_mm3": 95563.11163526727
     },
     "Lower": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 22133.263713378237
+      "volume_mm3": 21648.368161397495
     },
     "Liner": {
       "valid": true,
@@ -23,8 +23,8 @@
     },
     "Spacer": {
       "valid": true,
-      "solids": 1,
-      "volume_mm3": 1429.4246573833557
+      "solids": 2,
+      "volume_mm3": 876.5043503515523
     },
     "BracketReference": {
       "valid": true,
@@ -50,7 +50,7 @@
     ],
     "lower_washer_side_edge_margin_mm": 4.0,
     "A_minimum_web_between_clamp_and_mount_holes_mm": 11.203150376878138,
-    "A_mount_spacer_to_near_clamp_head_gap_mm": 2.7531503768781374,
+    "A_mount_spacer_to_near_clamp_head_gap_mm": 4.753150376878136,
     "A_mount_washer_to_near_clamp_shank_gap_mm": 2.003150376878136,
     "A_mount_washer_to_silicone_pad_gap_mm": 1.3549999999999969,
     "lower_slot_end_ligament_mm": 9.7,
@@ -69,7 +69,7 @@
     "B_mount_washer_transverse_bearing_each_side_mm": 9.5,
     "A_mount_hole_end_ligament_mm": 12.5,
     "spacer_height_nominal_mm": 4.0,
-    "clamp_thread_protrusion_below_nut_mm": 2.3999999999999986,
+    "clamp_thread_protrusion_below_nut_mm": 7.399999999999999,
     "M10_projection_below_mount_mm": 26.0,
     "M10_thread_protrusion_below_nut_mm": 7.5,
     "tube_span_nominal_mm": 290.0,
@@ -80,7 +80,7 @@
     "tube_offset_per_clamp_at_worst_span_mm": 5.0,
     "tube_to_M6_surface_gap_at_worst_span_mm": 2.5,
     "roof_clearance_below_tube_owner_estimate_mm": 100.0,
-    "clamp_tip_to_estimated_roof_mm": 85.0,
+    "clamp_tip_to_estimated_roof_mm": 80.0,
     "weld_intrusion_not_checked": true,
     "roof_contour_not_measured": true,
     "socket_access": "Clamp heads tightened before XTR installation; head access obstructed by installed A bracket; lower nut tool swept envelope / roof access require measurement."
@@ -226,7 +226,7 @@
   },
   "slot_parameter_update_check": {
     "slot_length_mm": 12.6,
-    "native_lower_volume_mm3": 22027.663713378235,
+    "native_lower_volume_mm3": 21437.16816139749,
     "sketch_fully_constrained": true
   },
   "B_mount_full_travel_check": [
@@ -297,12 +297,41 @@
       "intersections": []
     }
   ],
+  "symmetric_four_bolt_layout": {
+    "hardware_counts": {
+      "ClampShank_": 12,
+      "ClampHead_": 12,
+      "ClampNut_": 12,
+      "ClampWasher_": 12
+    },
+    "station_coordinates_mm": [
+      [
+        -28.0,
+        -20.0
+      ],
+      [
+        -28.0,
+        20.0
+      ],
+      [
+        28.0,
+        -20.0
+      ],
+      [
+        28.0,
+        20.0
+      ]
+    ],
+    "purchased_spacer_washers": 8
+  },
   "cutting_dxf_check": {
     "01_UpperA_DRAFT.dxf": {
       "lines": 4,
-      "circles": 4,
+      "circles": 6,
       "arcs": 4,
       "radii_mm": [
+        3.3,
+        3.3,
         3.3,
         3.3,
         5.5,
@@ -313,16 +342,20 @@
         5.0
       ],
       "no_dimension_or_text_entities": true,
-      "closed_contours": 5,
-      "native_area_difference_mm2": 9.094947017729282e-13,
+      "closed_contours": 7,
+      "native_area_difference_mm2": 1.8189894035458565e-12,
       "exact_planar_boundary_matches": true,
       "matches_native": true
     },
     "02_UpperB_DRAFT.dxf": {
       "lines": 8,
-      "circles": 4,
+      "circles": 8,
       "arcs": 8,
       "radii_mm": [
+        3.3,
+        3.3,
+        3.3,
+        3.3,
         3.3,
         3.3,
         3.3,
@@ -337,15 +370,15 @@
         5.5
       ],
       "no_dimension_or_text_entities": true,
-      "closed_contours": 7,
+      "closed_contours": 11,
       "native_area_difference_mm2": 3.637978807091713e-12,
       "exact_planar_boundary_matches": true,
       "matches_native": true
     },
     "03_Lower_DRAFT.dxf": {
-      "lines": 8,
+      "lines": 12,
       "circles": 0,
-      "arcs": 8,
+      "arcs": 12,
       "radii_mm": [
         5.0,
         5.0,
@@ -354,10 +387,14 @@
         3.3,
         3.3,
         3.3,
+        3.3,
+        3.3,
+        3.3,
+        3.3,
         3.3
       ],
       "no_dimension_or_text_entities": true,
-      "closed_contours": 3,
+      "closed_contours": 5,
       "native_area_difference_mm2": 9.094947017729282e-13,
       "exact_planar_boundary_matches": true,
       "matches_native": true
@@ -372,29 +409,16 @@
       "native_area_difference_mm2": 0.0,
       "exact_planar_boundary_matches": true,
       "matches_native": true
-    },
-    "05_Spacer_DRAFT.dxf": {
-      "lines": 0,
-      "circles": 2,
-      "arcs": 0,
-      "radii_mm": [
-        12.0,
-        5.5
-      ],
-      "no_dimension_or_text_entities": true,
-      "closed_contours": 2,
-      "native_area_difference_mm2": 5.684341886080802e-14,
-      "exact_planar_boundary_matches": true,
-      "matches_native": true
     }
   },
   "export_sha256": {
-    "exports/CanisterMount_DRAFT.step": "a610a346109aa8b069bec455ce073a9ad0329f9510d4bfe85fdb84d7f8748a64",
-    "exports/cutting_manifest.json": "65da059a08aca0f1045bdffc91613efb35e7e4bf53149e7af2cad618b27fb43c",
-    "exports/dxf_1to1_DRAFT/01_UpperA_DRAFT.dxf": "1bcd51ee86141ae2873d97a970d18bc95af87ea68112073e78cd333a6cc178ed",
-    "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "60ebb0f02116bcf9d63390381667b9abe51e28c18fe8fd87700c3f2632c0effd",
-    "exports/dxf_1to1_DRAFT/03_Lower_DRAFT.dxf": "bc56424bb6f4ff506b4d947c2d5a4f76a8e51621559f7f653c9f67e8eb47b24f",
-    "exports/dxf_1to1_DRAFT/05_Spacer_DRAFT.dxf": "381f86253b3bc056161c5689362a9476562bd45b879a584520cc8c2b1f60a844",
+    "exports/CanisterMount_DRAFT.step": "501fde8bc5a6d192865a867e9a5fa69b7a60f09b4ac15a7deff6e0e476aa59b2",
+    "exports/cutting_manifest.json": "bef52222907df81595bc35dd6160b3cf81d6fcd5c3b0bb8d94ad03b5839c7d01",
+    "exports/steel_plates_DRAFT.txt": "a5114cc716180c9b5b997dcd580739d2fc027c4d26c5a86b6e0b08f88f20add7",
+    "exports/CanisterMount_steel_plates_DRAFT.zip": "a5bc07589ebe57258e487d1f37b7e594434db1f20818e96b63c1a63d750ac8a9",
+    "exports/dxf_1to1_DRAFT/01_UpperA_DRAFT.dxf": "90b6c3b27ea4c5823747f8080f0f05fdcb1375c06a44739b88a4002a2d71226c",
+    "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "8ce36c8e5d3715d82b0ca980a35041fb6b2bd6485bbc33d34bf83b606b0f6196",
+    "exports/dxf_1to1_DRAFT/03_Lower_DRAFT.dxf": "4e3ea16a9aa46ed9a741aafcd139295017d15e6a3a7dab242bc123625f026451",
     "exports/dxf_1to1_DRAFT/04_Isolation_DRAFT.dxf": "3065a99dc2f047774e46404d60e5160646dcc369ed28fdb7d21d10e72f2f91d2"
   }
 }
