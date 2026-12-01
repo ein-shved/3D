@@ -38,6 +38,7 @@ derived = {
  'short_length': '=mount_pitch + 2 * edge_distance',
  'lower_length': '=clamp_pitch + 2 * edge_distance',
  'lower_slot_length': '=clamp_hole + 2 * lower_slot_allowance',
+ 'mount_slot_length': '=mount_hole + 2 * mount_slot_allowance',
  'long_length': '=tube_pitch + clamp_pitch + 2 * edge_distance',
  'rail_top': '=tube_diameter / 2 + rail_height',
  'plate_bottom': '=tube_diameter / 2 + liner_thickness',
@@ -101,11 +102,10 @@ def hole_sketch(body,name,holes,z):
         n=sk.addConstraint(Sketcher.Constraint('Diameter',i,6.0));expr(sk,'Constraints[%d]'%n,diam)
     return sk
 
-def lower_slot_sketch(body,name,z):
-    sk=body.newObject('Sketcher::SketchObject',name);expr(sk,'Placement.Base.z',z)
-    r=value('clamp_hole')/2;t=value('lower_slot_allowance')
+def add_slots(sk,pitch='clamp_pitch',width='clamp_hole',allowance='lower_slot_allowance'):
+    r=value(width)/2;t=value(allowance)
     for sign in (-1,1):
-        c=sign*value('clamp_pitch')/2;k=sk.GeometryCount
+        c=sign*value(pitch)/2;k=sk.GeometryCount
         sk.addGeometry(Part.LineSegment(V(c-t,-r,0),V(c+t,-r,0)),False)
         sk.addGeometry(Part.ArcOfCircle(Part.Circle(V(c+t,0,0),V(0,0,1),r),-math.pi/2,math.pi/2),False)
         sk.addGeometry(Part.LineSegment(V(c+t,r,0),V(c-t,r,0)),False)
@@ -114,23 +114,28 @@ def lower_slot_sketch(body,name,z):
         sk.addConstraint(Sketcher.Constraint('Horizontal',k))
         sk.addConstraint(Sketcher.Constraint('Equal',k+1,k+3))
         for constraint,formula in [
-            (Sketcher.Constraint('Distance',k,2*t),'2*Params.lower_slot_allowance'),
-            (Sketcher.Constraint('Diameter',k+1,2*r),'Params.clamp_hole'),
-            (Sketcher.Constraint('DistanceX',k+1,3,c+t),'%d*Params.clamp_pitch/2+Params.lower_slot_allowance'%sign)]:
+            (Sketcher.Constraint('Distance',k,2*t),'2*Params.'+allowance),
+            (Sketcher.Constraint('Diameter',k+1,2*r),'Params.'+width),
+            (Sketcher.Constraint('DistanceX',k+1,3,c+t),'%d*Params.%s/2+Params.%s'%(sign,pitch,allowance))]:
             n=sk.addConstraint(constraint);expr(sk,'Constraints[%d]'%n,formula)
         sk.addConstraint(Sketcher.Constraint('DistanceY',k+1,3,0.0))
     return sk
+
+def lower_slot_sketch(body,name,z):
+    sk=body.newObject('Sketcher::SketchObject',name);expr(sk,'Placement.Base.z',z)
+    return add_slots(sk)
 
 def plate(name,label,L,holes):
     b=d.addObject('PartDesign::Body',name);b.Label=label;masters.addObject(b)
     sk=rect_sketch(b,name+'Outline',L,'plate_width')
     pad=b.newObject('PartDesign::Pad',name+'Pad');pad.Profile=sk;expr(pad,'Length','Params.plate_thickness');d.recompute()
-    hs=lower_slot_sketch(b,name+'HolePositions','Params.plate_thickness') if name=='Lower' else hole_sketch(b,name+'HolePositions',holes,'Params.plate_thickness')
+    hs=lower_slot_sketch(b,name+'HolePositions','Params.plate_thickness') if name=='Lower' else hole_sketch(b,name+'HolePositions',holes[:-2] if name=='UpperB' else holes,'Params.plate_thickness')
+    if name=='UpperB':add_slots(hs,'mount_pitch','mount_hole','mount_slot_allowance')
     pocket=b.newObject('PartDesign::Pocket',name+'ThroughHoles');pocket.Profile=hs
     expr(pocket,'Length','Params.plate_thickness');d.recompute()
     sk.Visibility=False;pad.Visibility=False;hs.Visibility=False;b.Visibility=False
     pocket.ViewObject.ShapeColor=(0.30,0.47,0.65)
-    meta(b,'DRAFT: 4 mm; plain through slots +/-2 mm along X on lower plate, round holes on uppers; NO COUNTERSINK. Hardware TBD.')
+    meta(b,'DRAFT: 4 mm; lower plate slots +/-2 along X; Upper B mount slots +/-10 along X, round clamp holes; Upper A round holes; NO COUNTERSINK. Hardware TBD.')
     return b,sk,hs
 
 clamps=[('-Params.clamp_pitch/2','Params.clamp_hole'),('Params.clamp_pitch/2','Params.clamp_hole')]
@@ -226,7 +231,7 @@ brtool=d.addObject('Part::MultiFuse','BracketHoleTools');masters.addObject(brtoo
 bracket=cut('BracketReference',masters,brblank,brtool,(0.12,0.13,0.15))
 for ob in brholes:ob.Visibility=False
 meta(bracket,'NOT a copy of XTR-MOUNT. Footprint, hole diameter / pitch and recesses are placeholders. Do not fabricate.','Purchased XTR-MOUNT — geometry awaits measurement')
-for n,centre in [('A','0'),('B','Params.B_centre')]:
+for n,centre in [('A','0'),('B','Params.B_centre+Params.bracket_offset_b')]:
     br=link(bracket,'XTRMount_'+n,references,(centre,'0','Params.rail_top'));br.Label='XTR-MOUNT '+n+' • УСЛОВНЫЙ ГАБАРИТ'
     stem=cylinder('Spindle_'+n,references,'10','65',centre,'0','Params.rail_top+Params.bracket_thickness',(0.1,0.1,0.12))
     meta(stem,'Visual marker ONLY; spindle / extension geometry and height unknown','Purchased assembly')
@@ -236,7 +241,7 @@ for n,centre in [('A','0'),('B','Params.B_centre')]:
         sh=cylinder('MountBolt_'+n+str(j).replace('-','Minus'),hardware,'5','30',x,'0','Params.rail_top+Params.bracket_thickness-30',(0.6,0.6,0.64))
         head=cylinder('MountHead_'+n+str(j).replace('-','Minus'),hardware,'8','6',x,'0','Params.rail_top+Params.bracket_thickness',(0.6,0.6,0.64))
         meta(head,'M10 envelope ONLY — original XTR interface must be measured and retained')
-        ring('MountWasher_'+n+str(j).replace('-','Minus'),hardware,'10','5.25','Params.washer_thickness',x,'0','Params.plate_bottom-Params.washer_thickness')
+        ring('MountWasher_'+n+str(j).replace('-','Minus'),hardware,'Params.mount_washer_diameter/2','5.25','Params.washer_thickness',x,'0','Params.plate_bottom-Params.washer_thickness')
         hexnut('MountNut_'+n+str(j).replace('-','Minus'),hardware,17,'5','8',x,'Params.plate_bottom-Params.washer_thickness-8')
 spacer.Visibility=False;bracket.Visibility=False
 
