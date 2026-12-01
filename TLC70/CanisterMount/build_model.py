@@ -20,7 +20,7 @@ S = d.addObject('Spreadsheet::Sheet', 'Params')
 S.Label = 'Параметры — жёлтые значения требуют замера'
 S.set('A1', 'DRAFT / НЕ ДЛЯ ИЗГОТОВЛЕНИЯ')
 S.set('A2', 'Parameter'); S.set('B2', 'Value (mm unless stated)'); S.set('C2', 'Source / status')
-measured = {'tube_diameter', 'rail_width', 'rail_gap','mount_outer_span','bracket_diameter','mount_bolt_diameter'}
+measured = {'tube_diameter', 'rail_width', 'rail_gap','mount_outer_span','bracket_diameter','mount_bolt_diameter','mount_bolt_projection'}
 design = {'plate_thickness','plate_width','clamp_pitch','clamp_hole','edge_distance',
           'isolation_pad_width','isolation_pad_length','liner_thickness',
           'spacer_diameter','washer_thickness','nut_height','coating_per_face',
@@ -30,7 +30,11 @@ for key,val in P.items():
     if not isinstance(val, (int, float)): continue
     S.set('A'+str(row), key)
     S.set('B'+str(row), str(val)); S.setAlias('B'+str(row), key)
-    source = 'PHOTO — verify on rack' if key in measured else ('DESIGN PROPOSAL' if key in design else 'PROVISIONAL — measure / select')
+    source = 'PHOTO / OWNER INPUT' if key in measured else ('DESIGN PROPOSAL' if key in design else 'PROVISIONAL — measure / select')
+    if key=='tube_pitch':source='OWNER PHOTO ESTIMATE; allowed +/-10 mm; no exact measurement required'
+    if key=='tube_pitch_tolerance':source='OWNER: +/-10 mm measurement allowance'
+    if key=='tube_pitch_error':source='FIT SCENARIO within +/- tube_pitch_tolerance; cutting profiles stay fixed'
+    if key=='roof_clearance_below_tube':source='OWNER ESTIMATE: about 100 mm below tube'
     S.set('C'+str(row), source)
     S.setBackground('B'+str(row), (0.85,0.95,1.0) if key in measured else (1.0,0.92,0.65))
     row += 1
@@ -49,10 +53,12 @@ derived = {
  'tube_inner_radius': '=tube_diameter / 2 - tube_wall',
  'insulation_envelope_radius': '=tube_diameter / 2 + liner_thickness',
  'bracket_span': '=rail_gap + 2 * rail_width',
- 'B_centre': '=1.5 * tube_pitch',
+ 'actual_tube_span': '=tube_pitch + tube_pitch_error',
+ 'B_centre': '=1.5 * tube_pitch + tube_pitch_error / 2',
  'rack_length': '=2 * tube_pitch + 240',
  'rack_start': '=-120',
- 'bolt_tip': '=plate_top - bolt_length'
+ 'bolt_tip': '=plate_top - bolt_length',
+ 'roof_z': '=-tube_diameter / 2 - roof_clearance_below_tube'
 }
 for key,formula in derived.items():
     S.set('A'+str(row),key); S.set('B'+str(row),formula); S.setAlias('B'+str(row),key)
@@ -160,9 +166,13 @@ def link(obj,name,g,xyz=('0','0','0'),rotation=None):
     return a
 A=link(short,'InstalledUpperA',assembly,('0','0','Params.plate_bottom'))
 B=link(long,'InstalledUpperB',assembly,('Params.B_centre','0','Params.plate_bottom'))
+def clamp_station_x(i):
+    return '%d*Params.tube_pitch'%i+(' + Params.tube_pitch_error/2' if i else '')
+def tube_station_x(i):
+    return '%d*Params.tube_pitch'%i+(' + Params.tube_pitch_error' if i==2 else '')
 bottoms=[]
 for i in range(3):
-    bottoms.append(link(lower,'InstalledLower%d'%i,assembly,('%d*Params.tube_pitch'%i,'0','-Params.plate_bottom-Params.plate_thickness')))
+    bottoms.append(link(lower,'InstalledLower%d'%i,assembly,(clamp_station_x(i),'0','-Params.plate_bottom-Params.plate_thickness')))
 
 def box(name,g,l,w,h,x,y,z,color=(0.7,0.72,0.74)):
     ob=d.addObject('Part::Box',name);g.addObject(ob)
@@ -195,7 +205,7 @@ for j in (-1,1):
     ob.Label='Рейка: 46.45; высота УСЛОВНО 12 мм';meta(ob,'Reference only; rail section / underside / welds NOT measured','Aluminium, grade TBD')
 tubes=[]
 for i in range(3):
-    x='%d*Params.tube_pitch'%i
+    x=tube_station_x(i)
     outer=cylinder('TubeOuter%d'%i,rack,'Params.tube_diameter/2','Params.bracket_span+100',x,'-Params.bracket_span/2-50','0',axis=(0,1,0))
     inner=cylinder('TubeBore%d'%i,rack,'Params.tube_inner_radius','Params.bracket_span+102',x,'-Params.bracket_span/2-51','0',axis=(0,1,0))
     ob=cut('Tube%d'%i,rack,outer,inner,(0.68,0.70,0.73));tubes.append(ob)
@@ -219,7 +229,7 @@ for i in range(3):
     for side in (1,-1):
         rot=App.Rotation(V(1,0,0),180) if side==-1 else None
         for master,prefix in [(liner,'Liner')]:
-            link(master,prefix+'At%d_%s'%(i,'Top' if side==1 else 'Bottom'),assembly,('%d*Params.tube_pitch'%i,'0','%d*Params.tube_diameter/2'%side),rot)
+            link(master,prefix+'At%d_%s'%(i,'Top' if side==1 else 'Bottom'),assembly,(tube_station_x(i),'0','%d*Params.tube_diameter/2'%side),rot)
 liner.Visibility=False
 
 spouter=cylinder('SpacerOuter',masters,'Params.spacer_diameter/2','Params.spacer_height','0','0','0')
@@ -242,7 +252,7 @@ for n,centre in [('A','0'),('B','Params.B_centre+Params.bracket_offset_b')]:
     for j in (-1,1):
         x='('+centre+')+%d*Params.mount_pitch/2'%j
         link(spacer,'Spacer_'+n+str(j).replace('-','Minus'),assembly,(x,'0','Params.plate_top'))
-        sh=cylinder('MountBolt_'+n+str(j).replace('-','Minus'),hardware,'5','30',x,'0','Params.rail_top+Params.bracket_thickness-30',(0.6,0.6,0.64))
+        sh=cylinder('MountBolt_'+n+str(j).replace('-','Minus'),hardware,'Params.mount_bolt_diameter/2','Params.bracket_thickness+Params.mount_bolt_projection',x,'0','Params.rail_top-Params.mount_bolt_projection',(0.6,0.6,0.64))
         head=cylinder('MountHead_'+n+str(j).replace('-','Minus'),hardware,'8','6',x,'0','Params.rail_top+Params.bracket_thickness',(0.6,0.6,0.64))
         meta(head,'M10 envelope ONLY — original XTR interface must be measured and retained')
         ring('MountWasher_'+n+str(j).replace('-','Minus'),hardware,'Params.mount_washer_diameter/2','5.25','Params.mount_washer_thickness',x,'0','Params.plate_bottom-Params.mount_washer_thickness')
@@ -252,7 +262,7 @@ spacer.Visibility=False;bracket.Visibility=False
 # Button heads are conservative cylindrical envelopes, hex socket shown; no threads.
 for i in range(3):
     for j in (-1,1):
-        tag='%d_%s'%(i,'L' if j==-1 else 'R');x='%d*Params.tube_pitch + %d*Params.clamp_pitch/2'%(i,j);y='%d*Params.clamp_y_offset'%j
+        tag='%d_%s'%(i,'L' if j==-1 else 'R');x=clamp_station_x(i)+' + %d*Params.clamp_pitch/2'%j;y='%d*Params.clamp_y_offset'%j
         sh=cylinder('ClampShank_'+tag,hardware,'Params.clamp_diameter/2','Params.bolt_length',x,y,'Params.bolt_tip',(0.66,0.67,0.71))
         hd=cylinder('ButtonHead_'+tag,hardware,'Params.head_diameter/2','Params.head_height',x,y,'Params.plate_top',(0.7,0.71,0.75))
         # Hex socket is only a visual cut in the head envelope, not a strength model.
@@ -265,8 +275,8 @@ for i in range(3):
         meta(nut,'M6 locking nut envelope; nut locking method / grade / torque / engagement TBD')
 
 roof=box('RoofKeepout',rack,'Params.rack_length','Params.bracket_span+120','2','Params.rack_start','-Params.bracket_span/2-60','Params.roof_z-2',(0.65,0.25,0.24))
-roof.Label='Крыша / УСЛОВНАЯ плоскость, НЕ замер';roof.ViewObject.Transparency=80
-meta(roof,'Reference plane ONLY, roof contour and clearance unknown','Vehicle roof keepout')
+roof.Label='Крыша / около 100 мм ниже трубы';roof.ViewObject.Transparency=80
+meta(roof,'Owner estimate: about 100 mm from tube bottom to roof; roof curvature is schematic.','Vehicle roof keepout')
 # Dashed outline in drawing will mark unused central position; no fictitious canister geometry.
 d.recompute()
 for ob in [short,long,lower,liner,spacer,bracket]:ob.Visibility=False
