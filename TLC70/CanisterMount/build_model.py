@@ -22,7 +22,7 @@ S.set('A1', 'DRAFT / НЕ ДЛЯ ИЗГОТОВЛЕНИЯ')
 S.set('A2', 'Parameter'); S.set('B2', 'Value (mm unless stated)'); S.set('C2', 'Source / status')
 measured = {'tube_diameter', 'rail_width', 'rail_gap'}
 design = {'plate_thickness','plate_width','clamp_pitch','clamp_hole','edge_distance',
-          'saddle_half_width','saddle_length','saddle_plane','liner_thickness',
+          'isolation_pad_width','isolation_pad_length','liner_thickness',
           'spacer_diameter','washer_thickness','nut_height','coating_per_face',
           'required_head_clearance','minimum_roof_clearance'}
 row = 3
@@ -39,6 +39,7 @@ derived = {
  'lower_length': '=clamp_pitch + 2 * edge_distance',
  'long_length': '=tube_pitch + clamp_pitch + 2 * edge_distance',
  'rail_top': '=tube_diameter / 2 + rail_height',
+ 'saddle_plane': '=tube_diameter / 2 + liner_thickness',
  'plate_top': '=saddle_plane + plate_thickness',
  'spacer_height': '=rail_top - plate_top',
  'head_clearance': '=rail_top - plate_top - head_height',
@@ -175,29 +176,23 @@ for i in range(3):
             seam=box('WeldEnvelope%d_%s_%s'%(i,j,side),rack,'4','Params.rail_width','4',x+'+%d*8-2'%side,ry,'Params.tube_diameter/2-2',(0.55,0.57,0.59))
             seam.Label='Сварной шов / условная зона';meta(seam,'Symbolic weld envelope only; measure actual intrusion before fitting adapters','Existing aluminium weld')
 
-# Native boolean saddle / rigid isolation shell master, both editable.
-blank=box('SaddleBlank',masters,'2*Params.saddle_half_width','Params.saddle_length','Params.saddle_plane','-Params.saddle_half_width','-Params.saddle_length/2','0')
-bore=cylinder('SaddleBore',masters,'Params.saddle_radius','Params.saddle_length+2','0','-Params.saddle_length/2-1','0',axis=(0,1,0))
-saddle=cut('Saddle',masters,blank,bore,(0.38,0.43,0.50));saddle.Label='D • Седло R18.5 / 60 • 6 шт.'
-meta(saddle,'DRAFT machined load-spreading saddle; not a flat 4 mm plate. Radius / strength / preload TBD.')
-linblank=box('LinerBlank',masters,'2*Params.saddle_half_width','Params.saddle_length','Params.saddle_plane','-Params.saddle_half_width','-Params.saddle_length/2','0')
-linouter=cylinder('LinerOuter',masters,'Params.saddle_radius','Params.saddle_length','0','-Params.saddle_length/2','0',axis=(0,1,0))
-common=d.addObject('Part::Common','LinerEnvelope');masters.addObject(common);common.Base=linblank;common.Tool=linouter
-linbore=cylinder('LinerBore',masters,'Params.tube_diameter/2','Params.saddle_length+2','0','-Params.saddle_length/2-1','0',axis=(0,1,0))
-liner=cut('Liner',masters,common,linbore,(0.22,0.35,0.24));liner.Label='E • Изолирующее седло 1 мм • 6 шт.'
-linblank.Visibility=False;linouter.Visibility=False
-meta(liner,'DRAFT rigid insulating liner e.g. machined G10; creep / crushing / wet durability not verified','Rigid nonconductive material TBD; no soft rubber in preload path')
+# Basic owner-selected variant: flat plates and cut sheet isolation only.
+# No custom machined saddles. Liner shown uncompressed; tangential contact
+# with the tube is not a contact-pressure / tube-ovalization solution.
+liner=box('Liner',masters,'Params.isolation_pad_width','Params.isolation_pad_length','Params.liner_thickness','-Params.isolation_pad_width/2','-Params.isolation_pad_length/2','Params.tube_diameter/2',(0.22,0.35,0.24))
+liner.Label='D • Листовая изоляция 30×60×1 • 6 шт.'
+meta(liner,'Flat cut sheet. Material and compressed thickness TBD. NOT a load-spreading saddle; tube contact pressure / creep / preload unresolved.','Thin sheet isolation, material to select; cut from sheet, no machining')
 for i in range(3):
     for side in (1,-1):
         rot=App.Rotation(V(1,0,0),180) if side==-1 else None
-        for master,prefix in [(saddle,'Saddle'),(liner,'Liner')]:
+        for master,prefix in [(liner,'Liner')]:
             link(master,prefix+'At%d_%s'%(i,'Top' if side==1 else 'Bottom'),assembly,('%d*Params.tube_pitch'%i,'0','0'),rot)
-saddle.Visibility=False;liner.Visibility=False
+liner.Visibility=False
 
 spouter=cylinder('SpacerOuter',masters,'Params.spacer_diameter/2','Params.spacer_height','0','0','0')
 spbore=cylinder('SpacerBore',masters,'Params.mount_hole/2','Params.spacer_height+2','0','0','-1')
 spacer=cut('Spacer',masters,spouter,spbore,(0.55,0.47,0.28));spacer.Label='F • Жёсткая проставка • 4 шт.'
-meta(spacer,'Height measured individually AFTER coatings; provisional 3.5 mm. Never pull bracket down to plate.')
+meta(spacer,'Height measured individually AFTER coatings; nominal rail top minus plate top. Use available steel spacer sleeve / trimmed tube after checking footprint. Never pull bracket down to plate.')
 
 brblank=box('BracketBlank',masters,'Params.bracket_length','Params.bracket_span','Params.bracket_thickness','-Params.bracket_length/2','-Params.bracket_span/2','0',(0.13,0.14,0.16))
 brholes=[]
@@ -240,7 +235,7 @@ roof.Label='Крыша / УСЛОВНАЯ плоскость, НЕ замер';r
 meta(roof,'Reference plane ONLY, roof contour and clearance unknown','Vehicle roof keepout')
 # Dashed outline in drawing will mark unused central position; no fictitious canister geometry.
 d.recompute()
-for ob in [short,long,lower,saddle,liner,spacer,bracket]:ob.Visibility=False
+for ob in [short,long,lower,liner,spacer,bracket]:ob.Visibility=False
 Gui.activeDocument().activeView().viewAxonometric();Gui.activeDocument().activeView().fitAll()
 Gui.activeDocument().activeView().setAnimationEnabled(False) if hasattr(Gui.activeDocument().activeView(),'setAnimationEnabled') else None
 Gui.activeDocument().activeView().saveImage(os.path.join(ROOT,'assembly.png'),1800,1000,'White')
