@@ -20,6 +20,8 @@ def line(x1,y1,x2,y2,stroke='#263b49',w=.25,dash=''):
     return '<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" %s/>'%(f(x1),f(y1),f(x2),f(y2),stroke,f(w),'stroke-dasharray="'+dash+'"' if dash else '')
 def rect(x,y,w,h,fill='none',stroke='#263b49'):
     return '<rect x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width=".35"/>'%(f(x),f(y),f(w),f(h),fill,stroke)
+def rounded_rect(x,y,w,h,r,fill='none'):
+    return '<rect x="%s" y="%s" width="%s" height="%s" rx="%s" ry="%s" fill="%s" stroke="#263b49" stroke-width=".35"/>'%(f(x),f(y),f(w),f(h),f(r),f(r),fill)
 def circle(x,y,r,fill='white',stroke='#263b49'):
     return '<circle cx="%s" cy="%s" r="%s" fill="%s" stroke="%s" stroke-width=".3"/>'%(f(x),f(y),f(r),fill,stroke)
 def slot(x,y,width,length,scale):
@@ -56,15 +58,22 @@ def save(name,parts,template_parts=None,views=None):
         page.addView(view);view.X=x;view.Y=210-y;view.LockPosition=True
     return page
 
-def dxf_write(name,L,W,holes):
+def dxf_write(name,L,W,holes,corner_radius=0):
     """ASCII AutoCAD R12, explicit mm. Coordinates from same flat master sketch."""
     pairs=[]
     def add(*a):pairs.extend(a)
     add(0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1009',9,'$INSUNITS',70,4,9,'$MEASUREMENT',70,1,9,'$LUNITS',70,2,9,'$LUPREC',70,3,9,'$EXTMIN',10,0,20,0,30,0,9,'$EXTMAX',10,L,20,W,30,0,0,'ENDSEC')
     add(0,'SECTION',2,'TABLES',0,'TABLE',2,'LAYER',70,1,0,'LAYER',2,'CUT',70,0,62,7,6,'CONTINUOUS',0,'ENDTAB',0,'ENDSEC',0,'SECTION',2,'ENTITIES')
-    points=[(0,0),(L,0),(L,W),(0,W)]
-    for i in range(4):
-        a,b=points[i],points[(i+1)%4];add(0,'LINE',8,'CUT',10,a[0],20,a[1],30,0,11,b[0],21,b[1],31,0)
+    r=corner_radius
+    if r:
+        for x1,y1,x2,y2 in [(r,0,L-r,0),(L,r,L,W-r),(L-r,W,r,W),(0,W-r,0,r)]:
+            add(0,'LINE',8,'CUT',10,x1,20,y1,30,0,11,x2,21,y2,31,0)
+        for xc,yc,start,end in [(L-r,r,270,360),(L-r,W-r,0,90),(r,W-r,90,180),(r,r,180,270)]:
+            add(0,'ARC',8,'CUT',10,xc,20,yc,30,0,40,r,50,start,51,end)
+    else:
+        points=[(0,0),(L,0),(L,W),(0,W)]
+        for i in range(4):
+            a,b=points[i],points[(i+1)%4];add(0,'LINE',8,'CUT',10,a[0],20,a[1],30,0,11,b[0],21,b[1],31,0)
     for x,y,diam,a in holes:
         xc,yc,r=x+L/2,y+W/2,diam/2
         if a:
@@ -102,13 +111,14 @@ for name,title,ob,Lkey,holes,scale in specs:
         annotation.append(text(12,181,'Пазы XTR вдоль X: ±'+f(v('mount_slot_allowance'))+' мм. Шайбы M10 Ø'+f(v('mount_washer_diameter'))+'. Стяжные отверстия круглые.',2.7))
     if slotted:
         annotation[-1]=text(12,174,'Пазы вдоль X; смещение болта ±'+f(v('lower_slot_allowance'))+' мм. Шайбы M6 Ø'+f(v('clamp_washer_diameter'))+'.',2.8)
-    geom=[rect(left,top,L*scale,W*scale)]
+    annotation=[s.replace('Контур прямоугольный, углы без радиуса.','Внешние углы контура R'+f(v('plate_corner_radius'))+'; без фасок по толщине.') for s in annotation]
+    geom=[rounded_rect(left,top,L*scale,W*scale,v('plate_corner_radius')*scale)]
     for x,y,diam,a in hp:
         py=cy-y*scale
         geom += [slot(cx+x*scale,py,diam,diam+2*a,scale) if a else circle(cx+x*scale,py,diam*scale/2),line(cx+x*scale-2,py,cx+x*scale+2,py,w=.12),line(cx+x*scale,py-2,cx+x*scale,py+2,w=.12)]
     save(name,base+annotation+geom,base+annotation,[(ob,cx,cy,scale,(0,0,1))])
-    dxf_write(name+'_DRAFT',L,W,holes)
-    manifest.append({'part':ob.Name,'quantity':3 if ob.Name=='Lower' else 1,'length':L,'width':W,'thickness':v('plate_thickness'),'holes_from_left_mm':[[x+L/2,y+W/2,diam] for x,y,diam,a in hp if not a],'slots_from_left_mm':[[x+L/2,y+W/2,diam,diam+2*a,'X'] for x,y,diam,a in hp if a]})
+    dxf_write(name+'_DRAFT',L,W,holes,v('plate_corner_radius'))
+    manifest.append({'part':ob.Name,'quantity':3 if ob.Name=='Lower' else 1,'length':L,'width':W,'thickness':v('plate_thickness'),'corner_radius':v('plate_corner_radius'),'holes_from_left_mm':[[x+L/2,y+W/2,diam] for x,y,diam,a in hp if not a],'slots_from_left_mm':[[x+L/2,y+W/2,diam,diam+2*a,'X'] for x,y,diam,a in hp if a]})
 
 base=shell('D — Листовая изоляция между трубой и пластиной / 6 шт.','04','1:1')
 pw,pl=v('isolation_pad_width'),v('isolation_pad_length');cx,cy=75,80
@@ -137,7 +147,7 @@ for side in (-1,1):
 for x in (0,v('tube_pitch'),2*v('tube_pitch')+v('tube_pitch_error')):
     parts.append(rect(X(x-v('tube_diameter')/2),Y(v('bracket_span')/2+30),v('tube_diameter')*sc,(v('bracket_span')+60)*sc,'none'))
 for xc,L in [(0,v('short_length')),(v('B_centre'),v('long_length'))]:
-    parts.append(rect(X(xc-L/2),Y(v('plate_width')/2),L*sc,v('plate_width')*sc,'#c7d7e5'))
+    parts.append(rounded_rect(X(xc-L/2),Y(v('plate_width')/2),L*sc,v('plate_width')*sc,v('plate_corner_radius')*sc,'#c7d7e5'))
     bxc=xc+v('bracket_offset_b') if xc else xc
     parts.append(circle(X(bxc),y0,v('bracket_diameter')*sc/2,'none'))
     parts.append(circle(X(bxc),y0,3,'#334756'))

@@ -10,6 +10,7 @@
   "rail_height": 12.0,
   "plate_thickness": 4.0,
   "plate_width": 66.0,
+  "plate_corner_radius": 5.0,
   "clamp_pitch": 56.0,
   "clamp_y_offset": 20.0,
   "clamp_diameter": 6.0,

@@ -143,9 +143,20 @@ def plate(name,label,L,holes):
     if name=='UpperB':add_slots(hs,'mount_pitch','mount_hole','mount_slot_allowance',None)
     pocket=b.newObject('PartDesign::Pocket',name+'ThroughHoles');pocket.Profile=hs
     expr(pocket,'Length','Params.plate_thickness');d.recompute()
+    # Round only the four edges parallel to Z at the outer rectangle corners.
+    # The broad faces remain flat, with no top/bottom chamfer or edge fillet.
+    length,width=value(L),value('plate_width');corners=[]
+    for i,edge in enumerate(pocket.Shape.Edges):
+        box=edge.BoundBox
+        if box.ZLength>value('plate_thickness')-.001 and box.XLength<1e-6 and box.YLength<1e-6 and abs(abs(box.XMin)-length/2)<1e-6 and abs(abs(box.YMin)-width/2)<1e-6:
+            corners.append('Edge%d'%(i+1))
+    assert len(corners)==4,(name,corners)
+    rounding=b.newObject('PartDesign::Fillet',name+'OutlineRounding');rounding.Base=(pocket,corners)
+    expr(rounding,'Radius','Params.plate_corner_radius');d.recompute()
+    pocket.Visibility=False;rounding.ViewObject.ShapeColor=(0.30,0.47,0.65)
     sk.Visibility=False;pad.Visibility=False;hs.Visibility=False;b.Visibility=False
     pocket.ViewObject.ShapeColor=(0.30,0.47,0.65)
-    meta(b,'DRAFT: 4 mm; lower plate slots +/-2 along X; Upper B mount slots +/-10 along X, round clamp holes; Upper A round holes; NO COUNTERSINK. Hardware TBD.')
+    meta(b,'DRAFT: 4 mm; outer profile corners R5 through full thickness, no face chamfer; lower plate slots +/-2 along X; Upper B mount slots +/-10 along X; NO COUNTERSINK. Hardware TBD.')
     return b,sk,hs
 
 clamps=[('-Params.clamp_pitch/2','Params.clamp_hole','-Params.clamp_y_offset'),('Params.clamp_pitch/2','Params.clamp_hole','Params.clamp_y_offset')]
