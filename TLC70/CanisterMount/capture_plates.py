@@ -11,9 +11,9 @@ S=source.Params
 def n(key):return float(S.get(key))
 preview=App.newDocument('CanisterMount_PlatesPreview')
 preview.Label='Пластины отдельно • просмотр'
-specs=[('UpperB','B · Длинная верхняя','long_length',1,(0,65,0)),
-       ('UpperA','A · Короткая верхняя','short_length',1,(-112,-66,0)),
-       ('Lower','C · Нижняя прижимная','lower_length',3,(110,-66,0))]
+specs=[('UpperB','B - Upper, long','long_length',1,(0,65,0)),
+       ('UpperA','A - Upper, short','short_length',1,(-112,-66,0)),
+       ('Lower','C - Lower clamp','lower_length',3,(110,-66,0))]
 copies=[];labels=[]
 try:
     for name,title,length,qty,xyz in specs:
@@ -24,9 +24,10 @@ try:
         obj.ViewObject.ShapeColor=(.30,.49,.68)
         obj.ViewObject.LineColor=(.10,.18,.25)
         obj.ViewObject.LineWidth=1.2
+        obj.ViewObject.DisplayMode='Flat Lines'
         copies.append(obj)
         label=preview.addObject('App::Annotation','Label_'+name)
-        label.LabelText=[title,'%g × %g × %g мм · %d шт.'%(n(length),n('plate_width'),n('plate_thickness'),qty)]
+        label.LabelText=[title,'%g x %g x %g mm / qty %d'%(n(length),n('plate_width'),n('plate_thickness'),qty)]
         label.Position=App.Vector(xyz[0]-n(length)/2,xyz[1]+n('plate_width')/2+17,4)
         label.ViewObject.FontName='DejaVu Sans'
         label.ViewObject.FontSize=20
