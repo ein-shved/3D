@@ -96,11 +96,14 @@
     "quantity": 4,
     "OD": 24.0,
     "ID": 11.0,
-    "height_provisional": 3.5
+    "height_provisional": 7.0
   },
-  "saddles": {
-    "steel": 6,
-    "rigid_liners": 6,
-    "not_flat_cutting_parts": true
-  }
+  "sheet_isolation": {
+    "quantity": 6,
+    "width": 30.0,
+    "length": 60.0,
+    "thickness": 1.0,
+    "material_not_selected": true
+  },
+  "custom_saddles": false
 }

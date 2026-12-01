@@ -39,12 +39,12 @@ derived = {
  'lower_length': '=clamp_pitch + 2 * edge_distance',
  'long_length': '=tube_pitch + clamp_pitch + 2 * edge_distance',
  'rail_top': '=tube_diameter / 2 + rail_height',
- 'saddle_plane': '=tube_diameter / 2 + liner_thickness',
- 'plate_top': '=saddle_plane + plate_thickness',
+ 'plate_bottom': '=tube_diameter / 2 + liner_thickness',
+ 'plate_top': '=plate_bottom + plate_thickness',
  'spacer_height': '=rail_top - plate_top',
  'head_clearance': '=rail_top - plate_top - head_height',
  'tube_inner_radius': '=tube_diameter / 2 - tube_wall',
- 'saddle_radius': '=tube_diameter / 2 + liner_thickness',
+ 'insulation_envelope_radius': '=tube_diameter / 2 + liner_thickness',
  'bracket_span': '=rail_gap + 2 * rail_width',
  'B_centre': '=1.5 * tube_pitch',
  'rack_length': '=2 * tube_pitch + 240',
@@ -128,11 +128,11 @@ def link(obj,name,g,xyz=('0','0','0'),rotation=None):
     for axis,formula in zip('xyz',xyz): expr(a,'Placement.Base.'+axis,formula)
     a.Visibility=True
     return a
-A=link(short,'InstalledUpperA',assembly,('0','0','Params.saddle_plane'))
-B=link(long,'InstalledUpperB',assembly,('Params.B_centre','0','Params.saddle_plane'))
+A=link(short,'InstalledUpperA',assembly,('0','0','Params.plate_bottom'))
+B=link(long,'InstalledUpperB',assembly,('Params.B_centre','0','Params.plate_bottom'))
 bottoms=[]
 for i in range(3):
-    bottoms.append(link(lower,'InstalledLower%d'%i,assembly,('%d*Params.tube_pitch'%i,'0','-Params.saddle_plane-Params.plate_thickness')))
+    bottoms.append(link(lower,'InstalledLower%d'%i,assembly,('%d*Params.tube_pitch'%i,'0','-Params.plate_bottom-Params.plate_thickness')))
 
 def box(name,g,l,w,h,x,y,z,color=(0.7,0.72,0.74)):
     ob=d.addObject('Part::Box',name);g.addObject(ob)
@@ -212,8 +212,8 @@ for n,centre in [('A','0'),('B','Params.B_centre')]:
         sh=cylinder('MountBolt_'+n+str(j).replace('-','Minus'),hardware,'5','30',x,'0','Params.rail_top+Params.bracket_thickness-30',(0.6,0.6,0.64))
         head=cylinder('MountHead_'+n+str(j).replace('-','Minus'),hardware,'8','6',x,'0','Params.rail_top+Params.bracket_thickness',(0.6,0.6,0.64))
         meta(head,'M10 envelope ONLY — original XTR interface must be measured and retained')
-        ring('MountWasher_'+n+str(j).replace('-','Minus'),hardware,'10','5.25','Params.washer_thickness',x,'0','Params.saddle_plane-Params.washer_thickness')
-        hexnut('MountNut_'+n+str(j).replace('-','Minus'),hardware,17,'5','8',x,'Params.saddle_plane-Params.washer_thickness-8')
+        ring('MountWasher_'+n+str(j).replace('-','Minus'),hardware,'10','5.25','Params.washer_thickness',x,'0','Params.plate_bottom-Params.washer_thickness')
+        hexnut('MountNut_'+n+str(j).replace('-','Minus'),hardware,17,'5','8',x,'Params.plate_bottom-Params.washer_thickness-8')
 spacer.Visibility=False;bracket.Visibility=False
 
 # Button heads are conservative cylindrical envelopes, hex socket shown; no threads.
@@ -226,8 +226,8 @@ for i in range(3):
         hexobj=d.addObject('Part::Prism','Socket_'+tag);hardware.addObject(hexobj);hexobj.Polygon=6;hexobj.Circumradius=4/math.sqrt(3);hexobj.Height=2.2
         expr(hexobj,'Placement.Base.x',x);expr(hexobj,'Placement.Base.z','Params.plate_top+Params.head_height-2')
         head=cut('ClampHead_'+tag,hardware,hd,hexobj,(0.7,0.71,0.75));meta(head,'M6 ISO 7380-1 provisional; head envelope Ø10.5 x 3.3. No countersink. Tighten before bracket installation.')
-        washer=ring('ClampWasher_'+tag,hardware,'6','3.3','Params.washer_thickness',x,'0','-Params.saddle_plane-Params.plate_thickness-Params.washer_thickness')
-        nut=hexnut('ClampNut_'+tag,hardware,10,'3','Params.nut_height',x,'-Params.saddle_plane-Params.plate_thickness-Params.washer_thickness-Params.nut_height')
+        washer=ring('ClampWasher_'+tag,hardware,'6','3.3','Params.washer_thickness',x,'0','-Params.plate_bottom-Params.plate_thickness-Params.washer_thickness')
+        nut=hexnut('ClampNut_'+tag,hardware,10,'3','Params.nut_height',x,'-Params.plate_bottom-Params.plate_thickness-Params.washer_thickness-Params.nut_height')
         meta(nut,'M6 locking nut envelope; nut locking method / grade / torque / engagement TBD')
 
 roof=box('RoofKeepout',rack,'Params.rack_length','Params.bracket_span+120','2','Params.rack_start','-Params.bracket_span/2-60','Params.roof_z-2',(0.65,0.25,0.24))
