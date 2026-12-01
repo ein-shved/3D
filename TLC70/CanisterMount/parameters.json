@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT — awaiting owner measurements; NOT FOR MANUFACTURE",
+  "status": "DRAFT — owner geometry recorded; check selected hardware, finish stack and material before manufacture",
   "tube_diameter": 35.0,
   "tube_wall": 2.0,
   "tube_pitch": 290.0,
