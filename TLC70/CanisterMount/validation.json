@@ -425,13 +425,13 @@
   "M6_strength_screen": {
     "report": "bolt_strength_report.html",
     "results": "bolt_strength_results.json",
-    "results_sha256": "72eb9eec69f46013ed4b389a90f57e0e3fa67efddad4c3ecc13d7593c9513062",
+    "results_sha256": "52ac363fe6a20263659df49c55ae325b820126cd51798f477b8a66b7a9a43abd",
     "status": "Conditional axial comparison only; not a whole-assembly detachment rating."
   },
   "pure_braking_screen": {
     "report": "braking_report.html",
     "results": "braking_results.json",
-    "results_sha256": "c2e22c6c08cea8917fb516bb5d2f5bb87157df830ebba5c66349bc895cf96dd8",
+    "results_sha256": "7ff55f00c063385bae2e71673c2ab93670419e6298239b8da7142c9373f94c50",
     "status": "Conditional first-yield proxy only; no crash-speed or whole-assembly separation threshold."
   },
   "lateral_stop_correction": {
