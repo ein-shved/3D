@@ -113,6 +113,7 @@ for name,title,ob,Lkey,holes,scale in specs:
     if slotted:
         annotation[-1]=text(12,174,'Пазы вдоль X; смещение болта ±'+f(v('lower_slot_allowance'))+' мм. Шайбы M6 Ø'+f(v('clamp_washer_diameter'))+'.',2.8)
     annotation=[s.replace('Контур прямоугольный, углы без радиуса.','Внешние углы контура R'+f(v('plate_corner_radius'))+'; без фасок по толщине.') for s in annotation]
+    annotation=[s.replace('Материал: сталь, марка НЕ СОГЛАСОВАНА.','Материал: нержавеющая сталь AISI 430, по выбору владельца.') for s in annotation]
     # Two coordinate rows fit the ten features on B without clipping text.
     coordinate_labels=['('+f(x+L/2)+';'+f(y+W/2)+') '+('паз '+f(diam)+'×'+f(diam+2*a) if a else 'Ø'+f(diam)) for x,y,diam,a in hp]
     annotation=[s for s in annotation if 'ОТВЕРСТИЯ / НОМИНАЛЬНЫЕ' not in s and not ('y="131"' in s)]
@@ -126,6 +127,7 @@ for name,title,ob,Lkey,holes,scale in specs:
     dxf_write(name+'_DRAFT',L,W,holes,v('plate_corner_radius'))
     manifest.append({'part':ob.Name,'quantity':3 if ob.Name=='Lower' else 1,'length':L,'width':W,'thickness':v('plate_thickness'),'corner_radius':v('plate_corner_radius'),'holes_from_left_mm':[[x+L/2,y+W/2,diam] for x,y,diam,a in hp if not a],'slots_from_left_mm':[[x+L/2,y+W/2,diam,diam+2*a,'X'] for x,y,diam,a in hp if a]})
 
+for entry in manifest:entry['material']='AISI 430'
 base=shell('D — Листовая изоляция между трубой и пластиной / 6 шт.','04','1:1')
 pw,pl=v('isolation_pad_width'),v('isolation_pad_length');cx,cy=75,80
 geom=[rect(cx-pw/2,cy-pl/2,pw,pl,'#dce8df')]

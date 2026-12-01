@@ -23,5 +23,13 @@
     "head_height_mm": 2.8,
     "warning": "Customer measurement in pooled length-variant reviews; not a guaranteed specification for this product or batch. Used only for a conditional geometric envelope check, not for strength."
   },
-  "assessment": "M6x60 length and pitch match. A 2.8 mm head would improve raw vertical clearance from 0.7 to 1.2 mm. No documented strength class or head ultimate capacity; A2-70 and ISO7380 head factor cannot be transferred to this screw."
+  "assessment": "M6x60 length and pitch match. A 2.8 mm head would improve raw vertical clearance from 0.7 to 1.2 mm. No documented strength class or head ultimate capacity; A2-70 and ISO7380 head factor cannot be transferred to this screw.",
+  "conditional_geometry_only_check": {
+    "assumed_head_diameter_mm": 14.5,
+    "assumed_head_height_mm": 2.8,
+    "heads_checked": 12,
+    "positive_intersections": [],
+    "minimum_vertical_gap_to_reference_mount_mm": 1.1999999999999993,
+    "status": "UNVERIFIED CUSTOMER DIMENSIONS; GEOMETRIC ENVELOPE ONLY; NO HARDWARE APPROVAL"
+  }
 }
