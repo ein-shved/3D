@@ -18,7 +18,7 @@
   "clamp_y_offset": 20.0,
   "clamp_diameter": 6.0,
   "clamp_bolts_per_tube": 4,
-  "clamp_fastener_requirement": "M6 ISO 7380-1, confirmed property class A2-70 minimum for the stainless strength screen; A2 alone is insufficient",
+  "clamp_fastener_requirement": "Owner purchased 23 Bolta M6x60 ISO 7380, article 2000000168395, supplier-declared class 10.9. Required total 12; purchased quantity not stated. Previous A2-70 calculation remains a reference screen; batch certificate not supplied.",
   "clamp_hole": 6.6,
   "lower_slot_allowance": 2.0,
   "clamp_washer_diameter": 18.0,
