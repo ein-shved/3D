@@ -1,0 +1,106 @@
+{
+  "status": "DRAFT / NOT FOR MANUFACTURE",
+  "units": "mm",
+  "scale": 1,
+  "cut_profiles_only": true,
+  "parts": [
+    {
+      "part": "UpperA",
+      "quantity": 1,
+      "length": 130.0,
+      "width": 66.0,
+      "thickness": 4.0,
+      "holes_from_left_mm": [
+        [
+          15.0,
+          33.0,
+          11.0
+        ],
+        [
+          39.0,
+          33.0,
+          6.6
+        ],
+        [
+          91.0,
+          33.0,
+          6.6
+        ],
+        [
+          115.0,
+          33.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "part": "UpperB",
+      "quantity": 1,
+      "length": 362.0,
+      "width": 66.0,
+      "thickness": 4.0,
+      "holes_from_left_mm": [
+        [
+          15.0,
+          33.0,
+          6.6
+        ],
+        [
+          67.0,
+          33.0,
+          6.6
+        ],
+        [
+          131.0,
+          33.0,
+          11.0
+        ],
+        [
+          231.0,
+          33.0,
+          11.0
+        ],
+        [
+          295.0,
+          33.0,
+          6.6
+        ],
+        [
+          347.0,
+          33.0,
+          6.6
+        ]
+      ]
+    },
+    {
+      "part": "Lower",
+      "quantity": 3,
+      "length": 82.0,
+      "width": 66.0,
+      "thickness": 4.0,
+      "holes_from_left_mm": [
+        [
+          15.0,
+          33.0,
+          6.6
+        ],
+        [
+          67.0,
+          33.0,
+          6.6
+        ]
+      ]
+    }
+  ],
+  "spacer": {
+    "quantity": 4,
+    "OD": 24.0,
+    "ID": 11.0,
+    "height_provisional": 3.5
+  },
+  "saddles": {
+    "steel": 6,
+    "rigid_liners": 6,
+    "not_flat_cutting_parts": true
+  }
+}
