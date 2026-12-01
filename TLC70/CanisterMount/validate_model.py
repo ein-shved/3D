@@ -44,6 +44,7 @@ for a,b in itertools.combinations(hardware,2):
     if volume>1e-4:hardware_collisions.append({'a':a.Name,'b':b.Name,'volume_mm3':volume})
 report['hardware_to_hardware_intersections']=hardware_collisions
 report['fit']={
+ 'XTR_mount_pad_offset_from_support_rim_owner_confirmed_mm':0.0,
  'plate_to_rail_clearance_total_nominal_mm':v('rail_gap')-v('plate_width'),
  'plate_to_rail_clearance_total_after_steel_coating_mm':v('rail_gap')-v('plate_width')-2*v('coating_per_face'),
  'head_to_bracket_clearance_nominal_mm':v('head_clearance'),
