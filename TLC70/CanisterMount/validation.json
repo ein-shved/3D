@@ -19,7 +19,7 @@
     "Liner": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 1800.0
+      "volume_mm3": 1440.0
     },
     "Spacer": {
       "valid": true,
@@ -51,6 +51,7 @@
     "A_minimum_web_between_clamp_and_mount_holes_mm": 11.338173328283773,
     "A_mount_spacer_to_near_clamp_head_gap_mm": 2.888173328283772,
     "A_mount_washer_to_near_clamp_shank_gap_mm": 2.1381733282837727,
+    "A_mount_washer_to_silicone_pad_gap_mm": 1.3549999999999969,
     "lower_slot_end_ligament_mm": 9.7,
     "lower_slot_size_mm": [
       6.6,
@@ -183,18 +184,7 @@
     "LinerOutline": true
   },
   "unexpected_rigid_part_intersections": [],
-  "hardware_to_rigid_part_intersections": [
-    {
-      "a": "MountWasher_AMinus1",
-      "b": "LinerAt0_Top",
-      "volume_mm3": 15.152070082366816
-    },
-    {
-      "a": "MountWasher_A1",
-      "b": "LinerAt0_Top",
-      "volume_mm3": 15.152070082366816
-    }
-  ],
+  "hardware_to_rigid_part_intersections": [],
   "hardware_to_hardware_intersections": [],
   "parameter_update_check": {
     "long_plate_length_at_pitch_plus_1_mm": 363.0,
@@ -277,12 +267,12 @@
     }
   },
   "export_sha256": {
-    "exports/CanisterMount_DRAFT.step": "a96c3b31244c5d9c1c1fd44ec0981fd4a4f1cc057acbc55289dddcd5eebbc5e9",
-    "exports/cutting_manifest.json": "6c7bd175a482a5f78a284db2feafd4cdf0fde2d4765379b5fa7874f0dbb0877f",
+    "exports/CanisterMount_DRAFT.step": "28181c6c9f62d81a0677762e4524bec162c80cf94586d95be6a1bd0a9e607fd4",
+    "exports/cutting_manifest.json": "3b6372f3f55653bc3bd1e2b7bb112e0d0e622bf2de9449e64e27086319428bb7",
     "exports/dxf_1to1_DRAFT/01_UpperA_DRAFT.dxf": "e4b41af953dc2f2a006162efff4ab131a61bb9e9ef41e38418af44023b49fa96",
     "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "ed456b8eec0f9f33352e31499a7562ac84cdda3c988ef87fe01f48bffa59de63",
     "exports/dxf_1to1_DRAFT/03_Lower_DRAFT.dxf": "c3d3f156202e2b501bc22bdde35cd6cec424cfcc6805e827fa1501e8a8aee4ca",
     "exports/dxf_1to1_DRAFT/05_Spacer_DRAFT.dxf": "381f86253b3bc056161c5689362a9476562bd45b879a584520cc8c2b1f60a844",
-    "exports/dxf_1to1_DRAFT/04_Isolation_DRAFT.dxf": "140fc51fadeb16540f32c0717c364ad5b9eac4fe0d947aa587442c38ac95a2a4"
+    "exports/dxf_1to1_DRAFT/04_Isolation_DRAFT.dxf": "3065a99dc2f047774e46404d60e5160646dcc369ed28fdb7d21d10e72f2f91d2"
   }
 }
