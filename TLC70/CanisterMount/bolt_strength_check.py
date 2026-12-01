@@ -125,6 +125,17 @@ for n in (1,3,5):
         'gross_stress_MPa':M/Z,
         'simple_slot_net_width_stress_MPa':M/((P['plate_width']-P['mount_hole'])*P['plate_thickness']**2/6)})
 
+combined_beam=[]
+for height in (100.0,180.0):
+    qa,F=mount_forces(mg,0,mg,height,.5)
+    L=P['tube_pitch'];x1=spacing-P['tube_pitch']-pitch/2;x2=x1+pitch
+    rl=F*(L-(x1+x2)/2)/L
+    M=max(rl*x1,(F-rl)*(L-x2))
+    combined_beam.append({'net_uplift_g':1,'lateral_g':1,'cg_height_mm':height,
+        'lateral_fraction_at_B':.5,'B_hold_down_force_N':F,
+        'gross_stress_MPa':M/Z,
+        'simple_slot_net_width_stress_MPa':M/((P['plate_width']-P['mount_hole'])*P['plate_thickness']**2/6)})
+
 # Independent numerical checks: symmetry, mass scaling, zero-roll axial case.
 qa,qb=mount_forces(mg*3,0,0,180,.5)
 assert abs(qa-mg*1.5)<1e-8 and abs(qb-mg*1.5)<1e-8
@@ -143,7 +154,7 @@ report={'status':I['status'],'inputs':I,'geometry':{
     'mount_spacing_mm':spacing,'roll_contact_arm_conservative_mm':roll_arm,
     'B_tube_fraction_range':[min(a for a,b in station_shares),max(a for a,b in station_shares)]},
     'capacities':capacities,'cases':rows,'lower_plate_beam_sensitivity':lower,
-    'upper_B_vertical_only_beam':beam,
+    'upper_B_vertical_only_beam':beam,'upper_B_combined_roll_beam':combined_beam,
     'limitations':[
         'Accelerations and safety factors are explicit screening choices, not a road/off-road design standard.',
         'Net uplift g is AFTER gravity; 3g net uplift corresponds to about 4g downward rack acceleration.',
@@ -170,6 +181,7 @@ for r in selected:
     print(r['scenario'],r['bolts_per_tube'],'bolts',round(r['total_axial_per_bolt_N']),
           'N; A2-70 margins',r['checks']['stainless_70'])
 print('Lower beam preload screen:',lower)
+print('Upper B combined bending screen:',combined_beam)
 print('Mu requirement at 3g up / 1g horizontal, height180, all lateral to A:',
       next(r for r in selected if r['scenario']=='uplift_3g_and_horizontal_1g')['required_mu_along_tube'])
 
@@ -206,7 +218,9 @@ document='''<!doctype html><meta charset="utf-8"><title>TLC70 — проверк
 <p><b>Проверка пластин.</b> Для нижней планки 66×4 мм Z=176 мм³. Аналогия балки даёт при суммарном преднатяге 2000 Н около 131–159 МПа ещё без внешней нагрузки, в зависимости от ширины контакта.
 Эта модель допускает благоприятное распределение усилий на всю ширину, не моделирует прорези, перекос и локальный контакт.
 По вертикальной балочной схеме верхней B при 3g отрыва: 168 МПа брутто и 201 МПа с простым вычетом ширины паза; при 5g: 279/335 МПа.
-Боковой крен может увеличить эти нагрузки. Для обычной стали нельзя объявить сборку проверенной только по прочности винтов.
+В той же балочной схеме при 1g отрыва + 1g боковой силы, распределении по маунтам 50/50 и h=100/180 мм получаются около 218/348 МПа брутто и 262/417 МПа с простым вычетом паза.
+Таким образом, эта консервативная модель не подтверждает 4-мм полосу для стали с пределом 235 МПа.
+Условия защемления, реальная опора маунта и контакт не установлены, поэтому это сигнал к уточнению модели, а не доказанная нагрузка разрушения.
 Увеличение числа болтов при том же суммарном прижиме не увеличивает сечение и жёсткость длинной полосы.</p>
 <p><b>Практическое решение.</b> Симметричный вариант по четыре M6 предпочтительнее по нагрузке на винт и расположению.
 Требуется подтверждённый класс A2-70 или другой рассчитанный класс, полноценное зацепление самоконтрящейся гайки и сохранение прижима.
