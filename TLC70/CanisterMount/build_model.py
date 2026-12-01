@@ -178,7 +178,7 @@ def plate(name,label,L,holes):
     expr(pocket,'Length','Params.plate_thickness');d.recompute()
     sk.Visibility=False;pad.Visibility=False;hs.Visibility=False;b.Visibility=False
     pocket.ViewObject.ShapeColor=(0.30,0.47,0.65)
-    meta(b,'DRAFT: 4 mm; outer profile corners R5 through full thickness, no face chamfer; lower plate slots +/-2 along X; Upper B mount slots +/-10 along X; NO COUNTERSINK. Hardware TBD.')
+    meta(b,'DRAFT REV02: 4 M6 per tube, symmetric 56x40 rectangle; 4 mm; R5 outline, no face chamfer; lower slots +/-2 X; Upper B XTR slots +/-10 X; NO COUNTERSINK. Axial M6 screen conditional; plates and slip not released.')
     return b,sk,hs
 
 assert P['clamp_bolts_per_tube']==4
@@ -244,7 +244,7 @@ for i in range(3):
     outer=cylinder('TubeOuter%d'%i,rack,'Params.tube_diameter/2','Params.bracket_span+100',x,'-Params.bracket_span/2-50','0',axis=(0,1,0))
     inner=cylinder('TubeBore%d'%i,rack,'Params.tube_inner_radius','Params.bracket_span+102',x,'-Params.bracket_span/2-51','0',axis=(0,1,0))
     ob=cut('Tube%d'%i,rack,outer,inner,(0.68,0.70,0.73));tubes.append(ob)
-    ob.Label='Труба Ø35; стенка УСЛОВНО 2 мм';meta(ob,'OD photo 35; pitch ~280; wall 2 mm PLACEHOLDER','Aluminium, grade TBD')
+    ob.Label='Труба Ø35; стенка УСЛОВНО 2 мм';meta(ob,'OD photo 35; pitch 290+/-10 accepted; wall 2 mm PLACEHOLDER','Aluminium, grade TBD')
     for j in (-1,1):
         ry='Params.rail_gap/2' if j==1 else '-Params.rail_gap/2-Params.rail_width'
         for side in (-1,1):
