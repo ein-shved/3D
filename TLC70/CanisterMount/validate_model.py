@@ -7,6 +7,31 @@ import os,json,math,hashlib,itertools
 ROOT=os.path.dirname(os.path.abspath(__file__))
 d=App.getDocument('CanisterMount');S=d.Params
 def v(k):return float(S.get(k))
+def boundary_signature(edges):
+    # Compare exact planar curves without boolean subtraction of coincident
+    # solids, which can stall OCCT. Merge native circle seam splits by centre,
+    # radius, arc length, endpoints and exact first line moments.
+    def pt(p):return (round(p.x,5),round(p.y,5))
+    lines=[];circles={}
+    for edge in edges:
+        curve=edge.Curve
+        if isinstance(curve,Part.Circle):
+            key=(pt(curve.Center),round(curve.Radius,5))
+            group=circles.setdefault(key,[0.,0.,0.,{}]);group[0]+=edge.Length
+            mid=edge.valueAt((edge.FirstParameter+edge.LastParameter)/2)
+            angle=math.atan2(mid.y-curve.Center.y,mid.x-curve.Center.x)
+            moment=2*curve.Radius**2*math.sin(edge.Length/curve.Radius/2)
+            group[1]+=moment*math.cos(angle);group[2]+=moment*math.sin(angle)
+            if abs(edge.Length-2*math.pi*curve.Radius)>1e-6:
+                for vertex in edge.Vertexes:
+                    p=pt(vertex.Point);group[3][p]=group[3].get(p,0)+1
+        elif isinstance(curve,Part.Line):
+            lines.append(('LINE',tuple(sorted(pt(vertex.Point) for vertex in edge.Vertexes))))
+        else:raise RuntimeError('Unsupported profile curve: '+str(type(curve)))
+    for (centre,radius),group in circles.items():
+        ends=tuple(sorted(p for p,count in group[3].items() if count%2))
+        lines.append(('ARC',centre,radius,round(group[0],5),round(group[1],5),round(group[2],5),ends))
+    return sorted(lines)
 report={'status':'DRAFT / NOT RELEASED','geometry':{},'fit':{},'structural_screen':{},'unresolved':[]}
 for name in ['UpperA','UpperB','Lower','Liner','Spacer','BracketReference']:
     o=d.getObject(name)
@@ -176,8 +201,8 @@ for filename in sorted(os.listdir(os.path.join(ROOT,'exports','dxf_1to1_DRAFT'))
     if cur:entities.append(cur)
     ls=[e for e in entities if e['type']=='LINE'];cs=[e for e in entities if e['type']=='CIRCLE'];arcs=[e for e in entities if e['type']=='ARC']
     dxfchecks[filename]={'lines':len(ls),'circles':len(cs),'arcs':len(arcs),'radii_mm':[float(e['40']) for e in cs+arcs],'no_dimension_or_text_entities':not any(e['type'] in ('TEXT','MTEXT','DIMENSION') for e in entities)}
-    # Independently reconstruct the actual DXF entities, then compare the
-    # extruded cutting geometry with the native part, including all holes.
+    # Independently reconstruct DXF entities and compare them against the
+    # bottom planar face of the native part, including all inner contours.
     edges=[]
     for e in entities:
         if e['type']=='LINE':edges.append(Part.makeLine(App.Vector(float(e['10']),float(e['20']),0),App.Vector(float(e['11']),float(e['21']),0)))
@@ -191,20 +216,20 @@ for filename in sorted(os.listdir(os.path.join(ROOT,'exports','dxf_1to1_DRAFT'))
     wires=[Part.Wire(group) for group in Part.sortEdges(edges)]
     assert all(w.isClosed() for w in wires),(filename,'open cutting contour')
     faces=sorted([Part.Face(w) for w in wires],key=lambda face:face.Area,reverse=True)
-    face=faces[0]
-    for hole in faces[1:]:face=face.cut(hole)
+    area=faces[0].Area-sum(face.Area for face in faces[1:])
     partname=next(name for key,name in [('01_','UpperA'),('02_','UpperB'),('03_','Lower'),('04_','Liner'),('05_','Spacer')] if filename.startswith(key))
     native=d.getObject(partname).Shape
-    thickness=v('liner_thickness') if partname=='Liner' else (v('spacer_height') if partname=='Spacer' else v('plate_thickness'))
-    solid=face.extrude(App.Vector(0,0,thickness))
     # Use the drawing datum, not a tessellated cylindrical bounding box.
     # A cached cylinder box can miss its true extremum by a few micrometres.
     sizes={'UpperA':('short_length','plate_width'),'UpperB':('long_length','plate_width'),'Lower':('lower_length','plate_width'),'Liner':('isolation_pad_width','isolation_pad_length')}
     if partname!='Spacer':
-        lk,wk=sizes[partname];solid.translate(App.Vector(-v(lk)/2,-v(wk)/2,0))
-    difference=native.cut(solid).Volume+solid.cut(native).Volume
-    dxfchecks[filename].update({'closed_contours':len(wires),'native_symmetric_difference_mm3':difference,'matches_native':difference<1e-4})
-    assert difference<1e-4,(filename,'DXF differs from native part',difference)
+        lk,wk=sizes[partname]
+        for edge in edges:edge.translate(App.Vector(-v(lk)/2,-v(wk)/2,0))
+    bottom=max([face for face in native.Faces if face.BoundBox.ZLength<1e-7 and abs(face.BoundBox.ZMin)<1e-7],key=lambda face:face.Area)
+    matches=boundary_signature(edges)==boundary_signature(bottom.Edges)
+    difference=abs(area-bottom.Area)
+    dxfchecks[filename].update({'closed_contours':len(wires),'native_area_difference_mm2':difference,'exact_planar_boundary_matches':matches,'matches_native':matches and difference<1e-5})
+    assert matches and difference<1e-5,(filename,'DXF differs from native planar boundary',difference)
 report['cutting_dxf_check']=dxfchecks
 files={}
 for directory,_,filenames in os.walk(os.path.join(ROOT,'exports')):
