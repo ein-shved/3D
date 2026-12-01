@@ -4,17 +4,17 @@
     "UpperA": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 23081.94273922877
+      "volume_mm3": 22340.26273922877
     },
     "UpperB": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 95563.11163526727
+      "volume_mm3": 92555.11163526728
     },
     "Lower": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 21648.368161397495
+      "volume_mm3": 20960.36816139749
     },
     "Liner": {
       "valid": true,
@@ -34,8 +34,8 @@
   },
   "fit": {
     "XTR_mount_pad_offset_from_support_rim_owner_confirmed_mm": 0.0,
-    "plate_to_rail_clearance_total_nominal_mm": 2.8499999999999943,
-    "plate_to_rail_clearance_total_after_steel_coating_mm": 2.689999999999994,
+    "plate_to_rail_clearance_total_nominal_mm": 4.849999999999994,
+    "plate_to_rail_clearance_total_after_steel_coating_mm": 4.689999999999994,
     "head_to_bracket_clearance_nominal_mm": 0.7000000000000002,
     "head_clearance_assumed_coating_allowance_mm": 0.24,
     "head_to_bracket_after_assumed_coatings_mm": 0.4600000000000002,
@@ -43,12 +43,12 @@
     "head_clearance_accepted": false,
     "required_crown_to_rail_top_minimum_mm": 9.54,
     "clamp_bolt_to_nominal_insulated_tube_radial_envelope_gap_mm": 6.5,
-    "minimum_clamp_hole_ligament_mm": 9.7,
+    "minimum_clamp_hole_ligament_mm": 8.7,
     "clamp_Y_coordinates_relative_to_plate_centre_mm": [
       -20.0,
       20.0
     ],
-    "lower_washer_side_edge_margin_mm": 4.0,
+    "lower_washer_side_edge_margin_mm": 3.0,
     "A_minimum_web_between_clamp_and_mount_holes_mm": 11.203150376878138,
     "A_mount_spacer_to_near_clamp_head_gap_mm": 4.753150376878136,
     "A_mount_washer_to_near_clamp_shank_gap_mm": 2.003150376878136,
@@ -94,8 +94,8 @@
       "span_mm": 290.0,
       "mount_pitch_from_photo_and_nominal_M10_mm": 56.709999999999994,
       "bracket_offset_B_mm": -65.0,
-      "I_mm4": 352.0,
-      "Z_mm3": 176.0,
+      "I_mm4": 341.3333333333333,
+      "Z_mm3": 170.66666666666666,
       "CG_height_placeholder_mm": 180.0
     },
     "formulas": {
@@ -111,30 +111,30 @@
         "assumed_fraction_to_B": 0.5,
         "force_at_B_N": 196.20000000000002,
         "moment_Nmm": 9831.379034482765,
-        "gross_bending_stress_MPa": 55.86010815047025,
-        "stress_with_simple_slot_net_width_MPa": 67.0321297805643,
-        "gross_midspan_deflection_mm": 0.9601728944521098,
-        "gross_maximum_deflection_mm": 0.9703183886327754
+        "gross_bending_stress_MPa": 57.60573653017245,
+        "stress_with_simple_slot_net_width_MPa": 69.56164411190635,
+        "gross_midspan_deflection_mm": 0.9901782974037383,
+        "gross_maximum_deflection_mm": 1.0006408382775498
       },
       {
         "uplift_acceleration_g": 3,
         "assumed_fraction_to_B": 0.5,
         "force_at_B_N": 588.6,
         "moment_Nmm": 29494.137103448284,
-        "gross_bending_stress_MPa": 167.5803244514107,
-        "stress_with_simple_slot_net_width_MPa": 201.09638934169286,
-        "gross_midspan_deflection_mm": 2.880518683356331,
-        "gross_maximum_deflection_mm": 2.910955165898328
+        "gross_bending_stress_MPa": 172.8172095905173,
+        "stress_with_simple_slot_net_width_MPa": 208.68493233571897,
+        "gross_midspan_deflection_mm": 2.9705348922112162,
+        "gross_maximum_deflection_mm": 3.0019225148326507
       },
       {
         "uplift_acceleration_g": 5,
         "assumed_fraction_to_B": 0.5,
         "force_at_B_N": 981.0000000000001,
         "moment_Nmm": 49156.8951724138,
-        "gross_bending_stress_MPa": 279.30054075235114,
-        "stress_with_simple_slot_net_width_MPa": 335.1606489028214,
-        "gross_midspan_deflection_mm": 4.800864472260551,
-        "gross_maximum_deflection_mm": 4.851591943163879
+        "gross_bending_stress_MPa": 288.02868265086215,
+        "stress_with_simple_slot_net_width_MPa": 347.8082205595316,
+        "gross_midspan_deflection_mm": 4.950891487018693,
+        "gross_maximum_deflection_mm": 5.00320419138775
       }
     ],
     "braking_sensitivity": [
@@ -180,10 +180,11 @@
     "Tube span refined from clear gap about 255 plus OD35 to 290+/-10 mm. Canister outer/inner recess spans 500/240 => mount centre spacing about 370 mm; no further geometric measurements requested.",
     "Rail thickness 9 mm measured by owner; rail underside assumed directly on tube crown. M6 button head clearance only 0.7 mm before coatings, below the proposed 1 mm target; check selected head / compressed liner / finish stack before manufacture.",
     "Roof clearance accepted as owner estimate about 100 mm below tube; roof curvature and actual swept tool envelopes remain schematic.",
-    "Tube wall / alloy, rail section / weld geometry, steel grade, fastener grade / torque / locking method.",
+    "Tube wall / alloy, rail section / weld geometry, AISI430 mill certificate / delivery standard, fastener grade / torque / locking method.",
     "Manufacturer loads for XTR and stacked canisters / extensions; loaded CG and vehicle/rack rating.",
     "Finished coating stack, sheet isolation compression / creep and local tube contact pressure; owner-selected flat 4 mm steel scheme retained."
   ],
+  "plate_material_owner_confirmed": "AISI 430, 4 mm, owner confirmed; mill certificate / delivery standard not supplied",
   "invalid_objects": [],
   "constrained_sketches": {
     "UpperAOutline": true,
@@ -226,7 +227,7 @@
   },
   "slot_parameter_update_check": {
     "slot_length_mm": 12.6,
-    "native_lower_volume_mm3": 21437.16816139749,
+    "native_lower_volume_mm3": 20749.168161397487,
     "sketch_fully_constrained": true
   },
   "B_mount_full_travel_check": [
@@ -343,7 +344,7 @@
       ],
       "no_dimension_or_text_entities": true,
       "closed_contours": 7,
-      "native_area_difference_mm2": 1.8189894035458565e-12,
+      "native_area_difference_mm2": 0.0,
       "exact_planar_boundary_matches": true,
       "matches_native": true
     },
@@ -371,7 +372,7 @@
       ],
       "no_dimension_or_text_entities": true,
       "closed_contours": 11,
-      "native_area_difference_mm2": 3.637978807091713e-12,
+      "native_area_difference_mm2": 0.0,
       "exact_planar_boundary_matches": true,
       "matches_native": true
     },
@@ -412,13 +413,13 @@
     }
   },
   "export_sha256": {
-    "exports/CanisterMount_DRAFT.step": "501fde8bc5a6d192865a867e9a5fa69b7a60f09b4ac15a7deff6e0e476aa59b2",
-    "exports/cutting_manifest.json": "59c2f6025b84e9a1b7d22c8a8d01f45879edfea312e7318c565b6d99addd17aa",
-    "exports/steel_plates_DRAFT.txt": "c3a742d85764d5425612b493b2c4aded258f3bd68974dda2e5038c3614788a20",
-    "exports/CanisterMount_steel_plates_DRAFT.zip": "ecfa9fa671b59996dc8f70346129917def6869628db9f72d6851b83cc1e6da72",
-    "exports/dxf_1to1_DRAFT/01_UpperA_DRAFT.dxf": "90b6c3b27ea4c5823747f8080f0f05fdcb1375c06a44739b88a4002a2d71226c",
-    "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "8ce36c8e5d3715d82b0ca980a35041fb6b2bd6485bbc33d34bf83b606b0f6196",
-    "exports/dxf_1to1_DRAFT/03_Lower_DRAFT.dxf": "4e3ea16a9aa46ed9a741aafcd139295017d15e6a3a7dab242bc123625f026451",
+    "exports/CanisterMount_DRAFT.step": "076d2cb112f1e70312fccab78c5b08b49fe9ae7a3fa1405f399b02b1ed62b4a4",
+    "exports/cutting_manifest.json": "8367abf8c234fa52844d76c6ce4c73eaa25dcd198f750bba6db673b4eab400de",
+    "exports/steel_plates_DRAFT.txt": "1d1284e043830809bfe74285ec6e68075298dc67a77045b1814536f7f83d0f94",
+    "exports/CanisterMount_steel_plates_DRAFT.zip": "d38259ae8d93db56ca7b36a01fc5f91ce1ecd2dabd53179560f8696f753ceaba",
+    "exports/dxf_1to1_DRAFT/01_UpperA_DRAFT.dxf": "3e442d6a24807be1438ae4cf6559c54b48b32f8b9f2e7d0a4cb44972222942f9",
+    "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "3e08ee475a65d06d6beea34fc30d2dc859ad579d33d6ee49b877c664d8aeda36",
+    "exports/dxf_1to1_DRAFT/03_Lower_DRAFT.dxf": "4613b4b03e7e4b297e21bc7462261f765071283f8c034066ff9e480d56f6fa7b",
     "exports/dxf_1to1_DRAFT/04_Isolation_DRAFT.dxf": "3065a99dc2f047774e46404d60e5160646dcc369ed28fdb7d21d10e72f2f91d2"
   },
   "M6_strength_screen": {
@@ -427,7 +428,6 @@
     "results_sha256": "72eb9eec69f46013ed4b389a90f57e0e3fa67efddad4c3ecc13d7593c9513062",
     "status": "Conditional axial comparison only; not a whole-assembly detachment rating."
   },
-  "plate_material_owner_confirmed": "AISI 430, 4 mm; actual supply standard and mill certificate not supplied",
   "pure_braking_screen": {
     "report": "braking_report.html",
     "results": "braking_results.json",
@@ -435,8 +435,16 @@
     "status": "Conditional first-yield proxy only; no crash-speed or whole-assembly separation threshold."
   },
   "lateral_stop_correction": {
-    "nominal_travel_mm": 1.425,
-    "stop": "Upper plates against inner rail faces",
-    "strength_verified": false
+    "nominal_travel_mm": 2.425,
+    "note": "REV03 width64: rail gap68.85; upper plates contact rails after nominal2.425 mm; stop capacity not checked."
+  },
+  "width_revision": {
+    "revision": 3,
+    "previous_width_mm": 66,
+    "current_width_mm": 64,
+    "extra_clearance_each_side_mm": 1,
+    "minimum_M6_ligament_mm": 8.7,
+    "M6_washer_side_margin_mm": 3.0,
+    "centre_relative_hole_layout_unchanged": true
   }
 }
