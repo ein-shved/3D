@@ -414,11 +414,17 @@
   "export_sha256": {
     "exports/CanisterMount_DRAFT.step": "501fde8bc5a6d192865a867e9a5fa69b7a60f09b4ac15a7deff6e0e476aa59b2",
     "exports/cutting_manifest.json": "bef52222907df81595bc35dd6160b3cf81d6fcd5c3b0bb8d94ad03b5839c7d01",
-    "exports/steel_plates_DRAFT.txt": "a5114cc716180c9b5b997dcd580739d2fc027c4d26c5a86b6e0b08f88f20add7",
-    "exports/CanisterMount_steel_plates_DRAFT.zip": "a5bc07589ebe57258e487d1f37b7e594434db1f20818e96b63c1a63d750ac8a9",
+    "exports/steel_plates_DRAFT.txt": "be7303f61952b93325107e18cf0413f0cd656255ce01d7ecabaee2fbc23b3b3d",
+    "exports/CanisterMount_steel_plates_DRAFT.zip": "cdc5f7df47daa4f8120a7baa5647a0e4de1832a3d4e5eac88c85404ecb16808f",
     "exports/dxf_1to1_DRAFT/01_UpperA_DRAFT.dxf": "90b6c3b27ea4c5823747f8080f0f05fdcb1375c06a44739b88a4002a2d71226c",
     "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "8ce36c8e5d3715d82b0ca980a35041fb6b2bd6485bbc33d34bf83b606b0f6196",
     "exports/dxf_1to1_DRAFT/03_Lower_DRAFT.dxf": "4e3ea16a9aa46ed9a741aafcd139295017d15e6a3a7dab242bc123625f026451",
     "exports/dxf_1to1_DRAFT/04_Isolation_DRAFT.dxf": "3065a99dc2f047774e46404d60e5160646dcc369ed28fdb7d21d10e72f2f91d2"
+  },
+  "M6_strength_screen": {
+    "report": "bolt_strength_report.html",
+    "results": "bolt_strength_results.json",
+    "results_sha256": "aa59c0b5c9ac1b0b4b33f210adf4092435998f6f5976923d5da9add8497f21ed",
+    "status": "Conditional axial screen only; plate bending and sliding not released; see combined roll case."
   }
 }
