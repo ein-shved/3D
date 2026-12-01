@@ -166,11 +166,13 @@ for name in ['build_model.py', 'export_drawings.py', 'validate_model.py']:
 `build_model.py` заменяет только документ CanisterMount исходными значениями
 из JSON. Сначала сохранить ручные изменения. После редактирования Params
 не запускать build: для обновления экспортов выполнить только два последних
-скрипта. PDF, DXF, текстовые размеры в шаблонах TechDraw и снимки — снимок
+скрипта; для обновления снимков выполнить `capture_views.py`. PDF, DXF,
+текстовые размеры в шаблонах TechDraw и снимки — снимок
 состояния, их необходимо повторно экспортировать после изменений. Проекции
 деталей в TechDraw связаны с моделью.
 
 Технические источники: [болты ISO 7380-1, Bossard BN19](https://elektronik-lavpris.dk/files/sup115/137049_1599055430.pdf),
 [NBR и EPDM, Trelleborg](https://www.trelleborg.com/en/fluidhandling/about-us/knowledge-and-experience/epdm-or-nbr),
 [листовой NBR, Trelleborg](https://www.trelleborg.com/en-us/fluidhandling/products-and-solutions/rubber-sheeting-and-matting/rubber-sheeting/sheeting/nbr),
+[увеличенные шайбы ISO 7093-1, Bossard](https://www.tme.eu/Document/65d9130a9001430e956868a0ea498fe5/BN_20732.pdf),
 [коррозионные пары Al/сталь, European Aluminium](https://european-aluminium.eu/wp-content/uploads/2022/10/aluminium-in-commercial-vehicle_en.pdf).
