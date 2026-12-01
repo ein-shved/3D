@@ -213,7 +213,7 @@ liner=d.addObject('PartDesign::Body','Liner');masters.addObject(liner)
 linprofile=rect_sketch(liner,'LinerOutline','isolation_pad_width','isolation_pad_length')
 linpad=liner.newObject('PartDesign::Pad','LinerPad');linpad.Profile=linprofile;expr(linpad,'Length','Params.liner_thickness');d.recompute()
 linprofile.Visibility=False;linpad.ViewObject.ShapeColor=(0.22,0.35,0.24)
-liner.Label='D • Листовая изоляция 30×60×1 • 6 шт.'
+liner.Label='D • Листовой силикон %g×%g×%g • 6 шт.'%(value('isolation_pad_width'),value('isolation_pad_length'),value('liner_thickness'))
 meta(liner,'Flat cut solid silicone sheet 1 mm; URT 21023 reference, -60 C minimum per supplier. No adhesive required. Compressed thickness per actual sheet.','Solid silicone rubber 1 mm, approximately 60 Shore A preferred; NOT foam, not thermal paste pads')
 for i in range(3):
     for side in (1,-1):

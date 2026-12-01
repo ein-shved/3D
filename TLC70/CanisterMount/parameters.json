@@ -27,7 +27,7 @@
   "mount_washer_thickness": 2.5,
   "edge_distance": 15.0,
   "mount_edge_distance": 18.0,
-  "isolation_pad_width": 30.0,
+  "isolation_pad_width": 24.0,
   "isolation_pad_length": 60.0,
   "liner_thickness": 1.0,
   "bracket_thickness": 5.0,

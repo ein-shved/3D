@@ -53,6 +53,7 @@ report['fit']={
  'A_minimum_web_between_clamp_and_mount_holes_mm':math.hypot((v('mount_pitch')-v('clamp_pitch'))/2,v('clamp_y_offset'))-(v('clamp_hole')+v('mount_hole'))/2,
  'A_mount_spacer_to_near_clamp_head_gap_mm':d.Spacer_AMinus1.Shape.distToShape(d.ClampHead_0_L.Shape)[0],
  'A_mount_washer_to_near_clamp_shank_gap_mm':d.MountWasher_AMinus1.Shape.distToShape(d.ClampShank_0_L.Shape)[0],
+ 'A_mount_washer_to_silicone_pad_gap_mm':d.MountWasher_AMinus1.Shape.distToShape(d.LinerAt0_Top.Shape)[0],
  'lower_slot_end_ligament_mm':v('edge_distance')-v('lower_slot_length')/2,
  'lower_slot_size_mm':[v('clamp_hole'),v('lower_slot_length')],
  'lower_slot_adjustment_each_side_mm':v('lower_slot_allowance'),
