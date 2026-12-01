@@ -65,7 +65,14 @@ report['fit']={
  'A_mount_hole_end_ligament_mm':v('mount_edge_distance')-v('mount_hole')/2,
  'spacer_height_nominal_mm':v('spacer_height'),
  'clamp_thread_protrusion_below_nut_mm':-v('plate_bottom')-v('plate_thickness')-v('washer_thickness')-v('nut_height')-v('bolt_tip'),
- 'clamp_tip_to_placeholder_roof_mm':v('bolt_tip')-v('roof_z'),
+ 'M10_projection_below_mount_mm':v('mount_bolt_projection'),
+ 'M10_thread_protrusion_below_nut_mm':v('mount_bolt_projection')-v('spacer_height')-v('plate_thickness')-v('mount_washer_thickness')-8,
+ 'tube_span_nominal_mm':v('tube_pitch'),
+ 'tube_span_allowed_mm':[v('tube_pitch')-v('tube_pitch_tolerance'),v('tube_pitch')+v('tube_pitch_tolerance')],
+ 'tube_offset_per_clamp_at_worst_span_mm':v('tube_pitch_tolerance')/2,
+ 'tube_to_M6_surface_gap_at_worst_span_mm':(v('clamp_pitch')-v('clamp_diameter')-v('tube_diameter')-v('tube_pitch_tolerance'))/2,
+ 'roof_clearance_below_tube_owner_estimate_mm':v('roof_clearance_below_tube'),
+ 'clamp_tip_to_estimated_roof_mm':v('bolt_tip')-v('roof_z'),
  'weld_intrusion_not_checked':True,'roof_contour_not_measured':True,
  'socket_access': 'Clamp heads tightened before XTR installation; head access obstructed by installed A bracket; lower nut tool swept envelope / roof access require measurement.'}
 
@@ -100,7 +107,29 @@ try:
 finally:S.set(offsetcell,original);d.recompute()
 report['B_mount_full_travel_check']=travel_checks
 
-m=v('loaded_mass');g=9.81;eta=v('bracket_load_fraction');L=v('tube_pitch');p=v('mount_pitch');b=v('plate_width');t=v('plate_thickness');E=210000.0
+# Real 270/290 mm tube spans change only installed positions. The manufactured
+# long plate and its round clamp holes remain identical. Centre the plate
+# between the tubes to share the pitch error equally between the two clamps.
+errorcell=S.getCellFromAlias('tube_pitch_error');error_original=str(S.get(errorcell))
+offset_original=str(S.get(offsetcell));span_checks=[]
+cut_length=d.UpperB.Shape.BoundBox.XLength;cut_volume=d.UpperB.Shape.Volume
+try:
+    for error in (-v('tube_pitch_tolerance'),v('tube_pitch_tolerance')):
+        S.set(errorcell,str(error))
+        for offset in (-v('mount_slot_allowance'),v('mount_slot_allowance'),-error/2):
+            S.set(offsetcell,str(offset));d.recompute()
+            intersections=[]
+            for a1,b1 in itertools.combinations(objects+hardware,2):
+                if not a1.Shape.BoundBox.intersect(b1.Shape.BoundBox):continue
+                volume=a1.Shape.common(b1.Shape).Volume
+                if volume>1e-4:intersections.append({'a':a1.Name,'b':b1.Name,'volume_mm3':volume})
+            gaps=[d.getObject('ClampShank_%d_%s'%(i,side)).Shape.distToShape(d.getObject('Tube%d'%i).Shape)[0] for i in (1,2) for side in ('L','R')]
+            span_checks.append({'actual_span_mm':v('actual_tube_span'),'plate_shift_from_nominal_mm':error/2,'bracket_slot_offset_mm':offset,'minimum_tube_to_M6_surface_gap_mm':min(gaps),'cut_length_mm':d.UpperB.Shape.BoundBox.XLength,'cut_geometry_unchanged':abs(d.UpperB.Shape.BoundBox.XLength-cut_length)<1e-7 and abs(d.UpperB.Shape.Volume-cut_volume)<1e-6,'intersections':intersections})
+finally:
+    S.set(errorcell,error_original);S.set(offsetcell,offset_original);d.recompute()
+report['tube_pitch_tolerance_checks']=span_checks
+
+m=v('loaded_mass');g=9.81;eta=v('bracket_load_fraction');L=v('actual_tube_span');p=v('mount_pitch');b=v('plate_width');t=v('plate_thickness');E=210000.0
 I=b*t**3/12;Z=b*t**2/6;a=(L-p)/2;offset=v('bracket_offset_b');x1=a+offset;x2=L-a+offset
 rows=[]
 for n in (1,3,5):
@@ -121,12 +150,12 @@ report['structural_screen']={
  'conclusion':'Sensitivity calculation only; no verified design accelerations, actual CG or material grade supplied. Owner reports an earlier successful 40 kg roof tent installation on these tubes with similar steel plates, and selects the same flat 4 mm plate scheme here. No saddles or stiffeners selected. The calculation does not establish a load rating, fatigue life or required tightening torque.'}
 report['unresolved']=[
  'XTR M10 confirmed. Pitch estimated as 66.71 outside span minus nominal 10 mm diameter = 56.71; actual threaded major diameter / recesses and thickness not measured. Overall diameter 115.94 from second photo.',
- 'Tube pitch, bracket B offset and actual canister outer mounting separation. Current B is centred between tubes by assumption.',
- 'Vertical crown-to-rail-bearing height; current low head clearance fails assumed assembly allowance.',
- 'Below-tube roof clearance and swept tool envelopes; roof plane is illustrative only.',
+ 'Tube span accepted as 280+/-10 mm; no exact measurement requested. Actual canister outer mounting separation / nominal B mounting position still needed.',
+ 'Vertical crown-to-rail-bearing height not measured; nominal head clearance passes under provisional 12 mm rail height.',
+ 'Roof clearance accepted as owner estimate about 100 mm below tube; roof curvature and actual swept tool envelopes remain schematic.',
  'Tube wall / alloy, rail section / weld geometry, steel grade, fastener grade / torque / locking method.',
  'Manufacturer loads for XTR and stacked canisters / extensions; loaded CG and vehicle/rack rating.',
- 'Stiffer B design, finished coating stack, sheet isolation compression / creep and local tube contact pressure.']
+ 'Finished coating stack, sheet isolation compression / creep and local tube contact pressure; owner-selected flat 4 mm steel scheme retained.']
 # Verify contour semantics and coordinates by parsing independent DXF tokens.
 dxfchecks={}
 for filename in sorted(os.listdir(os.path.join(ROOT,'exports','dxf_1to1_DRAFT'))):
