@@ -184,7 +184,7 @@ linprofile=rect_sketch(liner,'LinerOutline','isolation_pad_width','isolation_pad
 linpad=liner.newObject('PartDesign::Pad','LinerPad');linpad.Profile=linprofile;expr(linpad,'Length','Params.liner_thickness');d.recompute()
 linprofile.Visibility=False;linpad.ViewObject.ShapeColor=(0.22,0.35,0.24)
 liner.Label='D • Листовая изоляция 30×60×1 • 6 шт.'
-meta(liner,'Flat cut sheet. Material and compressed thickness TBD. NOT a load-spreading saddle; tube contact pressure / creep / preload unresolved.','Thin sheet isolation, material to select; cut from sheet, no machining')
+meta(liner,'Flat cut sheet. Material and compressed thickness TBD. NOT a load-spreading saddle; tube contact pressure / creep / preload unresolved.','Solid MBS rubber sheet 1 mm; NBR preferred, exact compound/hardness per supplier datasheet; no foam')
 for i in range(3):
     for side in (1,-1):
         rot=App.Rotation(V(1,0,0),180) if side==-1 else None
