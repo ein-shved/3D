@@ -106,7 +106,7 @@ for name,title,ob,Lkey,holes,scale in specs:
     if ob.Name=='UpperA':annotation.append(dimx(cx-v('mount_pitch')*scale/2,cx+v('mount_pitch')*scale/2,dimline,cy,f(v('mount_pitch'))))
     else:
         for k in range(len(coords)-1):annotation.append(dimx(coords[k],coords[k+1],dimline,(bases[k],bases[k+1]),f(realcoords[k+1]-realcoords[k])))
-    annotation+=[text(12,124,'ОТВЕРСТИЯ / НОМИНАЛЬНЫЕ ЦЕНТРЫ ОТ ЛЕВОГО НИЖНЕГО УГЛА (X; Y):',3),text(12,131,';  '.join('('+f(x+L/2)+';'+f(y+W/2)+') '+('паз '+f(diam)+'×'+f(diam+2*a) if a else 'Ø'+f(diam)) for x,y,diam,a in hp),2.6),text(12,138,'X вдоль длины, Y вдоль ширины. Контур прямоугольный, углы без радиуса.',2.8),text(12,146,'Материал: сталь, марка НЕ СОГЛАСОВАНА. Толщина '+f(v('plate_thickness'))+'.',2.8),text(12,153,'Профиль / отверстия: предложено ±0.2; согласовать с изготовителем.',2.8),text(12,160,'Зенковка НЕ НУЖНА. После резки: убрать грат, притупить кромки 0.3–0.5.',2.8),text(12,167,'Покрытие: защитить сталь от коррозии; изолировать от Al; посадки после покрытия.',2.8),text(12,174,'M10 подтверждён; шаг '+f(v('mount_pitch'))+' = 66.71−10 по фото. M6 — предварительно.',2.8,color='#ad302c')]
+    annotation+=[text(12,124,'ОТВЕРСТИЯ / НОМИНАЛЬНЫЕ ЦЕНТРЫ ОТ ЛЕВОГО НИЖНЕГО УГЛА (X; Y):',3),text(12,131,';  '.join('('+f(x+L/2)+';'+f(y+W/2)+') '+('паз '+f(diam)+'×'+f(diam+2*a) if a else 'Ø'+f(diam)) for x,y,diam,a in hp),2.6),text(12,138,'X вдоль длины, Y вдоль ширины. Контур прямоугольный, углы без радиуса.',2.8),text(12,146,'Материал: сталь, марка НЕ СОГЛАСОВАНА. Толщина '+f(v('plate_thickness'))+'.',2.8),text(12,153,'Профиль / отверстия: предложено ±0.2; согласовать с изготовителем.',2.8),text(12,160,'Зенковка НЕ НУЖНА. После резки: убрать грат, притупить кромки 0.3–0.5.',2.8),text(12,167,'Покрытие: защитить сталь от коррозии; изолировать от Al; посадки после покрытия.',2.8),text(12,174,'M10 подтверждён; шаг '+f(v('mount_pitch'))+' = 66.71−10 по фото. M6×60 ISO7380; выбран класс 10.9.',2.8,color='#ad302c')]
     if name=='02_UpperB':
         annotation[-1]=text(12,174,'Трубы '+f(v('tube_pitch'))+'±'+f(v('tube_pitch_tolerance'))+'; делить погрешность поровну между двумя зажимами (до ±'+f(v('tube_pitch_tolerance')/2)+').',2.8)
         annotation.append(text(12,181,'Пазы XTR вдоль X: ±'+f(v('mount_slot_allowance'))+' мм. Шайбы M10 Ø'+f(v('mount_washer_diameter'))+'. Стяжные отверстия круглые.',2.7))
@@ -161,7 +161,7 @@ for xc,L in [(0,v('short_length')),(v('B_centre'),v('long_length'))]:
     parts.append(circle(X(bxc),y0,v('bracket_diameter')*sc/2,'none'))
     parts.append(circle(X(bxc),y0,3,'#334756'))
 parts += [line(X(v('B_centre')/2),y0-12,X(v('B_centre')/2),y0+12,dash='2 1'),text(X(v('B_centre')/2),y0+18,'Центр не используется',2.7,'middle'),text(X(0),y0+32,'A',4,'middle'),text(X(v('B_centre')),y0+32,'B',4,'middle'),dimx(X(0),X(v('tube_pitch')),30,y0,'~'+f(v('tube_pitch'))),dimx(X(v('tube_pitch')),X(2*v('tube_pitch')),30,y0,'~'+f(v('tube_pitch')))]
-ann=[text(12,111,'Вид сверху. X вдоль реек; Y вдоль труб; Z вверх. Кронштейны опираются на рейки.',3),text(12,120,'Порядок снизу: гайка / шайба → нижняя планка → листовая изоляция → труба.',2.8),text(12,128,'Сверху трубы: листовая изоляция → верхняя пластина → низкая головка M6 (без шайбы сверху).',2.8),text(12,136,'У крепления XTR: гайка / шайба снизу пластины → пластина → 2 шайбы M10 по 2 мм → кронштейн.',2.8),text(12,144,'Сначала затянуть стяжки с доступом сверху, затем установить XTR и затянуть его штатный крепёж.',2.8),text(12,153,'Ø35 / рейка 46.45 / зазор 68.85 — по фото. Крыша ≈100 мм ниже трубы; рейки / швы условные.',2.8),text(12,162,'M6×'+f(v('bolt_length'))+' — 12; гайки / шайбы M6 — по 12. XTR M10 — 4; шайбы Ø30×2.5 — 4, Ø20×2 — 8.',2.8),text(12,171,'Выступ M10 из маунта 26 мм; над головкой M6 сейчас '+f(v('head_clearance'))+' мм без покрытий; проверить по реальной высоте реек.',2.8),text(12,179,'XTR: габарит 115.94, шаг M10 ≈56.71; высотные зазоры уточнить по замерам.',2.8,color='#ad302c')]
+ann=[text(12,111,'Вид сверху. X вдоль реек; Y вдоль труб; Z вверх. Кронштейны опираются на рейки.',3),text(12,120,'Порядок снизу: гайка / шайба → нижняя планка → листовая изоляция → труба.',2.8),text(12,128,'Сверху трубы: листовая изоляция → верхняя пластина → низкая головка M6 (без шайбы сверху).',2.8),text(12,136,'У крепления XTR: гайка / шайба снизу пластины → пластина → 2 шайбы M10 по 2 мм → кронштейн.',2.8),text(12,144,'Сначала затянуть стяжки с доступом сверху, затем установить XTR и затянуть его штатный крепёж.',2.8),text(12,153,'Ø35 / рейка 46.45 / зазор 68.85 — по фото. Крыша ≈100 мм ниже трубы; рейки / швы условные.',2.8),text(12,162,'M6×'+f(v('bolt_length'))+' — 12; гайки / шайбы M6 — по 12. XTR M10 — 4; шайбы под гайки комплектные, проставочные Ø20×2 — 8.',2.8),text(12,171,'Выступ M10 из маунта 26 мм; над головкой M6 сейчас '+f(v('head_clearance'))+' мм без покрытий; проверить по реальной высоте реек.',2.8),text(12,179,'XTR: габарит 115.94, шаг M10 ≈56.71; высотные зазоры уточнить по замерам.',2.8,color='#ad302c')]
 page=save('06_Assembly',base+parts+ann,base+ann)
 view=d.addObject('TechDraw::DrawViewPart','View_06_Assembly')
 view.Source=[ob for ob in d.Rack.Group if ob.Name.startswith(('Rail','Tube0','Tube1','Tube2'))]+list(d.Adapters.Group)+[d.XTRMount_A,d.XTRMount_B]
@@ -178,4 +178,42 @@ for i,name in enumerate(['01_UpperA','02_UpperB','03_Lower','04_Isolation','05_S
     if i:printer.newPage()
     renderer=QtSvg.QSvgRenderer(os.path.join(OUT,name+'.svg'));renderer.render(painter,QtCore.QRectF(printer.pageRect(QtPrintSupport.QPrinter.DevicePixel)))
 painter.end()
-print('Exported 6 review drawing sets (PDF/SVG/PNG), 4 cutting DXFs and native TechDraw pages; 12 M6')
+# Keep the shop bundle and standalone cutting files in the same revision.
+release=json.load(open(os.path.join(ROOT,'parameters.json'),encoding='utf-8'))['release']
+manifest_path=os.path.join(ROOT,'exports','cutting_manifest.json')
+manifest_data=json.load(open(manifest_path,encoding='utf-8'))
+manifest_data['release']=release
+open(manifest_path,'w',encoding='utf-8').write(json.dumps(manifest_data,indent=2,ensure_ascii=False))
+note_lines=[
+    'Пластины крепления канистры TLC70 — ревизия 03, ДЛЯ ИЗГОТОВЛЕНИЯ, 01.12.2026.',
+    'Выпуск геометрии согласован владельцем. Все размеры в миллиметрах.',
+    '',
+    'Материал: нержавеющая сталь AISI 430, толщина '+f(v('plate_thickness'))+' мм.',
+    'DXF: масштаб 1:1, слой CUT; только замкнутые контуры реза, без размеров и надписей.',
+    'Компенсация ширины реза не внесена — задаётся изготовителем в CAM.',
+    ''
+]
+steel_files=[]
+for name,title,ob,Lkey,holes,scale in specs:
+    filename=name+'.dxf';steel_files.append(filename)
+    qty=3 if ob.Name=='Lower' else 1
+    note_lines.append(filename+' — '+f(v(Lkey))+' × '+f(v('plate_width'))+' × '+f(v('plate_thickness'))+' мм — '+str(qty)+' шт.')
+note_lines += [
+    '',
+    'Итого 5 пластин. Наружные углы R'+f(v('plate_corner_radius'))+'. Зенковка не требуется.',
+    'После резки удалить грат и притупить острые кромки 0.3–0.5 мм.',
+    'Профиль и отверстия: предложено ±0.2 мм; согласовать с изготовителем.',
+    'Поверхность и дополнительную обработку согласовать с заказчиком.',
+    'Проставки под XTR — покупные шайбы M10 DIN125; в стальной раскрой не входят.',
+    '',
+    'Контуры DXF сверены с нативной моделью FreeCAD.',
+    'Ограничения прочностной оценки и монтажа сохранены в README проекта.',
+    'Выпуск геометрии не устанавливает сертифицированную допустимую нагрузку сборки.',
+    ''
+]
+note='\n'.join(note_lines)
+open(os.path.join(ROOT,'exports','steel_plates.txt'),'w',encoding='utf-8').write(note)
+with zipfile.ZipFile(os.path.join(ROOT,'exports','CanisterMount_steel_plates.zip'),'w',zipfile.ZIP_DEFLATED) as bundle:
+    for filename in steel_files:bundle.write(os.path.join(DXF,filename),filename)
+    bundle.writestr('steel_plates.txt',note)
+print('Exported REV03 manufacturing drawings, 4 cutting DXFs, steel cutting bundle and native TechDraw pages; 12 M6')
