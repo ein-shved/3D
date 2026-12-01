@@ -1,0 +1,221 @@
+{
+  "status": "DRAFT / NOT RELEASED",
+  "geometry": {
+    "UpperA": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 33286.039025850536
+    },
+    "UpperB": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 94260.3434738698
+    },
+    "Lower": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 21374.304448019262
+    },
+    "Saddle": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 10438.033479725422
+    },
+    "Liner": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 2128.797435086914
+    },
+    "Spacer": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1250.7465752104365
+    },
+    "BracketReference": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 104187.16822228907
+    }
+  },
+  "fit": {
+    "plate_to_rail_clearance_total_nominal_mm": 2.8499999999999943,
+    "plate_to_rail_clearance_total_after_steel_coating_mm": 2.689999999999994,
+    "head_to_bracket_clearance_nominal_mm": 0.20000000000000018,
+    "head_clearance_assumed_coating_allowance_mm": 0.24,
+    "head_to_bracket_after_assumed_coatings_mm": -0.039999999999999813,
+    "minimum_head_clearance_target_mm": 1.0,
+    "head_clearance_accepted": false,
+    "required_crown_to_rail_top_minimum_mm": 13.04,
+    "clamp_bolt_to_nominal_insulated_tube_radial_envelope_gap_mm": 4.5,
+    "minimum_clamp_hole_ligament_mm": 11.7,
+    "minimum_mount_hole_ligament_mm": 9.5,
+    "spacer_height_nominal_mm": 3.5,
+    "clamp_thread_protrusion_below_nut_mm": 5.399999999999999,
+    "clamp_tip_to_placeholder_roof_mm": 16.0,
+    "weld_intrusion_not_checked": true,
+    "roof_contour_not_measured": true,
+    "socket_access": "Clamp heads tightened before XTR installation; head access obstructed by installed A bracket; lower nut tool swept envelope / roof access require measurement."
+  },
+  "structural_screen": {
+    "model": "Simply supported upper B at tube centre lines, two symmetric upward point loads at XTR mounting holes; effective width = full plate; no joint fixity credited. Sensitivity cases, NOT a design load specification.",
+    "assumptions": {
+      "mass_kg": 40.0,
+      "fraction_to_B": 0.5,
+      "E_MPa": 210000.0,
+      "span_mm": 280.0,
+      "mount_pitch_placeholder_mm": 100.0,
+      "I_mm4": 352.0,
+      "Z_mm3": 176.0,
+      "CG_height_placeholder_mm": 180.0
+    },
+    "formulas": {
+      "a": "(L-p)/2",
+      "moment": "F*a/2",
+      "stress": "M/Z",
+      "deflection": "F*a*(3*L^2-4*a^2)/(48*E*I)",
+      "overturning": "m*ax*h; reaction transfer = overturning / outer mount separation"
+    },
+    "uplift_cases": [
+      {
+        "uplift_acceleration_g": 1,
+        "assumed_fraction_to_B": 0.5,
+        "force_at_B_N": 196.20000000000002,
+        "moment_Nmm": 8829.0,
+        "gross_bending_stress_MPa": 50.16477272727273,
+        "stress_with_simple_hole_net_width_MPa": 60.19772727272728,
+        "gross_midspan_deflection_mm": 1.0092674512987012
+      },
+      {
+        "uplift_acceleration_g": 3,
+        "assumed_fraction_to_B": 0.5,
+        "force_at_B_N": 588.6,
+        "moment_Nmm": 26487.0,
+        "gross_bending_stress_MPa": 150.4943181818182,
+        "stress_with_simple_hole_net_width_MPa": 180.59318181818182,
+        "gross_midspan_deflection_mm": 3.027802353896104
+      },
+      {
+        "uplift_acceleration_g": 5,
+        "assumed_fraction_to_B": 0.5,
+        "force_at_B_N": 981.0000000000001,
+        "moment_Nmm": 44145.00000000001,
+        "gross_bending_stress_MPa": 250.82386363636368,
+        "stress_with_simple_hole_net_width_MPa": 300.98863636363643,
+        "gross_midspan_deflection_mm": 5.046337256493508
+      }
+    ],
+    "braking_sensitivity": [
+      {
+        "ax_g": 1,
+        "horizontal_inertia_N": 392.40000000000003,
+        "overturning_moment_Nm": 70.632,
+        "reaction_transfer_N": 168.17142857142858,
+        "reaction_low_N_at_1g_down": 28.02857142857144,
+        "reaction_high_N_at_1g_down": 364.3714285714286
+      },
+      {
+        "ax_g": 2,
+        "horizontal_inertia_N": 784.8000000000001,
+        "overturning_moment_Nm": 141.264,
+        "reaction_transfer_N": 336.34285714285716,
+        "reaction_low_N_at_1g_down": -140.14285714285714,
+        "reaction_high_N_at_1g_down": 532.5428571428572
+      },
+      {
+        "ax_g": 3,
+        "horizontal_inertia_N": 1177.2,
+        "overturning_moment_Nm": 211.896,
+        "reaction_transfer_N": 504.51428571428573,
+        "reaction_low_N_at_1g_down": -308.3142857142857,
+        "reaction_high_N_at_1g_down": 700.7142857142858
+      }
+    ],
+    "not_covered": [
+      "Actual support stiffness and contact/slip",
+      "Plate stress concentration and local prying at holes",
+      "Tube ovalization, buckling, tube wall bending and weld stresses",
+      "Bolt preload, reduced head capacity, fatigue, loosening, combined tension and shear",
+      "XTR/stack extension and canister pull-through capacities",
+      "Rack/roof and vehicle dynamic load ratings",
+      "Wind and off-road shock spectrum",
+      "Simultaneous vertical, lateral and braking load combinations"
+    ],
+    "conclusion": "4 mm long flat plate is NOT APPROVED. At 3g / 50% share, gross elastic deflection ~3 mm. At 5g stresses approach mild-steel yield levels, which are not specified here. Obtain load specification and verify a stiffer section / rib or thicker plate; any change requires owner approval and clearance recheck."
+  },
+  "unresolved": [
+    "XTR original interface: bolt size / pitch / recess / bearing footprint; drawing M10 and 100 mm are placeholders.",
+    "Tube pitch, bracket B offset and actual canister outer mounting separation. Current B is centred between tubes by assumption.",
+    "Vertical crown-to-rail-bearing height; current low head clearance fails assumed assembly allowance.",
+    "Below-tube roof clearance and swept tool envelopes; roof plane is illustrative only.",
+    "Tube wall / alloy, rail section / weld geometry, steel grade, fastener grade / torque / locking method.",
+    "Manufacturer loads for XTR and stacked canisters / extensions; loaded CG and vehicle/rack rating.",
+    "Stiffer B design, finished coating stack and rigid isolation/saddle compression capacity."
+  ],
+  "invalid_objects": [],
+  "constrained_sketches": {
+    "UpperAOutline": true,
+    "UpperAHolePositions": true,
+    "UpperBOutline": true,
+    "UpperBHolePositions": true,
+    "LowerOutline": true,
+    "LowerHolePositions": true
+  },
+  "unexpected_rigid_part_intersections": [],
+  "hardware_to_rigid_part_intersections": [],
+  "parameter_update_check": {
+    "long_plate_length_at_pitch_281_mm": 363.0,
+    "tube2_x_at_pitch_281_mm": 562.0033813719226
+  },
+  "cutting_dxf_check": {
+    "01_UpperA_DRAFT.dxf": {
+      "lines": 4,
+      "circles": 4,
+      "radii_mm": [
+        3.3,
+        3.3,
+        5.5,
+        5.5
+      ],
+      "no_dimension_or_text_entities": true
+    },
+    "02_UpperB_DRAFT.dxf": {
+      "lines": 4,
+      "circles": 6,
+      "radii_mm": [
+        3.3,
+        3.3,
+        3.3,
+        3.3,
+        5.5,
+        5.5
+      ],
+      "no_dimension_or_text_entities": true
+    },
+    "03_Lower_DRAFT.dxf": {
+      "lines": 4,
+      "circles": 2,
+      "radii_mm": [
+        3.3,
+        3.3
+      ],
+      "no_dimension_or_text_entities": true
+    },
+    "05_Spacer_DRAFT.dxf": {
+      "lines": 0,
+      "circles": 2,
+      "radii_mm": [
+        12.0,
+        5.5
+      ],
+      "no_dimension_or_text_entities": true
+    }
+  },
+  "export_sha256": {
+    "exports/CanisterMount_DRAFT.step": "8305f4428d8d69fb279c0492f40cb87c925c3705213afce29753fd4bc128f5a9",
+    "exports/cutting_manifest.json": "090b194b1b570f4ed7fd4e2965d0beb526f4725b015f3c70e1ab16aedde0d851",
+    "exports/dxf_1to1_DRAFT/01_UpperA_DRAFT.dxf": "1c37ecb4c58f6de6f359a51e06ab9eb805d3de2f50824b0349c1543b0f620d5a",
+    "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "10bd70347eaa6d2f828318038f1ec9c0ddf61aa794ff18f62778d140f5584672",
+    "exports/dxf_1to1_DRAFT/03_Lower_DRAFT.dxf": "392dc71298a5605abf7b7f6777b8ba488178bd29dfcde3db9fbe7c0132e46d51",
+    "exports/dxf_1to1_DRAFT/05_Spacer_DRAFT.dxf": "381f86253b3bc056161c5689362a9476562bd45b879a584520cc8c2b1f60a844"
+  }
+}
