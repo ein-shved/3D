@@ -49,8 +49,8 @@ def save(name,parts,template_parts=None,views=None):
     for spec in (views or []):
         ob,x,y,sc,direction=spec
         view=d.addObject('TechDraw::DrawViewPart','View_'+name+'_'+ob.Name);view.Source=[ob];view.Direction=App.Vector(*direction)
-        view.XDirection=App.Vector(1,0,0);view.ScaleType='Custom';view.Scale=sc;view.X=x;view.Y=210-y;view.Caption=''
-        page.addView(view);view.LockPosition=True
+        view.XDirection=App.Vector(1,0,0);view.ScaleType='Custom';view.Scale=sc;view.Caption=''
+        page.addView(view);view.X=x;view.Y=210-y;view.LockPosition=True
     return page
 
 def dxf_write(name,L,W,holes):
@@ -131,7 +131,11 @@ for xc,L in [(0,v('short_length')),(v('B_centre'),v('long_length'))]:
     parts.append(circle(X(xc),y0,3,'#334756'))
 parts += [line(X(v('B_centre')/2),y0-12,X(v('B_centre')/2),y0+12,dash='2 1'),text(X(v('B_centre')/2),y0+18,'Центр не используется',2.7,'middle'),text(X(0),y0+32,'A',4,'middle'),text(X(v('B_centre')),y0+32,'B',4,'middle'),dimx(X(0),X(v('tube_pitch')),30,y0,'~'+f(v('tube_pitch'))),dimx(X(v('tube_pitch')),X(2*v('tube_pitch')),30,y0,'~'+f(v('tube_pitch')))]
 ann=[text(12,111,'Вид сверху. X вдоль реек; Y вдоль труб; Z вверх. Кронштейны опираются на рейки.',3),text(12,120,'Порядок снизу: гайка / шайба → нижняя планка → седло / изолятор → труба.',2.8),text(12,128,'Сверху трубы: изолятор / седло → верхняя пластина → низкая головка M6 (без шайбы сверху).',2.8),text(12,136,'У крепления XTR: гайка / шайба снизу пластины → пластина → жёсткая проставка → кронштейн.',2.8),text(12,144,'Сначала затянуть стяжки с доступом сверху, затем установить XTR и затянуть его штатный крепёж.',2.8),text(12,153,'Ø35 / рейка 46.45 / зазор 68.85 — по фото. Высота рейки, стенка трубы, крыша, швы условные.',2.8),text(12,162,'Болты M6×'+f(v('bolt_length'))+' — 6; гайки / шайбы M6 — по 6. Крепление XTR условно M10 — 4.',2.8),text(12,171,'Над головкой сейчас '+f(v('head_clearance'))+' мм без покрытий: зазор НЕДОСТАТОЧЕН для принятого запаса.',2.8,color='#ad302c'),text(12,179,'Длинная полоса 4 мм требует проверки / усиления. Допуск в эксплуатацию не выдан.',2.8,color='#ad302c')]
-save('06_Assembly',base+parts+ann)
+page=save('06_Assembly',base+parts+ann,base+ann)
+view=d.addObject('TechDraw::DrawViewPart','View_06_Assembly')
+view.Source=[ob for ob in d.Rack.Group if ob.Name.startswith(('Rail','Tube0','Tube1','Tube2'))]+list(d.Adapters.Group)+[d.XTRMount_A,d.XTRMount_B]
+view.Direction=App.Vector(0,0,1);view.XDirection=App.Vector(1,0,0);view.ScaleType='Custom';view.Scale=.3
+page.addView(view);view.X=X(v('tube_pitch'));view.Y=210-y0;view.LockPosition=True
 open(os.path.join(ROOT,'exports','cutting_manifest.json'),'w',encoding='utf-8').write(json.dumps({'status':'DRAFT / NOT FOR MANUFACTURE','units':'mm','scale':1,'cut_profiles_only':True,'parts':manifest,'spacer':{'quantity':4,'OD':v('spacer_diameter'),'ID':v('mount_hole'),'height_provisional':v('spacer_height')},'saddles':{'steel':6,'rigid_liners':6,'not_flat_cutting_parts':True}},indent=2,ensure_ascii=False))
 d.recompute();d.save()
 print('Exported 6 review drawing sets (PDF/SVG/PNG), 4 cutting DXFs and native TechDraw pages')

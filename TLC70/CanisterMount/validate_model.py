@@ -1,0 +1,110 @@
+"""Digital checks, analytical screening and repeatable evidence in validation.json.
+Run inside FreeCAD after build_model.py and export_drawings.py.
+No pass result here is a structural approval.
+"""
+import FreeCAD as App, FreeCADGui as Gui, Part
+import os,json,math,hashlib,itertools
+ROOT=os.path.dirname(os.path.abspath(__file__))
+d=App.getDocument('CanisterMount');S=d.Params
+def v(k):return float(S.get(k))
+report={'status':'DRAFT / NOT RELEASED','geometry':{},'fit':{},'structural_screen':{},'unresolved':[]}
+for name in ['UpperA','UpperB','Lower','Saddle','Liner','Spacer','BracketReference']:
+    o=d.getObject(name)
+    report['geometry'][name]={'valid':o.Shape.isValid(),'solids':len(o.Shape.Solids),'volume_mm3':o.Shape.Volume}
+report['invalid_objects']=[o.Name for o in d.Objects if 'Invalid' in o.State]
+report['constrained_sketches']={o.Name:o.FullyConstrained for o in d.Objects if o.TypeId=='Sketcher::SketchObject'}
+# Positive overlap against rack / manufactured installed parts. Contacts with
+# zero volume are intended bearing faces. Symbolic weld envelopes are omitted.
+objects=list(d.Adapters.Group)+[d.XTRMount_A,d.XTRMount_B,d.RailMinus1,d.Rail1,d.Tube0,d.Tube1,d.Tube2]
+collisions=[]
+for a,b in itertools.combinations(objects,2):
+    if not a.Shape.BoundBox.intersect(b.Shape.BoundBox):continue
+    c=a.Shape.common(b.Shape)
+    if c.Volume>1e-4:collisions.append({'a':a.Name,'b':b.Name,'volume_mm3':c.Volume})
+report['unexpected_rigid_part_intersections']=collisions
+# Finished hardware components, not the hidden boolean tools / blanks.
+hardware=[o for o in d.Hardware.Group if o.Name.startswith(('ClampShank_','ClampHead_','ClampNut_','ClampWasher_','MountBolt_','MountHead_','MountNut_','MountWasher_')) and not o.Name.endswith(('Blank','Bore'))]
+hc=[]
+for a in hardware:
+    for b in objects:
+        if not a.Shape.BoundBox.intersect(b.Shape.BoundBox):continue
+        c=a.Shape.common(b.Shape)
+        if c.Volume>1e-4:hc.append({'a':a.Name,'b':b.Name,'volume_mm3':c.Volume})
+report['hardware_to_rigid_part_intersections']=hc
+report['fit']={
+ 'plate_to_rail_clearance_total_nominal_mm':v('rail_gap')-v('plate_width'),
+ 'plate_to_rail_clearance_total_after_steel_coating_mm':v('rail_gap')-v('plate_width')-2*v('coating_per_face'),
+ 'head_to_bracket_clearance_nominal_mm':v('head_clearance'),
+ 'head_clearance_assumed_coating_allowance_mm':3*v('coating_per_face'),
+ 'head_to_bracket_after_assumed_coatings_mm':v('head_clearance')-3*v('coating_per_face'),
+ 'minimum_head_clearance_target_mm':v('required_head_clearance'),
+ 'head_clearance_accepted':v('head_clearance')-3*v('coating_per_face')>=v('required_head_clearance'),
+ 'required_crown_to_rail_top_minimum_mm':v('saddle_plane')+v('plate_thickness')+v('head_height')+v('required_head_clearance')+3*v('coating_per_face')-v('tube_diameter')/2,
+ 'clamp_bolt_to_nominal_insulated_tube_radial_envelope_gap_mm':v('clamp_pitch')/2-v('clamp_diameter')/2-v('saddle_radius'),
+ 'minimum_clamp_hole_ligament_mm':v('edge_distance')-v('clamp_hole')/2,
+ 'minimum_mount_hole_ligament_mm':v('edge_distance')-v('mount_hole')/2,
+ 'spacer_height_nominal_mm':v('spacer_height'),
+ 'clamp_thread_protrusion_below_nut_mm':-v('saddle_plane')-v('plate_thickness')-v('washer_thickness')-v('nut_height')-v('bolt_tip'),
+ 'clamp_tip_to_placeholder_roof_mm':v('bolt_tip')-v('roof_z'),
+ 'weld_intrusion_not_checked':True,'roof_contour_not_measured':True,
+ 'socket_access': 'Clamp heads tightened before XTR installation; head access obstructed by installed A bracket; lower nut tool swept envelope / roof access require measurement.'}
+
+# Native update check: a measured parameter changes a sketch, body, link and
+# tube positions together, then restore it. This is a regeneration check, not
+# a structural load test.
+aliascell=S.getCellFromAlias('tube_pitch');original=S.get(aliascell)
+try:
+    S.set(aliascell,str(v('tube_pitch')+1));d.recompute()
+    report['parameter_update_check']={'long_plate_length_at_pitch_281_mm':d.UpperB.Shape.BoundBox.XLength,'tube2_x_at_pitch_281_mm':d.Tube2.Shape.BoundBox.Center.x}
+finally:
+    S.set(aliascell,original);d.recompute()
+
+m=v('loaded_mass');g=9.81;eta=v('bracket_load_fraction');L=v('tube_pitch');p=v('mount_pitch');b=v('plate_width');t=v('plate_thickness');E=210000.0
+I=b*t**3/12;Z=b*t**2/6;a=(L-p)/2
+rows=[]
+for n in (1,3,5):
+    F=m*g*n*eta;M=F*a/2
+    rows.append({'uplift_acceleration_g':n,'assumed_fraction_to_B':eta,'force_at_B_N':F,'moment_Nmm':M,'gross_bending_stress_MPa':M/Z,'stress_with_simple_hole_net_width_MPa':M/((b-v('mount_hole'))*t*t/6),'gross_midspan_deflection_mm':F*a*(3*L*L-4*a*a)/(48*E*I)})
+braking=[]
+for ax in (1,2,3):
+    force=m*g*ax;moment=force*v('cg_height');delta=moment/v('B_centre')
+    braking.append({'ax_g':ax,'horizontal_inertia_N':force,'overturning_moment_Nm':moment/1000,'reaction_transfer_N':delta,'reaction_low_N_at_1g_down':m*g/2-delta,'reaction_high_N_at_1g_down':m*g/2+delta})
+report['structural_screen']={
+ 'model':'Simply supported upper B at tube centre lines, two symmetric upward point loads at XTR mounting holes; effective width = full plate; no joint fixity credited. Sensitivity cases, NOT a design load specification.',
+ 'assumptions':{'mass_kg':m,'fraction_to_B':eta,'E_MPa':E,'span_mm':L,'mount_pitch_placeholder_mm':p,'I_mm4':I,'Z_mm3':Z,'CG_height_placeholder_mm':v('cg_height')},
+ 'formulas':{'a':'(L-p)/2','moment':'F*a/2','stress':'M/Z','deflection':'F*a*(3*L^2-4*a^2)/(48*E*I)','overturning':'m*ax*h; reaction transfer = overturning / outer mount separation'},
+ 'uplift_cases':rows,'braking_sensitivity':braking,
+ 'not_covered':['Actual support stiffness and contact/slip','Plate stress concentration and local prying at holes','Tube ovalization, buckling, tube wall bending and weld stresses','Bolt preload, reduced head capacity, fatigue, loosening, combined tension and shear','XTR/stack extension and canister pull-through capacities','Rack/roof and vehicle dynamic load ratings','Wind and off-road shock spectrum','Simultaneous vertical, lateral and braking load combinations'],
+ 'conclusion':'4 mm long flat plate is NOT APPROVED. At 3g / 50% share, gross elastic deflection ~3 mm. At 5g stresses approach mild-steel yield levels, which are not specified here. Obtain load specification and verify a stiffer section / rib or thicker plate; any change requires owner approval and clearance recheck.'}
+report['unresolved']=[
+ 'XTR original interface: bolt size / pitch / recess / bearing footprint; drawing M10 and 100 mm are placeholders.',
+ 'Tube pitch, bracket B offset and actual canister outer mounting separation. Current B is centred between tubes by assumption.',
+ 'Vertical crown-to-rail-bearing height; current low head clearance fails assumed assembly allowance.',
+ 'Below-tube roof clearance and swept tool envelopes; roof plane is illustrative only.',
+ 'Tube wall / alloy, rail section / weld geometry, steel grade, fastener grade / torque / locking method.',
+ 'Manufacturer loads for XTR and stacked canisters / extensions; loaded CG and vehicle/rack rating.',
+ 'Stiffer B design, finished coating stack and rigid isolation/saddle compression capacity.']
+# Verify contour semantics and coordinates by parsing independent DXF tokens.
+dxfchecks={}
+for filename in sorted(os.listdir(os.path.join(ROOT,'exports','dxf_1to1_DRAFT'))):
+    if not filename.endswith('.dxf'):continue
+    data=open(os.path.join(ROOT,'exports','dxf_1to1_DRAFT',filename)).read().splitlines();pairs=list(zip(data[::2],data[1::2]));entities=[];cur=None
+    for code,val in pairs:
+        if code=='0':
+            if cur:entities.append(cur)
+            cur={'type':val}
+        elif cur:cur[code]=val
+    if cur:entities.append(cur)
+    ls=[e for e in entities if e['type']=='LINE'];cs=[e for e in entities if e['type']=='CIRCLE']
+    dxfchecks[filename]={'lines':len(ls),'circles':len(cs),'radii_mm':[float(e['40']) for e in cs],'no_dimension_or_text_entities':not any(e['type'] in ('TEXT','MTEXT','DIMENSION') for e in entities)}
+report['cutting_dxf_check']=dxfchecks
+files={}
+for directory,_,filenames in os.walk(os.path.join(ROOT,'exports')):
+    for filename in filenames:
+        path=os.path.join(directory,filename);files[os.path.relpath(path,ROOT)]=hashlib.sha256(open(path,'rb').read()).hexdigest()
+report['export_sha256']=files
+path=os.path.join(ROOT,'validation.json');open(path,'w',encoding='utf-8').write(json.dumps(report,indent=2,ensure_ascii=False))
+d.recompute();d.save()
+print('Validation saved:',path)
+print('rigid collisions',len(collisions),'hardware collisions',len(hc))
+print('uplift screen',rows)
