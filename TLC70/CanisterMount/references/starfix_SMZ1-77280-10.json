@@ -23,6 +23,35 @@
     "head_height_mm": 2.8,
     "warning": "Customer measurement in pooled length-variant reviews; not a guaranteed specification for this product or batch. Used only for a conditional geometric envelope check, not for strength."
   },
+  "cross_source_strength_search": {
+    "date": "2026-12-01",
+    "result": "NO DOCUMENTED STRENGTH CLASS FOUND; NOT PROOF OF LOW STRENGTH, BUT NO GUARANTEED MINIMUM ESTABLISHED",
+    "primary_importer": {
+      "url": "https://stiooo.ru/product/1556558",
+      "article": "SMZ1-77280-10",
+      "barcode": "4810992009280",
+      "catalog_description": "Furniture connecting screw, flat head with rounded edges, HEX4, zinc-coated steel, M6x60",
+      "strength_class": null,
+      "evidence": "Public importer catalog read through guest MCP search_products_batch and get_product_offers; characteristics empty and description contains no strength class or standard."
+    },
+    "same_family_pack_100": {
+      "url": "https://stiooo.ru/product/1556302",
+      "article": "SMC2-77280-100",
+      "strength_class": null
+    },
+    "other_product_listings_checked": [
+      "https://m-instrumentov.ru/product-vint-m6kh60-mm-s-plosk-golov-i-vnutr-shestigr-tsink-10-sht-v-zip-loke-starfix/",
+      "https://ust-kamenogorsk.otvertka.kz/product/starfix-smz1-77280-10",
+      "https://kaspi.kz/shop/p/starfix-vint-stal-m6x60-mm-10-sht-130105326/"
+    ],
+    "unverified_review_strength_estimate": {
+      "date": "2023-03-18",
+      "claimed_range": "approximately 4.8-5.8",
+      "variant": "M6x80, pooled reviews",
+      "warning": "Customer estimate without test or certificate. Not a specification for M6x60. Repeated copies of the same review are not independent evidence. The 4.8 customer rating is also not a strength class."
+    },
+    "decision": "Keep as unapproved candidate. Do not assign even class 4.8 without batch documentation or appropriate testing; do not transfer the reference fastener calculation."
+  },
   "assessment": "M6x60 length and pitch match. A 2.8 mm head would improve raw vertical clearance from 0.7 to 1.2 mm. No documented strength class or head ultimate capacity; A2-70 and ISO7380 head factor cannot be transferred to this screw.",
   "conditional_geometry_only_check": {
     "assumed_head_diameter_mm": 14.5,
