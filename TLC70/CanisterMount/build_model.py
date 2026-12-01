@@ -239,9 +239,18 @@ meta(roof,'Reference plane ONLY, roof contour and clearance unknown','Vehicle ro
 # Dashed outline in drawing will mark unused central position; no fictitious canister geometry.
 d.recompute()
 for ob in [short,long,lower,liner,spacer,bracket]:ob.Visibility=False
-Gui.activeDocument().activeView().viewAxonometric();Gui.activeDocument().activeView().fitAll()
-Gui.activeDocument().activeView().setAnimationEnabled(False) if hasattr(Gui.activeDocument().activeView(),'setAnimationEnabled') else None
-Gui.activeDocument().activeView().saveImage(os.path.join(ROOT,'assembly.png'),1800,1000,'White')
+import re
+roof.Visibility=False
+view=Gui.activeDocument().activeView()
+z=V(.35,-1,.65);x=V(1,.35,0)
+view.setCameraOrientation(App.Rotation(x,z.cross(x),z,'ZXY').Q);view.fitAll();Gui.updateGui()
+view.setCamera(re.sub(r'height [0-9.]+','height 500',view.getCamera()))
+view.saveImage(os.path.join(ROOT,'assembly.png'),1800,1000,'White')
+view.viewFront();view.fitAll();Gui.updateGui()
+view.setCamera(re.sub(r'height [0-9.]+','height 300',view.getCamera()))
+view.saveImage(os.path.join(ROOT,'assembly_side.png'),1800,600,'White')
+view.setCameraOrientation(App.Rotation(x,z.cross(x),z,'ZXY').Q);view.fitAll();Gui.updateGui()
+view.setCamera(re.sub(r'height [0-9.]+','height 500',view.getCamera()))
 os.makedirs(os.path.join(ROOT,'exports'),exist_ok=True)
 Import.export([A,B]+bottoms+[ob for ob in assembly.Group if ob.Name.startswith(('SaddleAt','LinerAt','Spacer_'))]+tubes+[ob for ob in rack.Group if ob.Name.startswith('Rail')],os.path.join(ROOT,'exports','CanisterMount_DRAFT.step'))
 d.recompute();d.saveAs(os.path.join(ROOT,'CanisterMount.FCStd'))

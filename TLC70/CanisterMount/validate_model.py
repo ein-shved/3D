@@ -55,7 +55,7 @@ report['fit']={
 aliascell=S.getCellFromAlias('tube_pitch');original=str(S.get(aliascell))
 try:
     S.set(aliascell,str(v('tube_pitch')+1));d.recompute()
-    report['parameter_update_check']={'long_plate_length_at_pitch_281_mm':d.UpperB.Shape.BoundBox.XLength,'tube2_x_at_pitch_281_mm':d.Tube2.Shape.BoundBox.Center.x}
+    report['parameter_update_check']={'long_plate_length_at_pitch_plus_1_mm':d.UpperB.Shape.BoundBox.XLength,'tube2_x_at_pitch_plus_1_mm':d.Tube2.Base.Placement.Base.x}
 finally:
     S.set(aliascell,original);d.recompute()
 

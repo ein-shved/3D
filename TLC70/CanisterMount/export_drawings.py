@@ -132,4 +132,13 @@ view.Direction=App.Vector(0,0,1);view.XDirection=App.Vector(1,0,0);view.ScaleTyp
 page.addView(view);view.X=X(v('tube_pitch'));view.Y=210-y0;view.LockPosition=True
 open(os.path.join(ROOT,'exports','cutting_manifest.json'),'w',encoding='utf-8').write(json.dumps({'status':'DRAFT / NOT FOR MANUFACTURE','units':'mm','scale':1,'cut_profiles_only':True,'parts':manifest,'spacer':{'quantity':4,'OD':v('spacer_diameter'),'ID':v('mount_hole'),'height_provisional':v('spacer_height')},'sheet_isolation':{'quantity':6,'width':pw,'length':pl,'thickness':v('liner_thickness'),'material_not_selected':True},'custom_saddles':False},indent=2,ensure_ascii=False))
 d.recompute();d.save()
+printer=QtPrintSupport.QPrinter(QtPrintSupport.QPrinter.HighResolution)
+printer.setOutputFormat(QtPrintSupport.QPrinter.PdfFormat)
+printer.setOutputFileName(os.path.join(ROOT,'CanisterMount_DRAFT.pdf'))
+printer.setPageSize(QtGui.QPageSize(QtGui.QPageSize.A4));printer.setPageOrientation(QtGui.QPageLayout.Landscape);printer.setFullPage(True)
+painter=QtGui.QPainter(printer)
+for i,name in enumerate(['01_UpperA','02_UpperB','03_Lower','04_Isolation','05_Spacers','06_Assembly']):
+    if i:printer.newPage()
+    renderer=QtSvg.QSvgRenderer(os.path.join(OUT,name+'.svg'));renderer.render(painter,QtCore.QRectF(printer.pageRect(QtPrintSupport.QPrinter.DevicePixel)))
+painter.end()
 print('Exported 6 review drawing sets (PDF/SVG/PNG), 5 cutting DXFs and native TechDraw pages')
