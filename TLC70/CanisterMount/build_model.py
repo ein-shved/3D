@@ -145,8 +145,9 @@ def hole_sketch(body,name,holes,z):
 
 def add_slots(sk,pitch='clamp_pitch',width='clamp_hole',allowance='lower_slot_allowance',yoffset='clamp_y_offset',xoffset=None):
     r=value(width)/2;t=value(allowance)
-    for sign in (-1,1):
-        c=sign*value(pitch)/2+(value(xoffset) if xoffset else 0);cy=sign*value(yoffset) if yoffset else 0;k=sk.GeometryCount
+    signs=[(sx,sy) for sx in (-1,1) for sy in (-1,1)] if yoffset else [(sx,0) for sx in (-1,1)]
+    for sign,ysign in signs:
+        c=sign*value(pitch)/2+(value(xoffset) if xoffset else 0);cy=ysign*value(yoffset) if yoffset else 0;k=sk.GeometryCount
         sk.addGeometry(Part.LineSegment(V(c-t,cy-r,0),V(c+t,cy-r,0)),False)
         sk.addGeometry(Part.ArcOfCircle(Part.Circle(V(c+t,cy,0),V(0,0,1),r),-math.pi/2,math.pi/2),False)
         sk.addGeometry(Part.LineSegment(V(c+t,cy+r,0),V(c-t,cy+r,0)),False)
@@ -160,7 +161,7 @@ def add_slots(sk,pitch='clamp_pitch',width='clamp_hole',allowance='lower_slot_al
             (Sketcher.Constraint('DistanceX',k+1,3,c+t),'%d*Params.%s/2+Params.%s'%(sign,pitch,allowance)+('+Params.'+xoffset if xoffset else ''))]:
             n=sk.addConstraint(constraint);expr(sk,'Constraints[%d]'%n,formula)
         n=sk.addConstraint(Sketcher.Constraint('DistanceY',k+1,3,cy))
-        if yoffset:expr(sk,'Constraints[%d]'%n,'%d*Params.%s'%(sign,yoffset))
+        if yoffset:expr(sk,'Constraints[%d]'%n,'%d*Params.%s'%(ysign,yoffset))
     return sk
 
 def lower_slot_sketch(body,name,z):
@@ -180,13 +181,15 @@ def plate(name,label,L,holes):
     meta(b,'DRAFT: 4 mm; outer profile corners R5 through full thickness, no face chamfer; lower plate slots +/-2 along X; Upper B mount slots +/-10 along X; NO COUNTERSINK. Hardware TBD.')
     return b,sk,hs
 
-clamps=[('-Params.clamp_pitch/2','Params.clamp_hole','-Params.clamp_y_offset'),('Params.clamp_pitch/2','Params.clamp_hole','Params.clamp_y_offset')]
+assert P['clamp_bolts_per_tube']==4
+clamps=[('%d*Params.clamp_pitch/2'%sx,'Params.clamp_hole','%d*Params.clamp_y_offset'%sy) for sx in (-1,1) for sy in (-1,1)]
 mounts=[('-Params.mount_pitch/2','Params.mount_hole'),('Params.mount_pitch/2','Params.mount_hole')]
 short,shortsk,shorths=plate('UpperA','A • Верхняя короткая • 1 шт.','short_length',clamps+mounts)
 longholes=[]
 for station in (-1,1):
     for side in (-1,1):
-        longholes.append(('%d*Params.tube_pitch/2 + %d*Params.clamp_pitch/2'%(station,side),'Params.clamp_hole','%d*Params.clamp_y_offset'%side))
+        for yside in (-1,1):
+            longholes.append(('%d*Params.tube_pitch/2 + %d*Params.clamp_pitch/2'%(station,side),'Params.clamp_hole','%d*Params.clamp_y_offset'%yside))
 long,longsk,longhs=plate('UpperB','B • Верхняя длинная • 1 шт.','long_length',longholes+mounts)
 lower,lowersk,lowerhs=plate('Lower','C • Нижняя прижимная • 3 шт.','lower_length',clamps)
 
@@ -264,10 +267,11 @@ for i in range(3):
             link(master,prefix+'At%d_%s'%(i,'Top' if side==1 else 'Bottom'),assembly,(tube_station_x(i),'0','%d*Params.tube_diameter/2'%side),rot)
 liner.Visibility=False
 
-spouter=cylinder('SpacerOuter',masters,'Params.spacer_diameter/2','Params.spacer_height','0','0','0')
-spbore=cylinder('SpacerBore',masters,'Params.mount_hole/2','Params.spacer_height+2','0','0','-1')
-spacer=cut('Spacer',masters,spouter,spbore,(0.55,0.47,0.28));spacer.Label='F • Жёсткая проставка • 4 шт.'
-meta(spacer,'Height measured individually AFTER coatings; nominal rail top minus plate top. Use available steel spacer sleeve / trimmed tube after checking footprint. Never pull bracket down to plate.')
+spacer_washers=[ring('SpacerWasher%d'%i,masters,'Params.spacer_diameter/2','Params.mount_hole/2','2','0','0',str(2*i)) for i in range(2)]
+spacer=d.addObject('Part::Compound','Spacer');masters.addObject(spacer);spacer.Links=spacer_washers
+for ob in spacer_washers:ob.Visibility=False
+spacer.Label='F • 2 шайбы M10 DIN125 по 2 мм • 4 стопки'
+meta(spacer,'Purchased M10 flat washers, OD20, bore11 per selected card, 2 mm thick; 2 per M10, 8 total. Actual finished gap must match 4 mm stack; do not pull bracket down or lift it off rails.','Stainless steel A2, DIN125 washers')
 
 brblank=cylinder('BracketBlank',masters,'Params.bracket_diameter/2','Params.bracket_thickness','0','0','0',(0.13,0.14,0.16))
 brholes=[]
@@ -293,8 +297,8 @@ spacer.Visibility=False;bracket.Visibility=False
 
 # Button heads are conservative cylindrical envelopes, hex socket shown; no threads.
 for i in range(3):
-    for j in (-1,1):
-        tag='%d_%s'%(i,'L' if j==-1 else 'R');x=clamp_station_x(i)+' + %d*Params.clamp_pitch/2'%j;y='%d*Params.clamp_y_offset'%j
+    for j,ysign in [(sx,sy) for sx in (-1,1) for sy in (-1,1)]:
+        tag='%d_%s_%s'%(i,'L' if j==-1 else 'R','MinusY' if ysign==-1 else 'PlusY');x=clamp_station_x(i)+' + %d*Params.clamp_pitch/2'%j;y='%d*Params.clamp_y_offset'%ysign
         sh=cylinder('ClampShank_'+tag,hardware,'Params.clamp_diameter/2','Params.bolt_length',x,y,'Params.bolt_tip',(0.66,0.67,0.71))
         hd=cylinder('ButtonHead_'+tag,hardware,'Params.head_diameter/2','Params.head_height',x,y,'Params.plate_top',(0.7,0.71,0.75))
         # Hex socket is only a visual cut in the head envelope, not a strength model.

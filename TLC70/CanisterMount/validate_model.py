@@ -83,8 +83,8 @@ report['fit']={
  'clamp_Y_coordinates_relative_to_plate_centre_mm':[-v('clamp_y_offset'),v('clamp_y_offset')],
  'lower_washer_side_edge_margin_mm':v('plate_width')/2-v('clamp_y_offset')-v('clamp_washer_diameter')/2,
  'A_minimum_web_between_clamp_and_mount_holes_mm':math.hypot((v('mount_pitch')-v('clamp_pitch'))/2,v('clamp_y_offset'))-(v('clamp_hole')+v('mount_hole'))/2,
- 'A_mount_spacer_to_near_clamp_head_gap_mm':d.Spacer_AMinus1.Shape.distToShape(d.ClampHead_0_L.Shape)[0],
- 'A_mount_washer_to_near_clamp_shank_gap_mm':d.MountWasher_AMinus1.Shape.distToShape(d.ClampShank_0_L.Shape)[0],
+ 'A_mount_spacer_to_near_clamp_head_gap_mm':min(d.Spacer_AMinus1.Shape.distToShape(o.Shape)[0] for o in hardware if o.Name.startswith('ClampHead_0_')),
+ 'A_mount_washer_to_near_clamp_shank_gap_mm':min(d.MountWasher_AMinus1.Shape.distToShape(o.Shape)[0] for o in hardware if o.Name.startswith('ClampShank_0_')),
  'A_mount_washer_to_silicone_pad_gap_mm':d.MountWasher_AMinus1.Shape.distToShape(d.LinerAt0_Top.Shape)[0],
  'lower_slot_end_ligament_mm':v('edge_distance')-v('lower_slot_length')/2,
  'lower_slot_size_mm':[v('clamp_hole'),v('lower_slot_length')],
@@ -155,11 +155,14 @@ try:
                 if not a1.Shape.BoundBox.intersect(b1.Shape.BoundBox):continue
                 volume=a1.Shape.common(b1.Shape).Volume
                 if volume>1e-4:intersections.append({'a':a1.Name,'b':b1.Name,'volume_mm3':volume})
-            gaps=[d.getObject('ClampShank_%d_%s'%(i,side)).Shape.distToShape(d.getObject('Tube%d'%i).Shape)[0] for i in (1,2) for side in ('L','R')]
+            gaps=[o.Shape.distToShape(d.getObject('Tube%d'%i).Shape)[0] for i in (1,2) for o in hardware if o.Name.startswith('ClampShank_%d_'%i)]
             span_checks.append({'actual_span_mm':v('actual_tube_span'),'plate_shift_from_nominal_mm':error/2,'bracket_slot_offset_mm':offset,'minimum_tube_to_M6_surface_gap_mm':min(gaps),'cut_length_mm':d.UpperB.Shape.BoundBox.XLength,'cut_geometry_unchanged':abs(d.UpperB.Shape.BoundBox.XLength-cut_length)<1e-7 and abs(d.UpperB.Shape.Volume-cut_volume)<1e-6,'intersections':intersections})
 finally:
     S.set(errorcell,error_original);S.set(offsetcell,offset_original);d.recompute()
 report['tube_pitch_tolerance_checks']=span_checks
+counts={prefix:len([o for o in hardware if o.Name.startswith(prefix)]) for prefix in ('ClampShank_','ClampHead_','ClampNut_','ClampWasher_')}
+assert all(count==12 for count in counts.values()),counts
+report['symmetric_four_bolt_layout']={'hardware_counts':counts,'station_coordinates_mm':[[sx*v('clamp_pitch')/2,sy*v('clamp_y_offset')] for sx in (-1,1) for sy in (-1,1)],'purchased_spacer_washers':8}
 
 m=v('loaded_mass');g=9.81;eta=v('bracket_load_fraction');L=v('actual_tube_span');p=v('mount_pitch');b=v('plate_width');t=v('plate_thickness');E=210000.0
 I=b*t**3/12;Z=b*t**2/6;a=(L-p)/2;offset=v('mount_nominal_offset_b')+v('bracket_offset_b');x1=a+offset;x2=L-a+offset
