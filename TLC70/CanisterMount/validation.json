@@ -413,9 +413,9 @@
   },
   "export_sha256": {
     "exports/CanisterMount_DRAFT.step": "501fde8bc5a6d192865a867e9a5fa69b7a60f09b4ac15a7deff6e0e476aa59b2",
-    "exports/cutting_manifest.json": "bef52222907df81595bc35dd6160b3cf81d6fcd5c3b0bb8d94ad03b5839c7d01",
-    "exports/steel_plates_DRAFT.txt": "be7303f61952b93325107e18cf0413f0cd656255ce01d7ecabaee2fbc23b3b3d",
-    "exports/CanisterMount_steel_plates_DRAFT.zip": "cdc5f7df47daa4f8120a7baa5647a0e4de1832a3d4e5eac88c85404ecb16808f",
+    "exports/cutting_manifest.json": "59c2f6025b84e9a1b7d22c8a8d01f45879edfea312e7318c565b6d99addd17aa",
+    "exports/steel_plates_DRAFT.txt": "c3a742d85764d5425612b493b2c4aded258f3bd68974dda2e5038c3614788a20",
+    "exports/CanisterMount_steel_plates_DRAFT.zip": "ecfa9fa671b59996dc8f70346129917def6869628db9f72d6851b83cc1e6da72",
     "exports/dxf_1to1_DRAFT/01_UpperA_DRAFT.dxf": "90b6c3b27ea4c5823747f8080f0f05fdcb1375c06a44739b88a4002a2d71226c",
     "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "8ce36c8e5d3715d82b0ca980a35041fb6b2bd6485bbc33d34bf83b606b0f6196",
     "exports/dxf_1to1_DRAFT/03_Lower_DRAFT.dxf": "4e3ea16a9aa46ed9a741aafcd139295017d15e6a3a7dab242bc123625f026451",
@@ -424,7 +424,19 @@
   "M6_strength_screen": {
     "report": "bolt_strength_report.html",
     "results": "bolt_strength_results.json",
-    "results_sha256": "aa59c0b5c9ac1b0b4b33f210adf4092435998f6f5976923d5da9add8497f21ed",
-    "status": "Conditional axial screen only; plate bending and sliding not released; see combined roll case."
+    "results_sha256": "72eb9eec69f46013ed4b389a90f57e0e3fa67efddad4c3ecc13d7593c9513062",
+    "status": "Conditional axial comparison only; not a whole-assembly detachment rating."
+  },
+  "plate_material_owner_confirmed": "AISI 430, 4 mm; actual supply standard and mill certificate not supplied",
+  "pure_braking_screen": {
+    "report": "braking_report.html",
+    "results": "braking_results.json",
+    "results_sha256": "c2e22c6c08cea8917fb516bb5d2f5bb87157df830ebba5c66349bc895cf96dd8",
+    "status": "Conditional first-yield proxy only; no crash-speed or whole-assembly separation threshold."
+  },
+  "lateral_stop_correction": {
+    "nominal_travel_mm": 1.425,
+    "stop": "Upper plates against inner rail faces",
+    "strength_verified": false
   }
 }
