@@ -4,7 +4,7 @@
     "UpperA": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 23355.638291209503
+      "volume_mm3": 23355.638291209507
     },
     "UpperB": {
       "valid": true,
@@ -199,16 +199,19 @@
     "vertical_profile_corners_only": true,
     "parts": {
       "UpperA": {
-        "native_feature": "UpperAOutlineRounding",
-        "radius_mm": 5.0
+        "native_feature": "UpperAOutline",
+        "radius_mm": 5.0,
+        "fully_constrained": true
       },
       "UpperB": {
-        "native_feature": "UpperBOutlineRounding",
-        "radius_mm": 5.0
+        "native_feature": "UpperBOutline",
+        "radius_mm": 5.0,
+        "fully_constrained": true
       },
       "Lower": {
-        "native_feature": "LowerOutlineRounding",
-        "radius_mm": 5.0
+        "native_feature": "LowerOutline",
+        "radius_mm": 5.0,
+        "fully_constrained": true
       }
     },
     "pierce_count_change": 0,
@@ -218,7 +221,7 @@
   "hardware_to_rigid_part_intersections": [],
   "hardware_to_hardware_intersections": [],
   "parameter_update_check": {
-    "long_plate_length_at_pitch_plus_1_mm": 376.0,
+    "long_plate_length_at_pitch_plus_1_mm": 377.0,
     "tube2_x_at_pitch_plus_1_mm": 582.0
   },
   "slot_parameter_update_check": {
@@ -246,38 +249,7 @@
       "minimum_tube_to_M6_surface_gap_mm": 2.5,
       "cut_length_mm": 376.0,
       "cut_geometry_unchanged": true,
-      "intersections": [
-        {
-          "a": "InstalledUpperB",
-          "b": "MountBolt_BMinus1",
-          "volume_mm3": 169.95424701181216
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "MountBolt_B1",
-          "volume_mm3": 169.9542470118614
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_1_L",
-          "volume_mm3": 99.5298546021848
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_1_R",
-          "volume_mm3": 99.5298546021849
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_2_L",
-          "volume_mm3": 99.5298546021847
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_2_R",
-          "volume_mm3": 99.52985460218476
-        }
-      ]
+      "intersections": []
     },
     {
       "actual_span_mm": 280.0,
@@ -286,28 +258,7 @@
       "minimum_tube_to_M6_surface_gap_mm": 2.5,
       "cut_length_mm": 376.0,
       "cut_geometry_unchanged": true,
-      "intersections": [
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_1_L",
-          "volume_mm3": 99.5298546021848
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_1_R",
-          "volume_mm3": 99.5298546021849
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_2_L",
-          "volume_mm3": 99.5298546021847
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_2_R",
-          "volume_mm3": 99.52985460218476
-        }
-      ]
+      "intersections": []
     },
     {
       "actual_span_mm": 280.0,
@@ -316,28 +267,7 @@
       "minimum_tube_to_M6_surface_gap_mm": 2.5,
       "cut_length_mm": 376.0,
       "cut_geometry_unchanged": true,
-      "intersections": [
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_1_L",
-          "volume_mm3": 99.5298546021848
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_1_R",
-          "volume_mm3": 99.5298546021849
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_2_L",
-          "volume_mm3": 99.5298546021847
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_2_R",
-          "volume_mm3": 99.52985460218476
-        }
-      ]
+      "intersections": []
     },
     {
       "actual_span_mm": 300.0,
@@ -346,28 +276,7 @@
       "minimum_tube_to_M6_surface_gap_mm": 2.5,
       "cut_length_mm": 376.0,
       "cut_geometry_unchanged": true,
-      "intersections": [
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_1_L",
-          "volume_mm3": 99.52985460218493
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_1_R",
-          "volume_mm3": 99.52985460218505
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_2_L",
-          "volume_mm3": 99.52985460218508
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_2_R",
-          "volume_mm3": 99.52985460218505
-        }
-      ]
+      "intersections": []
     },
     {
       "actual_span_mm": 300.0,
@@ -376,38 +285,7 @@
       "minimum_tube_to_M6_surface_gap_mm": 2.5,
       "cut_length_mm": 376.0,
       "cut_geometry_unchanged": true,
-      "intersections": [
-        {
-          "a": "InstalledUpperB",
-          "b": "MountBolt_BMinus1",
-          "volume_mm3": 169.95424701186107
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "MountBolt_B1",
-          "volume_mm3": 169.95424701186232
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_1_L",
-          "volume_mm3": 99.52985460218493
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_1_R",
-          "volume_mm3": 99.52985460218505
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_2_L",
-          "volume_mm3": 99.52985460218508
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_2_R",
-          "volume_mm3": 99.52985460218505
-        }
-      ]
+      "intersections": []
     },
     {
       "actual_span_mm": 300.0,
@@ -416,28 +294,7 @@
       "minimum_tube_to_M6_surface_gap_mm": 2.5,
       "cut_length_mm": 376.0,
       "cut_geometry_unchanged": true,
-      "intersections": [
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_1_L",
-          "volume_mm3": 99.52985460218493
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_1_R",
-          "volume_mm3": 99.52985460218505
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_2_L",
-          "volume_mm3": 99.52985460218508
-        },
-        {
-          "a": "InstalledUpperB",
-          "b": "ClampShank_2_R",
-          "volume_mm3": 99.52985460218505
-        }
-      ]
+      "intersections": []
     }
   ],
   "cutting_dxf_check": {
@@ -532,7 +389,7 @@
     }
   },
   "export_sha256": {
-    "exports/CanisterMount_DRAFT.step": "cd9f4b184f2558dafb832fd399be7f33a8b4fa24ed350b0c1e003150baabadec",
+    "exports/CanisterMount_DRAFT.step": "a610a346109aa8b069bec455ce073a9ad0329f9510d4bfe85fdb84d7f8748a64",
     "exports/cutting_manifest.json": "65da059a08aca0f1045bdffc91613efb35e7e4bf53149e7af2cad618b27fb43c",
     "exports/dxf_1to1_DRAFT/01_UpperA_DRAFT.dxf": "1bcd51ee86141ae2873d97a970d18bc95af87ea68112073e78cd333a6cc178ed",
     "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "60ebb0f02116bcf9d63390381667b9abe51e28c18fe8fd87700c3f2632c0effd",
