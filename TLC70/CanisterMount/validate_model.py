@@ -8,7 +8,7 @@ ROOT=os.path.dirname(os.path.abspath(__file__))
 d=App.getDocument('CanisterMount');S=d.Params
 def v(k):return float(S.get(k))
 report={'status':'DRAFT / NOT RELEASED','geometry':{},'fit':{},'structural_screen':{},'unresolved':[]}
-for name in ['UpperA','UpperB','Lower','Saddle','Liner','Spacer','BracketReference']:
+for name in ['UpperA','UpperB','Lower','Liner','Spacer','BracketReference']:
     o=d.getObject(name)
     report['geometry'][name]={'valid':o.Shape.isValid(),'solids':len(o.Shape.Solids),'volume_mm3':o.Shape.Volume}
 report['invalid_objects']=[o.Name for o in d.Objects if 'Invalid' in o.State]
@@ -83,7 +83,7 @@ report['unresolved']=[
  'Below-tube roof clearance and swept tool envelopes; roof plane is illustrative only.',
  'Tube wall / alloy, rail section / weld geometry, steel grade, fastener grade / torque / locking method.',
  'Manufacturer loads for XTR and stacked canisters / extensions; loaded CG and vehicle/rack rating.',
- 'Stiffer B design, finished coating stack and rigid isolation/saddle compression capacity.']
+ 'Stiffer B design, finished coating stack, sheet isolation compression / creep and local tube contact pressure.']
 # Verify contour semantics and coordinates by parsing independent DXF tokens.
 dxfchecks={}
 for filename in sorted(os.listdir(os.path.join(ROOT,'exports','dxf_1to1_DRAFT'))):

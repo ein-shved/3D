@@ -93,19 +93,12 @@ for name,title,ob,Lkey,holes,scale in specs:
     dxf_write(name+'_DRAFT',L,W,holes)
     manifest.append({'part':ob.Name,'quantity':3 if ob.Name=='Lower' else 1,'length':L,'width':W,'thickness':v('plate_thickness'),'holes_from_left_mm':[[x+L/2,W/2,diam] for x,diam in hp]})
 
-# Saddle cross-section is exported from true CAD projection, and a scale outline is
-# drawn from the same analytic circular geometry for standalone documents.
-base=shell('D / E — Седло и жёсткий изолятор / по 6 шт.','04','1:1 / 2:1')
-parts=[];cx,cy,sc=78,96,2;half=v('saddle_half_width');R=v('saddle_radius');Z=v('saddle_plane')
-pts=[(cx-half*sc,cy-Z*sc),(cx+half*sc,cy-Z*sc)]
-for i in range(81):
-    x=half-2*half*i/80;pts.append((cx+x*sc,cy-math.sqrt(R*R-x*x)*sc))
-path='M '+' L '.join(f(x)+' '+f(y) for x,y in pts)+' Z'
-parts.append('<path d="'+path+'" fill="#e3eaf0" stroke="#263b49" stroke-width=".35"/>')
-parts += [dimx(cx-half*sc,cx+half*sc,43,cy-Z*sc,f(2*half)),text(34,107,'Сечение X–Z: R'+f(R)+'; верх Z='+f(Z)+' от оси трубы.',2.8),text(34,114,'Минимальная толщина в вершине: '+f(Z-R)+' мм.',2.8),text(34,121,'Длина вдоль Y: '+f(v('saddle_length'))+' мм.',2.8)]
-ann=[text(150,44,'D: стальное седло, марка TBD; фрезеровать R'+f(R)+'.',2.8),text(150,52,'Не вырезать как плоскую деталь 4 мм.',2.8),text(150,60,'E: жёсткий изолятор, материал TBD (например G10).',2.8),text(150,68,'Rвнутр='+f(v('tube_diameter')/2)+'; Rнаруж='+f(R)+'; L='+f(v('saddle_length'))+'.',2.8),text(150,76,'Ширина по X='+f(2*half)+'; радиальная толщина 1.',2.8),text(150,84,'Круговые поверхности концентричны оси трубы.',2.8),text(150,92,'Нижние седла — те же детали, перевёрнутые.',2.8),text(12,139,'D: ±0.2 на габариты, радиус и плоскостность согласовать после обмера трубы / покрытия.',2.8),text(12,147,'E: проверить сжатие, ползучесть, воду и температуру; мягкую прокладку в силовую цепь не назначать.',2.8),text(12,155,'Седла удерживаются стяжкой; необходима проверка удержания при ослаблении / вибрации.',2.8),text(12,163,'Изоляция непрерывная: сталь не должна касаться алюминия даже после смещения.',2.8),text(12,174,'Геометрия предложена для распределения прижима; допустимый момент затяжки НЕ установлен.',3,color='#ad302c')]
-# Native side projection axis is -Y so X is horizontal and Z vertical.
-save('04_Saddles',base+parts+ann,base+ann,[(d.Saddle,78,63.172,2,(0,-1,0))])
+base=shell('D — Листовая изоляция между трубой и пластиной / 6 шт.','04','1:1')
+pw,pl=v('isolation_pad_width'),v('isolation_pad_length');cx,cy=75,80
+geom=[rect(cx-pw/2,cy-pl/2,pw,pl,'#dce8df')]
+ann=[dimx(cx-pw/2,cx+pw/2,43,cy-pl/2,f(pw)),dimy(cy-pl/2,cy+pl/2,105,cx+pw/2,f(pl)),text(133,48,'Вырезать из листового изолирующего материала.',3),text(133,58,'Толщина без сжатия: '+f(v('liner_thickness'))+' мм (предварительно).',3),text(133,68,'Материал и сжатие под прижимом уточнить.',3),text(133,78,'Одна прокладка сверху, одна снизу каждой трубы.',3),text(133,88,'Круглых фрезерованных седел в этом варианте нет.',3),text(12,137,'Прокладка показана плоской и несжатой; реальная зона контакта зависит от её материала.',2.8),text(12,146,'Изоляция отделяет сталь от алюминия. Она НЕ решает задачу распределения прижима по трубе.',2.8),text(12,155,'Ползучесть, выдавливание, смятие трубы и удержание при вибрации требуют проверки.',2.8),text(12,169,'Момент затяжки не назначен. Нельзя затягивать стяжку до деформации трубы.',3,color='#ad302c')]
+save('04_Isolation',base+ann+geom,base+ann,[(d.Liner,cx,cy,1,(0,0,1))])
+dxf_write('04_Isolation_DRAFT',pw,pl,[])
 
 base=shell('F — Жёсткая проставка под крепление XTR / 4 шт.','05','2:1')
 cx,cy,sc=80,75,2
@@ -131,12 +124,12 @@ for xc,L in [(0,v('short_length')),(v('B_centre'),v('long_length'))]:
     parts.append(rect(X(xc-v('bracket_length')/2),Y(v('bracket_span')/2),v('bracket_length')*sc,v('bracket_span')*sc,'none'))
     parts.append(circle(X(xc),y0,3,'#334756'))
 parts += [line(X(v('B_centre')/2),y0-12,X(v('B_centre')/2),y0+12,dash='2 1'),text(X(v('B_centre')/2),y0+18,'Центр не используется',2.7,'middle'),text(X(0),y0+32,'A',4,'middle'),text(X(v('B_centre')),y0+32,'B',4,'middle'),dimx(X(0),X(v('tube_pitch')),30,y0,'~'+f(v('tube_pitch'))),dimx(X(v('tube_pitch')),X(2*v('tube_pitch')),30,y0,'~'+f(v('tube_pitch')))]
-ann=[text(12,111,'Вид сверху. X вдоль реек; Y вдоль труб; Z вверх. Кронштейны опираются на рейки.',3),text(12,120,'Порядок снизу: гайка / шайба → нижняя планка → седло / изолятор → труба.',2.8),text(12,128,'Сверху трубы: изолятор / седло → верхняя пластина → низкая головка M6 (без шайбы сверху).',2.8),text(12,136,'У крепления XTR: гайка / шайба снизу пластины → пластина → жёсткая проставка → кронштейн.',2.8),text(12,144,'Сначала затянуть стяжки с доступом сверху, затем установить XTR и затянуть его штатный крепёж.',2.8),text(12,153,'Ø35 / рейка 46.45 / зазор 68.85 — по фото. Высота рейки, стенка трубы, крыша, швы условные.',2.8),text(12,162,'Болты M6×'+f(v('bolt_length'))+' — 6; гайки / шайбы M6 — по 6. Крепление XTR условно M10 — 4.',2.8),text(12,171,'Над головкой сейчас '+f(v('head_clearance'))+' мм без покрытий: зазор НЕДОСТАТОЧЕН для принятого запаса.',2.8,color='#ad302c'),text(12,179,'Длинная полоса 4 мм требует проверки / усиления. Допуск в эксплуатацию не выдан.',2.8,color='#ad302c')]
+ann=[text(12,111,'Вид сверху. X вдоль реек; Y вдоль труб; Z вверх. Кронштейны опираются на рейки.',3),text(12,120,'Порядок снизу: гайка / шайба → нижняя планка → листовая изоляция → труба.',2.8),text(12,128,'Сверху трубы: листовая изоляция → верхняя пластина → низкая головка M6 (без шайбы сверху).',2.8),text(12,136,'У крепления XTR: гайка / шайба снизу пластины → пластина → жёсткая проставка → кронштейн.',2.8),text(12,144,'Сначала затянуть стяжки с доступом сверху, затем установить XTR и затянуть его штатный крепёж.',2.8),text(12,153,'Ø35 / рейка 46.45 / зазор 68.85 — по фото. Высота рейки, стенка трубы, крыша, швы условные.',2.8),text(12,162,'Болты M6×'+f(v('bolt_length'))+' — 6; гайки / шайбы M6 — по 6. Крепление XTR условно M10 — 4.',2.8),text(12,171,'Над головкой сейчас '+f(v('head_clearance'))+' мм без покрытий; проверить по реальной высоте реек.',2.8),text(12,179,'Прижим трубы и жёсткость полосы 4 мм НЕ подтверждены. Допуск в эксплуатацию не выдан.',2.8,color='#ad302c')]
 page=save('06_Assembly',base+parts+ann,base+ann)
 view=d.addObject('TechDraw::DrawViewPart','View_06_Assembly')
 view.Source=[ob for ob in d.Rack.Group if ob.Name.startswith(('Rail','Tube0','Tube1','Tube2'))]+list(d.Adapters.Group)+[d.XTRMount_A,d.XTRMount_B]
 view.Direction=App.Vector(0,0,1);view.XDirection=App.Vector(1,0,0);view.ScaleType='Custom';view.Scale=.3
 page.addView(view);view.X=X(v('tube_pitch'));view.Y=210-y0;view.LockPosition=True
-open(os.path.join(ROOT,'exports','cutting_manifest.json'),'w',encoding='utf-8').write(json.dumps({'status':'DRAFT / NOT FOR MANUFACTURE','units':'mm','scale':1,'cut_profiles_only':True,'parts':manifest,'spacer':{'quantity':4,'OD':v('spacer_diameter'),'ID':v('mount_hole'),'height_provisional':v('spacer_height')},'saddles':{'steel':6,'rigid_liners':6,'not_flat_cutting_parts':True}},indent=2,ensure_ascii=False))
+open(os.path.join(ROOT,'exports','cutting_manifest.json'),'w',encoding='utf-8').write(json.dumps({'status':'DRAFT / NOT FOR MANUFACTURE','units':'mm','scale':1,'cut_profiles_only':True,'parts':manifest,'spacer':{'quantity':4,'OD':v('spacer_diameter'),'ID':v('mount_hole'),'height_provisional':v('spacer_height')},'sheet_isolation':{'quantity':6,'width':pw,'length':pl,'thickness':v('liner_thickness'),'material_not_selected':True},'custom_saddles':False},indent=2,ensure_ascii=False))
 d.recompute();d.save()
-print('Exported 6 review drawing sets (PDF/SVG/PNG), 4 cutting DXFs and native TechDraw pages')
+print('Exported 6 review drawing sets (PDF/SVG/PNG), 5 cutting DXFs and native TechDraw pages')
