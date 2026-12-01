@@ -35,10 +35,13 @@
     "thread_yield_margin_target": 1.5,
     "head_ultimate_margin_target": 2.0,
     "friction_load_factor": 1.5,
+    "plate_material": "AISI 430, 4 mm, owner confirmed",
     "steel_yield_sensitivity_MPa": [
-      235.0,
-      355.0
+      205.0,
+      260.0,
+      280.0
     ],
+    "plate_yield_basis": "430: ASTM A240 minimum Rp0.2 205 MPa; EN10088-2 hot rolled 260 and cold rolled 280 MPa per Outokumpu. Actual supplied material and standard not verified. Values at 20 C.",
     "tube_contact_halfwidth_sensitivity_mm": [
       0.0,
       5.0
@@ -98,6 +101,7 @@
       }
     ],
     "sources": {
+      "AISI430_material_properties": "https://www.outokumpu.com/en/products/product-ranges/-/media/files/products/moda/outokumpu-moda-range-datasheet.pdf",
       "ISO_7380_head_factor": "https://www.iso.org/standard/78699.html",
       "stainless_material_properties": "https://www.bossard.com/-/media/bossard-group/website/documents/technical-resources/en/f-021-en.pdf",
       "steel_properties": "https://nederland.bossard.com/assets/cms/bc88a9f6-6baa-4a0b-825d-11595da245f6/Stalen%20bevestigingsartikelen.pdf",
@@ -18859,8 +18863,9 @@
       "gross_section_modulus_mm3": 176.0,
       "preload_only_stress_MPa": 159.0909090909091,
       "first_yield_total_bolt_force_per_tube_N": {
-        "235.0": 2954.285714285714,
-        "355.0": 4462.857142857143
+        "205.0": 2577.1428571428573,
+        "260.0": 3268.5714285714284,
+        "280.0": 3520.0
       }
     },
     {
@@ -18869,8 +18874,9 @@
       "gross_section_modulus_mm3": 176.0,
       "preload_only_stress_MPa": 130.6818181818182,
       "first_yield_total_bolt_force_per_tube_N": {
-        "235.0": 3596.521739130435,
-        "355.0": 5433.04347826087
+        "205.0": 3137.391304347826,
+        "260.0": 3979.1304347826085,
+        "280.0": 4285.217391304348
       }
     }
   ],
@@ -18925,14 +18931,14 @@
     "The 80 percent factor limits ultimate head load; it is not applied to thread proof/yield properties.",
     "Factor 2 for prying/unequal sharing is an assumed sensitivity, not a validated bound.",
     "Four bolts halve ideal per-bolt load at equal TOTAL preload; no doubled clamp force is assumed.",
-    "Friction coefficient, retained preload, liner creep and tube contact are unmeasured; sliding is not signed off.",
+    "Initial frictional slip is not gross detachment: a lateral rail stop exists at nominal 1.425 mm. Stop strength is unverified. Friction and retained preload are unmeasured.",
     "No tightening torque is prescribed: bolt capacity alone does not establish a safe torque for 4 mm plates or aluminium tube.",
     "Flat-plate beam estimates are not a contact/plate FEM and cannot certify plate strength.",
     "Combined shear/bending after slip, torsion, fatigue, welds, XTR plastic and rack rating remain outside this axial screen."
   ],
   "verification": "Equilibrium, mass scaling, zero-horizontal limit and 2/4 bolt load scaling passed.",
   "input_sha256": {
-    "parameters.json": "dead608edd1fbbdf13bf22fc6d646e3b3c1aca44a6cbece2aaf22b668e235559",
-    "bolt_strength_inputs.json": "213a909957fdbf964303c32291f22cddfd835a46ddb0a137e0f3812c9dc9df92"
+    "parameters.json": "96268c9b479f4ec9a427ac5d4c55eeb8025eced034fd9122627ddcfc206a62dc",
+    "bolt_strength_inputs.json": "e340f8a3c1c12bbb1223b3fcebb0f668cadc636511e978a35b63ecd7683bee86"
   }
 }
