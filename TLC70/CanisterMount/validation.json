@@ -16,20 +16,15 @@
       "solids": 1,
       "volume_mm3": 21374.304448019262
     },
-    "Saddle": {
-      "valid": true,
-      "solids": 1,
-      "volume_mm3": 10438.033479725422
-    },
     "Liner": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 2128.797435086914
+      "volume_mm3": 1800.0
     },
     "Spacer": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 1250.7465752104365
+      "volume_mm3": 2501.493150420873
     },
     "BracketReference": {
       "valid": true,
@@ -40,18 +35,18 @@
   "fit": {
     "plate_to_rail_clearance_total_nominal_mm": 2.8499999999999943,
     "plate_to_rail_clearance_total_after_steel_coating_mm": 2.689999999999994,
-    "head_to_bracket_clearance_nominal_mm": 0.20000000000000018,
+    "head_to_bracket_clearance_nominal_mm": 3.7,
     "head_clearance_assumed_coating_allowance_mm": 0.24,
-    "head_to_bracket_after_assumed_coatings_mm": -0.039999999999999813,
+    "head_to_bracket_after_assumed_coatings_mm": 3.46,
     "minimum_head_clearance_target_mm": 1.0,
-    "head_clearance_accepted": false,
-    "required_crown_to_rail_top_minimum_mm": 13.04,
+    "head_clearance_accepted": true,
+    "required_crown_to_rail_top_minimum_mm": 9.54,
     "clamp_bolt_to_nominal_insulated_tube_radial_envelope_gap_mm": 4.5,
     "minimum_clamp_hole_ligament_mm": 11.7,
     "minimum_mount_hole_ligament_mm": 9.5,
-    "spacer_height_nominal_mm": 3.5,
-    "clamp_thread_protrusion_below_nut_mm": 5.399999999999999,
-    "clamp_tip_to_placeholder_roof_mm": 16.0,
+    "spacer_height_nominal_mm": 7.0,
+    "clamp_thread_protrusion_below_nut_mm": 2.3999999999999986,
+    "clamp_tip_to_placeholder_roof_mm": 22.5,
     "weld_intrusion_not_checked": true,
     "roof_contour_not_measured": true,
     "socket_access": "Clamp heads tightened before XTR installation; head access obstructed by installed A bracket; lower nut tool swept envelope / roof access require measurement."
@@ -149,7 +144,7 @@
     "Below-tube roof clearance and swept tool envelopes; roof plane is illustrative only.",
     "Tube wall / alloy, rail section / weld geometry, steel grade, fastener grade / torque / locking method.",
     "Manufacturer loads for XTR and stacked canisters / extensions; loaded CG and vehicle/rack rating.",
-    "Stiffer B design, finished coating stack and rigid isolation/saddle compression capacity."
+    "Stiffer B design, finished coating stack, sheet isolation compression / creep and local tube contact pressure."
   ],
   "invalid_objects": [],
   "constrained_sketches": {
@@ -160,8 +155,70 @@
     "LowerOutline": true,
     "LowerHolePositions": true
   },
-  "unexpected_rigid_part_intersections": [],
-  "hardware_to_rigid_part_intersections": [],
+  "unexpected_rigid_part_intersections": [
+    {
+      "a": "LinerAt0_Top",
+      "b": "Tube0",
+      "volume_mm3": 120.07385591481997
+    },
+    {
+      "a": "LinerAt0_Bottom",
+      "b": "Tube0",
+      "volume_mm3": 120.0738559148192
+    },
+    {
+      "a": "LinerAt1_Top",
+      "b": "Tube1",
+      "volume_mm3": 120.07385591482068
+    },
+    {
+      "a": "LinerAt1_Bottom",
+      "b": "Tube1",
+      "volume_mm3": 120.07385591481986
+    },
+    {
+      "a": "LinerAt2_Top",
+      "b": "Tube2",
+      "volume_mm3": 120.07385591482047
+    },
+    {
+      "a": "LinerAt2_Bottom",
+      "b": "Tube2",
+      "volume_mm3": 120.07385591481966
+    }
+  ],
+  "hardware_to_rigid_part_intersections": [
+    {
+      "a": "ClampShank_0_R",
+      "b": "LinerAt0_Top",
+      "volume_mm3": 14.137166941154067
+    },
+    {
+      "a": "ClampShank_0_R",
+      "b": "LinerAt0_Bottom",
+      "volume_mm3": 14.137166941154064
+    },
+    {
+      "a": "ClampShank_1_R",
+      "b": "LinerAt1_Top",
+      "volume_mm3": 14.137166941154065
+    },
+    {
+      "a": "ClampShank_1_R",
+      "b": "LinerAt1_Bottom",
+      "volume_mm3": 14.137166941154062
+    },
+    {
+      "a": "ClampShank_2_R",
+      "b": "LinerAt2_Top",
+      "volume_mm3": 14.137166941154065
+    },
+    {
+      "a": "ClampShank_2_R",
+      "b": "LinerAt2_Bottom",
+      "volume_mm3": 14.137166941154062
+    }
+  ],
   "parameter_update_check": {
     "long_plate_length_at_pitch_281_mm": 363.0,
     "tube2_x_at_pitch_281_mm": 562.0033813719226
@@ -200,6 +257,12 @@
       ],
       "no_dimension_or_text_entities": true
     },
+    "04_Isolation_DRAFT.dxf": {
+      "lines": 4,
+      "circles": 0,
+      "radii_mm": [],
+      "no_dimension_or_text_entities": true
+    },
     "05_Spacer_DRAFT.dxf": {
       "lines": 0,
       "circles": 2,
@@ -211,11 +274,12 @@
     }
   },
   "export_sha256": {
-    "exports/CanisterMount_DRAFT.step": "8305f4428d8d69fb279c0492f40cb87c925c3705213afce29753fd4bc128f5a9",
-    "exports/cutting_manifest.json": "090b194b1b570f4ed7fd4e2965d0beb526f4725b015f3c70e1ab16aedde0d851",
+    "exports/CanisterMount_DRAFT.step": "2a440734edf9e7aa897be33a08065ba89e65b981fbb88f925615a538521150b8",
+    "exports/cutting_manifest.json": "28e94900403a5293501bf15e311d7c8c71b1a462543a4ef08fce48b64113b583",
     "exports/dxf_1to1_DRAFT/01_UpperA_DRAFT.dxf": "1c37ecb4c58f6de6f359a51e06ab9eb805d3de2f50824b0349c1543b0f620d5a",
     "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "10bd70347eaa6d2f828318038f1ec9c0ddf61aa794ff18f62778d140f5584672",
     "exports/dxf_1to1_DRAFT/03_Lower_DRAFT.dxf": "392dc71298a5605abf7b7f6777b8ba488178bd29dfcde3db9fbe7c0132e46d51",
-    "exports/dxf_1to1_DRAFT/05_Spacer_DRAFT.dxf": "381f86253b3bc056161c5689362a9476562bd45b879a584520cc8c2b1f60a844"
+    "exports/dxf_1to1_DRAFT/05_Spacer_DRAFT.dxf": "381f86253b3bc056161c5689362a9476562bd45b879a584520cc8c2b1f60a844",
+    "exports/dxf_1to1_DRAFT/04_Isolation_DRAFT.dxf": "140fc51fadeb16540f32c0717c364ad5b9eac4fe0d947aa587442c38ac95a2a4"
   }
 }
