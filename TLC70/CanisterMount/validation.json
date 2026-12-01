@@ -9,12 +9,12 @@
     "UpperB": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 94260.3434738698
+      "volume_mm3": 92500.34347386978
     },
     "Lower": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 21374.304448019262
+      "volume_mm3": 21163.104448019265
     },
     "Liner": {
       "valid": true,
@@ -43,6 +43,20 @@
     "required_crown_to_rail_top_minimum_mm": 9.54,
     "clamp_bolt_to_nominal_insulated_tube_radial_envelope_gap_mm": 4.5,
     "minimum_clamp_hole_ligament_mm": 11.7,
+    "lower_slot_end_ligament_mm": 9.7,
+    "lower_slot_size_mm": [
+      6.6,
+      10.6
+    ],
+    "lower_slot_adjustment_each_side_mm": 2.0,
+    "lower_washer_diameter_mm": 18.0,
+    "lower_washer_coverage_beyond_farthest_slot_end_at_full_travel_mm": 1.7000000000000002,
+    "B_mount_slot_size_mm": [
+      11.0,
+      31.0
+    ],
+    "B_adjustment_each_side_mm": 10.0,
+    "B_mount_washer_transverse_bearing_each_side_mm": 9.5,
     "minimum_mount_hole_ligament_mm": 9.5,
     "spacer_height_nominal_mm": 7.0,
     "clamp_thread_protrusion_below_nut_mm": 2.3999999999999986,
@@ -52,13 +66,14 @@
     "socket_access": "Clamp heads tightened before XTR installation; head access obstructed by installed A bracket; lower nut tool swept envelope / roof access require measurement."
   },
   "structural_screen": {
-    "model": "Simply supported upper B at tube centre lines, two symmetric upward point loads at XTR mounting holes; effective width = full plate; no joint fixity credited. Sensitivity cases, NOT a design load specification.",
+    "model": "Simply supported upper B at tube centre lines, two equal upward point loads at XTR fasteners, positions account for bracket offset; effective width = full plate; no joint fixity credited. Sensitivity cases, NOT a design load specification.",
     "assumptions": {
       "mass_kg": 40.0,
       "fraction_to_B": 0.5,
       "E_MPa": 210000.0,
       "span_mm": 280.0,
       "mount_pitch_placeholder_mm": 100.0,
+      "bracket_offset_B_mm": 0.0,
       "I_mm4": 352.0,
       "Z_mm3": 176.0,
       "CG_height_placeholder_mm": 180.0
@@ -77,8 +92,9 @@
         "force_at_B_N": 196.20000000000002,
         "moment_Nmm": 8829.0,
         "gross_bending_stress_MPa": 50.16477272727273,
-        "stress_with_simple_hole_net_width_MPa": 60.19772727272728,
-        "gross_midspan_deflection_mm": 1.0092674512987012
+        "stress_with_simple_slot_net_width_MPa": 60.19772727272728,
+        "gross_midspan_deflection_mm": 1.0092674512987012,
+        "gross_maximum_deflection_mm": 1.0092674512987012
       },
       {
         "uplift_acceleration_g": 3,
@@ -86,8 +102,9 @@
         "force_at_B_N": 588.6,
         "moment_Nmm": 26487.0,
         "gross_bending_stress_MPa": 150.4943181818182,
-        "stress_with_simple_hole_net_width_MPa": 180.59318181818182,
-        "gross_midspan_deflection_mm": 3.027802353896104
+        "stress_with_simple_slot_net_width_MPa": 180.59318181818182,
+        "gross_midspan_deflection_mm": 3.027802353896104,
+        "gross_maximum_deflection_mm": 3.027802353896104
       },
       {
         "uplift_acceleration_g": 5,
@@ -95,8 +112,9 @@
         "force_at_B_N": 981.0000000000001,
         "moment_Nmm": 44145.00000000001,
         "gross_bending_stress_MPa": 250.82386363636368,
-        "stress_with_simple_hole_net_width_MPa": 300.98863636363643,
-        "gross_midspan_deflection_mm": 5.046337256493508
+        "stress_with_simple_slot_net_width_MPa": 300.98863636363643,
+        "gross_midspan_deflection_mm": 5.046337256493507,
+        "gross_maximum_deflection_mm": 5.046337256493507
       }
     ],
     "braking_sensitivity": [
@@ -162,10 +180,28 @@
     "long_plate_length_at_pitch_plus_1_mm": 363.0,
     "tube2_x_at_pitch_plus_1_mm": 562.0
   },
+  "slot_parameter_update_check": {
+    "slot_length_mm": 12.6,
+    "native_lower_volume_mm3": 21057.504448019252,
+    "sketch_fully_constrained": true
+  },
+  "B_mount_full_travel_check": [
+    {
+      "offset_mm": -10.0,
+      "bracket_centre_x_mm": 410.0,
+      "intersections": []
+    },
+    {
+      "offset_mm": 10.0,
+      "bracket_centre_x_mm": 430.0,
+      "intersections": []
+    }
+  ],
   "cutting_dxf_check": {
     "01_UpperA_DRAFT.dxf": {
       "lines": 4,
       "circles": 4,
+      "arcs": 0,
       "radii_mm": [
         3.3,
         3.3,
@@ -175,22 +211,28 @@
       "no_dimension_or_text_entities": true
     },
     "02_UpperB_DRAFT.dxf": {
-      "lines": 4,
-      "circles": 6,
+      "lines": 8,
+      "circles": 4,
+      "arcs": 4,
       "radii_mm": [
         3.3,
         3.3,
         3.3,
         3.3,
         5.5,
+        5.5,
+        5.5,
         5.5
       ],
       "no_dimension_or_text_entities": true
     },
     "03_Lower_DRAFT.dxf": {
-      "lines": 4,
-      "circles": 2,
+      "lines": 8,
+      "circles": 0,
+      "arcs": 4,
       "radii_mm": [
+        3.3,
+        3.3,
         3.3,
         3.3
       ],
@@ -199,12 +241,14 @@
     "04_Isolation_DRAFT.dxf": {
       "lines": 4,
       "circles": 0,
+      "arcs": 0,
       "radii_mm": [],
       "no_dimension_or_text_entities": true
     },
     "05_Spacer_DRAFT.dxf": {
       "lines": 0,
       "circles": 2,
+      "arcs": 0,
       "radii_mm": [
         12.0,
         5.5
@@ -213,11 +257,11 @@
     }
   },
   "export_sha256": {
-    "exports/CanisterMount_DRAFT.step": "268de2b658cee50ffb6dc6ac726905f279928bfe588d5f955e1a53821f99dc4c",
-    "exports/cutting_manifest.json": "28e94900403a5293501bf15e311d7c8c71b1a462543a4ef08fce48b64113b583",
+    "exports/CanisterMount_DRAFT.step": "8f3be9b8dc28291b26f5ff06e5b590db2dd83d7312a986d0076385312a09cca9",
+    "exports/cutting_manifest.json": "50b599862d211f6b33e62807bf5c038d7d2a3f76ee846c2309f08ef2ffe8e457",
     "exports/dxf_1to1_DRAFT/01_UpperA_DRAFT.dxf": "1c37ecb4c58f6de6f359a51e06ab9eb805d3de2f50824b0349c1543b0f620d5a",
-    "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "10bd70347eaa6d2f828318038f1ec9c0ddf61aa794ff18f62778d140f5584672",
-    "exports/dxf_1to1_DRAFT/03_Lower_DRAFT.dxf": "392dc71298a5605abf7b7f6777b8ba488178bd29dfcde3db9fbe7c0132e46d51",
+    "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "495b545b0d1bbf2fa18e59bcd00f602d6f1bcdf67d197b9af5bd194194925f93",
+    "exports/dxf_1to1_DRAFT/03_Lower_DRAFT.dxf": "4415da9c1ed1f9699fe34a10ada04992e82ac6384d5bae818d66b2fbb9684d02",
     "exports/dxf_1to1_DRAFT/05_Spacer_DRAFT.dxf": "381f86253b3bc056161c5689362a9476562bd45b879a584520cc8c2b1f60a844",
     "exports/dxf_1to1_DRAFT/04_Isolation_DRAFT.dxf": "140fc51fadeb16540f32c0717c364ad5b9eac4fe0d947aa587442c38ac95a2a4"
   }
