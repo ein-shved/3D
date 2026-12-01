@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT / NOT RELEASED",
+  "status": "FOR MANUFACTURE REV03 / geometry checked; no certified load rating",
   "geometry": {
     "UpperA": {
       "valid": true,
@@ -326,7 +326,7 @@
     "purchased_spacer_washers": 8
   },
   "cutting_dxf_check": {
-    "01_UpperA_DRAFT.dxf": {
+    "01_UpperA.dxf": {
       "lines": 4,
       "circles": 6,
       "arcs": 4,
@@ -348,7 +348,7 @@
       "exact_planar_boundary_matches": true,
       "matches_native": true
     },
-    "02_UpperB_DRAFT.dxf": {
+    "02_UpperB.dxf": {
       "lines": 8,
       "circles": 8,
       "arcs": 8,
@@ -376,7 +376,7 @@
       "exact_planar_boundary_matches": true,
       "matches_native": true
     },
-    "03_Lower_DRAFT.dxf": {
+    "03_Lower.dxf": {
       "lines": 12,
       "circles": 0,
       "arcs": 12,
@@ -400,7 +400,7 @@
       "exact_planar_boundary_matches": true,
       "matches_native": true
     },
-    "04_Isolation_DRAFT.dxf": {
+    "04_Isolation.dxf": {
       "lines": 4,
       "circles": 0,
       "arcs": 0,
@@ -413,25 +413,25 @@
     }
   },
   "export_sha256": {
-    "exports/CanisterMount_DRAFT.step": "076d2cb112f1e70312fccab78c5b08b49fe9ae7a3fa1405f399b02b1ed62b4a4",
-    "exports/cutting_manifest.json": "8367abf8c234fa52844d76c6ce4c73eaa25dcd198f750bba6db673b4eab400de",
-    "exports/steel_plates_DRAFT.txt": "1d1284e043830809bfe74285ec6e68075298dc67a77045b1814536f7f83d0f94",
-    "exports/CanisterMount_steel_plates_DRAFT.zip": "d38259ae8d93db56ca7b36a01fc5f91ce1ecd2dabd53179560f8696f753ceaba",
-    "exports/dxf_1to1_DRAFT/01_UpperA_DRAFT.dxf": "3e442d6a24807be1438ae4cf6559c54b48b32f8b9f2e7d0a4cb44972222942f9",
-    "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "3e08ee475a65d06d6beea34fc30d2dc859ad579d33d6ee49b877c664d8aeda36",
-    "exports/dxf_1to1_DRAFT/03_Lower_DRAFT.dxf": "4613b4b03e7e4b297e21bc7462261f765071283f8c034066ff9e480d56f6fa7b",
-    "exports/dxf_1to1_DRAFT/04_Isolation_DRAFT.dxf": "3065a99dc2f047774e46404d60e5160646dcc369ed28fdb7d21d10e72f2f91d2"
+    "exports/cutting_manifest.json": "e5ac56fd2a3b58f8a78abdf1dcee12964a53e422ef32386bf9673f784df2e1d6",
+    "exports/CanisterMount.step": "076d2cb112f1e70312fccab78c5b08b49fe9ae7a3fa1405f399b02b1ed62b4a4",
+    "exports/CanisterMount_steel_plates.zip": "c19d07a2e6add1939535ae3b22ce57a59304c7a0d84602782cd90b75e7d3d41c",
+    "exports/steel_plates.txt": "d088d39aa57af8598ef338a141461d12028ff2dc5c08cfb40a9cf5b9dac5ecf7",
+    "exports/dxf_1to1/01_UpperA.dxf": "3e442d6a24807be1438ae4cf6559c54b48b32f8b9f2e7d0a4cb44972222942f9",
+    "exports/dxf_1to1/02_UpperB.dxf": "3e08ee475a65d06d6beea34fc30d2dc859ad579d33d6ee49b877c664d8aeda36",
+    "exports/dxf_1to1/03_Lower.dxf": "4613b4b03e7e4b297e21bc7462261f765071283f8c034066ff9e480d56f6fa7b",
+    "exports/dxf_1to1/04_Isolation.dxf": "3065a99dc2f047774e46404d60e5160646dcc369ed28fdb7d21d10e72f2f91d2"
   },
   "M6_strength_screen": {
     "report": "bolt_strength_report.html",
     "results": "bolt_strength_results.json",
-    "results_sha256": "52ac363fe6a20263659df49c55ae325b820126cd51798f477b8a66b7a9a43abd",
+    "results_sha256": "14db8bd37be35347c1a279368ba4ebff71d788b5fe4af2caaeab948e2b8c833e",
     "status": "Conditional axial comparison only; not a whole-assembly detachment rating."
   },
   "pure_braking_screen": {
     "report": "braking_report.html",
     "results": "braking_results.json",
-    "results_sha256": "7ff55f00c063385bae2e71673c2ab93670419e6298239b8da7142c9373f94c50",
+    "results_sha256": "69bfa851572de0bb881ae94852a1c2749303db14f0db67a64950b7b7c94ea967",
     "status": "Conditional first-yield proxy only; no crash-speed or whole-assembly separation threshold."
   },
   "lateral_stop_correction": {
@@ -446,5 +446,11 @@
     "minimum_M6_ligament_mm": 8.7,
     "M6_washer_side_margin_mm": 3.0,
     "centre_relative_hole_layout_unchanged": true
+  },
+  "release": {
+    "revision": 3,
+    "date": "2026-12-01",
+    "approved_by": "owner, explicit instruction to remove draft status",
+    "scope": "Fabrication drawing and cutting geometry; not a certified assembly load rating"
   }
 }

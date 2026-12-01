@@ -890,7 +890,13 @@
   },
   "verification": "Signed vertical equilibrium checked for every case; delta-v integrated analytically for constant/triangular pulses.",
   "input_sha256": {
-    "parameters.json": "dfe431c4caf4d8756f25e76a00488980fe34a7a88a9d1a5620102aaa46650d25",
+    "parameters.json": "ca7f3a37368922dfd60a3d49419dcff25e73e4a83db3452ac51ac79038f371ee",
     "bolt_strength_inputs.json": "e340f8a3c1c12bbb1223b3fcebb0f668cadc636511e978a35b63ecd7683bee86"
+  },
+  "fabrication_release": {
+    "revision": 3,
+    "date": "2026-12-01",
+    "approved_by": "owner, explicit instruction to remove draft status",
+    "scope": "Fabrication drawing and cutting geometry; not a certified assembly load rating"
   }
 }
