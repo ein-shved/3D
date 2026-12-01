@@ -18897,6 +18897,26 @@
       "simple_slot_net_width_stress_MPa": 335.1606489028214
     }
   ],
+  "upper_B_combined_roll_beam": [
+    {
+      "net_uplift_g": 1,
+      "lateral_g": 1,
+      "cg_height_mm": 100.0,
+      "lateral_fraction_at_B": 0.5,
+      "B_hold_down_force_N": 766.1346405228758,
+      "gross_stress_MPa": 218.1262175200279,
+      "simple_slot_net_width_stress_MPa": 261.7514610240335
+    },
+    {
+      "net_uplift_g": 1,
+      "lateral_g": 1,
+      "cg_height_mm": 180.0,
+      "lateral_fraction_at_B": 0.5,
+      "B_hold_down_force_N": 1222.0823529411766,
+      "gross_stress_MPa": 347.93910501567404,
+      "simple_slot_net_width_stress_MPa": 417.52692601880887
+    }
+  ],
   "limitations": [
     "Accelerations and safety factors are explicit screening choices, not a road/off-road design standard.",
     "Net uplift g is AFTER gravity; 3g net uplift corresponds to about 4g downward rack acceleration.",
