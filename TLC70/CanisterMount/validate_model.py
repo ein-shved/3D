@@ -33,6 +33,7 @@ def boundary_signature(edges):
         lines.append(('ARC',centre,radius,round(group[0],5),round(group[1],5),round(group[2],5),ends))
     return sorted(lines)
 report={'status':'DRAFT / NOT RELEASED','geometry':{},'fit':{},'structural_screen':{},'unresolved':[]}
+report['plate_material_owner_confirmed']=json.load(open(os.path.join(ROOT,'parameters.json'),encoding='utf-8')).get('plate_material')
 for name in ['UpperA','UpperB','Lower','Liner','Spacer','BracketReference']:
     o=d.getObject(name)
     report['geometry'][name]={'valid':o.Shape.isValid(),'solids':len(o.Shape.Solids),'volume_mm3':o.Shape.Volume}
@@ -188,7 +189,7 @@ report['unresolved']=[
  'Tube span refined from clear gap about 255 plus OD35 to 290+/-10 mm. Canister outer/inner recess spans 500/240 => mount centre spacing about 370 mm; no further geometric measurements requested.',
  'Rail thickness 9 mm measured by owner; rail underside assumed directly on tube crown. M6 button head clearance only 0.7 mm before coatings, below the proposed 1 mm target; check selected head / compressed liner / finish stack before manufacture.',
  'Roof clearance accepted as owner estimate about 100 mm below tube; roof curvature and actual swept tool envelopes remain schematic.',
- 'Tube wall / alloy, rail section / weld geometry, steel grade, fastener grade / torque / locking method.',
+ 'Tube wall / alloy, rail section / weld geometry, AISI430 mill certificate / delivery standard, fastener grade / torque / locking method.',
  'Manufacturer loads for XTR and stacked canisters / extensions; loaded CG and vehicle/rack rating.',
  'Finished coating stack, sheet isolation compression / creep and local tube contact pressure; owner-selected flat 4 mm steel scheme retained.']
 # Verify contour semantics and coordinates by parsing independent DXF tokens.
