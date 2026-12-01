@@ -18912,7 +18912,7 @@
   ],
   "verification": "Equilibrium, mass scaling, zero-horizontal limit and 2/4 bolt load scaling passed.",
   "input_sha256": {
-    "parameters.json": "7cab8de56070ea56a8a34e15d0a928d14c39da77f4a136f57e109b7d699d880d",
+    "parameters.json": "dead608edd1fbbdf13bf22fc6d646e3b3c1aca44a6cbece2aaf22b668e235559",
     "bolt_strength_inputs.json": "213a909957fdbf964303c32291f22cddfd835a46ddb0a137e0f3812c9dc9df92"
   }
 }
