@@ -101,6 +101,34 @@ def rect_sketch(body,name,L,W):
         idx=sk.addConstraint(c);expr(sk,'Constraints[%d]'%idx,expression)
     return sk
 
+def rounded_rect_sketch(body,name,L,W):
+    # Put R5 directly in the 2D cutting sketch. This avoids dress-up edge
+    # references changing when hole positions or the plate length change.
+    sk=body.newObject('Sketcher::SketchObject',name)
+    l,w,r=value(L),value(W),value('plate_corner_radius')
+    items=[
+        Part.LineSegment(V(-l/2+r,-w/2,0),V(l/2-r,-w/2,0)),
+        Part.ArcOfCircle(Part.Circle(V(l/2-r,-w/2+r,0),V(0,0,1),r),-math.pi/2,0),
+        Part.LineSegment(V(l/2,-w/2+r,0),V(l/2,w/2-r,0)),
+        Part.ArcOfCircle(Part.Circle(V(l/2-r,w/2-r,0),V(0,0,1),r),0,math.pi/2),
+        Part.LineSegment(V(l/2-r,w/2,0),V(-l/2+r,w/2,0)),
+        Part.ArcOfCircle(Part.Circle(V(-l/2+r,w/2-r,0),V(0,0,1),r),math.pi/2,math.pi),
+        Part.LineSegment(V(-l/2,w/2-r,0),V(-l/2,-w/2+r,0)),
+        Part.ArcOfCircle(Part.Circle(V(-l/2+r,-w/2+r,0),V(0,0,1),r),math.pi,3*math.pi/2)]
+    for item in items:sk.addGeometry(item,False)
+    for i in range(8):sk.addConstraint(Sketcher.Constraint('Tangent',i,2,(i+1)%8,1))
+    for i in (0,4):sk.addConstraint(Sketcher.Constraint('Horizontal',i))
+    for i in (2,6):sk.addConstraint(Sketcher.Constraint('Vertical',i))
+    for i in (3,5,7):sk.addConstraint(Sketcher.Constraint('Equal',1,i))
+    for constraint,formula in [
+        (Sketcher.Constraint('Radius',1,r),'Params.plate_corner_radius'),
+        (Sketcher.Constraint('Distance',0,l-2*r),'Params.'+L+'-2*Params.plate_corner_radius'),
+        (Sketcher.Constraint('Distance',2,w-2*r),'Params.'+W+'-2*Params.plate_corner_radius'),
+        (Sketcher.Constraint('DistanceX',0,1,-l/2+r),'-Params.'+L+'/2+Params.plate_corner_radius'),
+        (Sketcher.Constraint('DistanceY',0,1,-w/2),'-Params.'+W+'/2')]:
+        n=sk.addConstraint(constraint);expr(sk,'Constraints[%d]'%n,formula)
+    return sk
+
 def hole_sketch(body,name,holes,z):
     sk=body.newObject('Sketcher::SketchObject',name)
     expr(sk,'Placement.Base.z',z)
@@ -141,23 +169,12 @@ def lower_slot_sketch(body,name,z):
 
 def plate(name,label,L,holes):
     b=d.addObject('PartDesign::Body',name);b.Label=label;masters.addObject(b)
-    sk=rect_sketch(b,name+'Outline',L,'plate_width')
+    sk=rounded_rect_sketch(b,name+'Outline',L,'plate_width')
     pad=b.newObject('PartDesign::Pad',name+'Pad');pad.Profile=sk;expr(pad,'Length','Params.plate_thickness');d.recompute()
     hs=lower_slot_sketch(b,name+'HolePositions','Params.plate_thickness') if name=='Lower' else hole_sketch(b,name+'HolePositions',holes[:-2] if name=='UpperB' else holes,'Params.plate_thickness')
     if name=='UpperB':add_slots(hs,'mount_pitch','mount_hole','mount_slot_allowance',None,'mount_nominal_offset_b')
     pocket=b.newObject('PartDesign::Pocket',name+'ThroughHoles');pocket.Profile=hs
     expr(pocket,'Length','Params.plate_thickness');d.recompute()
-    # Round only the four edges parallel to Z at the outer rectangle corners.
-    # The broad faces remain flat, with no top/bottom chamfer or edge fillet.
-    length,width=value(L),value('plate_width');corners=[]
-    for i,edge in enumerate(pocket.Shape.Edges):
-        box=edge.BoundBox
-        if box.ZLength>value('plate_thickness')-.001 and box.XLength<1e-6 and box.YLength<1e-6 and abs(abs(box.XMin)-length/2)<1e-6 and abs(abs(box.YMin)-width/2)<1e-6:
-            corners.append('Edge%d'%(i+1))
-    assert len(corners)==4,(name,corners)
-    rounding=b.newObject('PartDesign::Fillet',name+'OutlineRounding');rounding.Base=(pocket,corners)
-    expr(rounding,'Radius','Params.plate_corner_radius');d.recompute()
-    pocket.Visibility=False;rounding.ViewObject.ShapeColor=(0.30,0.47,0.65)
     sk.Visibility=False;pad.Visibility=False;hs.Visibility=False;b.Visibility=False
     pocket.ViewObject.ShapeColor=(0.30,0.47,0.65)
     meta(b,'DRAFT: 4 mm; outer profile corners R5 through full thickness, no face chamfer; lower plate slots +/-2 along X; Upper B mount slots +/-10 along X; NO COUNTERSINK. Hardware TBD.')

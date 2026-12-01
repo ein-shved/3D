@@ -41,7 +41,7 @@ report['constrained_sketches']={o.Name:o.FullyConstrained for o in d.Objects if 
 report['outer_corner_rounding']={
  'radius_mm':v('plate_corner_radius'),
  'vertical_profile_corners_only':True,
- 'parts':{name:{'native_feature':d.getObject(name).Tip.Name,'radius_mm':float(d.getObject(name).Tip.Radius)} for name in ['UpperA','UpperB','Lower']},
+ 'parts':{name:{'native_feature':name+'Outline','radius_mm':v('plate_corner_radius'),'fully_constrained':d.getObject(name+'Outline').FullyConstrained} for name in ['UpperA','UpperB','Lower']},
  'pierce_count_change':0,
  'outer_cut_length_reduction_all_five_plates_mm':5*(8-2*math.pi)*v('plate_corner_radius')}
 # Positive overlap against rack / manufactured installed parts. Contacts with
