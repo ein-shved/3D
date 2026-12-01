@@ -38,7 +38,7 @@
     {
       "part": "UpperB",
       "quantity": 1,
-      "length": 366.0,
+      "length": 376.0,
       "width": 66.0,
       "thickness": 4.0,
       "corner_radius": 5.0,
@@ -54,26 +54,26 @@
           6.6
         ],
         [
-          295.0,
+          305.0,
           13.0,
           6.6
         ],
         [
-          351.0,
+          361.0,
           53.0,
           6.6
         ]
       ],
       "slots_from_left_mm": [
         [
-          154.645,
+          94.64500000000001,
           33.0,
           11.0,
           31.0,
           "X"
         ],
         [
-          211.355,
+          151.355,
           33.0,
           11.0,
           31.0,
@@ -111,7 +111,7 @@
     "quantity": 4,
     "OD": 24.0,
     "ID": 11.0,
-    "height_provisional": 7.0
+    "height_provisional": 4.0
   },
   "sheet_isolation": {
     "quantity": 6,
