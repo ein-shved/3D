@@ -4,17 +4,17 @@
     "UpperA": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 23441.47902585053
+      "volume_mm3": 23355.638291209503
     },
     "UpperB": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 93556.34347386977
+      "volume_mm3": 96110.50273922874
     },
     "Lower": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 22219.104448019258
+      "volume_mm3": 22133.263713378237
     },
     "Liner": {
       "valid": true,
@@ -24,7 +24,7 @@
     "Spacer": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 2501.493150420873
+      "volume_mm3": 1429.4246573833557
     },
     "BracketReference": {
       "valid": true,
@@ -33,13 +33,14 @@
     }
   },
   "fit": {
+    "XTR_mount_pad_offset_from_support_rim_owner_confirmed_mm": 0.0,
     "plate_to_rail_clearance_total_nominal_mm": 2.8499999999999943,
     "plate_to_rail_clearance_total_after_steel_coating_mm": 2.689999999999994,
-    "head_to_bracket_clearance_nominal_mm": 3.7,
+    "head_to_bracket_clearance_nominal_mm": 0.7000000000000002,
     "head_clearance_assumed_coating_allowance_mm": 0.24,
-    "head_to_bracket_after_assumed_coatings_mm": 3.46,
+    "head_to_bracket_after_assumed_coatings_mm": 0.4600000000000002,
     "minimum_head_clearance_target_mm": 1.0,
-    "head_clearance_accepted": true,
+    "head_clearance_accepted": false,
     "required_crown_to_rail_top_minimum_mm": 9.54,
     "clamp_bolt_to_nominal_insulated_tube_radial_envelope_gap_mm": 6.5,
     "minimum_clamp_hole_ligament_mm": 9.7,
@@ -67,14 +68,14 @@
     "B_adjustment_each_side_mm": 10.0,
     "B_mount_washer_transverse_bearing_each_side_mm": 9.5,
     "A_mount_hole_end_ligament_mm": 12.5,
-    "spacer_height_nominal_mm": 7.0,
+    "spacer_height_nominal_mm": 4.0,
     "clamp_thread_protrusion_below_nut_mm": 2.3999999999999986,
     "M10_projection_below_mount_mm": 26.0,
-    "M10_thread_protrusion_below_nut_mm": 4.5,
-    "tube_span_nominal_mm": 280.0,
+    "M10_thread_protrusion_below_nut_mm": 7.5,
+    "tube_span_nominal_mm": 290.0,
     "tube_span_allowed_mm": [
-      270.0,
-      290.0
+      280.0,
+      300.0
     ],
     "tube_offset_per_clamp_at_worst_span_mm": 5.0,
     "tube_to_M6_surface_gap_at_worst_span_mm": 2.5,
@@ -90,9 +91,9 @@
       "mass_kg": 40.0,
       "fraction_to_B": 0.5,
       "E_MPa": 210000.0,
-      "span_mm": 280.0,
+      "span_mm": 290.0,
       "mount_pitch_from_photo_and_nominal_M10_mm": 56.709999999999994,
-      "bracket_offset_B_mm": 0.0,
+      "bracket_offset_B_mm": -65.0,
       "I_mm4": 352.0,
       "Z_mm3": 176.0,
       "CG_height_placeholder_mm": 180.0
@@ -109,31 +110,31 @@
         "uplift_acceleration_g": 1,
         "assumed_fraction_to_B": 0.5,
         "force_at_B_N": 196.20000000000002,
-        "moment_Nmm": 10952.374500000002,
-        "gross_bending_stress_MPa": 62.22940056818183,
-        "stress_with_simple_slot_net_width_MPa": 74.6752806818182,
-        "gross_midspan_deflection_mm": 1.1442157905376162,
-        "gross_maximum_deflection_mm": 1.1442157905376162
+        "moment_Nmm": 9831.379034482765,
+        "gross_bending_stress_MPa": 55.86010815047025,
+        "stress_with_simple_slot_net_width_MPa": 67.0321297805643,
+        "gross_midspan_deflection_mm": 0.9601728944521098,
+        "gross_maximum_deflection_mm": 0.9703183886327754
       },
       {
         "uplift_acceleration_g": 3,
         "assumed_fraction_to_B": 0.5,
         "force_at_B_N": 588.6,
-        "moment_Nmm": 32857.1235,
-        "gross_bending_stress_MPa": 186.68820170454546,
-        "stress_with_simple_slot_net_width_MPa": 224.02584204545457,
-        "gross_midspan_deflection_mm": 3.4326473716128496,
-        "gross_maximum_deflection_mm": 3.4326473716128496
+        "moment_Nmm": 29494.137103448284,
+        "gross_bending_stress_MPa": 167.5803244514107,
+        "stress_with_simple_slot_net_width_MPa": 201.09638934169286,
+        "gross_midspan_deflection_mm": 2.880518683356331,
+        "gross_maximum_deflection_mm": 2.910955165898328
       },
       {
         "uplift_acceleration_g": 5,
         "assumed_fraction_to_B": 0.5,
         "force_at_B_N": 981.0000000000001,
-        "moment_Nmm": 54761.87250000002,
-        "gross_bending_stress_MPa": 311.1470028409092,
-        "stress_with_simple_slot_net_width_MPa": 373.37640340909104,
-        "gross_midspan_deflection_mm": 5.721078952688083,
-        "gross_maximum_deflection_mm": 5.721078952688083
+        "moment_Nmm": 49156.8951724138,
+        "gross_bending_stress_MPa": 279.30054075235114,
+        "stress_with_simple_slot_net_width_MPa": 335.1606489028214,
+        "gross_midspan_deflection_mm": 4.800864472260551,
+        "gross_maximum_deflection_mm": 4.851591943163879
       }
     ],
     "braking_sensitivity": [
@@ -141,25 +142,25 @@
         "ax_g": 1,
         "horizontal_inertia_N": 392.40000000000003,
         "overturning_moment_Nm": 70.632,
-        "reaction_transfer_N": 168.17142857142858,
-        "reaction_low_N_at_1g_down": 28.02857142857144,
-        "reaction_high_N_at_1g_down": 364.3714285714286
+        "reaction_transfer_N": 190.89729729729729,
+        "reaction_low_N_at_1g_down": 5.302702702702732,
+        "reaction_high_N_at_1g_down": 387.0972972972973
       },
       {
         "ax_g": 2,
         "horizontal_inertia_N": 784.8000000000001,
         "overturning_moment_Nm": 141.264,
-        "reaction_transfer_N": 336.34285714285716,
-        "reaction_low_N_at_1g_down": -140.14285714285714,
-        "reaction_high_N_at_1g_down": 532.5428571428572
+        "reaction_transfer_N": 381.79459459459457,
+        "reaction_low_N_at_1g_down": -185.59459459459455,
+        "reaction_high_N_at_1g_down": 577.9945945945946
       },
       {
         "ax_g": 3,
         "horizontal_inertia_N": 1177.2,
         "overturning_moment_Nm": 211.896,
-        "reaction_transfer_N": 504.51428571428573,
-        "reaction_low_N_at_1g_down": -308.3142857142857,
-        "reaction_high_N_at_1g_down": 700.7142857142858
+        "reaction_transfer_N": 572.6918918918919,
+        "reaction_low_N_at_1g_down": -376.4918918918919,
+        "reaction_high_N_at_1g_down": 768.891891891892
       }
     ],
     "not_covered": [
@@ -176,8 +177,8 @@
   },
   "unresolved": [
     "XTR M10 confirmed. Pitch estimated as 66.71 outside span minus nominal 10 mm diameter = 56.71; actual threaded major diameter / recesses and thickness not measured. Overall diameter 115.94 from second photo.",
-    "Tube span accepted as 280+/-10 mm; no exact measurement requested. Actual canister outer mounting separation / nominal B mounting position still needed.",
-    "Vertical crown-to-rail-bearing height not measured; nominal head clearance passes under provisional 12 mm rail height.",
+    "Tube span refined from clear gap about 255 plus OD35 to 290+/-10 mm. Canister outer/inner recess spans 500/240 => mount centre spacing about 370 mm; no further geometric measurements requested.",
+    "Rail thickness 9 mm measured by owner; rail underside assumed directly on tube crown. M6 button head clearance only 0.7 mm before coatings, below the proposed 1 mm target; check selected head / compressed liner / finish stack before manufacture.",
     "Roof clearance accepted as owner estimate about 100 mm below tube; roof curvature and actual swept tool envelopes remain schematic.",
     "Tube wall / alloy, rail section / weld geometry, steel grade, fastener grade / torque / locking method.",
     "Manufacturer loads for XTR and stacked canisters / extensions; loaded CG and vehicle/rack rating.",
@@ -193,133 +194,327 @@
     "LowerHolePositions": true,
     "LinerOutline": true
   },
+  "outer_corner_rounding": {
+    "radius_mm": 5.0,
+    "vertical_profile_corners_only": true,
+    "parts": {
+      "UpperA": {
+        "native_feature": "UpperAOutlineRounding",
+        "radius_mm": 5.0
+      },
+      "UpperB": {
+        "native_feature": "UpperBOutlineRounding",
+        "radius_mm": 5.0
+      },
+      "Lower": {
+        "native_feature": "LowerOutlineRounding",
+        "radius_mm": 5.0
+      }
+    },
+    "pierce_count_change": 0,
+    "outer_cut_length_reduction_all_five_plates_mm": 42.920367320510344
+  },
   "unexpected_rigid_part_intersections": [],
   "hardware_to_rigid_part_intersections": [],
   "hardware_to_hardware_intersections": [],
   "parameter_update_check": {
-    "long_plate_length_at_pitch_plus_1_mm": 367.0,
-    "tube2_x_at_pitch_plus_1_mm": 562.0
+    "long_plate_length_at_pitch_plus_1_mm": 376.0,
+    "tube2_x_at_pitch_plus_1_mm": 582.0
   },
   "slot_parameter_update_check": {
     "slot_length_mm": 12.6,
-    "native_lower_volume_mm3": 22113.50444801926,
+    "native_lower_volume_mm3": 22027.663713378235,
     "sketch_fully_constrained": true
   },
   "B_mount_full_travel_check": [
     {
       "offset_mm": -10.0,
-      "bracket_centre_x_mm": 410.0,
+      "bracket_centre_x_mm": 360.0,
       "intersections": []
     },
     {
       "offset_mm": 10.0,
-      "bracket_centre_x_mm": 430.0,
+      "bracket_centre_x_mm": 380.0,
       "intersections": []
     }
   ],
   "tube_pitch_tolerance_checks": [
     {
-      "actual_span_mm": 270.0,
+      "actual_span_mm": 280.0,
       "plate_shift_from_nominal_mm": -5.0,
       "bracket_slot_offset_mm": -10.0,
       "minimum_tube_to_M6_surface_gap_mm": 2.5,
-      "cut_length_mm": 366.0,
+      "cut_length_mm": 376.0,
       "cut_geometry_unchanged": true,
-      "intersections": []
+      "intersections": [
+        {
+          "a": "InstalledUpperB",
+          "b": "MountBolt_BMinus1",
+          "volume_mm3": 169.95424701181216
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "MountBolt_B1",
+          "volume_mm3": 169.9542470118614
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_1_L",
+          "volume_mm3": 99.5298546021848
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_1_R",
+          "volume_mm3": 99.5298546021849
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_2_L",
+          "volume_mm3": 99.5298546021847
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_2_R",
+          "volume_mm3": 99.52985460218476
+        }
+      ]
     },
     {
-      "actual_span_mm": 270.0,
+      "actual_span_mm": 280.0,
       "plate_shift_from_nominal_mm": -5.0,
       "bracket_slot_offset_mm": 10.0,
       "minimum_tube_to_M6_surface_gap_mm": 2.5,
-      "cut_length_mm": 366.0,
+      "cut_length_mm": 376.0,
       "cut_geometry_unchanged": true,
-      "intersections": []
+      "intersections": [
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_1_L",
+          "volume_mm3": 99.5298546021848
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_1_R",
+          "volume_mm3": 99.5298546021849
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_2_L",
+          "volume_mm3": 99.5298546021847
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_2_R",
+          "volume_mm3": 99.52985460218476
+        }
+      ]
     },
     {
-      "actual_span_mm": 270.0,
+      "actual_span_mm": 280.0,
       "plate_shift_from_nominal_mm": -5.0,
       "bracket_slot_offset_mm": 5.0,
       "minimum_tube_to_M6_surface_gap_mm": 2.5,
-      "cut_length_mm": 366.0,
+      "cut_length_mm": 376.0,
       "cut_geometry_unchanged": true,
-      "intersections": []
+      "intersections": [
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_1_L",
+          "volume_mm3": 99.5298546021848
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_1_R",
+          "volume_mm3": 99.5298546021849
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_2_L",
+          "volume_mm3": 99.5298546021847
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_2_R",
+          "volume_mm3": 99.52985460218476
+        }
+      ]
     },
     {
-      "actual_span_mm": 290.0,
+      "actual_span_mm": 300.0,
       "plate_shift_from_nominal_mm": 5.0,
       "bracket_slot_offset_mm": -10.0,
       "minimum_tube_to_M6_surface_gap_mm": 2.5,
-      "cut_length_mm": 366.0,
+      "cut_length_mm": 376.0,
       "cut_geometry_unchanged": true,
-      "intersections": []
+      "intersections": [
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_1_L",
+          "volume_mm3": 99.52985460218493
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_1_R",
+          "volume_mm3": 99.52985460218505
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_2_L",
+          "volume_mm3": 99.52985460218508
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_2_R",
+          "volume_mm3": 99.52985460218505
+        }
+      ]
     },
     {
-      "actual_span_mm": 290.0,
+      "actual_span_mm": 300.0,
       "plate_shift_from_nominal_mm": 5.0,
       "bracket_slot_offset_mm": 10.0,
       "minimum_tube_to_M6_surface_gap_mm": 2.5,
-      "cut_length_mm": 366.0,
+      "cut_length_mm": 376.0,
       "cut_geometry_unchanged": true,
-      "intersections": []
+      "intersections": [
+        {
+          "a": "InstalledUpperB",
+          "b": "MountBolt_BMinus1",
+          "volume_mm3": 169.95424701186107
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "MountBolt_B1",
+          "volume_mm3": 169.95424701186232
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_1_L",
+          "volume_mm3": 99.52985460218493
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_1_R",
+          "volume_mm3": 99.52985460218505
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_2_L",
+          "volume_mm3": 99.52985460218508
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_2_R",
+          "volume_mm3": 99.52985460218505
+        }
+      ]
     },
     {
-      "actual_span_mm": 290.0,
+      "actual_span_mm": 300.0,
       "plate_shift_from_nominal_mm": 5.0,
       "bracket_slot_offset_mm": -5.0,
       "minimum_tube_to_M6_surface_gap_mm": 2.5,
-      "cut_length_mm": 366.0,
+      "cut_length_mm": 376.0,
       "cut_geometry_unchanged": true,
-      "intersections": []
+      "intersections": [
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_1_L",
+          "volume_mm3": 99.52985460218493
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_1_R",
+          "volume_mm3": 99.52985460218505
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_2_L",
+          "volume_mm3": 99.52985460218508
+        },
+        {
+          "a": "InstalledUpperB",
+          "b": "ClampShank_2_R",
+          "volume_mm3": 99.52985460218505
+        }
+      ]
     }
   ],
   "cutting_dxf_check": {
     "01_UpperA_DRAFT.dxf": {
       "lines": 4,
       "circles": 4,
-      "arcs": 0,
+      "arcs": 4,
       "radii_mm": [
         3.3,
         3.3,
         5.5,
-        5.5
+        5.5,
+        5.0,
+        5.0,
+        5.0,
+        5.0
       ],
-      "no_dimension_or_text_entities": true
+      "no_dimension_or_text_entities": true,
+      "closed_contours": 5,
+      "native_area_difference_mm2": 9.094947017729282e-13,
+      "exact_planar_boundary_matches": true,
+      "matches_native": true
     },
     "02_UpperB_DRAFT.dxf": {
       "lines": 8,
       "circles": 4,
-      "arcs": 4,
+      "arcs": 8,
       "radii_mm": [
         3.3,
         3.3,
         3.3,
         3.3,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
         5.5,
         5.5,
         5.5,
         5.5
       ],
-      "no_dimension_or_text_entities": true
+      "no_dimension_or_text_entities": true,
+      "closed_contours": 7,
+      "native_area_difference_mm2": 3.637978807091713e-12,
+      "exact_planar_boundary_matches": true,
+      "matches_native": true
     },
     "03_Lower_DRAFT.dxf": {
       "lines": 8,
       "circles": 0,
-      "arcs": 4,
+      "arcs": 8,
       "radii_mm": [
+        5.0,
+        5.0,
+        5.0,
+        5.0,
         3.3,
         3.3,
         3.3,
         3.3
       ],
-      "no_dimension_or_text_entities": true
+      "no_dimension_or_text_entities": true,
+      "closed_contours": 3,
+      "native_area_difference_mm2": 9.094947017729282e-13,
+      "exact_planar_boundary_matches": true,
+      "matches_native": true
     },
     "04_Isolation_DRAFT.dxf": {
       "lines": 4,
       "circles": 0,
       "arcs": 0,
       "radii_mm": [],
-      "no_dimension_or_text_entities": true
+      "no_dimension_or_text_entities": true,
+      "closed_contours": 1,
+      "native_area_difference_mm2": 0.0,
+      "exact_planar_boundary_matches": true,
+      "matches_native": true
     },
     "05_Spacer_DRAFT.dxf": {
       "lines": 0,
@@ -329,15 +524,19 @@
         12.0,
         5.5
       ],
-      "no_dimension_or_text_entities": true
+      "no_dimension_or_text_entities": true,
+      "closed_contours": 2,
+      "native_area_difference_mm2": 5.684341886080802e-14,
+      "exact_planar_boundary_matches": true,
+      "matches_native": true
     }
   },
   "export_sha256": {
-    "exports/CanisterMount_DRAFT.step": "2818efa5c6e23540c73ac2cfdd67e54a6fecf079845ff88f20dbe3782a385ee9",
-    "exports/cutting_manifest.json": "3377b6e53d24c9300bc32119749e0d1cff569d7ccff0526523ee5184cfdb4cda",
-    "exports/dxf_1to1_DRAFT/01_UpperA_DRAFT.dxf": "3fadc0f0bb49bb1cc3539b4852adcccba20777d66edd1cfbb3f3724acf39c6fd",
-    "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "7237425aa858a45fd3a0f7f74a7b87d8be8a12487d04942c44ab0c428466e15d",
-    "exports/dxf_1to1_DRAFT/03_Lower_DRAFT.dxf": "aaf97e18d165c112c4970466684bb88ee44a8ac481fa83a3fd61f049dd7cbab1",
+    "exports/CanisterMount_DRAFT.step": "cd9f4b184f2558dafb832fd399be7f33a8b4fa24ed350b0c1e003150baabadec",
+    "exports/cutting_manifest.json": "65da059a08aca0f1045bdffc91613efb35e7e4bf53149e7af2cad618b27fb43c",
+    "exports/dxf_1to1_DRAFT/01_UpperA_DRAFT.dxf": "1bcd51ee86141ae2873d97a970d18bc95af87ea68112073e78cd333a6cc178ed",
+    "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "60ebb0f02116bcf9d63390381667b9abe51e28c18fe8fd87700c3f2632c0effd",
+    "exports/dxf_1to1_DRAFT/03_Lower_DRAFT.dxf": "bc56424bb6f4ff506b4d947c2d5a4f76a8e51621559f7f653c9f67e8eb47b24f",
     "exports/dxf_1to1_DRAFT/05_Spacer_DRAFT.dxf": "381f86253b3bc056161c5689362a9476562bd45b879a584520cc8c2b1f60a844",
     "exports/dxf_1to1_DRAFT/04_Isolation_DRAFT.dxf": "3065a99dc2f047774e46404d60e5160646dcc369ed28fdb7d21d10e72f2f91d2"
   }
