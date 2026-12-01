@@ -159,8 +159,8 @@
   "unexpected_rigid_part_intersections": [],
   "hardware_to_rigid_part_intersections": [],
   "parameter_update_check": {
-    "long_plate_length_at_pitch_281_mm": 363.0,
-    "tube2_x_at_pitch_281_mm": 562.0033813719226
+    "long_plate_length_at_pitch_plus_1_mm": 363.0,
+    "tube2_x_at_pitch_plus_1_mm": 562.0
   },
   "cutting_dxf_check": {
     "01_UpperA_DRAFT.dxf": {
@@ -213,7 +213,7 @@
     }
   },
   "export_sha256": {
-    "exports/CanisterMount_DRAFT.step": "aaaedc016ffb2bba64f91acb316e078e80325854a96d93ebf09ad147580a15b1",
+    "exports/CanisterMount_DRAFT.step": "268de2b658cee50ffb6dc6ac726905f279928bfe588d5f955e1a53821f99dc4c",
     "exports/cutting_manifest.json": "28e94900403a5293501bf15e311d7c8c71b1a462543a4ef08fce48b64113b583",
     "exports/dxf_1to1_DRAFT/01_UpperA_DRAFT.dxf": "1c37ecb4c58f6de6f359a51e06ab9eb805d3de2f50824b0349c1543b0f620d5a",
     "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "10bd70347eaa6d2f828318038f1ec9c0ddf61aa794ff18f62778d140f5584672",
