@@ -31,6 +31,12 @@ for a in hardware:
         c=a.Shape.common(b.Shape)
         if c.Volume>1e-4:hc.append({'a':a.Name,'b':b.Name,'volume_mm3':c.Volume})
 report['hardware_to_rigid_part_intersections']=hc
+hardware_collisions=[]
+for a,b in itertools.combinations(hardware,2):
+    if not a.Shape.BoundBox.intersect(b.Shape.BoundBox):continue
+    volume=a.Shape.common(b.Shape).Volume
+    if volume>1e-4:hardware_collisions.append({'a':a.Name,'b':b.Name,'volume_mm3':volume})
+report['hardware_to_hardware_intersections']=hardware_collisions
 report['fit']={
  'plate_to_rail_clearance_total_nominal_mm':v('rail_gap')-v('plate_width'),
  'plate_to_rail_clearance_total_after_steel_coating_mm':v('rail_gap')-v('plate_width')-2*v('coating_per_face'),
@@ -143,4 +149,5 @@ path=os.path.join(ROOT,'validation.json');open(path,'w',encoding='utf-8').write(
 d.recompute();d.save()
 print('Validation saved:',path)
 print('rigid collisions',len(collisions),'hardware collisions',len(hc))
+print('hardware pair collisions',len(hardware_collisions))
 print('uplift screen',rows)
