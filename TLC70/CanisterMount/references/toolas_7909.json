@@ -1,0 +1,31 @@
+{
+  "checked": "2026-12-01",
+  "product": "TOOLAS 7909",
+  "selection": "Owner selected as replacement for CKI class10 nuts; purchase not explicitly confirmed",
+  "owner_url": "https://www.vseinstrumenti.ru/product/gajka-samokontryaschayasya-toolas-s-nejlonovym-koltsom-din-985-m-6-nerzh-stal-a2-30-sht-7909-25909763/",
+  "accessible_seller_listing": "https://m.integration.vs.market.yandex.net/card/gayka-samokontryashchayasya-toolas-s-neylonovym-koltsom-din-985-m-6-nerzh-stal-a2-30-sht-7909/6203674455",
+  "seller": "Vseinstrumenti.ru, same article and pack size on Yandex Market; supplied direct page returned cache miss in browser tool",
+  "declared_properties": {
+    "thread": "M6x1",
+    "standard": "DIN985",
+    "locking": "nylon insert",
+    "material_field": "stainless steel A2-70",
+    "pack_quantity": 30
+  },
+  "required_quantity": 12,
+  "nominal_standard_geometry_not_a_toolas_measurement": {
+    "height_mm": 6,
+    "width_across_flats_mm": 10,
+    "source": "https://www.brightonbest.com/download/pds/PDS_Metric_DIN_985_Nylon_Insert_Lock_Nuts.pdf",
+    "same_as_current_CAD": true
+  },
+  "conditional_strength_reference": {
+    "M6_tensile_stress_area_mm2": 20.1,
+    "class70_nut_proof_stress_MPa": 700,
+    "conditional_proof_load_N": 14070,
+    "previous_axial_screen_maximum_four_bolts_N_rounded": 3852,
+    "conditional_ratio_proof_load_to_screen_demand": 3.65,
+    "warning": "Conditional comparison only if proof class applies to the finished nut. No TOOLAS batch certificate or proof test found. Do not equate steel material class with guaranteed full nut loadability, especially for thin nuts. Not a whole-assembly rating."
+  },
+  "assessment": "Nominal thread and DIN985 M6 envelope match the existing design. Suitable selection on the seller-declared A2-70 basis; no change to cutting geometry. Does not establish class10-equivalent capacity or a tightening torque."
+}
