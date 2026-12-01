@@ -255,7 +255,7 @@ for j in (-1,1):
 brtool=d.addObject('Part::MultiFuse','BracketHoleTools');masters.addObject(brtool);brtool.Shapes=brholes
 bracket=cut('BracketReference',masters,brblank,brtool,(0.12,0.13,0.15))
 for ob in brholes:ob.Visibility=False
-meta(bracket,'Reference envelope only: photo overall diameter 115.94; M10 confirmed; bolt outside span 66.71 => pitch 56.71 using nominal 10 mm diameter. Thickness 5 and recesses NOT measured.','Purchased XTR-MOUNT — outer scale updated from owner photo, detail simplified')
+meta(bracket,'Reference envelope only: photo overall diameter 115.94; M10 confirmed; bolt outside span 66.71 => pitch 56.71 using nominal 10 mm diameter. Support pads coplanar with rim: owner confirmed. Thickness 5 and recesses NOT measured.','Purchased XTR-MOUNT — outer scale updated from owner photo, detail simplified')
 for n,centre in [('A','0'),('B','Params.B_centre+Params.bracket_offset_b')]:
     br=link(bracket,'XTRMount_'+n,references,(centre,'0','Params.rail_top'));br.Label='XTR-MOUNT '+n+' • УСЛОВНЫЙ ГАБАРИТ'
     stem=cylinder('Spindle_'+n,references,'10','65',centre,'0','Params.rail_top+Params.bracket_thickness',(0.1,0.1,0.12))
