@@ -1,0 +1,39 @@
+{
+  "status": "ANALYTICAL SCREEN, NOT A VERIFIED LOAD RATING",
+  "owner_use": "Road and moderate off-road, confirmed 2026-12-01",
+  "mass_kg": 40.0,
+  "cg_x_fraction_between_mounts": 0.5,
+  "cg_heights_above_rails_mm": [100.0, 180.0, 250.0],
+  "horizontal_load_fractions_at_A": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "extra_bolt_load_factors": [1.0, 2.0],
+  "initial_total_bolt_preload_per_tube_N": 2000.0,
+  "preload_retention_fractions": [1.0, 0.5],
+  "bolt_counts_per_tube": [2, 4],
+  "bolt_stress_area_mm2": 20.1,
+  "head_ultimate_load_factor": 0.8,
+  "thread_yield_margin_target": 1.5,
+  "head_ultimate_margin_target": 2.0,
+  "friction_load_factor": 1.5,
+  "steel_yield_sensitivity_MPa": [235.0, 355.0],
+  "tube_contact_halfwidth_sensitivity_mm": [0.0, 5.0],
+  "steel_bolt_10_9": {"Rm_min_MPa": 1040.0, "Rp02_min_MPa": 940.0},
+  "stainless_70": {"Rm_min_MPa": 700.0, "Rp02_min_MPa": 450.0},
+  "stainless_50": {"Rm_min_MPa": 500.0, "Rp02_min_MPa": 210.0},
+  "scenarios": [
+    {"name": "static", "net_uplift_g": -1.0, "horizontal_resultant_g": 0.0},
+    {"name": "uplift_1g", "net_uplift_g": 1.0, "horizontal_resultant_g": 0.0},
+    {"name": "uplift_3g", "net_uplift_g": 3.0, "horizontal_resultant_g": 0.0},
+    {"name": "uplift_5g", "net_uplift_g": 5.0, "horizontal_resultant_g": 0.0},
+    {"name": "braking_or_cornering_1g", "net_uplift_g": -1.0, "horizontal_resultant_g": 1.0},
+    {"name": "uplift_1g_and_horizontal_1g", "net_uplift_g": 1.0, "horizontal_resultant_g": 1.0},
+    {"name": "uplift_3g_and_horizontal_1g", "net_uplift_g": 3.0, "horizontal_resultant_g": 1.0},
+    {"name": "uplift_5g_and_horizontal_2g", "net_uplift_g": 5.0, "horizontal_resultant_g": 2.0}
+  ],
+  "sources": {
+    "ISO_7380_head_factor": "https://www.iso.org/standard/78699.html",
+    "stainless_material_properties": "https://www.bossard.com/-/media/bossard-group/website/documents/technical-resources/en/f-021-en.pdf",
+    "steel_properties": "https://nederland.bossard.com/assets/cms/bc88a9f6-6baa-4a0b-825d-11595da245f6/Stalen%20bevestigingsartikelen.pdf",
+    "M6_stress_area": "https://www.bossard.com/-/media/bossard-group/website/documents/technical-resources/de/f-041-de.pdf",
+    "joint_preload_and_friction": "https://www.fastenal.com/content/feds/pdf/Article%20-%20Bolted%20Joint%20Design.pdf"
+  }
+}
