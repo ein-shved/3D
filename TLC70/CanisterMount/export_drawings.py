@@ -67,8 +67,9 @@ def dxf_write(name,L,W,holes):
     open(os.path.join(DXF,name+'.dxf'),'w').write('\n'.join(str(a) for a in pairs)+'\n')
 
 # Clear only earlier generated pages / templates / views; never delete model.
-for ob in list(d.Objects):
-    if ob.Name.startswith(('Page_','Template_','View_','Dim_','Test')):d.removeObject(ob.Name)
+old_names=[ob.Name for ob in d.Objects if ob.Name.startswith(('Page_','Template_','View_','Dim_','Test'))]
+for name in old_names:
+    if d.getObject(name):d.removeObject(name)
 
 specs=[('01_UpperA','A — Верхняя короткая / 1 шт.',d.UpperA,'short_length',[(s*v('clamp_pitch')/2,v('clamp_hole')) for s in (-1,1)]+[(s*v('mount_pitch')/2,v('mount_hole')) for s in (-1,1)],1.0),
  ('02_UpperB','B — Верхняя длинная / 1 шт.',d.UpperB,'long_length',[(s*v('tube_pitch')/2+t*v('clamp_pitch')/2,v('clamp_hole')) for s in (-1,1) for t in (-1,1)]+[(s*v('mount_pitch')/2,v('mount_hole')) for s in (-1,1)],.5),
