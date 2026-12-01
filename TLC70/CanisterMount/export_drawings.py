@@ -55,7 +55,7 @@ def save(name,parts,template_parts=None,views=None):
         page.addView(view);view.X=x;view.Y=210-y;view.LockPosition=True
     return page
 
-def dxf_write(name,L,W,holes,slots=False):
+def dxf_write(name,L,W,holes):
     """ASCII AutoCAD R12, explicit mm. Coordinates from same flat master sketch."""
     pairs=[]
     def add(*a):pairs.extend(a)
@@ -64,10 +64,9 @@ def dxf_write(name,L,W,holes,slots=False):
     points=[(0,0),(L,0),(L,W),(0,W)]
     for i in range(4):
         a,b=points[i],points[(i+1)%4];add(0,'LINE',8,'CUT',10,a[0],20,a[1],30,0,11,b[0],21,b[1],31,0)
-    for x,diam in holes:
+    for x,diam,a in holes:
         xc,yc,r=x+L/2,W/2,diam/2
-        if slots:
-            a=v('lower_slot_allowance')
+        if a:
             for sy in (-1,1):add(0,'LINE',8,'CUT',10,xc-a,20,yc+sy*r,30,0,11,xc+a,21,yc+sy*r,31,0)
             add(0,'ARC',8,'CUT',10,xc+a,20,yc,30,0,40,r,50,270,51,90)
             add(0,'ARC',8,'CUT',10,xc-a,20,yc,30,0,40,r,50,90,51,270)
@@ -80,29 +79,29 @@ old_names=[ob.Name for ob in d.Objects if ob.Name.startswith(('Page_','Template_
 for name in old_names:
     if d.getObject(name):d.removeObject(name)
 
-specs=[('01_UpperA','A — Верхняя короткая / 1 шт.',d.UpperA,'short_length',[(s*v('clamp_pitch')/2,v('clamp_hole')) for s in (-1,1)]+[(s*v('mount_pitch')/2,v('mount_hole')) for s in (-1,1)],1.0),
- ('02_UpperB','B — Верхняя длинная / 1 шт.',d.UpperB,'long_length',[(s*v('tube_pitch')/2+t*v('clamp_pitch')/2,v('clamp_hole')) for s in (-1,1) for t in (-1,1)]+[(s*v('mount_pitch')/2,v('mount_hole')) for s in (-1,1)],.5),
- ('03_Lower','C — Нижняя прижимная / 3 шт.',d.Lower,'lower_length',[(s*v('clamp_pitch')/2,v('clamp_hole')) for s in (-1,1)],1.0)]
+specs=[('01_UpperA','A — Верхняя короткая / 1 шт.',d.UpperA,'short_length',[(s*v('clamp_pitch')/2,v('clamp_hole'),0) for s in (-1,1)]+[(s*v('mount_pitch')/2,v('mount_hole'),0) for s in (-1,1)],1.0),
+ ('02_UpperB','B — Верхняя длинная / 1 шт.',d.UpperB,'long_length',[(s*v('tube_pitch')/2+t*v('clamp_pitch')/2,v('clamp_hole'),0) for s in (-1,1) for t in (-1,1)]+[(s*v('mount_pitch')/2,v('mount_hole'),v('mount_slot_allowance')) for s in (-1,1)],.5),
+ ('03_Lower','C — Нижняя прижимная / 3 шт.',d.Lower,'lower_length',[(s*v('clamp_pitch')/2,v('clamp_hole'),v('lower_slot_allowance')) for s in (-1,1)],1.0)]
 manifest=[]
 for name,title,ob,Lkey,holes,scale in specs:
     L,W=v(Lkey),v('plate_width');cx,cy=148.5,73;left,top=cx-L*scale/2,cy-W*scale/2
     base=shell(title,name[:2],str(scale)+':1' if scale!=1 else '1:1')
     annotation=[dimx(left,left+L*scale,35,top,f(L)),dimy(top,top+W*scale,281,left+L*scale,f(W)),line(left-3,cy,left+L*scale+3,cy,w=.12,dash='5 1 1 1')]
     hp=sorted(holes);slotted=ob.Name=='Lower'
-    coords=[left]+[cx+x*scale for x,diam in hp]+[left+L*scale]
-    realcoords=[-L/2]+[x for x,diam in hp]+[L/2]
+    coords=[left]+[cx+x*scale for x,diam,a in hp]+[left+L*scale]
+    realcoords=[-L/2]+[x for x,diam,a in hp]+[L/2]
     dimline=top+W*scale+12
     for k in range(len(coords)-1):annotation.append(dimx(coords[k],coords[k+1],dimline,cy,f(realcoords[k+1]-realcoords[k])))
-    annotation+=[text(12,124,'ОТВЕРСТИЯ / КООРДИНАТЫ ОТ ЛЕВОЙ КРОМКИ:',3),text(12,131,';  '.join('X='+f(x+L/2)+' / Ø'+f(diam) for x,diam in hp),2.6),text(12,138,'Все центры: Y='+f(W/2)+'.  Контур прямоугольный, углы без радиуса.',2.8),text(12,146,'Материал: сталь, марка НЕ СОГЛАСОВАНА. Толщина '+f(v('plate_thickness'))+'.',2.8),text(12,153,'Профиль / отверстия: предложено ±0.2; согласовать с изготовителем.',2.8),text(12,160,'Зенковка НЕ НУЖНА. После резки: убрать грат, притупить кромки 0.3–0.5.',2.8),text(12,167,'Покрытие: защитить сталь от коррозии; изолировать от Al; посадки после покрытия.',2.8),text(12,174,'Ø6.6 под M6 и Ø11 под M10 — ПРЕДВАРИТЕЛЬНО; крепление XTR не измерено.',2.8,color='#ad302c')]
-    if name=='02_UpperB':annotation.append(text(12,181,'Отверстия круглые. Пазы ±2 не приняты: крепёж / фиксация требуют проработки.',2.7))
+    annotation+=[text(12,124,'ОТВЕРСТИЯ / КООРДИНАТЫ НОМИНАЛЬНЫХ ЦЕНТРОВ ОТ ЛЕВОЙ КРОМКИ:',3),text(12,131,';  '.join('X='+f(x+L/2)+' / '+('паз '+f(diam)+'×'+f(diam+2*a) if a else 'Ø'+f(diam)) for x,diam,a in hp),2.6),text(12,138,'Все центры: Y='+f(W/2)+'.  Контур прямоугольный, углы без радиуса.',2.8),text(12,146,'Материал: сталь, марка НЕ СОГЛАСОВАНА. Толщина '+f(v('plate_thickness'))+'.',2.8),text(12,153,'Профиль / отверстия: предложено ±0.2; согласовать с изготовителем.',2.8),text(12,160,'Зенковка НЕ НУЖНА. После резки: убрать грат, притупить кромки 0.3–0.5.',2.8),text(12,167,'Покрытие: защитить сталь от коррозии; изолировать от Al; посадки после покрытия.',2.8),text(12,174,'M6 и M10 — ПРЕДВАРИТЕЛЬНО; исходное крепление XTR не измерено.',2.8,color='#ad302c')]
+    if name=='02_UpperB':annotation.append(text(12,181,'Пазы XTR вдоль X: ±'+f(v('mount_slot_allowance'))+' мм. Шайбы M10 Ø'+f(v('mount_washer_diameter'))+'. Стяжные отверстия круглые.',2.7))
     if slotted:
-        annotation=[s.replace('Ø6.6 под M6 и Ø11 под M10 — ПРЕДВАРИТЕЛЬНО; крепление XTR не измерено.','Пазы '+f(v('clamp_hole'))+'×'+f(v('lower_slot_length'))+' вдоль X; смещение болта ±'+f(v('lower_slot_allowance'))+'. Шайбы M6 Ø'+f(v('clamp_washer_diameter'))+'.').replace('/ Ø'+f(v('clamp_hole')), '/ паз '+f(v('clamp_hole'))+'×'+f(v('lower_slot_length'))) for s in annotation]
+        annotation=[s.replace('M6 и M10 — ПРЕДВАРИТЕЛЬНО; исходное крепление XTR не измерено.','Пазы вдоль X; смещение болта ±'+f(v('lower_slot_allowance'))+' мм. Шайбы M6 Ø'+f(v('clamp_washer_diameter'))+'.') for s in annotation]
     geom=[rect(left,top,L*scale,W*scale)]
-    for x,diam in hp:
-        geom += [slot(cx+x*scale,cy,diam,v('lower_slot_length'),scale) if slotted else circle(cx+x*scale,cy,diam*scale/2),line(cx+x*scale-2,cy,cx+x*scale+2,cy,w=.12),line(cx+x*scale,cy-2,cx+x*scale,cy+2,w=.12)]
+    for x,diam,a in hp:
+        geom += [slot(cx+x*scale,cy,diam,diam+2*a,scale) if a else circle(cx+x*scale,cy,diam*scale/2),line(cx+x*scale-2,cy,cx+x*scale+2,cy,w=.12),line(cx+x*scale,cy-2,cx+x*scale,cy+2,w=.12)]
     save(name,base+annotation+geom,base+annotation,[(ob,cx,cy,scale,(0,0,1))])
-    dxf_write(name+'_DRAFT',L,W,holes,slotted)
-    manifest.append({'part':ob.Name,'quantity':3 if ob.Name=='Lower' else 1,'length':L,'width':W,'thickness':v('plate_thickness'),'holes_from_left_mm':[] if slotted else [[x+L/2,W/2,diam] for x,diam in hp],'slots_from_left_mm':[[x+L/2,W/2,diam,v('lower_slot_length'),'X'] for x,diam in hp] if slotted else []})
+    dxf_write(name+'_DRAFT',L,W,holes)
+    manifest.append({'part':ob.Name,'quantity':3 if ob.Name=='Lower' else 1,'length':L,'width':W,'thickness':v('plate_thickness'),'holes_from_left_mm':[[x+L/2,W/2,diam] for x,diam,a in hp if not a],'slots_from_left_mm':[[x+L/2,W/2,diam,diam+2*a,'X'] for x,diam,a in hp if a]})
 
 base=shell('D — Листовая изоляция между трубой и пластиной / 6 шт.','04','1:1')
 pw,pl=v('isolation_pad_width'),v('isolation_pad_length');cx,cy=75,80
@@ -132,8 +131,9 @@ for x in (0,v('tube_pitch'),2*v('tube_pitch')):
     parts.append(rect(X(x-v('tube_diameter')/2),Y(v('bracket_span')/2+30),v('tube_diameter')*sc,(v('bracket_span')+60)*sc,'none'))
 for xc,L in [(0,v('short_length')),(v('B_centre'),v('long_length'))]:
     parts.append(rect(X(xc-L/2),Y(v('plate_width')/2),L*sc,v('plate_width')*sc,'#c7d7e5'))
-    parts.append(rect(X(xc-v('bracket_length')/2),Y(v('bracket_span')/2),v('bracket_length')*sc,v('bracket_span')*sc,'none'))
-    parts.append(circle(X(xc),y0,3,'#334756'))
+    bxc=xc+v('bracket_offset_b') if xc else xc
+    parts.append(rect(X(bxc-v('bracket_length')/2),Y(v('bracket_span')/2),v('bracket_length')*sc,v('bracket_span')*sc,'none'))
+    parts.append(circle(X(bxc),y0,3,'#334756'))
 parts += [line(X(v('B_centre')/2),y0-12,X(v('B_centre')/2),y0+12,dash='2 1'),text(X(v('B_centre')/2),y0+18,'Центр не используется',2.7,'middle'),text(X(0),y0+32,'A',4,'middle'),text(X(v('B_centre')),y0+32,'B',4,'middle'),dimx(X(0),X(v('tube_pitch')),30,y0,'~'+f(v('tube_pitch'))),dimx(X(v('tube_pitch')),X(2*v('tube_pitch')),30,y0,'~'+f(v('tube_pitch')))]
 ann=[text(12,111,'Вид сверху. X вдоль реек; Y вдоль труб; Z вверх. Кронштейны опираются на рейки.',3),text(12,120,'Порядок снизу: гайка / шайба → нижняя планка → листовая изоляция → труба.',2.8),text(12,128,'Сверху трубы: листовая изоляция → верхняя пластина → низкая головка M6 (без шайбы сверху).',2.8),text(12,136,'У крепления XTR: гайка / шайба снизу пластины → пластина → жёсткая проставка → кронштейн.',2.8),text(12,144,'Сначала затянуть стяжки с доступом сверху, затем установить XTR и затянуть его штатный крепёж.',2.8),text(12,153,'Ø35 / рейка 46.45 / зазор 68.85 — по фото. Высота рейки, стенка трубы, крыша, швы условные.',2.8),text(12,162,'Болты M6×'+f(v('bolt_length'))+' — 6; гайки / шайбы M6 — по 6. Крепление XTR условно M10 — 4.',2.8),text(12,171,'Над головкой сейчас '+f(v('head_clearance'))+' мм без покрытий; проверить по реальной высоте реек.',2.8),text(12,179,'Размеры креплений XTR и высотные зазоры предварительные — уточнить по замерам.',2.8,color='#ad302c')]
 page=save('06_Assembly',base+parts+ann,base+ann)
