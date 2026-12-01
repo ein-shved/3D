@@ -35,7 +35,7 @@ def dimx(x1,x2,y,base,label):
 def dimy(y1,y2,x,base,label):
     return line(base,y1,x-1.5,y1,w=.15)+line(base,y2,x-1.5,y2,w=.15)+line(x,y1,x,y2,w=.18)+arrow(x,y1,0,1)+arrow(x,y2,0,-1)+text(x-2,(y1+y2)/2,label,2.7,'end')
 def shell(title,number,scale):
-    return [rect(7,7,283,196),rect(7,7,283,17,'#eaf0f3'),text(12,14,'TLC70 / CANISTER MOUNT',3.6),text(12,20,title,3.8),text(285,15,number+'  •  '+scale,3,'end'),text(285,21,'DRAFT / НЕ ДЛЯ ИЗГОТОВЛЕНИЯ',3.0,'end','#ad302c'),line(7,185,290,185),text(12,192,'Единицы: мм. Размеры имеют приоритет над масштабом. Проекция: сверху / X →, Y ↑.',2.6),text(12,198,'Рев. 01 • 01.12.2026 • Точные замеры и проверка прочности обязательны перед выпуском.',2.6)]
+    return [rect(7,7,283,196),rect(7,7,283,17,'#eaf0f3'),text(12,14,'TLC70 / CANISTER MOUNT',3.6),text(12,20,title,3.8),text(285,15,number+'  •  '+scale,3,'end'),text(285,21,'DRAFT / НЕ ДЛЯ ИЗГОТОВЛЕНИЯ',3.0,'end','#ad302c'),line(7,185,290,185),text(12,192,'Единицы: мм. Размеры имеют приоритет над масштабом. Проекция: сверху / X →, Y ↑.',2.6),text(12,198,'Рев. 02 • 01.12.2026 • По 4 M6 на трубу. Расчёт M6 условный; прижим и пластины требуют проверки.',2.6)]
 def wrap(parts):
     return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:freecad="http://www.freecad.org/wiki/index.php?title=Svg_Namespace" width="297mm" height="210mm" viewBox="0 0 297 210"><g font-family="DejaVu Sans, sans-serif">'+''.join(parts)+'</g></svg>'
 def save(name,parts,template_parts=None,views=None):
@@ -89,18 +89,19 @@ old_names=[ob.Name for ob in d.Objects if ob.Name.startswith(('Page_','Template_
 for name in old_names:
     if d.getObject(name):d.removeObject(name)
 
-specs=[('01_UpperA','A — Верхняя короткая / 1 шт.',d.UpperA,'short_length',[(s*v('clamp_pitch')/2,s*v('clamp_y_offset'),v('clamp_hole'),0) for s in (-1,1)]+[(s*v('mount_pitch')/2,0,v('mount_hole'),0) for s in (-1,1)],1.0),
- ('02_UpperB','B — Верхняя длинная / 1 шт.',d.UpperB,'long_length',[(s*v('tube_pitch')/2+t*v('clamp_pitch')/2,t*v('clamp_y_offset'),v('clamp_hole'),0) for s in (-1,1) for t in (-1,1)]+[(v('mount_nominal_offset_b')+s*v('mount_pitch')/2,0,v('mount_hole'),v('mount_slot_allowance')) for s in (-1,1)],.5),
- ('03_Lower','C — Нижняя прижимная / 3 шт.',d.Lower,'lower_length',[(s*v('clamp_pitch')/2,s*v('clamp_y_offset'),v('clamp_hole'),v('lower_slot_allowance')) for s in (-1,1)],1.0)]
+specs=[('01_UpperA','A — Верхняя короткая / 1 шт.',d.UpperA,'short_length',[(s*v('clamp_pitch')/2,t*v('clamp_y_offset'),v('clamp_hole'),0) for s in (-1,1) for t in (-1,1)]+[(s*v('mount_pitch')/2,0,v('mount_hole'),0) for s in (-1,1)],1.0),
+ ('02_UpperB','B — Верхняя длинная / 1 шт.',d.UpperB,'long_length',[(s*v('tube_pitch')/2+t*v('clamp_pitch')/2,u*v('clamp_y_offset'),v('clamp_hole'),0) for s in (-1,1) for t in (-1,1) for u in (-1,1)]+[(v('mount_nominal_offset_b')+s*v('mount_pitch')/2,0,v('mount_hole'),v('mount_slot_allowance')) for s in (-1,1)],.5),
+ ('03_Lower','C — Нижняя прижимная / 3 шт.',d.Lower,'lower_length',[(s*v('clamp_pitch')/2,t*v('clamp_y_offset'),v('clamp_hole'),v('lower_slot_allowance')) for s in (-1,1) for t in (-1,1)],1.0)]
 manifest=[]
 for name,title,ob,Lkey,holes,scale in specs:
     L,W=v(Lkey),v('plate_width');cx,cy=148.5,73;left,top=cx-L*scale/2,cy-W*scale/2
     base=shell(title,name[:2],str(scale)+':1' if scale!=1 else '1:1')
     annotation=[dimx(left,left+L*scale,35,top,f(L)),dimy(top,top+W*scale,281,left+L*scale,f(W)),line(left-3,cy,left+L*scale+3,cy,w=.12,dash='5 1 1 1')]
     hp=sorted(holes);slotted=ob.Name=='Lower'
-    coords=[left]+[cx+x*scale for x,y,diam,a in hp]+[left+L*scale]
-    realcoords=[-L/2]+[x for x,y,diam,a in hp]+[L/2]
-    bases=[top+W*scale]+[cy-y*scale for x,y,diam,a in hp]+[top+W*scale]
+    unique_x=sorted(set(x for x,y,diam,a in hp))
+    coords=[left]+[cx+x*scale for x in unique_x]+[left+L*scale]
+    realcoords=[-L/2]+unique_x+[L/2]
+    bases=[top+W*scale]+[cy-min(y for hx,y,diam,a in hp if hx==x)*scale for x in unique_x]+[top+W*scale]
     dimline=top+W*scale+12
     if ob.Name=='UpperA':annotation.append(dimx(cx-v('mount_pitch')*scale/2,cx+v('mount_pitch')*scale/2,dimline,cy,f(v('mount_pitch'))))
     else:
@@ -112,6 +113,11 @@ for name,title,ob,Lkey,holes,scale in specs:
     if slotted:
         annotation[-1]=text(12,174,'Пазы вдоль X; смещение болта ±'+f(v('lower_slot_allowance'))+' мм. Шайбы M6 Ø'+f(v('clamp_washer_diameter'))+'.',2.8)
     annotation=[s.replace('Контур прямоугольный, углы без радиуса.','Внешние углы контура R'+f(v('plate_corner_radius'))+'; без фасок по толщине.') for s in annotation]
+    # Two coordinate rows fit the ten features on B without clipping text.
+    coordinate_labels=['('+f(x+L/2)+';'+f(y+W/2)+') '+('паз '+f(diam)+'×'+f(diam+2*a) if a else 'Ø'+f(diam)) for x,y,diam,a in hp]
+    annotation=[s for s in annotation if 'ОТВЕРСТИЯ / НОМИНАЛЬНЫЕ' not in s and not ('y="131"' in s)]
+    annotation += [text(12,118,'ОТВЕРСТИЯ / ЦЕНТРЫ ОТ ЛЕВОГО НИЖНЕГО УГЛА (X; Y). ПО 4 M6 НА ЗАЖИМ:',2.8),text(12,125,';  '.join(coordinate_labels[:5]),2.4)]
+    if len(coordinate_labels)>5:annotation.append(text(12,132,';  '.join(coordinate_labels[5:]),2.4))
     geom=[rounded_rect(left,top,L*scale,W*scale,v('plate_corner_radius')*scale)]
     for x,y,diam,a in hp:
         py=cy-y*scale
@@ -127,15 +133,16 @@ ann=[dimx(cx-pw/2,cx+pw/2,43,cy-pl/2,f(pw)),dimy(cy-pl/2,cy+pl/2,105,cx+pw/2,f(p
 save('04_Isolation',base+ann+geom,base+ann,[(d.Liner,cx,cy,1,(0,0,1))])
 dxf_write('04_Isolation_DRAFT',pw,pl,[])
 
-base=shell('F — Жёсткая проставка под крепление XTR / 4 шт.','05','2:1')
+base=shell('F — Покупные шайбы M10 DIN125 / 8 шт. / 4 стопки по 2 шт.','05','2:1')
 cx,cy,sc=80,75,2
 geom=[circle(cx,cy,v('spacer_diameter')*sc/2),circle(cx,cy,v('mount_hole')*sc/2),rect(150,70,v('spacer_diameter')*sc,v('spacer_height')*sc)]
 ann=[text(48,112,'Ø'+f(v('spacer_diameter'))+' / Ø'+f(v('mount_hole'))+' сквозное',3),dimy(70,70+v('spacer_height')*2,220,198,f(v('spacer_height'))+'*'),text(12,132,'* Высота = фактическая опорная поверхность рейки − верх окрашенной пластины.',3),text(12,142,'В эскизе '+f(v('spacer_height'))+' мм. Точность подгонки по месту; не притягивать кронштейн вниз.',3),text(12,152,'Сталь, марка TBD. Обработать торцы параллельно; защитить от коррозии.',3),text(12,162,'Размеры и внешний Ø проверить по исходной площадке / выемкам XTR-MOUNT.',3),text(12,174,'Проставки не должны приподнимать кронштейн над рейками.',3,color='#ad302c')]
+ann=[s.replace('Сталь, марка TBD. Обработать торцы параллельно; защитить от коррозии.','Покупные плоские шайбы M10 DIN125, нержавейка A2, Ø20, толщина 2 мм.') for s in ann]
+geom.append(line(150,70+2*sc,150+v('spacer_diameter')*sc,70+2*sc,w=.2))
 save('05_Spacers',base+ann+geom,base+ann,[(d.Spacer,80,75,2,(0,0,1)),(d.Spacer,174,73.5,2,(0,-1,0))])
-# Spacer ring is a distinct 1:1 contour; thickness is conditional, no blank for saddles.
-pairs=[0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1009',9,'$INSUNITS',70,4,0,'ENDSEC',0,'SECTION',2,'ENTITIES']
-for radius in (v('spacer_diameter')/2,v('mount_hole')/2):pairs += [0,'CIRCLE',8,'CUT',10,0,20,0,30,0,40,radius]
-pairs += [0,'ENDSEC',0,'EOF'];open(os.path.join(DXF,'05_Spacer_DRAFT.dxf'),'w').write('\n'.join(str(x) for x in pairs)+'\n')
+# A purchased washer stack no longer needs a laser-cut spacer profile.
+old_spacer_dxf=os.path.join(DXF,'05_Spacer_DRAFT.dxf')
+if os.path.exists(old_spacer_dxf):os.unlink(old_spacer_dxf)
 
 base=shell('Сборка / окружение багажника / расположение двух внешних креплений','06','0.3:1')
 parts=[];sc=.3;x0=55;y0=65
@@ -152,13 +159,13 @@ for xc,L in [(0,v('short_length')),(v('B_centre'),v('long_length'))]:
     parts.append(circle(X(bxc),y0,v('bracket_diameter')*sc/2,'none'))
     parts.append(circle(X(bxc),y0,3,'#334756'))
 parts += [line(X(v('B_centre')/2),y0-12,X(v('B_centre')/2),y0+12,dash='2 1'),text(X(v('B_centre')/2),y0+18,'Центр не используется',2.7,'middle'),text(X(0),y0+32,'A',4,'middle'),text(X(v('B_centre')),y0+32,'B',4,'middle'),dimx(X(0),X(v('tube_pitch')),30,y0,'~'+f(v('tube_pitch'))),dimx(X(v('tube_pitch')),X(2*v('tube_pitch')),30,y0,'~'+f(v('tube_pitch')))]
-ann=[text(12,111,'Вид сверху. X вдоль реек; Y вдоль труб; Z вверх. Кронштейны опираются на рейки.',3),text(12,120,'Порядок снизу: гайка / шайба → нижняя планка → листовая изоляция → труба.',2.8),text(12,128,'Сверху трубы: листовая изоляция → верхняя пластина → низкая головка M6 (без шайбы сверху).',2.8),text(12,136,'У крепления XTR: гайка / шайба снизу пластины → пластина → жёсткая проставка → кронштейн.',2.8),text(12,144,'Сначала затянуть стяжки с доступом сверху, затем установить XTR и затянуть его штатный крепёж.',2.8),text(12,153,'Ø35 / рейка 46.45 / зазор 68.85 — по фото. Крыша ≈100 мм ниже трубы; рейки / швы условные.',2.8),text(12,162,'Болты M6×'+f(v('bolt_length'))+' — 6; гайки / шайбы M6 — по 6. Крепление XTR M10 — 4; шайбы Ø30×2.5.',2.8),text(12,171,'Выступ M10 из маунта 26 мм; над головкой M6 сейчас '+f(v('head_clearance'))+' мм без покрытий; проверить по реальной высоте реек.',2.8),text(12,179,'XTR: габарит 115.94, шаг M10 ≈56.71; высотные зазоры уточнить по замерам.',2.8,color='#ad302c')]
+ann=[text(12,111,'Вид сверху. X вдоль реек; Y вдоль труб; Z вверх. Кронштейны опираются на рейки.',3),text(12,120,'Порядок снизу: гайка / шайба → нижняя планка → листовая изоляция → труба.',2.8),text(12,128,'Сверху трубы: листовая изоляция → верхняя пластина → низкая головка M6 (без шайбы сверху).',2.8),text(12,136,'У крепления XTR: гайка / шайба снизу пластины → пластина → 2 шайбы M10 по 2 мм → кронштейн.',2.8),text(12,144,'Сначала затянуть стяжки с доступом сверху, затем установить XTR и затянуть его штатный крепёж.',2.8),text(12,153,'Ø35 / рейка 46.45 / зазор 68.85 — по фото. Крыша ≈100 мм ниже трубы; рейки / швы условные.',2.8),text(12,162,'M6×'+f(v('bolt_length'))+' — 12; гайки / шайбы M6 — по 12. XTR M10 — 4; шайбы Ø30×2.5 — 4, Ø20×2 — 8.',2.8),text(12,171,'Выступ M10 из маунта 26 мм; над головкой M6 сейчас '+f(v('head_clearance'))+' мм без покрытий; проверить по реальной высоте реек.',2.8),text(12,179,'XTR: габарит 115.94, шаг M10 ≈56.71; высотные зазоры уточнить по замерам.',2.8,color='#ad302c')]
 page=save('06_Assembly',base+parts+ann,base+ann)
 view=d.addObject('TechDraw::DrawViewPart','View_06_Assembly')
 view.Source=[ob for ob in d.Rack.Group if ob.Name.startswith(('Rail','Tube0','Tube1','Tube2'))]+list(d.Adapters.Group)+[d.XTRMount_A,d.XTRMount_B]
 view.Direction=App.Vector(0,0,1);view.XDirection=App.Vector(1,0,0);view.ScaleType='Custom';view.Scale=.3
 page.addView(view);view.X=X(v('tube_pitch'));view.Y=210-y0;view.LockPosition=True
-open(os.path.join(ROOT,'exports','cutting_manifest.json'),'w',encoding='utf-8').write(json.dumps({'status':'DRAFT / NOT FOR MANUFACTURE','units':'mm','scale':1,'cut_profiles_only':True,'parts':manifest,'spacer':{'quantity':4,'OD':v('spacer_diameter'),'ID':v('mount_hole'),'height_provisional':v('spacer_height')},'sheet_isolation':{'quantity':6,'width':pw,'length':pl,'thickness':v('liner_thickness'),'material':'solid silicone rubber, 1 mm, no adhesive'},'custom_saddles':False},indent=2,ensure_ascii=False))
+open(os.path.join(ROOT,'exports','cutting_manifest.json'),'w',encoding='utf-8').write(json.dumps({'status':'DRAFT / NOT FOR MANUFACTURE','revision':2,'units':'mm','scale':1,'cut_profiles_only':True,'clamp_bolts_per_tube':4,'total_M6':12,'parts':manifest,'spacer':{'purchased_washer_quantity':8,'washers_per_stack':2,'OD':v('spacer_diameter'),'ID':v('mount_hole'),'washer_thickness':2,'height_provisional':v('spacer_height'),'laser_cutting_required':False},'sheet_isolation':{'quantity':6,'width':pw,'length':pl,'thickness':v('liner_thickness'),'material':'solid silicone rubber, 1 mm, no adhesive'},'custom_saddles':False},indent=2,ensure_ascii=False))
 d.recompute();d.save()
 printer=QtPrintSupport.QPrinter(QtPrintSupport.QPrinter.HighResolution)
 printer.setOutputFormat(QtPrintSupport.QPrinter.PdfFormat)
@@ -169,4 +176,4 @@ for i,name in enumerate(['01_UpperA','02_UpperB','03_Lower','04_Isolation','05_S
     if i:printer.newPage()
     renderer=QtSvg.QSvgRenderer(os.path.join(OUT,name+'.svg'));renderer.render(painter,QtCore.QRectF(printer.pageRect(QtPrintSupport.QPrinter.DevicePixel)))
 painter.end()
-print('Exported 6 review drawing sets (PDF/SVG/PNG), 5 cutting DXFs and native TechDraw pages')
+print('Exported 6 review drawing sets (PDF/SVG/PNG), 4 cutting DXFs and native TechDraw pages; 12 M6')
