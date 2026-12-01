@@ -22,6 +22,8 @@ def rect(x,y,w,h,fill='none',stroke='#263b49'):
     return '<rect x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width=".35"/>'%(f(x),f(y),f(w),f(h),fill,stroke)
 def circle(x,y,r,fill='white',stroke='#263b49'):
     return '<circle cx="%s" cy="%s" r="%s" fill="%s" stroke="%s" stroke-width=".3"/>'%(f(x),f(y),f(r),fill,stroke)
+def slot(x,y,width,length,scale):
+    return '<rect x="%s" y="%s" width="%s" height="%s" rx="%s" ry="%s" fill="white" stroke="#263b49" stroke-width=".3"/>'%(f(x-length*scale/2),f(y-width*scale/2),f(length*scale),f(width*scale),f(width*scale/2),f(width*scale/2))
 def arrow(x,y,dx,dy):
     # 1.5 mm filled arrow, with direction toward dimension span.
     return '<path d="M %s %s l %s %s l %s %s Z" fill="#263b49"/>'%(f(x),f(y),f(dx*1.6-dy*.5),f(dy*1.6+dx*.5),f(dy*-1),f(dx))
@@ -53,7 +55,7 @@ def save(name,parts,template_parts=None,views=None):
         page.addView(view);view.X=x;view.Y=210-y;view.LockPosition=True
     return page
 
-def dxf_write(name,L,W,holes):
+def dxf_write(name,L,W,holes,slots=False):
     """ASCII AutoCAD R12, explicit mm. Coordinates from same flat master sketch."""
     pairs=[]
     def add(*a):pairs.extend(a)
@@ -62,7 +64,14 @@ def dxf_write(name,L,W,holes):
     points=[(0,0),(L,0),(L,W),(0,W)]
     for i in range(4):
         a,b=points[i],points[(i+1)%4];add(0,'LINE',8,'CUT',10,a[0],20,a[1],30,0,11,b[0],21,b[1],31,0)
-    for x,diam in holes:add(0,'CIRCLE',8,'CUT',10,x+L/2,20,W/2,30,0,40,diam/2)
+    for x,diam in holes:
+        xc,yc,r=x+L/2,W/2,diam/2
+        if slots:
+            a=v('lower_slot_allowance')
+            for sy in (-1,1):add(0,'LINE',8,'CUT',10,xc-a,20,yc+sy*r,30,0,11,xc+a,21,yc+sy*r,31,0)
+            add(0,'ARC',8,'CUT',10,xc+a,20,yc,30,0,40,r,50,270,51,90)
+            add(0,'ARC',8,'CUT',10,xc-a,20,yc,30,0,40,r,50,90,51,270)
+        else:add(0,'CIRCLE',8,'CUT',10,xc,20,yc,30,0,40,r)
     add(0,'ENDSEC',0,'EOF')
     open(os.path.join(DXF,name+'.dxf'),'w').write('\n'.join(str(a) for a in pairs)+'\n')
 
@@ -79,19 +88,21 @@ for name,title,ob,Lkey,holes,scale in specs:
     L,W=v(Lkey),v('plate_width');cx,cy=148.5,73;left,top=cx-L*scale/2,cy-W*scale/2
     base=shell(title,name[:2],str(scale)+':1' if scale!=1 else '1:1')
     annotation=[dimx(left,left+L*scale,35,top,f(L)),dimy(top,top+W*scale,281,left+L*scale,f(W)),line(left-3,cy,left+L*scale+3,cy,w=.12,dash='5 1 1 1')]
-    hp=sorted(holes)
+    hp=sorted(holes);slotted=ob.Name=='Lower'
     coords=[left]+[cx+x*scale for x,diam in hp]+[left+L*scale]
     realcoords=[-L/2]+[x for x,diam in hp]+[L/2]
     dimline=top+W*scale+12
     for k in range(len(coords)-1):annotation.append(dimx(coords[k],coords[k+1],dimline,cy,f(realcoords[k+1]-realcoords[k])))
     annotation+=[text(12,124,'ОТВЕРСТИЯ / КООРДИНАТЫ ОТ ЛЕВОЙ КРОМКИ:',3),text(12,131,';  '.join('X='+f(x+L/2)+' / Ø'+f(diam) for x,diam in hp),2.6),text(12,138,'Все центры: Y='+f(W/2)+'.  Контур прямоугольный, углы без радиуса.',2.8),text(12,146,'Материал: сталь, марка НЕ СОГЛАСОВАНА. Толщина '+f(v('plate_thickness'))+'.',2.8),text(12,153,'Профиль / отверстия: предложено ±0.2; согласовать с изготовителем.',2.8),text(12,160,'Зенковка НЕ НУЖНА. После резки: убрать грат, притупить кромки 0.3–0.5.',2.8),text(12,167,'Покрытие: защитить сталь от коррозии; изолировать от Al; посадки после покрытия.',2.8),text(12,174,'Ø6.6 под M6 и Ø11 под M10 — ПРЕДВАРИТЕЛЬНО; крепление XTR не измерено.',2.8,color='#ad302c')]
     if name=='02_UpperB':annotation.append(text(12,181,'Отверстия круглые. Пазы ±2 не приняты: крепёж / фиксация требуют проработки.',2.7))
+    if slotted:
+        annotation=[s.replace('Ø6.6 под M6 и Ø11 под M10 — ПРЕДВАРИТЕЛЬНО; крепление XTR не измерено.','Пазы '+f(v('clamp_hole'))+'×'+f(v('lower_slot_length'))+' вдоль X; смещение болта ±'+f(v('lower_slot_allowance'))+'. Шайбы M6 Ø'+f(v('clamp_washer_diameter'))+'.').replace('/ Ø'+f(v('clamp_hole')), '/ паз '+f(v('clamp_hole'))+'×'+f(v('lower_slot_length'))) for s in annotation]
     geom=[rect(left,top,L*scale,W*scale)]
     for x,diam in hp:
-        geom += [circle(cx+x*scale,cy,diam*scale/2),line(cx+x*scale-2,cy,cx+x*scale+2,cy,w=.12),line(cx+x*scale,cy-2,cx+x*scale,cy+2,w=.12)]
+        geom += [slot(cx+x*scale,cy,diam,v('lower_slot_length'),scale) if slotted else circle(cx+x*scale,cy,diam*scale/2),line(cx+x*scale-2,cy,cx+x*scale+2,cy,w=.12),line(cx+x*scale,cy-2,cx+x*scale,cy+2,w=.12)]
     save(name,base+annotation+geom,base+annotation,[(ob,cx,cy,scale,(0,0,1))])
-    dxf_write(name+'_DRAFT',L,W,holes)
-    manifest.append({'part':ob.Name,'quantity':3 if ob.Name=='Lower' else 1,'length':L,'width':W,'thickness':v('plate_thickness'),'holes_from_left_mm':[[x+L/2,W/2,diam] for x,diam in hp]})
+    dxf_write(name+'_DRAFT',L,W,holes,slotted)
+    manifest.append({'part':ob.Name,'quantity':3 if ob.Name=='Lower' else 1,'length':L,'width':W,'thickness':v('plate_thickness'),'holes_from_left_mm':[] if slotted else [[x+L/2,W/2,diam] for x,diam in hp],'slots_from_left_mm':[[x+L/2,W/2,diam,v('lower_slot_length'),'X'] for x,diam in hp] if slotted else []})
 
 base=shell('D — Листовая изоляция между трубой и пластиной / 6 шт.','04','1:1')
 pw,pl=v('isolation_pad_width'),v('isolation_pad_length');cx,cy=75,80
