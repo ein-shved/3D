@@ -5,7 +5,11 @@
     "name": "Экстрим-Самара 16 л",
     "product_code": "kanplsamara16ldop",
     "source": "https://samaratara.ru/catalog/ekspeditsionnye-tovary/kanistry-ekstrim/665/",
-    "published_dimensions_mm_in_catalogue_order": [750, 100, 350],
+    "published_dimensions_mm_in_catalogue_order": [
+      750,
+      100,
+      350
+    ],
     "outer_mount_centre_distance_mm": null,
     "dimensioned_drawing_found": false,
     "checked_materials": "Product specifications, six gallery photographs, linked operating instructions and targeted web/image searches",
@@ -14,7 +18,11 @@
   },
   "variant_with_spout": {
     "source": "https://samaratara.ru/catalog/ekspeditsionnye-tovary/kanistry-ekstrim/677/",
-    "published_dimensions_mm_in_catalogue_order": [730, 100, 350]
+    "published_dimensions_mm_in_catalogue_order": [
+      730,
+      100,
+      350
+    ]
   },
   "manufacturer_mount_information": {
     "source": "https://samaratara.ru/catalog/aksessuary-k-kanistram/kreplenie-dlya-kanistr/500/",
@@ -22,5 +30,19 @@
     "note": "This is the two-bolt pitch of the mount, NOT the spacing between outer canister mounting positions. The user's XTR model currently uses provisional pitch 56.71 derived from a 66.71 outside span and nominal M10 diameter. Manufacturer mount version may differ; do not silently substitute."
   },
   "owner_confirmed_mount_support_pad_offset_mm": 0,
-  "no_inference_from_photograph_for_manufacturing": true
+  "no_inference_from_photograph_for_manufacturing": true,
+  "owner_measurements": {
+    "canister_outer_recess_span_mm": 500,
+    "canister_inner_recess_span_mm": 240,
+    "derived_canister_mount_spacing_mm": 370,
+    "derived_equal_recess_size_mm": 130,
+    "tube_clear_gap_approx_mm": 255,
+    "tube_OD_mm": 35,
+    "tube_pitch_design_nominal_mm": 290,
+    "tube_pitch_allowance_each_way_mm": 10,
+    "rail_thickness_mm": 9,
+    "mount_bolt_projection_mm": 26,
+    "roof_clearance_below_tube_approx_mm": 100,
+    "mount_support_pad_offset_mm": 0
+  }
 }
