@@ -37,6 +37,7 @@ for key,val in P.items():
 derived = {
  'short_length': '=mount_pitch + 2 * edge_distance',
  'lower_length': '=clamp_pitch + 2 * edge_distance',
+ 'lower_slot_length': '=clamp_hole + 2 * lower_slot_allowance',
  'long_length': '=tube_pitch + clamp_pitch + 2 * edge_distance',
  'rail_top': '=tube_diameter / 2 + rail_height',
  'plate_bottom': '=tube_diameter / 2 + liner_thickness',
@@ -100,16 +101,36 @@ def hole_sketch(body,name,holes,z):
         n=sk.addConstraint(Sketcher.Constraint('Diameter',i,6.0));expr(sk,'Constraints[%d]'%n,diam)
     return sk
 
+def lower_slot_sketch(body,name,z):
+    sk=body.newObject('Sketcher::SketchObject',name);expr(sk,'Placement.Base.z',z)
+    r=value('clamp_hole')/2;t=value('lower_slot_allowance')
+    for sign in (-1,1):
+        c=sign*value('clamp_pitch')/2;k=sk.GeometryCount
+        sk.addGeometry(Part.LineSegment(V(c-t,-r,0),V(c+t,-r,0)),False)
+        sk.addGeometry(Part.ArcOfCircle(Part.Circle(V(c+t,0,0),V(0,0,1),r),-math.pi/2,math.pi/2),False)
+        sk.addGeometry(Part.LineSegment(V(c+t,r,0),V(c-t,r,0)),False)
+        sk.addGeometry(Part.ArcOfCircle(Part.Circle(V(c-t,0,0),V(0,0,1),r),math.pi/2,3*math.pi/2),False)
+        for i in range(4):sk.addConstraint(Sketcher.Constraint('Tangent',k+i,2,k+(i+1)%4,1))
+        sk.addConstraint(Sketcher.Constraint('Horizontal',k))
+        sk.addConstraint(Sketcher.Constraint('Equal',k+1,k+3))
+        for constraint,formula in [
+            (Sketcher.Constraint('Distance',k,2*t),'2*Params.lower_slot_allowance'),
+            (Sketcher.Constraint('Diameter',k+1,2*r),'Params.clamp_hole'),
+            (Sketcher.Constraint('DistanceX',k+1,3,c+t),'%d*Params.clamp_pitch/2+Params.lower_slot_allowance'%sign)]:
+            n=sk.addConstraint(constraint);expr(sk,'Constraints[%d]'%n,formula)
+        sk.addConstraint(Sketcher.Constraint('DistanceY',k+1,3,0.0))
+    return sk
+
 def plate(name,label,L,holes):
     b=d.addObject('PartDesign::Body',name);b.Label=label;masters.addObject(b)
     sk=rect_sketch(b,name+'Outline',L,'plate_width')
     pad=b.newObject('PartDesign::Pad',name+'Pad');pad.Profile=sk;expr(pad,'Length','Params.plate_thickness');d.recompute()
-    hs=hole_sketch(b,name+'HolePositions',holes,'Params.plate_thickness')
+    hs=lower_slot_sketch(b,name+'HolePositions','Params.plate_thickness') if name=='Lower' else hole_sketch(b,name+'HolePositions',holes,'Params.plate_thickness')
     pocket=b.newObject('PartDesign::Pocket',name+'ThroughHoles');pocket.Profile=hs
     expr(pocket,'Length','Params.plate_thickness');d.recompute()
     sk.Visibility=False;pad.Visibility=False;hs.Visibility=False;b.Visibility=False
     pocket.ViewObject.ShapeColor=(0.30,0.47,0.65)
-    meta(b,'DRAFT: 4 mm; plain through holes; NO COUNTERSINK. Grade / strength / hardware TBD.')
+    meta(b,'DRAFT: 4 mm; plain through slots +/-2 mm along X on lower plate, round holes on uppers; NO COUNTERSINK. Hardware TBD.')
     return b,sk,hs
 
 clamps=[('-Params.clamp_pitch/2','Params.clamp_hole'),('Params.clamp_pitch/2','Params.clamp_hole')]
@@ -184,7 +205,7 @@ linprofile=rect_sketch(liner,'LinerOutline','isolation_pad_width','isolation_pad
 linpad=liner.newObject('PartDesign::Pad','LinerPad');linpad.Profile=linprofile;expr(linpad,'Length','Params.liner_thickness');d.recompute()
 linprofile.Visibility=False;linpad.ViewObject.ShapeColor=(0.22,0.35,0.24)
 liner.Label='D • Листовая изоляция 30×60×1 • 6 шт.'
-meta(liner,'Flat cut sheet. Material and compressed thickness TBD. NOT a load-spreading saddle; tube contact pressure / creep / preload unresolved.','Solid MBS rubber sheet 1 mm; NBR preferred, exact compound/hardness per supplier datasheet; no foam')
+meta(liner,'Flat cut solid silicone sheet 1 mm; URT 21023 reference, -60 C minimum per supplier. No adhesive required. Compressed thickness per actual sheet.','Solid silicone rubber 1 mm, approximately 60 Shore A preferred; NOT foam, not thermal paste pads')
 for i in range(3):
     for side in (1,-1):
         rot=App.Rotation(V(1,0,0),180) if side==-1 else None
@@ -229,7 +250,7 @@ for i in range(3):
         hexobj=d.addObject('Part::Prism','Socket_'+tag);hardware.addObject(hexobj);hexobj.Polygon=6;hexobj.Circumradius=4/math.sqrt(3);hexobj.Height=2.2
         expr(hexobj,'Placement.Base.x',x);expr(hexobj,'Placement.Base.z','Params.plate_top+Params.head_height-2')
         head=cut('ClampHead_'+tag,hardware,hd,hexobj,(0.7,0.71,0.75));meta(head,'M6 ISO 7380-1 provisional; head envelope Ø10.5 x 3.3. No countersink. Tighten before bracket installation.')
-        washer=ring('ClampWasher_'+tag,hardware,'6','3.3','Params.washer_thickness',x,'0','-Params.plate_bottom-Params.plate_thickness-Params.washer_thickness')
+        washer=ring('ClampWasher_'+tag,hardware,'Params.clamp_washer_diameter/2','Params.clamp_hole/2','Params.washer_thickness',x,'0','-Params.plate_bottom-Params.plate_thickness-Params.washer_thickness')
         nut=hexnut('ClampNut_'+tag,hardware,10,'3','Params.nut_height',x,'-Params.plate_bottom-Params.plate_thickness-Params.washer_thickness-Params.nut_height')
         meta(nut,'M6 locking nut envelope; nut locking method / grade / torque / engagement TBD')
 
@@ -246,8 +267,8 @@ z=V(.35,-1,.65);x=V(1,.35,0)
 view.setCameraOrientation(App.Rotation(x,z.cross(x),z,'ZXY').Q);view.fitAll();Gui.updateGui()
 view.setCamera(re.sub(r'height [0-9.]+','height 500',view.getCamera()))
 view.saveImage(os.path.join(ROOT,'assembly.png'),1800,1000,'White')
-view.viewFront();view.fitAll();Gui.updateGui()
-view.setCamera(re.sub(r'height [0-9.]+','height 300',view.getCamera()))
+view.setCamera('#Inventor V2.1 ascii\nOrthographicCamera { viewportMapping ADJUST_CAMERA position 280 -1000 25 orientation 1 0 0 1.57079632679 nearDistance 1 farDistance 2000 aspectRatio 1 focalDistance 1000 height 280 }')
+Gui.updateGui()
 view.saveImage(os.path.join(ROOT,'assembly_side.png'),1800,600,'White')
 view.setCameraOrientation(App.Rotation(x,z.cross(x),z,'ZXY').Q);view.fitAll();Gui.updateGui()
 view.setCamera(re.sub(r'height [0-9.]+','height 500',view.getCamera()))

@@ -11,6 +11,8 @@
   "clamp_pitch": 52.0,
   "clamp_diameter": 6.0,
   "clamp_hole": 6.6,
+  "lower_slot_allowance": 2.0,
+  "clamp_washer_diameter": 18.0,
   "head_diameter": 10.5,
   "head_height": 3.3,
   "bolt_length": 55.0,
