@@ -32,7 +32,7 @@ def boundary_signature(edges):
         ends=tuple(sorted(p for p,count in group[3].items() if count%2))
         lines.append(('ARC',centre,radius,round(group[0],5),round(group[1],5),round(group[2],5),ends))
     return sorted(lines)
-report={'status':'DRAFT / NOT RELEASED','geometry':{},'fit':{},'structural_screen':{},'unresolved':[]}
+report={'status':'FOR MANUFACTURE REV03 / geometry checked; no certified load rating','geometry':{},'fit':{},'structural_screen':{},'unresolved':[]}
 report['plate_material_owner_confirmed']=json.load(open(os.path.join(ROOT,'parameters.json'),encoding='utf-8')).get('plate_material')
 for name in ['UpperA','UpperB','Lower','Liner','Spacer','BracketReference']:
     o=d.getObject(name)
@@ -194,9 +194,9 @@ report['unresolved']=[
  'Finished coating stack, sheet isolation compression / creep and local tube contact pressure; owner-selected flat 4 mm steel scheme retained.']
 # Verify contour semantics and coordinates by parsing independent DXF tokens.
 dxfchecks={}
-for filename in sorted(os.listdir(os.path.join(ROOT,'exports','dxf_1to1_DRAFT'))):
+for filename in sorted(os.listdir(os.path.join(ROOT,'exports','dxf_1to1'))):
     if not filename.endswith('.dxf'):continue
-    data=open(os.path.join(ROOT,'exports','dxf_1to1_DRAFT',filename)).read().splitlines();pairs=list(zip(data[::2],data[1::2]));entities=[];cur=None
+    data=open(os.path.join(ROOT,'exports','dxf_1to1',filename)).read().splitlines();pairs=list(zip(data[::2],data[1::2]));entities=[];cur=None
     for code,val in pairs:
         if code=='0':
             if cur:entities.append(cur)

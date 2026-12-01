@@ -1,5 +1,11 @@
 {
-  "status": "DRAFT — owner geometry recorded; check selected hardware, finish stack and material before manufacture",
+  "status": "FOR MANUFACTURE — revision 03, owner approved 2026-12-01; fabrication geometry release, analytical limitations retained",
+  "release": {
+    "revision": 3,
+    "date": "2026-12-01",
+    "approved_by": "owner, explicit instruction to remove draft status",
+    "scope": "Fabrication drawing and cutting geometry; not a certified assembly load rating"
+  },
   "tube_diameter": 35.0,
   "tube_wall": 2.0,
   "tube_pitch": 290.0,

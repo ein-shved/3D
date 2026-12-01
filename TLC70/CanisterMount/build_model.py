@@ -15,10 +15,10 @@ V = App.Vector
 if 'CanisterMount' in App.listDocuments():
     App.closeDocument('CanisterMount')
 d = App.newDocument('CanisterMount')
-d.Label = 'TLC70 • крепления канистр • ЭСКИЗ'
+d.Label = 'TLC70 • крепления канистр • РЕВ.03'
 S = d.addObject('Spreadsheet::Sheet', 'Params')
 S.Label = 'Параметры — жёлтые значения требуют замера'
-S.set('A1', 'DRAFT / НЕ ДЛЯ ИЗГОТОВЛЕНИЯ')
+S.set('A1', 'ДЛЯ ИЗГОТОВЛЕНИЯ / РЕВ.03')
 S.set('A2', 'Parameter'); S.set('B2', 'Value (mm unless stated)'); S.set('C2', 'Source / status')
 measured = {'tube_diameter', 'rail_width', 'rail_gap','rail_height','canister_mount_outer_span','canister_mount_inner_span','mount_outer_span','bracket_diameter','mount_bolt_diameter','mount_bolt_projection'}
 design = {'plate_thickness','plate_width','clamp_pitch','clamp_hole','edge_distance',
@@ -81,7 +81,7 @@ rack=group('Rack','02 • Багажник / измеренное и услов�
 assembly=group('Adapters','03 • Сборка адаптеров')
 hardware=group('Hardware','04 • Крепёж / условно M6 и M10')
 references=group('BracketReferences','05 • Кронштейны / только условные габариты')
-drawings=group('Drawings','06 • Чертежи / DRAFT')
+drawings=group('Drawings','06 • Чертежи / РЕВ.03')
 
 def rect_sketch(body,name,L,W):
     sk=body.newObject('Sketcher::SketchObject',name)
@@ -178,7 +178,7 @@ def plate(name,label,L,holes):
     expr(pocket,'Length','Params.plate_thickness');d.recompute()
     sk.Visibility=False;pad.Visibility=False;hs.Visibility=False;b.Visibility=False
     pocket.ViewObject.ShapeColor=(0.30,0.47,0.65)
-    meta(b,'DRAFT REV03: width 64 mm, 1 mm additional clearance each side; 4 M6 per tube, symmetric 56x40 rectangle; 4 mm; R5 outline, no face chamfer; lower slots +/-2 X; Upper B XTR slots +/-10 X; NO COUNTERSINK. Axial M6 screen conditional; plates and slip not released.',P['plate_material'])
+    meta(b,'FOR MANUFACTURE REV03: width 64 mm, 1 mm additional clearance each side; 4 M6 per tube, symmetric 56x40 rectangle; 4 mm; R5 outline, no face chamfer; lower slots +/-2 X; Upper B XTR slots +/-10 X; NO COUNTERSINK. Axial M6 screen conditional; analytical limitations retained; no certified load rating.',P['plate_material'])
     return b,sk,hs
 
 assert P['clamp_bolts_per_tube']==4
@@ -319,7 +319,7 @@ for ob in [short,long,lower,liner,spacer,bracket]:ob.Visibility=False
 capture_path=os.path.join(ROOT,'capture_views.py')
 exec(compile(open(capture_path,encoding='utf-8').read(),capture_path,'exec'),{'__file__':capture_path,'__name__':'__main__'})
 os.makedirs(os.path.join(ROOT,'exports'),exist_ok=True)
-Import.export([A,B]+bottoms+[ob for ob in assembly.Group if ob.Name.startswith(('SaddleAt','LinerAt','Spacer_'))]+tubes+[ob for ob in rack.Group if ob.Name.startswith('Rail')],os.path.join(ROOT,'exports','CanisterMount_DRAFT.step'))
+Import.export([A,B]+bottoms+[ob for ob in assembly.Group if ob.Name.startswith(('SaddleAt','LinerAt','Spacer_'))]+tubes+[ob for ob in rack.Group if ob.Name.startswith('Rail')],os.path.join(ROOT,'exports','CanisterMount.step'))
 d.recompute();d.saveAs(os.path.join(ROOT,'CanisterMount.FCStd'))
 print('Created',len(d.Objects),'native objects; file:',d.FileName)
 print('Head clearance raw =',value('head_clearance'),'mm; required >=',P['required_head_clearance'])
