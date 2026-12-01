@@ -20,7 +20,7 @@ S = d.addObject('Spreadsheet::Sheet', 'Params')
 S.Label = 'Параметры — жёлтые значения требуют замера'
 S.set('A1', 'DRAFT / НЕ ДЛЯ ИЗГОТОВЛЕНИЯ')
 S.set('A2', 'Parameter'); S.set('B2', 'Value (mm unless stated)'); S.set('C2', 'Source / status')
-measured = {'tube_diameter', 'rail_width', 'rail_gap','mount_outer_span','bracket_diameter','mount_bolt_diameter','mount_bolt_projection'}
+measured = {'tube_diameter', 'rail_width', 'rail_gap','rail_height','canister_mount_outer_span','canister_mount_inner_span','mount_outer_span','bracket_diameter','mount_bolt_diameter','mount_bolt_projection'}
 design = {'plate_thickness','plate_width','clamp_pitch','clamp_hole','edge_distance',
           'isolation_pad_width','isolation_pad_length','liner_thickness',
           'spacer_diameter','washer_thickness','nut_height','coating_per_face',
@@ -31,7 +31,7 @@ for key,val in P.items():
     S.set('A'+str(row), key)
     S.set('B'+str(row), str(val)); S.setAlias('B'+str(row), key)
     source = 'PHOTO / OWNER INPUT' if key in measured else ('DESIGN PROPOSAL' if key in design else 'PROVISIONAL — measure / select')
-    if key=='tube_pitch':source='OWNER PHOTO ESTIMATE; allowed +/-10 mm; no exact measurement required'
+    if key=='tube_pitch':source='OWNER: clear gap about 255 + tube OD35 = 290; allowed +/-10 mm'
     if key=='tube_pitch_tolerance':source='OWNER: +/-10 mm measurement allowance'
     if key=='tube_pitch_error':source='FIT SCENARIO within +/- tube_pitch_tolerance; cutting profiles stay fixed'
     if key=='roof_clearance_below_tube':source='OWNER ESTIMATE: about 100 mm below tube'
@@ -39,6 +39,9 @@ for key,val in P.items():
     S.setBackground('B'+str(row), (0.85,0.95,1.0) if key in measured else (1.0,0.92,0.65))
     row += 1
 derived = {
+ 'canister_mount_spacing': '=(canister_mount_outer_span + canister_mount_inner_span) / 2',
+ 'canister_recess_diameter': '=(canister_mount_outer_span - canister_mount_inner_span) / 2',
+ 'mount_nominal_offset_b': '=canister_mount_spacing - 1.5 * tube_pitch',
  'mount_pitch': '=mount_outer_span - mount_bolt_diameter',
  'short_length': '=mount_pitch + 2 * mount_edge_distance',
  'lower_length': '=clamp_pitch + 2 * edge_distance',
@@ -55,6 +58,7 @@ derived = {
  'bracket_span': '=rail_gap + 2 * rail_width',
  'actual_tube_span': '=tube_pitch + tube_pitch_error',
  'B_centre': '=1.5 * tube_pitch + tube_pitch_error / 2',
+ 'B_mount_centre': '=B_centre + mount_nominal_offset_b + bracket_offset_b',
  'rack_length': '=2 * tube_pitch + 240',
  'rack_start': '=-120',
  'bolt_tip': '=plate_top - bolt_length',
@@ -111,10 +115,10 @@ def hole_sketch(body,name,holes,z):
         n=sk.addConstraint(Sketcher.Constraint('Diameter',i,6.0));expr(sk,'Constraints[%d]'%n,diam)
     return sk
 
-def add_slots(sk,pitch='clamp_pitch',width='clamp_hole',allowance='lower_slot_allowance',yoffset='clamp_y_offset'):
+def add_slots(sk,pitch='clamp_pitch',width='clamp_hole',allowance='lower_slot_allowance',yoffset='clamp_y_offset',xoffset=None):
     r=value(width)/2;t=value(allowance)
     for sign in (-1,1):
-        c=sign*value(pitch)/2;cy=sign*value(yoffset) if yoffset else 0;k=sk.GeometryCount
+        c=sign*value(pitch)/2+(value(xoffset) if xoffset else 0);cy=sign*value(yoffset) if yoffset else 0;k=sk.GeometryCount
         sk.addGeometry(Part.LineSegment(V(c-t,cy-r,0),V(c+t,cy-r,0)),False)
         sk.addGeometry(Part.ArcOfCircle(Part.Circle(V(c+t,cy,0),V(0,0,1),r),-math.pi/2,math.pi/2),False)
         sk.addGeometry(Part.LineSegment(V(c+t,cy+r,0),V(c-t,cy+r,0)),False)
@@ -125,7 +129,7 @@ def add_slots(sk,pitch='clamp_pitch',width='clamp_hole',allowance='lower_slot_al
         for constraint,formula in [
             (Sketcher.Constraint('Distance',k,2*t),'2*Params.'+allowance),
             (Sketcher.Constraint('Diameter',k+1,2*r),'Params.'+width),
-            (Sketcher.Constraint('DistanceX',k+1,3,c+t),'%d*Params.%s/2+Params.%s'%(sign,pitch,allowance))]:
+            (Sketcher.Constraint('DistanceX',k+1,3,c+t),'%d*Params.%s/2+Params.%s'%(sign,pitch,allowance)+('+Params.'+xoffset if xoffset else ''))]:
             n=sk.addConstraint(constraint);expr(sk,'Constraints[%d]'%n,formula)
         n=sk.addConstraint(Sketcher.Constraint('DistanceY',k+1,3,cy))
         if yoffset:expr(sk,'Constraints[%d]'%n,'%d*Params.%s'%(sign,yoffset))
@@ -140,7 +144,7 @@ def plate(name,label,L,holes):
     sk=rect_sketch(b,name+'Outline',L,'plate_width')
     pad=b.newObject('PartDesign::Pad',name+'Pad');pad.Profile=sk;expr(pad,'Length','Params.plate_thickness');d.recompute()
     hs=lower_slot_sketch(b,name+'HolePositions','Params.plate_thickness') if name=='Lower' else hole_sketch(b,name+'HolePositions',holes[:-2] if name=='UpperB' else holes,'Params.plate_thickness')
-    if name=='UpperB':add_slots(hs,'mount_pitch','mount_hole','mount_slot_allowance',None)
+    if name=='UpperB':add_slots(hs,'mount_pitch','mount_hole','mount_slot_allowance',None,'mount_nominal_offset_b')
     pocket=b.newObject('PartDesign::Pocket',name+'ThroughHoles');pocket.Profile=hs
     expr(pocket,'Length','Params.plate_thickness');d.recompute()
     # Round only the four edges parallel to Z at the outer rectangle corners.
@@ -213,7 +217,7 @@ def hexnut(name,g,across_flats,ri,h,x,z):
 for j in (-1,1):
     y='Params.rail_gap/2' if j==1 else '-Params.rail_gap/2-Params.rail_width'
     ob=box('Rail'+str(j).replace('-','Minus'),rack,'Params.rack_length','Params.rail_width','Params.rail_height','Params.rack_start',y,'Params.tube_diameter/2')
-    ob.Label='Рейка: 46.45; высота УСЛОВНО 12 мм';meta(ob,'Reference only; rail section / underside / welds NOT measured','Aluminium, grade TBD')
+    ob.Label='Рейка: 46.45 × 9 мм';meta(ob,'Width photo 46.45; thickness 9 confirmed by owner. Underside placed directly on tube crown; weld shape schematic.','Aluminium, grade TBD')
 tubes=[]
 for i in range(3):
     x=tube_station_x(i)
@@ -256,7 +260,7 @@ brtool=d.addObject('Part::MultiFuse','BracketHoleTools');masters.addObject(brtoo
 bracket=cut('BracketReference',masters,brblank,brtool,(0.12,0.13,0.15))
 for ob in brholes:ob.Visibility=False
 meta(bracket,'Reference envelope only: photo overall diameter 115.94; M10 confirmed; bolt outside span 66.71 => pitch 56.71 using nominal 10 mm diameter. Support pads coplanar with rim: owner confirmed. Thickness 5 and recesses NOT measured.','Purchased XTR-MOUNT — outer scale updated from owner photo, detail simplified')
-for n,centre in [('A','0'),('B','Params.B_centre+Params.bracket_offset_b')]:
+for n,centre in [('A','0'),('B','Params.B_mount_centre')]:
     br=link(bracket,'XTRMount_'+n,references,(centre,'0','Params.rail_top'));br.Label='XTR-MOUNT '+n+' • УСЛОВНЫЙ ГАБАРИТ'
     stem=cylinder('Spindle_'+n,references,'10','65',centre,'0','Params.rail_top+Params.bracket_thickness',(0.1,0.1,0.12))
     meta(stem,'Visual marker ONLY; spindle / extension geometry and height unknown','Purchased assembly')

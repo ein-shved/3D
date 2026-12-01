@@ -90,7 +90,7 @@ for name in old_names:
     if d.getObject(name):d.removeObject(name)
 
 specs=[('01_UpperA','A — Верхняя короткая / 1 шт.',d.UpperA,'short_length',[(s*v('clamp_pitch')/2,s*v('clamp_y_offset'),v('clamp_hole'),0) for s in (-1,1)]+[(s*v('mount_pitch')/2,0,v('mount_hole'),0) for s in (-1,1)],1.0),
- ('02_UpperB','B — Верхняя длинная / 1 шт.',d.UpperB,'long_length',[(s*v('tube_pitch')/2+t*v('clamp_pitch')/2,t*v('clamp_y_offset'),v('clamp_hole'),0) for s in (-1,1) for t in (-1,1)]+[(s*v('mount_pitch')/2,0,v('mount_hole'),v('mount_slot_allowance')) for s in (-1,1)],.5),
+ ('02_UpperB','B — Верхняя длинная / 1 шт.',d.UpperB,'long_length',[(s*v('tube_pitch')/2+t*v('clamp_pitch')/2,t*v('clamp_y_offset'),v('clamp_hole'),0) for s in (-1,1) for t in (-1,1)]+[(v('mount_nominal_offset_b')+s*v('mount_pitch')/2,0,v('mount_hole'),v('mount_slot_allowance')) for s in (-1,1)],.5),
  ('03_Lower','C — Нижняя прижимная / 3 шт.',d.Lower,'lower_length',[(s*v('clamp_pitch')/2,s*v('clamp_y_offset'),v('clamp_hole'),v('lower_slot_allowance')) for s in (-1,1)],1.0)]
 manifest=[]
 for name,title,ob,Lkey,holes,scale in specs:
@@ -148,7 +148,7 @@ for x in (0,v('tube_pitch'),2*v('tube_pitch')+v('tube_pitch_error')):
     parts.append(rect(X(x-v('tube_diameter')/2),Y(v('bracket_span')/2+30),v('tube_diameter')*sc,(v('bracket_span')+60)*sc,'none'))
 for xc,L in [(0,v('short_length')),(v('B_centre'),v('long_length'))]:
     parts.append(rounded_rect(X(xc-L/2),Y(v('plate_width')/2),L*sc,v('plate_width')*sc,v('plate_corner_radius')*sc,'#c7d7e5'))
-    bxc=xc+v('bracket_offset_b') if xc else xc
+    bxc=v('B_mount_centre') if xc else xc
     parts.append(circle(X(bxc),y0,v('bracket_diameter')*sc/2,'none'))
     parts.append(circle(X(bxc),y0,3,'#334756'))
 parts += [line(X(v('B_centre')/2),y0-12,X(v('B_centre')/2),y0+12,dash='2 1'),text(X(v('B_centre')/2),y0+18,'Центр не используется',2.7,'middle'),text(X(0),y0+32,'A',4,'middle'),text(X(v('B_centre')),y0+32,'B',4,'middle'),dimx(X(0),X(v('tube_pitch')),30,y0,'~'+f(v('tube_pitch'))),dimx(X(v('tube_pitch')),X(2*v('tube_pitch')),30,y0,'~'+f(v('tube_pitch')))]

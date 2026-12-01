@@ -137,7 +137,7 @@ finally:
 report['tube_pitch_tolerance_checks']=span_checks
 
 m=v('loaded_mass');g=9.81;eta=v('bracket_load_fraction');L=v('actual_tube_span');p=v('mount_pitch');b=v('plate_width');t=v('plate_thickness');E=210000.0
-I=b*t**3/12;Z=b*t**2/6;a=(L-p)/2;offset=v('bracket_offset_b');x1=a+offset;x2=L-a+offset
+I=b*t**3/12;Z=b*t**2/6;a=(L-p)/2;offset=v('mount_nominal_offset_b')+v('bracket_offset_b');x1=a+offset;x2=L-a+offset
 rows=[]
 for n in (1,3,5):
     F=m*g*n*eta;Rl=F*(L-(x1+x2)/2)/L;Rr=F-Rl;M=max(Rl*x1,Rr*(L-x2))
@@ -157,8 +157,8 @@ report['structural_screen']={
  'conclusion':'Sensitivity calculation only; no verified design accelerations, actual CG or material grade supplied. Owner reports an earlier successful 40 kg roof tent installation on these tubes with similar steel plates, and selects the same flat 4 mm plate scheme here. No saddles or stiffeners selected. The calculation does not establish a load rating, fatigue life or required tightening torque.'}
 report['unresolved']=[
  'XTR M10 confirmed. Pitch estimated as 66.71 outside span minus nominal 10 mm diameter = 56.71; actual threaded major diameter / recesses and thickness not measured. Overall diameter 115.94 from second photo.',
- 'Tube span accepted as 280+/-10 mm; no exact measurement requested. Actual canister outer mounting separation / nominal B mounting position still needed.',
- 'Vertical crown-to-rail-bearing height not measured; nominal head clearance passes under provisional 12 mm rail height.',
+ 'Tube span refined from clear gap about 255 plus OD35 to 290+/-10 mm. Canister outer/inner recess spans 500/240 => mount centre spacing about 370 mm; no further geometric measurements requested.',
+ 'Rail thickness 9 mm measured by owner; rail underside assumed directly on tube crown. M6 button head clearance only 0.7 mm before coatings, below the proposed 1 mm target; check selected head / compressed liner / finish stack before manufacture.',
  'Roof clearance accepted as owner estimate about 100 mm below tube; roof curvature and actual swept tool envelopes remain schematic.',
  'Tube wall / alloy, rail section / weld geometry, steel grade, fastener grade / torque / locking method.',
  'Manufacturer loads for XTR and stacked canisters / extensions; loaded CG and vehicle/rack rating.',
@@ -212,7 +212,8 @@ for directory,_,filenames in os.walk(os.path.join(ROOT,'exports')):
         path=os.path.join(directory,filename);files[os.path.relpath(path,ROOT)]=hashlib.sha256(open(path,'rb').read()).hexdigest()
 report['export_sha256']=files
 path=os.path.join(ROOT,'validation.json');open(path,'w',encoding='utf-8').write(json.dumps(report,indent=2,ensure_ascii=False))
-d.recompute();d.save()
+d.recompute()
+if App.GuiUp:d.save()
 print('Validation saved:',path)
 print('rigid collisions',len(collisions),'hardware collisions',len(hc))
 print('hardware pair collisions',len(hardware_collisions))
