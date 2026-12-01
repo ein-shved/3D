@@ -52,7 +52,7 @@ report['fit']={
 # Native update check: a measured parameter changes a sketch, body, link and
 # tube positions together, then restore it. This is a regeneration check, not
 # a structural load test.
-aliascell=S.getCellFromAlias('tube_pitch');original=S.get(aliascell)
+aliascell=S.getCellFromAlias('tube_pitch');original=str(S.get(aliascell))
 try:
     S.set(aliascell,str(v('tube_pitch')+1));d.recompute()
     report['parameter_update_check']={'long_plate_length_at_pitch_281_mm':d.UpperB.Shape.BoundBox.XLength,'tube2_x_at_pitch_281_mm':d.Tube2.Shape.BoundBox.Center.x}
