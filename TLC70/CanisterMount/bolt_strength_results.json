@@ -112,6 +112,8 @@
   "geometry": {
     "mount_spacing_mm": 370.0,
     "roll_contact_arm_conservative_mm": 34.425,
+    "plate_width_mm": 64.0,
+    "nominal_lateral_rail_stop_travel_mm": 2.424999999999997,
     "B_tube_fraction_range": [
       0.6455266666666667,
       0.8083642857142856
@@ -18860,23 +18862,23 @@
     {
       "contact_halfwidth_mm": 0.0,
       "effective_arm_mm": 28.0,
-      "gross_section_modulus_mm3": 176.0,
-      "preload_only_stress_MPa": 159.0909090909091,
+      "gross_section_modulus_mm3": 170.66666666666666,
+      "preload_only_stress_MPa": 164.0625,
       "first_yield_total_bolt_force_per_tube_N": {
-        "205.0": 2577.1428571428573,
-        "260.0": 3268.5714285714284,
-        "280.0": 3520.0
+        "205.0": 2499.047619047619,
+        "260.0": 3169.523809523809,
+        "280.0": 3413.333333333333
       }
     },
     {
       "contact_halfwidth_mm": 5.0,
       "effective_arm_mm": 23.0,
-      "gross_section_modulus_mm3": 176.0,
-      "preload_only_stress_MPa": 130.6818181818182,
+      "gross_section_modulus_mm3": 170.66666666666666,
+      "preload_only_stress_MPa": 134.765625,
       "first_yield_total_bolt_force_per_tube_N": {
-        "205.0": 3137.391304347826,
-        "260.0": 3979.1304347826085,
-        "280.0": 4285.217391304348
+        "205.0": 3042.31884057971,
+        "260.0": 3858.5507246376806,
+        "280.0": 4155.362318840579
       }
     }
   ],
@@ -18885,22 +18887,22 @@
       "net_uplift_g": 1,
       "B_force_N": 196.20000000000002,
       "moment_Nmm": 9831.379034482765,
-      "gross_stress_MPa": 55.86010815047025,
-      "simple_slot_net_width_stress_MPa": 67.0321297805643
+      "gross_stress_MPa": 57.60573653017245,
+      "simple_slot_net_width_stress_MPa": 69.56164411190635
     },
     {
       "net_uplift_g": 3,
       "B_force_N": 588.6,
       "moment_Nmm": 29494.137103448284,
-      "gross_stress_MPa": 167.5803244514107,
-      "simple_slot_net_width_stress_MPa": 201.09638934169286
+      "gross_stress_MPa": 172.8172095905173,
+      "simple_slot_net_width_stress_MPa": 208.68493233571897
     },
     {
       "net_uplift_g": 5,
       "B_force_N": 981.0000000000001,
       "moment_Nmm": 49156.8951724138,
-      "gross_stress_MPa": 279.30054075235114,
-      "simple_slot_net_width_stress_MPa": 335.1606489028214
+      "gross_stress_MPa": 288.02868265086215,
+      "simple_slot_net_width_stress_MPa": 347.8082205595316
     }
   ],
   "upper_B_combined_roll_beam": [
@@ -18910,8 +18912,8 @@
       "cg_height_mm": 100.0,
       "lateral_fraction_at_B": 0.5,
       "B_hold_down_force_N": 766.1346405228758,
-      "gross_stress_MPa": 218.1262175200279,
-      "simple_slot_net_width_stress_MPa": 261.7514610240335
+      "gross_stress_MPa": 224.94266181752877,
+      "simple_slot_net_width_stress_MPa": 271.6288746475819
     },
     {
       "net_uplift_g": 1,
@@ -18919,8 +18921,8 @@
       "cg_height_mm": 180.0,
       "lateral_fraction_at_B": 0.5,
       "B_hold_down_force_N": 1222.0823529411766,
-      "gross_stress_MPa": 347.93910501567404,
-      "simple_slot_net_width_stress_MPa": 417.52692601880887
+      "gross_stress_MPa": 358.81220204741385,
+      "simple_slot_net_width_stress_MPa": 433.28265907612234
     }
   ],
   "limitations": [
@@ -18931,14 +18933,14 @@
     "The 80 percent factor limits ultimate head load; it is not applied to thread proof/yield properties.",
     "Factor 2 for prying/unequal sharing is an assumed sensitivity, not a validated bound.",
     "Four bolts halve ideal per-bolt load at equal TOTAL preload; no doubled clamp force is assumed.",
-    "Initial frictional slip is not gross detachment: a lateral rail stop exists at nominal 1.425 mm. Stop strength is unverified. Friction and retained preload are unmeasured.",
+    "Initial frictional slip is not gross detachment: a lateral rail stop exists at nominal 2.425 mm. Stop strength is unverified. Friction and retained preload are unmeasured.",
     "No tightening torque is prescribed: bolt capacity alone does not establish a safe torque for 4 mm plates or aluminium tube.",
     "Flat-plate beam estimates are not a contact/plate FEM and cannot certify plate strength.",
     "Combined shear/bending after slip, torsion, fatigue, welds, XTR plastic and rack rating remain outside this axial screen."
   ],
   "verification": "Equilibrium, mass scaling, zero-horizontal limit and 2/4 bolt load scaling passed.",
   "input_sha256": {
-    "parameters.json": "96268c9b479f4ec9a427ac5d4c55eeb8025eced034fd9122627ddcfc206a62dc",
+    "parameters.json": "dfe431c4caf4d8756f25e76a00488980fe34a7a88a9d1a5620102aaa46650d25",
     "bolt_strength_inputs.json": "e340f8a3c1c12bbb1223b3fcebb0f668cadc636511e978a35b63ecd7683bee86"
   }
 }

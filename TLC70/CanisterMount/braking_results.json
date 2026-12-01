@@ -5,8 +5,8 @@
   "geometry": {
     "mount_spacing_mm": 370.0,
     "plate_B_span_mm": 290.0,
-    "B_force_to_net_stress_MPa_per_N": 0.34165203761755486,
-    "nominal_lateral_rail_stop_travel_mm": 1.4249999999999972,
+    "B_force_to_net_stress_MPa_per_N": 0.354544567338972,
+    "nominal_lateral_rail_stop_travel_mm": 2.424999999999997,
     "nominal_longitudinal_M6_to_metal_tube_gap_mm": 7.5
   },
   "pure_longitudinal_braking": [
@@ -135,8 +135,8 @@
       "mount_reaction_transfer_N": 212.1081081081081,
       "rear_uplift_N": 15.908108108108081,
       "front_signed_vertical_N": -408.3081081081081,
-      "B_pin_beam_gross_stress_MPa": 4.529197958146226,
-      "B_pin_beam_simple_net_stress_MPa": 5.435037549775472,
+      "B_pin_beam_gross_stress_MPa": 4.670735394338297,
+      "B_pin_beam_simple_net_stress_MPa": 5.640133306370772,
       "ideal_axial_force_per_M6_N": 505.75983224603914,
       "note": "No assumed simultaneous upward jolt. Horizontal bearing, bolt bending after slip, XTR and rack failure not checked."
     },
@@ -148,8 +148,8 @@
       "mount_reaction_transfer_N": 424.2162162162162,
       "rear_uplift_N": 228.01621621621618,
       "front_signed_vertical_N": -620.4162162162162,
-      "B_pin_beam_gross_stress_MPa": 64.91850406676268,
-      "B_pin_beam_simple_net_stress_MPa": 77.9022048801152,
+      "B_pin_beam_gross_stress_MPa": 66.94720731884901,
+      "B_pin_beam_simple_net_stress_MPa": 80.84191072464786,
       "ideal_axial_force_per_M6_N": 582.557595526561,
       "note": "No assumed simultaneous upward jolt. Horizontal bearing, bolt bending after slip, XTR and rack failure not checked."
     },
@@ -161,8 +161,8 @@
       "mount_reaction_transfer_N": 848.4324324324324,
       "rear_uplift_N": 652.2324324324323,
       "front_signed_vertical_N": -1044.6324324324323,
-      "B_pin_beam_gross_stress_MPa": 185.69711628399557,
-      "B_pin_beam_simple_net_stress_MPa": 222.8365395407947,
+      "B_pin_beam_gross_stress_MPa": 191.50015116787046,
+      "B_pin_beam_simple_net_stress_MPa": 231.24546556120202,
       "ideal_axial_force_per_M6_N": 736.1531220876049,
       "note": "No assumed simultaneous upward jolt. Horizontal bearing, bolt bending after slip, XTR and rack failure not checked."
     },
@@ -174,8 +174,8 @@
       "mount_reaction_transfer_N": 1590.810810810811,
       "rear_uplift_N": 1394.610810810811,
       "front_signed_vertical_N": -1787.010810810811,
-      "B_pin_beam_gross_stress_MPa": 397.0596876641532,
-      "B_pin_beam_simple_net_stress_MPa": 476.4716251969839,
+      "B_pin_beam_gross_stress_MPa": 409.467802903658,
+      "B_pin_beam_simple_net_stress_MPa": 494.4516865251719,
       "ideal_axial_force_per_M6_N": 1004.9452935694316,
       "note": "No assumed simultaneous upward jolt. Horizontal bearing, bolt bending after slip, XTR and rack failure not checked."
     },
@@ -187,8 +187,8 @@
       "mount_reaction_transfer_N": 2121.0810810810813,
       "rear_uplift_N": 1924.8810810810812,
       "front_signed_vertical_N": -2317.281081081081,
-      "B_pin_beam_gross_stress_MPa": 548.0329529356943,
-      "B_pin_beam_simple_net_stress_MPa": 657.6395435228333,
+      "B_pin_beam_gross_stress_MPa": 565.1589827149348,
+      "B_pin_beam_simple_net_stress_MPa": 682.4561300708646,
       "ideal_axial_force_per_M6_N": 1196.9397017707363,
       "note": "No assumed simultaneous upward jolt. Horizontal bearing, bolt bending after slip, XTR and rack failure not checked."
     },
@@ -317,8 +317,8 @@
       "mount_reaction_transfer_N": 381.79459459459457,
       "rear_uplift_N": 185.59459459459455,
       "front_signed_vertical_N": -577.9945945945946,
-      "B_pin_beam_gross_stress_MPa": 52.84064284503938,
-      "B_pin_beam_simple_net_stress_MPa": 63.408771414047266,
+      "B_pin_beam_gross_stress_MPa": 54.491912933946864,
+      "B_pin_beam_simple_net_stress_MPa": 65.80155524099244,
       "ideal_axial_force_per_M6_N": 567.1980428704567,
       "note": "No assumed simultaneous upward jolt. Horizontal bearing, bolt bending after slip, XTR and rack failure not checked."
     },
@@ -330,8 +330,8 @@
       "mount_reaction_transfer_N": 763.5891891891891,
       "rear_uplift_N": 567.3891891891891,
       "front_signed_vertical_N": -959.7891891891891,
-      "B_pin_beam_gross_stress_MPa": 161.54139384054898,
-      "B_pin_beam_simple_net_stress_MPa": 193.84967260865878,
+      "B_pin_beam_gross_stress_MPa": 166.58956239806614,
+      "B_pin_beam_simple_net_stress_MPa": 201.16475459389116,
       "ideal_axial_force_per_M6_N": 705.434016775396,
       "note": "No assumed simultaneous upward jolt. Horizontal bearing, bolt bending after slip, XTR and rack failure not checked."
     },
@@ -343,8 +343,8 @@
       "mount_reaction_transfer_N": 1527.1783783783783,
       "rear_uplift_N": 1330.9783783783782,
       "front_signed_vertical_N": -1723.3783783783783,
-      "B_pin_beam_gross_stress_MPa": 378.9428958315682,
-      "B_pin_beam_simple_net_stress_MPa": 454.73147499788183,
+      "B_pin_beam_gross_stress_MPa": 390.7848613263047,
+      "B_pin_beam_simple_net_stress_MPa": 471.89115329968865,
       "ideal_axial_force_per_M6_N": 981.9059645852749,
       "note": "No assumed simultaneous upward jolt. Horizontal bearing, bolt bending after slip, XTR and rack failure not checked."
     },
@@ -356,8 +356,8 @@
       "mount_reaction_transfer_N": 2863.45945945946,
       "rear_uplift_N": 2667.2594594594602,
       "front_signed_vertical_N": -3059.6594594594603,
-      "B_pin_beam_gross_stress_MPa": 759.3955243158522,
-      "B_pin_beam_simple_net_stress_MPa": 911.2746291790226,
+      "B_pin_beam_gross_stress_MPa": 783.1266344507226,
+      "B_pin_beam_simple_net_stress_MPa": 945.6623510348346,
       "ideal_axial_force_per_M6_N": 1465.7318732525632,
       "note": "No assumed simultaneous upward jolt. Horizontal bearing, bolt bending after slip, XTR and rack failure not checked."
     },
@@ -369,8 +369,8 @@
       "mount_reaction_transfer_N": 3817.9459459459467,
       "rear_uplift_N": 3621.745945945947,
       "front_signed_vertical_N": -4014.145945945947,
-      "B_pin_beam_gross_stress_MPa": 1031.1474018046263,
-      "B_pin_beam_simple_net_stress_MPa": 1237.3768821655515,
+      "B_pin_beam_gross_stress_MPa": 1063.370758111021,
+      "B_pin_beam_simple_net_stress_MPa": 1284.0703494170816,
       "ideal_axial_force_per_M6_N": 1811.3218080149118,
       "note": "No assumed simultaneous upward jolt. Horizontal bearing, bolt bending after slip, XTR and rack failure not checked."
     },
@@ -473,8 +473,8 @@
       "mount_reaction_transfer_N": 212.10810810810815,
       "rear_uplift_N": 15.908108108108138,
       "front_signed_vertical_N": -408.3081081081082,
-      "B_pin_beam_gross_stress_MPa": 4.529197958146242,
-      "B_pin_beam_simple_net_stress_MPa": 5.435037549775491,
+      "B_pin_beam_gross_stress_MPa": 4.670735394338313,
+      "B_pin_beam_simple_net_stress_MPa": 5.640133306370792,
       "ideal_axial_force_per_M6_N": 505.75983224603914,
       "note": "No assumed simultaneous upward jolt. Horizontal bearing, bolt bending after slip, XTR and rack failure not checked."
     },
@@ -486,8 +486,8 @@
       "mount_reaction_transfer_N": 265.13513513513516,
       "rear_uplift_N": 68.93513513513514,
       "front_signed_vertical_N": -461.33513513513515,
-      "B_pin_beam_gross_stress_MPa": 19.62652448530035,
-      "B_pin_beam_simple_net_stress_MPa": 23.55182938236042,
+      "B_pin_beam_gross_stress_MPa": 20.239853375465987,
+      "B_pin_beam_simple_net_stress_MPa": 24.440577660940054,
       "ideal_axial_force_per_M6_N": 524.9592730661697,
       "note": "No assumed simultaneous upward jolt. Horizontal bearing, bolt bending after slip, XTR and rack failure not checked."
     },
@@ -499,8 +499,8 @@
       "mount_reaction_transfer_N": 530.2702702702703,
       "rear_uplift_N": 334.07027027027027,
       "front_signed_vertical_N": -726.4702702702702,
-      "B_pin_beam_gross_stress_MPa": 95.11315712107093,
-      "B_pin_beam_simple_net_stress_MPa": 114.1357885452851,
+      "B_pin_beam_gross_stress_MPa": 98.08544328110439,
+      "B_pin_beam_simple_net_stress_MPa": 118.4427994337864,
       "ideal_axial_force_per_M6_N": 620.956477166822,
       "note": "No assumed simultaneous upward jolt. Horizontal bearing, bolt bending after slip, XTR and rack failure not checked."
     },
@@ -512,8 +512,8 @@
       "mount_reaction_transfer_N": 1060.5405405405406,
       "rear_uplift_N": 864.3405405405406,
       "front_signed_vertical_N": -1256.7405405405407,
-      "B_pin_beam_gross_stress_MPa": 246.08642239261206,
-      "B_pin_beam_simple_net_stress_MPa": 295.30370687113447,
+      "B_pin_beam_gross_stress_MPa": 253.7766230923812,
+      "B_pin_beam_simple_net_stress_MPa": 306.44724297947914,
       "ideal_axial_force_per_M6_N": 812.9508853681268,
       "note": "No assumed simultaneous upward jolt. Horizontal bearing, bolt bending after slip, XTR and rack failure not checked."
     },
@@ -525,8 +525,8 @@
       "mount_reaction_transfer_N": 2121.0810810810813,
       "rear_uplift_N": 1924.8810810810812,
       "front_signed_vertical_N": -2317.281081081081,
-      "B_pin_beam_gross_stress_MPa": 548.0329529356943,
-      "B_pin_beam_simple_net_stress_MPa": 657.6395435228333,
+      "B_pin_beam_gross_stress_MPa": 565.1589827149348,
+      "B_pin_beam_simple_net_stress_MPa": 682.4561300708646,
       "ideal_axial_force_per_M6_N": 1196.9397017707363,
       "note": "No assumed simultaneous upward jolt. Horizontal bearing, bolt bending after slip, XTR and rack failure not checked."
     },
@@ -538,8 +538,8 @@
       "mount_reaction_transfer_N": 3977.0270270270275,
       "rear_uplift_N": 3780.8270270270277,
       "front_signed_vertical_N": -4173.227027027027,
-      "B_pin_beam_gross_stress_MPa": 1076.4393813860884,
-      "B_pin_beam_simple_net_stress_MPa": 1291.727257663306,
+      "B_pin_beam_gross_stress_MPa": 1110.0781120544038,
+      "B_pin_beam_simple_net_stress_MPa": 1340.4716824807892,
       "ideal_axial_force_per_M6_N": 1868.920130475303,
       "note": "No assumed simultaneous upward jolt. Horizontal bearing, bolt bending after slip, XTR and rack failure not checked."
     },
@@ -551,8 +551,8 @@
       "mount_reaction_transfer_N": 5302.702702702703,
       "rear_uplift_N": 5106.502702702704,
       "front_signed_vertical_N": -5498.902702702703,
-      "B_pin_beam_gross_stress_MPa": 1453.8725445649413,
-      "B_pin_beam_simple_net_stress_MPa": 1744.6470534779296,
+      "B_pin_beam_gross_stress_MPa": 1499.306061582596,
+      "B_pin_beam_simple_net_stress_MPa": 1810.4827913450213,
       "ideal_axial_force_per_M6_N": 2348.906150978565,
       "note": "No assumed simultaneous upward jolt. Horizontal bearing, bolt bending after slip, XTR and rack failure not checked."
     }
@@ -587,7 +587,7 @@
       "rear_mount": "B",
       "plate_Rp02_MPa": 205.0,
       "rear_uplift_starts_g": 1.85,
-      "B_pin_beam_first_net_yield_g": 7.50773460042981,
+      "B_pin_beam_first_net_yield_g": 7.301998796777817,
       "meaning": "Conditional first-yield proxy only, no safety factor, preload stress or notch peak; not separation, not a permitted acceleration."
     },
     {
@@ -595,7 +595,7 @@
       "rear_mount": "B",
       "plate_Rp02_MPa": 260.0,
       "rear_uplift_starts_g": 1.85,
-      "B_pin_beam_first_net_yield_g": 9.025663395667076,
+      "B_pin_beam_first_net_yield_g": 8.764730181279184,
       "meaning": "Conditional first-yield proxy only, no safety factor, preload stress or notch peak; not separation, not a permitted acceleration."
     },
     {
@@ -603,7 +603,7 @@
       "rear_mount": "B",
       "plate_Rp02_MPa": 280.0,
       "rear_uplift_starts_g": 1.85,
-      "B_pin_beam_first_net_yield_g": 9.577637503026082,
+      "B_pin_beam_first_net_yield_g": 9.296632502916044,
       "meaning": "Conditional first-yield proxy only, no safety factor, preload stress or notch peak; not separation, not a permitted acceleration."
     },
     {
@@ -635,7 +635,7 @@
       "rear_mount": "B",
       "plate_Rp02_MPa": 205.0,
       "rear_uplift_starts_g": 1.0277777777777777,
-      "B_pin_beam_first_net_yield_g": 4.17096366690545,
+      "B_pin_beam_first_net_yield_g": 4.0566659982098985,
       "meaning": "Conditional first-yield proxy only, no safety factor, preload stress or notch peak; not separation, not a permitted acceleration."
     },
     {
@@ -643,7 +643,7 @@
       "rear_mount": "B",
       "plate_Rp02_MPa": 260.0,
       "rear_uplift_starts_g": 1.0277777777777777,
-      "B_pin_beam_first_net_yield_g": 5.014257442037264,
+      "B_pin_beam_first_net_yield_g": 4.8692945451551015,
       "meaning": "Conditional first-yield proxy only, no safety factor, preload stress or notch peak; not separation, not a permitted acceleration."
     },
     {
@@ -651,7 +651,7 @@
       "rear_mount": "B",
       "plate_Rp02_MPa": 280.0,
       "rear_uplift_starts_g": 1.0277777777777777,
-      "B_pin_beam_first_net_yield_g": 5.320909723903379,
+      "B_pin_beam_first_net_yield_g": 5.164795834953358,
       "meaning": "Conditional first-yield proxy only, no safety factor, preload stress or notch peak; not separation, not a permitted acceleration."
     },
     {
@@ -683,7 +683,7 @@
       "rear_mount": "B",
       "plate_Rp02_MPa": 205.0,
       "rear_uplift_starts_g": 0.74,
-      "B_pin_beam_first_net_yield_g": 3.0030938401719243,
+      "B_pin_beam_first_net_yield_g": 2.920799518711127,
       "meaning": "Conditional first-yield proxy only, no safety factor, preload stress or notch peak; not separation, not a permitted acceleration."
     },
     {
@@ -691,7 +691,7 @@
       "rear_mount": "B",
       "plate_Rp02_MPa": 260.0,
       "rear_uplift_starts_g": 0.74,
-      "B_pin_beam_first_net_yield_g": 3.6102653582668305,
+      "B_pin_beam_first_net_yield_g": 3.5058920725116733,
       "meaning": "Conditional first-yield proxy only, no safety factor, preload stress or notch peak; not separation, not a permitted acceleration."
     },
     {
@@ -699,7 +699,7 @@
       "rear_mount": "B",
       "plate_Rp02_MPa": 280.0,
       "rear_uplift_starts_g": 0.74,
-      "B_pin_beam_first_net_yield_g": 3.831055001210433,
+      "B_pin_beam_first_net_yield_g": 3.718653001166418,
       "meaning": "Conditional first-yield proxy only, no safety factor, preload stress or notch peak; not separation, not a permitted acceleration."
     }
   ],
@@ -890,7 +890,7 @@
   },
   "verification": "Signed vertical equilibrium checked for every case; delta-v integrated analytically for constant/triangular pulses.",
   "input_sha256": {
-    "parameters.json": "96268c9b479f4ec9a427ac5d4c55eeb8025eced034fd9122627ddcfc206a62dc",
+    "parameters.json": "dfe431c4caf4d8756f25e76a00488980fe34a7a88a9d1a5620102aaa46650d25",
     "bolt_strength_inputs.json": "e340f8a3c1c12bbb1223b3fcebb0f668cadc636511e978a35b63ecd7683bee86"
   }
 }
