@@ -35,7 +35,7 @@ def dimx(x1,x2,y,base,label):
 def dimy(y1,y2,x,base,label):
     return line(base,y1,x-1.5,y1,w=.15)+line(base,y2,x-1.5,y2,w=.15)+line(x,y1,x,y2,w=.18)+arrow(x,y1,0,1)+arrow(x,y2,0,-1)+text(x-2,(y1+y2)/2,label,2.7,'end')
 def shell(title,number,scale):
-    return [rect(7,7,283,196),rect(7,7,283,17,'#eaf0f3'),text(12,14,'TLC70 / CANISTER MOUNT',3.6),text(12,20,title,3.8),text(285,15,number+'  •  '+scale,3,'end'),text(285,21,'DRAFT / НЕ ДЛЯ ИЗГОТОВЛЕНИЯ',3.0,'end','#ad302c'),line(7,185,290,185),text(12,192,'Единицы: мм. Размеры имеют приоритет над масштабом. Проекция: сверху / X →, Y ↑.',2.6),text(12,198,'Рев. 02 • 01.12.2026 • По 4 M6 на трубу. Расчёт M6 условный; прижим и пластины требуют проверки.',2.6)]
+    return [rect(7,7,283,196),rect(7,7,283,17,'#eaf0f3'),text(12,14,'TLC70 / CANISTER MOUNT',3.6),text(12,20,title,3.8),text(285,15,number+'  •  '+scale,3,'end'),text(285,21,'DRAFT / НЕ ДЛЯ ИЗГОТОВЛЕНИЯ',3.0,'end','#ad302c'),line(7,185,290,185),text(12,192,'Единицы: мм. Размеры имеют приоритет над масштабом. Проекция: сверху / X →, Y ↑.',2.6),text(12,198,'Рев. 03 • 01.12.2026 • Ширина пластин 64 мм. По 4 M6 на трубу. Расчёт сборки условный.',2.6)]
 def wrap(parts):
     return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:freecad="http://www.freecad.org/wiki/index.php?title=Svg_Namespace" width="297mm" height="210mm" viewBox="0 0 297 210"><g font-family="DejaVu Sans, sans-serif">'+''.join(parts)+'</g></svg>'
 def save(name,parts,template_parts=None,views=None):
@@ -167,7 +167,7 @@ view=d.addObject('TechDraw::DrawViewPart','View_06_Assembly')
 view.Source=[ob for ob in d.Rack.Group if ob.Name.startswith(('Rail','Tube0','Tube1','Tube2'))]+list(d.Adapters.Group)+[d.XTRMount_A,d.XTRMount_B]
 view.Direction=App.Vector(0,0,1);view.XDirection=App.Vector(1,0,0);view.ScaleType='Custom';view.Scale=.3
 page.addView(view);view.X=X(v('tube_pitch'));view.Y=210-y0;view.LockPosition=True
-open(os.path.join(ROOT,'exports','cutting_manifest.json'),'w',encoding='utf-8').write(json.dumps({'status':'DRAFT / NOT FOR MANUFACTURE','revision':2,'units':'mm','scale':1,'cut_profiles_only':True,'clamp_bolts_per_tube':4,'total_M6':12,'parts':manifest,'spacer':{'purchased_washer_quantity':8,'washers_per_stack':2,'OD':v('spacer_diameter'),'ID':v('mount_hole'),'washer_thickness':2,'height_provisional':v('spacer_height'),'laser_cutting_required':False},'sheet_isolation':{'quantity':6,'width':pw,'length':pl,'thickness':v('liner_thickness'),'material':'solid silicone rubber, 1 mm, no adhesive'},'custom_saddles':False},indent=2,ensure_ascii=False))
+open(os.path.join(ROOT,'exports','cutting_manifest.json'),'w',encoding='utf-8').write(json.dumps({'status':'DRAFT / NOT FOR MANUFACTURE','revision':3,'units':'mm','scale':1,'cut_profiles_only':True,'clamp_bolts_per_tube':4,'total_M6':12,'parts':manifest,'spacer':{'purchased_washer_quantity':8,'washers_per_stack':2,'OD':v('spacer_diameter'),'ID':v('mount_hole'),'washer_thickness':2,'height_provisional':v('spacer_height'),'laser_cutting_required':False},'sheet_isolation':{'quantity':6,'width':pw,'length':pl,'thickness':v('liner_thickness'),'material':'solid silicone rubber, 1 mm, no adhesive'},'custom_saddles':False},indent=2,ensure_ascii=False))
 d.recompute();d.save()
 printer=QtPrintSupport.QPrinter(QtPrintSupport.QPrinter.HighResolution)
 printer.setOutputFormat(QtPrintSupport.QPrinter.PdfFormat)

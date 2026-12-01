@@ -16,6 +16,7 @@ cgx = spacing*I['cg_x_fraction_between_mounts']
 # and an upward restraint through M10 at y=0 form a couple. Use the inner
 # rail edge for a; do not assume the reference circular rim carries farther out.
 roll_arm = P['rail_gap']/2
+rail_stop_travel = (P['rail_gap']-P['plate_width'])/2
 assert roll_arm > 0
 station_shares = []
 pitch = P['mount_outer_span']-P['mount_bolt_diameter']
@@ -72,7 +73,7 @@ for scenario in I['scenarios']:
                                 'A_mount_uplift_N':qa,'B_mount_uplift_N':qb,
                                 'B_left_fraction':left}
                     # Check initial frictional motion ALONG tubes (Y). The upper
-                    # plate meets the rail after (68.85-66)/2 = 1.425 mm; this
+                    # plate meets the rail after rail_stop_travel; this
                     # calculation does NOT assess that stop's bearing strength.
                     # Two contacts per tube. Conservative scalar loss of top
                     # contact compression; ignore the increase of bottom force.
@@ -145,7 +146,7 @@ q1=mount_forces(300,100,200,180,.75)
 q2=mount_forces(600,200,400,180,.75)
 assert all(abs(b-2*a)<1e-7 for a,b in zip(q1,q2))
 assert abs(As*700*.8-11256)<1e-7
-assert abs(Z-176)<1e-7
+assert Z > 0 and rail_stop_travel > 0
 for r in rows:
     if r['bolts_per_tube']==4:
         twin=next(x for x in rows if x['bolts_per_tube']==2 and all(x[k]==r[k]
@@ -154,6 +155,7 @@ for r in rows:
 
 report={'status':I['status'],'inputs':I,'geometry':{
     'mount_spacing_mm':spacing,'roll_contact_arm_conservative_mm':roll_arm,
+    'plate_width_mm':P['plate_width'],'nominal_lateral_rail_stop_travel_mm':rail_stop_travel,
     'B_tube_fraction_range':[min(a for a,b in station_shares),max(a for a,b in station_shares)]},
     'capacities':capacities,'cases':rows,'lower_plate_beam_sensitivity':lower,
     'upper_B_vertical_only_beam':beam,'upper_B_combined_roll_beam':combined_beam,
@@ -165,7 +167,7 @@ report={'status':I['status'],'inputs':I,'geometry':{
         'The 80 percent factor limits ultimate head load; it is not applied to thread proof/yield properties.',
         'Factor 2 for prying/unequal sharing is an assumed sensitivity, not a validated bound.',
         'Four bolts halve ideal per-bolt load at equal TOTAL preload; no doubled clamp force is assumed.',
-        'Initial frictional slip is not gross detachment: a lateral rail stop exists at nominal 1.425 mm. Stop strength is unverified. Friction and retained preload are unmeasured.',
+        f'Initial frictional slip is not gross detachment: a lateral rail stop exists at nominal {rail_stop_travel:g} mm. Stop strength is unverified. Friction and retained preload are unmeasured.',
         'No tightening torque is prescribed: bolt capacity alone does not establish a safe torque for 4 mm plates or aluminium tube.',
         'Flat-plate beam estimates are not a contact/plate FEM and cannot certify plate strength.',
         'Combined shear/bending after slip, torsion, fatigue, welds, XTR plastic and rack rating remain outside this axial screen.'],

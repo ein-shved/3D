@@ -178,7 +178,7 @@ def plate(name,label,L,holes):
     expr(pocket,'Length','Params.plate_thickness');d.recompute()
     sk.Visibility=False;pad.Visibility=False;hs.Visibility=False;b.Visibility=False
     pocket.ViewObject.ShapeColor=(0.30,0.47,0.65)
-    meta(b,'DRAFT REV02: 4 M6 per tube, symmetric 56x40 rectangle; 4 mm; R5 outline, no face chamfer; lower slots +/-2 X; Upper B XTR slots +/-10 X; NO COUNTERSINK. Axial M6 screen conditional; plates and slip not released.',P['plate_material'])
+    meta(b,'DRAFT REV03: width 64 mm, 1 mm additional clearance each side; 4 M6 per tube, symmetric 56x40 rectangle; 4 mm; R5 outline, no face chamfer; lower slots +/-2 X; Upper B XTR slots +/-10 X; NO COUNTERSINK. Axial M6 screen conditional; plates and slip not released.',P['plate_material'])
     return b,sk,hs
 
 assert P['clamp_bolts_per_tube']==4
