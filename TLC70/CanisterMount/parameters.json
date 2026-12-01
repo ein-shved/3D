@@ -11,6 +11,7 @@
   "canister_mount_outer_span": 500.0,
   "canister_mount_inner_span": 240.0,
   "plate_thickness": 4.0,
+  "plate_material": "AISI 430, 4 mm, owner confirmed; mill certificate / delivery standard not supplied",
   "plate_width": 66.0,
   "plate_corner_radius": 5.0,
   "clamp_pitch": 56.0,

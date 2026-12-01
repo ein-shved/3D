@@ -71,7 +71,9 @@ for scenario in I['scenarios']:
                             worst={'tube_uplift_N':q,'tube':index,'horizontal_angle_deg':angle,
                                 'A_mount_uplift_N':qa,'B_mount_uplift_N':qb,
                                 'B_left_fraction':left}
-                    # Check sliding ALONG tubes (Y), where no positive stop exists.
+                    # Check initial frictional motion ALONG tubes (Y). The upper
+                    # plate meets the rail after (68.85-66)/2 = 1.425 mm; this
+                    # calculation does NOT assess that stop's bearing strength.
                     # Two contacts per tube. Conservative scalar loss of top
                     # contact compression; ignore the increase of bottom force.
                     lateral=[abs(hy)*share_a,abs(hy)*(1-share_a)*left,
@@ -163,7 +165,7 @@ report={'status':I['status'],'inputs':I,'geometry':{
         'The 80 percent factor limits ultimate head load; it is not applied to thread proof/yield properties.',
         'Factor 2 for prying/unequal sharing is an assumed sensitivity, not a validated bound.',
         'Four bolts halve ideal per-bolt load at equal TOTAL preload; no doubled clamp force is assumed.',
-        'Friction coefficient, retained preload, liner creep and tube contact are unmeasured; sliding is not signed off.',
+        'Initial frictional slip is not gross detachment: a lateral rail stop exists at nominal 1.425 mm. Stop strength is unverified. Friction and retained preload are unmeasured.',
         'No tightening torque is prescribed: bolt capacity alone does not establish a safe torque for 4 mm plates or aluminium tube.',
         'Flat-plate beam estimates are not a contact/plate FEM and cannot certify plate strength.',
         'Combined shear/bending after slip, torsion, fatigue, welds, XTR plastic and rack rating remain outside this axial screen.'],
@@ -211,7 +213,9 @@ document='''<!doctype html><meta charset="utf-8"><title>TLC70 — проверк
 В расчёте удерживающая сила маунта: <code>Q=max(0,R+|My_roll|/a)</code>.
 Для B силы распределены по двум трубам статикой балки, учтены пролёт 280–300 мм, сдвиг XTR ±10 мм и распределение M10 30/70–70/30.
 Увеличение осевой силы винта целиком принято от внешней силы, полезная жёсткость стыка не учитывается.</p>
-<p><b>Прижим и скольжение.</b> Вдоль труб Y удержание обеспечивается трением; гарантированного геометрического упора нет.
+<p><b>Прижим и скольжение.</b> До начала движения вдоль труб Y удержание обеспечивается трением.
+Исправление предыдущего описания: геометрический упор есть — верхняя пластина касается внутренней стороны рейки после номинального смещения (68,85−66)/2 = 1,425 мм.
+Прочность этого упора не рассчитана. Начальное скольжение не равно отделению канистр.
 В JSON приведён требуемый коэффициент трения с коэффициентом 1,5 для остаточного преднатяга 100%% и 50%%.
 Коэффициент силикон/алюминий, его изменение от воды и фактический остаточный преднатяг неизвестны.
 Количество болтов само по себе этого не решает.</p>
@@ -219,7 +223,8 @@ document='''<!doctype html><meta charset="utf-8"><title>TLC70 — проверк
 Эта модель допускает благоприятное распределение усилий на всю ширину, не моделирует прорези, перекос и локальный контакт.
 По вертикальной балочной схеме верхней B при 3g отрыва: 168 МПа брутто и 201 МПа с простым вычетом ширины паза; при 5g: 279/335 МПа.
 В той же балочной схеме при 1g отрыва + 1g боковой силы, распределении по маунтам 50/50 и h=100/180 мм получаются около 218/348 МПа брутто и 262/417 МПа с простым вычетом паза.
-Таким образом, эта консервативная модель не подтверждает 4-мм полосу для стали с пределом 235 МПа.
+Владелец уточнил материал: AISI 430, 4 мм. У Outokumpu минимальный Rp0,2 при 20 °C равен 205 МПа по ASTM A240, либо 260/280 МПа для горячего/холодного проката по EN10088-2.
+Сертификата конкретного листа нет; пересчитана чувствительность по всем трём значениям. Эта модель не подтверждает все сочетания нагрузок для такого листа.
 Условия защемления, реальная опора маунта и контакт не установлены, поэтому это сигнал к уточнению модели, а не доказанная нагрузка разрушения.
 Увеличение числа болтов при том же суммарном прижиме не увеличивает сечение и жёсткость длинной полосы.</p>
 <p><b>Практическое решение.</b> Симметричный вариант по четыре M6 предпочтительнее по нагрузке на винт и расположению.

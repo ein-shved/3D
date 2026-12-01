@@ -1,0 +1,27 @@
+{
+  "checked": "2026-12-01",
+  "status": "CANDIDATE ONLY; NOT SUBSTITUTED FOR THE VERIFIED-CLASS REFERENCE FASTENER",
+  "product": "STARFIX SMZ1-77280-10",
+  "url": "https://www.vseinstrumenti.ru/product/vint-s-vnutrennim-shestigrannikom-starfix-m6x60-mm-tsink-10-sht-smz1-77280-10-6958441/",
+  "supplier_card": {
+    "thread": "M6x1",
+    "length_mm": 60,
+    "head": "flat",
+    "drive": "HEX4",
+    "material": "steel",
+    "coating": "zinc",
+    "quantity_per_pack": 10,
+    "strength_class": null,
+    "DIN_ISO_GOST": null,
+    "head_height_mm": null,
+    "head_diameter_mm": null
+  },
+  "unverified_customer_measurement": {
+    "url": "https://www.vseinstrumenti.ru/product/vint-s-vnutrennim-shestigrannikom-starfix-m6x60-mm-tsink-10-sht-smz1-77280-10-6958441/otzyvy/",
+    "date": "2024-01-07",
+    "head_diameter_mm": 14.5,
+    "head_height_mm": 2.8,
+    "warning": "Customer measurement in pooled length-variant reviews; not a guaranteed specification for this product or batch. Used only for a conditional geometric envelope check, not for strength."
+  },
+  "assessment": "M6x60 length and pitch match. A 2.8 mm head would improve raw vertical clearance from 0.7 to 1.2 mm. No documented strength class or head ultimate capacity; A2-70 and ISO7380 head factor cannot be transferred to this screw."
+}

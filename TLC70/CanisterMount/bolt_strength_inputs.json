@@ -14,7 +14,9 @@
   "thread_yield_margin_target": 1.5,
   "head_ultimate_margin_target": 2.0,
   "friction_load_factor": 1.5,
-  "steel_yield_sensitivity_MPa": [235.0, 355.0],
+  "plate_material": "AISI 430, 4 mm, owner confirmed",
+  "steel_yield_sensitivity_MPa": [205.0, 260.0, 280.0],
+  "plate_yield_basis": "430: ASTM A240 minimum Rp0.2 205 MPa; EN10088-2 hot rolled 260 and cold rolled 280 MPa per Outokumpu. Actual supplied material and standard not verified. Values at 20 C.",
   "tube_contact_halfwidth_sensitivity_mm": [0.0, 5.0],
   "steel_bolt_10_9": {"Rm_min_MPa": 1040.0, "Rp02_min_MPa": 940.0},
   "stainless_70": {"Rm_min_MPa": 700.0, "Rp02_min_MPa": 450.0},
@@ -30,6 +32,7 @@
     {"name": "uplift_5g_and_horizontal_2g", "net_uplift_g": 5.0, "horizontal_resultant_g": 2.0}
   ],
   "sources": {
+    "AISI430_material_properties": "https://www.outokumpu.com/en/products/product-ranges/-/media/files/products/moda/outokumpu-moda-range-datasheet.pdf",
     "ISO_7380_head_factor": "https://www.iso.org/standard/78699.html",
     "stainless_material_properties": "https://www.bossard.com/-/media/bossard-group/website/documents/technical-resources/en/f-021-en.pdf",
     "steel_properties": "https://nederland.bossard.com/assets/cms/bc88a9f6-6baa-4a0b-825d-11595da245f6/Stalen%20bevestigingsartikelen.pdf",
