@@ -4,17 +4,17 @@
     "UpperA": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 33286.039025850536
+      "volume_mm3": 23441.47902585053
     },
     "UpperB": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 92500.34347386978
+      "volume_mm3": 92500.34347386977
     },
     "Lower": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 21163.104448019265
+      "volume_mm3": 21163.104448019258
     },
     "Liner": {
       "valid": true,
@@ -29,7 +29,7 @@
     "BracketReference": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 104187.16822228907
+      "volume_mm3": 51836.60708066388
     }
   },
   "fit": {
@@ -42,7 +42,15 @@
     "head_clearance_accepted": true,
     "required_crown_to_rail_top_minimum_mm": 9.54,
     "clamp_bolt_to_nominal_insulated_tube_radial_envelope_gap_mm": 4.5,
-    "minimum_clamp_hole_ligament_mm": 11.7,
+    "minimum_clamp_hole_ligament_mm": 9.7,
+    "clamp_Y_coordinates_relative_to_plate_centre_mm": [
+      -20.0,
+      20.0
+    ],
+    "lower_washer_side_edge_margin_mm": 4.0,
+    "A_minimum_web_between_clamp_and_mount_holes_mm": 11.338173328283773,
+    "A_mount_spacer_to_near_clamp_head_gap_mm": 2.888173328283772,
+    "A_mount_washer_to_near_clamp_shank_gap_mm": 2.1381733282837727,
     "lower_slot_end_ligament_mm": 9.7,
     "lower_slot_size_mm": [
       6.6,
@@ -57,7 +65,7 @@
     ],
     "B_adjustment_each_side_mm": 10.0,
     "B_mount_washer_transverse_bearing_each_side_mm": 9.5,
-    "minimum_mount_hole_ligament_mm": 9.5,
+    "A_mount_hole_end_ligament_mm": 12.5,
     "spacer_height_nominal_mm": 7.0,
     "clamp_thread_protrusion_below_nut_mm": 2.3999999999999986,
     "clamp_tip_to_placeholder_roof_mm": 22.5,
@@ -72,7 +80,7 @@
       "fraction_to_B": 0.5,
       "E_MPa": 210000.0,
       "span_mm": 280.0,
-      "mount_pitch_placeholder_mm": 100.0,
+      "mount_pitch_from_photo_and_nominal_M10_mm": 56.709999999999994,
       "bracket_offset_B_mm": 0.0,
       "I_mm4": 352.0,
       "Z_mm3": 176.0,
@@ -80,9 +88,9 @@
     },
     "formulas": {
       "a": "(L-p)/2",
-      "moment": "F*a/2",
+      "moment_at_zero_offset": "F*a/2; nonzero offset uses max(Rleft*x1, Rright*(L-x2))",
       "stress": "M/Z",
-      "deflection": "F*a*(3*L^2-4*a^2)/(48*E*I)",
+      "deflection_at_zero_offset": "F*a*(3*L^2-4*a^2)/(48*E*I); arbitrary offset uses integrated point-load beam equation",
       "overturning": "m*ax*h; reaction transfer = overturning / outer mount separation"
     },
     "uplift_cases": [
@@ -90,31 +98,31 @@
         "uplift_acceleration_g": 1,
         "assumed_fraction_to_B": 0.5,
         "force_at_B_N": 196.20000000000002,
-        "moment_Nmm": 8829.0,
-        "gross_bending_stress_MPa": 50.16477272727273,
-        "stress_with_simple_slot_net_width_MPa": 60.19772727272728,
-        "gross_midspan_deflection_mm": 1.0092674512987012,
-        "gross_maximum_deflection_mm": 1.0092674512987012
+        "moment_Nmm": 10952.374500000002,
+        "gross_bending_stress_MPa": 62.22940056818183,
+        "stress_with_simple_slot_net_width_MPa": 74.6752806818182,
+        "gross_midspan_deflection_mm": 1.1442157905376162,
+        "gross_maximum_deflection_mm": 1.1442157905376162
       },
       {
         "uplift_acceleration_g": 3,
         "assumed_fraction_to_B": 0.5,
         "force_at_B_N": 588.6,
-        "moment_Nmm": 26487.0,
-        "gross_bending_stress_MPa": 150.4943181818182,
-        "stress_with_simple_slot_net_width_MPa": 180.59318181818182,
-        "gross_midspan_deflection_mm": 3.027802353896104,
-        "gross_maximum_deflection_mm": 3.027802353896104
+        "moment_Nmm": 32857.1235,
+        "gross_bending_stress_MPa": 186.68820170454546,
+        "stress_with_simple_slot_net_width_MPa": 224.02584204545457,
+        "gross_midspan_deflection_mm": 3.4326473716128496,
+        "gross_maximum_deflection_mm": 3.4326473716128496
       },
       {
         "uplift_acceleration_g": 5,
         "assumed_fraction_to_B": 0.5,
         "force_at_B_N": 981.0000000000001,
-        "moment_Nmm": 44145.00000000001,
-        "gross_bending_stress_MPa": 250.82386363636368,
-        "stress_with_simple_slot_net_width_MPa": 300.98863636363643,
-        "gross_midspan_deflection_mm": 5.046337256493507,
-        "gross_maximum_deflection_mm": 5.046337256493507
+        "moment_Nmm": 54761.87250000002,
+        "gross_bending_stress_MPa": 311.1470028409092,
+        "stress_with_simple_slot_net_width_MPa": 373.37640340909104,
+        "gross_midspan_deflection_mm": 5.721078952688083,
+        "gross_maximum_deflection_mm": 5.721078952688083
       }
     ],
     "braking_sensitivity": [
@@ -156,7 +164,7 @@
     "conclusion": "Sensitivity calculation only; no verified design accelerations, actual CG or material grade supplied. Owner reports an earlier successful 40 kg roof tent installation on these tubes with similar steel plates, and selects the same flat 4 mm plate scheme here. No saddles or stiffeners selected. The calculation does not establish a load rating, fatigue life or required tightening torque."
   },
   "unresolved": [
-    "XTR original interface: bolt size / pitch / recess / bearing footprint; drawing M10 and 100 mm are placeholders.",
+    "XTR M10 confirmed. Pitch estimated as 66.71 outside span minus nominal 10 mm diameter = 56.71; actual threaded major diameter / recesses and thickness not measured. Overall diameter 115.94 from second photo.",
     "Tube pitch, bracket B offset and actual canister outer mounting separation. Current B is centred between tubes by assumption.",
     "Vertical crown-to-rail-bearing height; current low head clearance fails assumed assembly allowance.",
     "Below-tube roof clearance and swept tool envelopes; roof plane is illustrative only.",
@@ -175,7 +183,19 @@
     "LinerOutline": true
   },
   "unexpected_rigid_part_intersections": [],
-  "hardware_to_rigid_part_intersections": [],
+  "hardware_to_rigid_part_intersections": [
+    {
+      "a": "MountWasher_AMinus1",
+      "b": "LinerAt0_Top",
+      "volume_mm3": 15.152070082366816
+    },
+    {
+      "a": "MountWasher_A1",
+      "b": "LinerAt0_Top",
+      "volume_mm3": 15.152070082366816
+    }
+  ],
+  "hardware_to_hardware_intersections": [],
   "parameter_update_check": {
     "long_plate_length_at_pitch_plus_1_mm": 363.0,
     "tube2_x_at_pitch_plus_1_mm": 562.0
@@ -257,11 +277,11 @@
     }
   },
   "export_sha256": {
-    "exports/CanisterMount_DRAFT.step": "8f3be9b8dc28291b26f5ff06e5b590db2dd83d7312a986d0076385312a09cca9",
-    "exports/cutting_manifest.json": "50b599862d211f6b33e62807bf5c038d7d2a3f76ee846c2309f08ef2ffe8e457",
-    "exports/dxf_1to1_DRAFT/01_UpperA_DRAFT.dxf": "1c37ecb4c58f6de6f359a51e06ab9eb805d3de2f50824b0349c1543b0f620d5a",
-    "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "495b545b0d1bbf2fa18e59bcd00f602d6f1bcdf67d197b9af5bd194194925f93",
-    "exports/dxf_1to1_DRAFT/03_Lower_DRAFT.dxf": "4415da9c1ed1f9699fe34a10ada04992e82ac6384d5bae818d66b2fbb9684d02",
+    "exports/CanisterMount_DRAFT.step": "a96c3b31244c5d9c1c1fd44ec0981fd4a4f1cc057acbc55289dddcd5eebbc5e9",
+    "exports/cutting_manifest.json": "6c7bd175a482a5f78a284db2feafd4cdf0fde2d4765379b5fa7874f0dbb0877f",
+    "exports/dxf_1to1_DRAFT/01_UpperA_DRAFT.dxf": "e4b41af953dc2f2a006162efff4ab131a61bb9e9ef41e38418af44023b49fa96",
+    "exports/dxf_1to1_DRAFT/02_UpperB_DRAFT.dxf": "ed456b8eec0f9f33352e31499a7562ac84cdda3c988ef87fe01f48bffa59de63",
+    "exports/dxf_1to1_DRAFT/03_Lower_DRAFT.dxf": "c3d3f156202e2b501bc22bdde35cd6cec424cfcc6805e827fa1501e8a8aee4ca",
     "exports/dxf_1to1_DRAFT/05_Spacer_DRAFT.dxf": "381f86253b3bc056161c5689362a9476562bd45b879a584520cc8c2b1f60a844",
     "exports/dxf_1to1_DRAFT/04_Isolation_DRAFT.dxf": "140fc51fadeb16540f32c0717c364ad5b9eac4fe0d947aa587442c38ac95a2a4"
   }
