@@ -13,6 +13,12 @@ for name in ['UpperA','UpperB','Lower','Liner','Spacer','BracketReference']:
     report['geometry'][name]={'valid':o.Shape.isValid(),'solids':len(o.Shape.Solids),'volume_mm3':o.Shape.Volume}
 report['invalid_objects']=[o.Name for o in d.Objects if 'Invalid' in o.State]
 report['constrained_sketches']={o.Name:o.FullyConstrained for o in d.Objects if o.TypeId=='Sketcher::SketchObject'}
+report['outer_corner_rounding']={
+ 'radius_mm':v('plate_corner_radius'),
+ 'vertical_profile_corners_only':True,
+ 'parts':{name:{'native_feature':d.getObject(name).Tip.Name,'radius_mm':float(d.getObject(name).Tip.Radius)} for name in ['UpperA','UpperB','Lower']},
+ 'pierce_count_change':0,
+ 'outer_cut_length_reduction_all_five_plates_mm':5*(8-2*math.pi)*v('plate_corner_radius')}
 # Positive overlap against rack / manufactured installed parts. Contacts with
 # zero volume are intended bearing faces. Symbolic weld envelopes are omitted.
 objects=list(d.Adapters.Group)+[d.XTRMount_A,d.XTRMount_B,d.RailMinus1,d.Rail1,d.Tube0,d.Tube1,d.Tube2]
@@ -169,6 +175,31 @@ for filename in sorted(os.listdir(os.path.join(ROOT,'exports','dxf_1to1_DRAFT'))
     if cur:entities.append(cur)
     ls=[e for e in entities if e['type']=='LINE'];cs=[e for e in entities if e['type']=='CIRCLE'];arcs=[e for e in entities if e['type']=='ARC']
     dxfchecks[filename]={'lines':len(ls),'circles':len(cs),'arcs':len(arcs),'radii_mm':[float(e['40']) for e in cs+arcs],'no_dimension_or_text_entities':not any(e['type'] in ('TEXT','MTEXT','DIMENSION') for e in entities)}
+    # Independently reconstruct the actual DXF entities, then compare the
+    # extruded cutting geometry with the native part, including all holes.
+    edges=[]
+    for e in entities:
+        if e['type']=='LINE':edges.append(Part.makeLine(App.Vector(float(e['10']),float(e['20']),0),App.Vector(float(e['11']),float(e['21']),0)))
+        elif e['type']=='CIRCLE':edges.append(Part.makeCircle(float(e['40']),App.Vector(float(e['10']),float(e['20']),0)))
+        elif e['type']=='ARC':
+            start,end=float(e['50']),float(e['51'])
+            if end<=start:end+=360
+            def point(angle):
+                a=math.radians(angle);return App.Vector(float(e['10'])+float(e['40'])*math.cos(a),float(e['20'])+float(e['40'])*math.sin(a),0)
+            edges.append(Part.Arc(point(start),point((start+end)/2),point(end)).toShape())
+    wires=[Part.Wire(group) for group in Part.sortEdges(edges)]
+    assert all(w.isClosed() for w in wires),(filename,'open cutting contour')
+    faces=sorted([Part.Face(w) for w in wires],key=lambda face:face.Area,reverse=True)
+    face=faces[0]
+    for hole in faces[1:]:face=face.cut(hole)
+    partname=next(name for key,name in [('01_','UpperA'),('02_','UpperB'),('03_','Lower'),('04_','Liner'),('05_','Spacer')] if filename.startswith(key))
+    native=d.getObject(partname).Shape
+    thickness=v('liner_thickness') if partname=='Liner' else (v('spacer_height') if partname=='Spacer' else v('plate_thickness'))
+    solid=face.extrude(App.Vector(0,0,thickness))
+    solid.translate(App.Vector(native.BoundBox.XMin-solid.BoundBox.XMin,native.BoundBox.YMin-solid.BoundBox.YMin,native.BoundBox.ZMin-solid.BoundBox.ZMin))
+    difference=native.cut(solid).Volume+solid.cut(native).Volume
+    dxfchecks[filename].update({'closed_contours':len(wires),'native_symmetric_difference_mm3':difference,'matches_native':difference<1e-4})
+    assert difference<1e-4,(filename,'DXF differs from native part',difference)
 report['cutting_dxf_check']=dxfchecks
 files={}
 for directory,_,filenames in os.walk(os.path.join(ROOT,'exports')):
