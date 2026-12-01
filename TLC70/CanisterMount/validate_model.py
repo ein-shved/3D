@@ -196,7 +196,11 @@ for filename in sorted(os.listdir(os.path.join(ROOT,'exports','dxf_1to1_DRAFT'))
     native=d.getObject(partname).Shape
     thickness=v('liner_thickness') if partname=='Liner' else (v('spacer_height') if partname=='Spacer' else v('plate_thickness'))
     solid=face.extrude(App.Vector(0,0,thickness))
-    solid.translate(App.Vector(native.BoundBox.XMin-solid.BoundBox.XMin,native.BoundBox.YMin-solid.BoundBox.YMin,native.BoundBox.ZMin-solid.BoundBox.ZMin))
+    # Use the drawing datum, not a tessellated cylindrical bounding box.
+    # A cached cylinder box can miss its true extremum by a few micrometres.
+    sizes={'UpperA':('short_length','plate_width'),'UpperB':('long_length','plate_width'),'Lower':('lower_length','plate_width'),'Liner':('isolation_pad_width','isolation_pad_length')}
+    if partname!='Spacer':
+        lk,wk=sizes[partname];solid.translate(App.Vector(-v(lk)/2,-v(wk)/2,0))
     difference=native.cut(solid).Volume+solid.cut(native).Volume
     dxfchecks[filename].update({'closed_contours':len(wires),'native_symmetric_difference_mm3':difference,'matches_native':difference<1e-4})
     assert difference<1e-4,(filename,'DXF differs from native part',difference)
