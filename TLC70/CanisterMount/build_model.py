@@ -20,7 +20,7 @@ S = d.addObject('Spreadsheet::Sheet', 'Params')
 S.Label = 'Параметры — жёлтые значения требуют замера'
 S.set('A1', 'DRAFT / НЕ ДЛЯ ИЗГОТОВЛЕНИЯ')
 S.set('A2', 'Parameter'); S.set('B2', 'Value (mm unless stated)'); S.set('C2', 'Source / status')
-measured = {'tube_diameter', 'rail_width', 'rail_gap'}
+measured = {'tube_diameter', 'rail_width', 'rail_gap','mount_outer_span','bracket_diameter','mount_bolt_diameter'}
 design = {'plate_thickness','plate_width','clamp_pitch','clamp_hole','edge_distance',
           'isolation_pad_width','isolation_pad_length','liner_thickness',
           'spacer_diameter','washer_thickness','nut_height','coating_per_face',
@@ -35,7 +35,8 @@ for key,val in P.items():
     S.setBackground('B'+str(row), (0.85,0.95,1.0) if key in measured else (1.0,0.92,0.65))
     row += 1
 derived = {
- 'short_length': '=mount_pitch + 2 * edge_distance',
+ 'mount_pitch': '=mount_outer_span - mount_bolt_diameter',
+ 'short_length': '=mount_pitch + 2 * mount_edge_distance',
  'lower_length': '=clamp_pitch + 2 * edge_distance',
  'lower_slot_length': '=clamp_hole + 2 * lower_slot_allowance',
  'mount_slot_length': '=mount_hole + 2 * mount_slot_allowance',
@@ -93,23 +94,25 @@ def rect_sketch(body,name,L,W):
 def hole_sketch(body,name,holes,z):
     sk=body.newObject('Sketcher::SketchObject',name)
     expr(sk,'Placement.Base.z',z)
-    for i,(x,diam) in enumerate(holes):
+    for i,hole in enumerate(holes):
+        x,diam=hole[:2];y=hole[2] if len(hole)>2 else '0'
         # Expressions evaluated by FreeCAD; initial approximate position is irrelevant.
         sk.addGeometry(Part.Circle(V(i*10+1,0,0),V(0,0,1),3),False)
         n=sk.addConstraint(Sketcher.Constraint('DistanceX',i,3,float(i*10+1)))
         expr(sk,'Constraints[%d]'%n,x)
-        sk.addConstraint(Sketcher.Constraint('DistanceY',i,3,0.0))
+        n=sk.addConstraint(Sketcher.Constraint('DistanceY',i,3,0.0 if y=='0' else 1.0))
+        if y!='0':expr(sk,'Constraints[%d]'%n,y)
         n=sk.addConstraint(Sketcher.Constraint('Diameter',i,6.0));expr(sk,'Constraints[%d]'%n,diam)
     return sk
 
-def add_slots(sk,pitch='clamp_pitch',width='clamp_hole',allowance='lower_slot_allowance'):
+def add_slots(sk,pitch='clamp_pitch',width='clamp_hole',allowance='lower_slot_allowance',yoffset='clamp_y_offset'):
     r=value(width)/2;t=value(allowance)
     for sign in (-1,1):
-        c=sign*value(pitch)/2;k=sk.GeometryCount
-        sk.addGeometry(Part.LineSegment(V(c-t,-r,0),V(c+t,-r,0)),False)
-        sk.addGeometry(Part.ArcOfCircle(Part.Circle(V(c+t,0,0),V(0,0,1),r),-math.pi/2,math.pi/2),False)
-        sk.addGeometry(Part.LineSegment(V(c+t,r,0),V(c-t,r,0)),False)
-        sk.addGeometry(Part.ArcOfCircle(Part.Circle(V(c-t,0,0),V(0,0,1),r),math.pi/2,3*math.pi/2),False)
+        c=sign*value(pitch)/2;cy=sign*value(yoffset) if yoffset else 0;k=sk.GeometryCount
+        sk.addGeometry(Part.LineSegment(V(c-t,cy-r,0),V(c+t,cy-r,0)),False)
+        sk.addGeometry(Part.ArcOfCircle(Part.Circle(V(c+t,cy,0),V(0,0,1),r),-math.pi/2,math.pi/2),False)
+        sk.addGeometry(Part.LineSegment(V(c+t,cy+r,0),V(c-t,cy+r,0)),False)
+        sk.addGeometry(Part.ArcOfCircle(Part.Circle(V(c-t,cy,0),V(0,0,1),r),math.pi/2,3*math.pi/2),False)
         for i in range(4):sk.addConstraint(Sketcher.Constraint('Tangent',k+i,2,k+(i+1)%4,1))
         sk.addConstraint(Sketcher.Constraint('Horizontal',k))
         sk.addConstraint(Sketcher.Constraint('Equal',k+1,k+3))
@@ -118,7 +121,8 @@ def add_slots(sk,pitch='clamp_pitch',width='clamp_hole',allowance='lower_slot_al
             (Sketcher.Constraint('Diameter',k+1,2*r),'Params.'+width),
             (Sketcher.Constraint('DistanceX',k+1,3,c+t),'%d*Params.%s/2+Params.%s'%(sign,pitch,allowance))]:
             n=sk.addConstraint(constraint);expr(sk,'Constraints[%d]'%n,formula)
-        sk.addConstraint(Sketcher.Constraint('DistanceY',k+1,3,0.0))
+        n=sk.addConstraint(Sketcher.Constraint('DistanceY',k+1,3,cy))
+        if yoffset:expr(sk,'Constraints[%d]'%n,'%d*Params.%s'%(sign,yoffset))
     return sk
 
 def lower_slot_sketch(body,name,z):
@@ -130,7 +134,7 @@ def plate(name,label,L,holes):
     sk=rect_sketch(b,name+'Outline',L,'plate_width')
     pad=b.newObject('PartDesign::Pad',name+'Pad');pad.Profile=sk;expr(pad,'Length','Params.plate_thickness');d.recompute()
     hs=lower_slot_sketch(b,name+'HolePositions','Params.plate_thickness') if name=='Lower' else hole_sketch(b,name+'HolePositions',holes[:-2] if name=='UpperB' else holes,'Params.plate_thickness')
-    if name=='UpperB':add_slots(hs,'mount_pitch','mount_hole','mount_slot_allowance')
+    if name=='UpperB':add_slots(hs,'mount_pitch','mount_hole','mount_slot_allowance',None)
     pocket=b.newObject('PartDesign::Pocket',name+'ThroughHoles');pocket.Profile=hs
     expr(pocket,'Length','Params.plate_thickness');d.recompute()
     sk.Visibility=False;pad.Visibility=False;hs.Visibility=False;b.Visibility=False
@@ -138,13 +142,13 @@ def plate(name,label,L,holes):
     meta(b,'DRAFT: 4 mm; lower plate slots +/-2 along X; Upper B mount slots +/-10 along X, round clamp holes; Upper A round holes; NO COUNTERSINK. Hardware TBD.')
     return b,sk,hs
 
-clamps=[('-Params.clamp_pitch/2','Params.clamp_hole'),('Params.clamp_pitch/2','Params.clamp_hole')]
+clamps=[('-Params.clamp_pitch/2','Params.clamp_hole','-Params.clamp_y_offset'),('Params.clamp_pitch/2','Params.clamp_hole','Params.clamp_y_offset')]
 mounts=[('-Params.mount_pitch/2','Params.mount_hole'),('Params.mount_pitch/2','Params.mount_hole')]
 short,shortsk,shorths=plate('UpperA','A • Верхняя короткая • 1 шт.','short_length',clamps+mounts)
 longholes=[]
 for station in (-1,1):
     for side in (-1,1):
-        longholes.append(('%d*Params.tube_pitch/2 + %d*Params.clamp_pitch/2'%(station,side),'Params.clamp_hole'))
+        longholes.append(('%d*Params.tube_pitch/2 + %d*Params.clamp_pitch/2'%(station,side),'Params.clamp_hole','%d*Params.clamp_y_offset'%side))
 long,longsk,longhs=plate('UpperB','B • Верхняя длинная • 1 шт.','long_length',longholes+mounts)
 lower,lowersk,lowerhs=plate('Lower','C • Нижняя прижимная • 3 шт.','lower_length',clamps)
 
@@ -223,14 +227,14 @@ spbore=cylinder('SpacerBore',masters,'Params.mount_hole/2','Params.spacer_height
 spacer=cut('Spacer',masters,spouter,spbore,(0.55,0.47,0.28));spacer.Label='F • Жёсткая проставка • 4 шт.'
 meta(spacer,'Height measured individually AFTER coatings; nominal rail top minus plate top. Use available steel spacer sleeve / trimmed tube after checking footprint. Never pull bracket down to plate.')
 
-brblank=box('BracketBlank',masters,'Params.bracket_length','Params.bracket_span','Params.bracket_thickness','-Params.bracket_length/2','-Params.bracket_span/2','0',(0.13,0.14,0.16))
+brblank=cylinder('BracketBlank',masters,'Params.bracket_diameter/2','Params.bracket_thickness','0','0','0',(0.13,0.14,0.16))
 brholes=[]
 for j in (-1,1):
     brholes.append(cylinder('BracketHole'+str(j).replace('-','Minus'),masters,'Params.mount_hole/2','Params.bracket_thickness+2','%d*Params.mount_pitch/2'%j,'0','-1'))
 brtool=d.addObject('Part::MultiFuse','BracketHoleTools');masters.addObject(brtool);brtool.Shapes=brholes
 bracket=cut('BracketReference',masters,brblank,brtool,(0.12,0.13,0.15))
 for ob in brholes:ob.Visibility=False
-meta(bracket,'NOT a copy of XTR-MOUNT. Footprint, hole diameter / pitch and recesses are placeholders. Do not fabricate.','Purchased XTR-MOUNT — geometry awaits measurement')
+meta(bracket,'Reference envelope only: photo overall diameter 115.94; M10 confirmed; bolt outside span 66.71 => pitch 56.71 using nominal 10 mm diameter. Thickness 5 and recesses NOT measured.','Purchased XTR-MOUNT — outer scale updated from owner photo, detail simplified')
 for n,centre in [('A','0'),('B','Params.B_centre+Params.bracket_offset_b')]:
     br=link(bracket,'XTRMount_'+n,references,(centre,'0','Params.rail_top'));br.Label='XTR-MOUNT '+n+' • УСЛОВНЫЙ ГАБАРИТ'
     stem=cylinder('Spindle_'+n,references,'10','65',centre,'0','Params.rail_top+Params.bracket_thickness',(0.1,0.1,0.12))
@@ -248,15 +252,16 @@ spacer.Visibility=False;bracket.Visibility=False
 # Button heads are conservative cylindrical envelopes, hex socket shown; no threads.
 for i in range(3):
     for j in (-1,1):
-        tag='%d_%s'%(i,'L' if j==-1 else 'R');x='%d*Params.tube_pitch + %d*Params.clamp_pitch/2'%(i,j)
-        sh=cylinder('ClampShank_'+tag,hardware,'Params.clamp_diameter/2','Params.bolt_length',x,'0','Params.bolt_tip',(0.66,0.67,0.71))
-        hd=cylinder('ButtonHead_'+tag,hardware,'Params.head_diameter/2','Params.head_height',x,'0','Params.plate_top',(0.7,0.71,0.75))
+        tag='%d_%s'%(i,'L' if j==-1 else 'R');x='%d*Params.tube_pitch + %d*Params.clamp_pitch/2'%(i,j);y='%d*Params.clamp_y_offset'%j
+        sh=cylinder('ClampShank_'+tag,hardware,'Params.clamp_diameter/2','Params.bolt_length',x,y,'Params.bolt_tip',(0.66,0.67,0.71))
+        hd=cylinder('ButtonHead_'+tag,hardware,'Params.head_diameter/2','Params.head_height',x,y,'Params.plate_top',(0.7,0.71,0.75))
         # Hex socket is only a visual cut in the head envelope, not a strength model.
         hexobj=d.addObject('Part::Prism','Socket_'+tag);hardware.addObject(hexobj);hexobj.Polygon=6;hexobj.Circumradius=4/math.sqrt(3);hexobj.Height=2.2
-        expr(hexobj,'Placement.Base.x',x);expr(hexobj,'Placement.Base.z','Params.plate_top+Params.head_height-2')
+        expr(hexobj,'Placement.Base.x',x);expr(hexobj,'Placement.Base.y',y);expr(hexobj,'Placement.Base.z','Params.plate_top+Params.head_height-2')
         head=cut('ClampHead_'+tag,hardware,hd,hexobj,(0.7,0.71,0.75));meta(head,'M6 ISO 7380-1 provisional; head envelope Ø10.5 x 3.3. No countersink. Tighten before bracket installation.')
-        washer=ring('ClampWasher_'+tag,hardware,'Params.clamp_washer_diameter/2','Params.clamp_hole/2','Params.washer_thickness',x,'0','-Params.plate_bottom-Params.plate_thickness-Params.washer_thickness')
+        washer=ring('ClampWasher_'+tag,hardware,'Params.clamp_washer_diameter/2','Params.clamp_hole/2','Params.washer_thickness',x,y,'-Params.plate_bottom-Params.plate_thickness-Params.washer_thickness')
         nut=hexnut('ClampNut_'+tag,hardware,10,'3','Params.nut_height',x,'-Params.plate_bottom-Params.plate_thickness-Params.washer_thickness-Params.nut_height')
+        expr(nut.Base,'Placement.Base.y',y);expr(nut.Tool,'Placement.Base.y',y)
         meta(nut,'M6 locking nut envelope; nut locking method / grade / torque / engagement TBD')
 
 roof=box('RoofKeepout',rack,'Params.rack_length','Params.bracket_span+120','2','Params.rack_start','-Params.bracket_span/2-60','Params.roof_z-2',(0.65,0.25,0.24))
