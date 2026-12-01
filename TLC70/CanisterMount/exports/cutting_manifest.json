@@ -31,7 +31,8 @@
           33.0,
           11.0
         ]
-      ]
+      ],
+      "slots_from_left_mm": []
     },
     {
       "part": "UpperB",
@@ -51,16 +52,6 @@
           6.6
         ],
         [
-          131.0,
-          33.0,
-          11.0
-        ],
-        [
-          231.0,
-          33.0,
-          11.0
-        ],
-        [
           295.0,
           33.0,
           6.6
@@ -70,6 +61,22 @@
           33.0,
           6.6
         ]
+      ],
+      "slots_from_left_mm": [
+        [
+          131.0,
+          33.0,
+          11.0,
+          31.0,
+          "X"
+        ],
+        [
+          231.0,
+          33.0,
+          11.0,
+          31.0,
+          "X"
+        ]
       ]
     },
     {
@@ -78,16 +85,21 @@
       "length": 82.0,
       "width": 66.0,
       "thickness": 4.0,
-      "holes_from_left_mm": [
+      "holes_from_left_mm": [],
+      "slots_from_left_mm": [
         [
           15.0,
           33.0,
-          6.6
+          6.6,
+          10.6,
+          "X"
         ],
         [
           67.0,
           33.0,
-          6.6
+          6.6,
+          10.6,
+          "X"
         ]
       ]
     }
@@ -103,7 +115,7 @@
     "width": 30.0,
     "length": 60.0,
     "thickness": 1.0,
-    "material_not_selected": true
+    "material": "solid silicone rubber, 1 mm, no adhesive"
   },
   "custom_saddles": false
 }

@@ -47,7 +47,7 @@ def save(name,parts,template_parts=None,views=None):
     page=d.addObject('TechDraw::DrawPage','Page_'+name);page.Label=name+' • ЭСКИЗ'
     template=d.addObject('TechDraw::DrawSVGTemplate','Template_'+name)
     tpath=os.path.join(OUT,name+'_template.svg');open(tpath,'w',encoding='utf-8').write(wrap(template_parts if template_parts is not None else parts))
-    template.Template=tpath;page.Template=template;d.Drawings.addObject(page)
+    template.Template=tpath;page.Template=template;d.Drawings.addObject(page);page.ViewObject.Visibility=False
     for spec in (views or []):
         ob,x,y,sc,direction=spec
         view=d.addObject('TechDraw::DrawViewPart','View_'+name+'_'+ob.Name);view.Source=[ob];view.Direction=App.Vector(*direction)
@@ -106,7 +106,7 @@ for name,title,ob,Lkey,holes,scale in specs:
 base=shell('D — Листовая изоляция между трубой и пластиной / 6 шт.','04','1:1')
 pw,pl=v('isolation_pad_width'),v('isolation_pad_length');cx,cy=75,80
 geom=[rect(cx-pw/2,cy-pl/2,pw,pl,'#dce8df')]
-ann=[dimx(cx-pw/2,cx+pw/2,43,cy-pl/2,f(pw)),dimy(cy-pl/2,cy+pl/2,105,cx+pw/2,f(pl)),text(133,48,'Вырезать из плотной листовой резины МБС.',3),text(133,58,'Толщина без сжатия: '+f(v('liner_thickness'))+' мм (предварительно).',3),text(133,68,'Не вспененная; сжатие уточнить по материалу.',3),text(133,78,'Одна прокладка сверху, одна снизу каждой трубы.',3),text(133,88,'Круглых фрезерованных седел в этом варианте нет.',3),text(12,137,'Прокладка показана плоской и несжатой; реальная зона контакта зависит от её материала.',2.8),text(12,146,'Изоляция отделяет сталь от алюминия. Она НЕ решает задачу распределения прижима по трубе.',2.8),text(12,155,'Ползучесть, выдавливание, смятие трубы и удержание при вибрации требуют проверки.',2.8),text(12,169,'Момент затяжки не назначен. Нельзя затягивать стяжку до деформации трубы.',3,color='#ad302c')]
+ann=[dimx(cx-pw/2,cx+pw/2,43,cy-pl/2,f(pw)),dimy(cy-pl/2,cy+pl/2,105,cx+pw/2,f(pl)),text(133,48,'Плотный листовой силикон 1 мм, без клея.',3),text(133,58,'Толщина без сжатия: '+f(v('liner_thickness'))+' мм (предварительно).',3),text(133,68,'Морозостойкость до −60 °C по паспорту листа.',3),text(133,78,'Одна прокладка сверху, одна снизу каждой трубы.',3),text(133,88,'Круглых фрезерованных седел в этом варианте нет.',3),text(12,137,'Прокладка показана плоской и несжатой; реальная зона контакта зависит от её материала.',2.8),text(12,146,'Изоляция отделяет сталь от алюминия. Она НЕ решает задачу распределения прижима по трубе.',2.8),text(12,155,'Ползучесть, выдавливание, смятие трубы и удержание при вибрации требуют проверки.',2.8),text(12,169,'Момент затяжки не назначен. Нельзя затягивать стяжку до деформации трубы.',3,color='#ad302c')]
 save('04_Isolation',base+ann+geom,base+ann,[(d.Liner,cx,cy,1,(0,0,1))])
 dxf_write('04_Isolation_DRAFT',pw,pl,[])
 
@@ -141,7 +141,7 @@ view=d.addObject('TechDraw::DrawViewPart','View_06_Assembly')
 view.Source=[ob for ob in d.Rack.Group if ob.Name.startswith(('Rail','Tube0','Tube1','Tube2'))]+list(d.Adapters.Group)+[d.XTRMount_A,d.XTRMount_B]
 view.Direction=App.Vector(0,0,1);view.XDirection=App.Vector(1,0,0);view.ScaleType='Custom';view.Scale=.3
 page.addView(view);view.X=X(v('tube_pitch'));view.Y=210-y0;view.LockPosition=True
-open(os.path.join(ROOT,'exports','cutting_manifest.json'),'w',encoding='utf-8').write(json.dumps({'status':'DRAFT / NOT FOR MANUFACTURE','units':'mm','scale':1,'cut_profiles_only':True,'parts':manifest,'spacer':{'quantity':4,'OD':v('spacer_diameter'),'ID':v('mount_hole'),'height_provisional':v('spacer_height')},'sheet_isolation':{'quantity':6,'width':pw,'length':pl,'thickness':v('liner_thickness'),'material_not_selected':True},'custom_saddles':False},indent=2,ensure_ascii=False))
+open(os.path.join(ROOT,'exports','cutting_manifest.json'),'w',encoding='utf-8').write(json.dumps({'status':'DRAFT / NOT FOR MANUFACTURE','units':'mm','scale':1,'cut_profiles_only':True,'parts':manifest,'spacer':{'quantity':4,'OD':v('spacer_diameter'),'ID':v('mount_hole'),'height_provisional':v('spacer_height')},'sheet_isolation':{'quantity':6,'width':pw,'length':pl,'thickness':v('liner_thickness'),'material':'solid silicone rubber, 1 mm, no adhesive'},'custom_saddles':False},indent=2,ensure_ascii=False))
 d.recompute();d.save()
 printer=QtPrintSupport.QPrinter(QtPrintSupport.QPrinter.HighResolution)
 printer.setOutputFormat(QtPrintSupport.QPrinter.PdfFormat)
