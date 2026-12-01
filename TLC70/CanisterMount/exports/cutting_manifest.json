@@ -1,8 +1,11 @@
 {
   "status": "DRAFT / NOT FOR MANUFACTURE",
+  "revision": 2,
   "units": "mm",
   "scale": 1,
   "cut_profiles_only": true,
+  "clamp_bolts_per_tube": 4,
+  "total_M6": 12,
   "parts": [
     {
       "part": "UpperA",
@@ -19,6 +22,16 @@
         ],
         [
           18.354999999999997,
+          13.0,
+          6.6
+        ],
+        [
+          18.354999999999997,
+          53.0,
+          6.6
+        ],
+        [
+          74.35499999999999,
           13.0,
           6.6
         ],
@@ -49,12 +62,32 @@
           6.6
         ],
         [
+          15.0,
+          53.0,
+          6.6
+        ],
+        [
+          71.0,
+          13.0,
+          6.6
+        ],
+        [
           71.0,
           53.0,
           6.6
         ],
         [
           305.0,
+          13.0,
+          6.6
+        ],
+        [
+          305.0,
+          53.0,
+          6.6
+        ],
+        [
+          361.0,
           13.0,
           6.6
         ],
@@ -98,6 +131,20 @@
           "X"
         ],
         [
+          15.0,
+          53.0,
+          6.6,
+          10.6,
+          "X"
+        ],
+        [
+          71.0,
+          13.0,
+          6.6,
+          10.6,
+          "X"
+        ],
+        [
           71.0,
           53.0,
           6.6,
@@ -108,10 +155,13 @@
     }
   ],
   "spacer": {
-    "quantity": 4,
-    "OD": 24.0,
+    "purchased_washer_quantity": 8,
+    "washers_per_stack": 2,
+    "OD": 20.0,
     "ID": 11.0,
-    "height_provisional": 4.0
+    "washer_thickness": 2,
+    "height_provisional": 4.0,
+    "laser_cutting_required": false
   },
   "sheet_isolation": {
     "quantity": 6,
