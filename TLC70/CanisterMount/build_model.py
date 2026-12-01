@@ -146,6 +146,18 @@ def cut(name,g,base,tool,color):
     ob=d.addObject('Part::Cut',name);g.addObject(ob);ob.Base=base;ob.Tool=tool
     base.Visibility=False;tool.Visibility=False;ob.ViewObject.ShapeColor=color;return ob
 
+def ring(name,g,ro,ri,h,x,y,z,color=(0.6,0.6,0.65)):
+    out=cylinder(name+'Blank',g,ro,h,x,y,z,color)
+    bore=cylinder(name+'Bore',g,ri,'('+h+')+2',x,y,'('+z+')-1',color)
+    return cut(name,g,out,bore,color)
+
+def hexnut(name,g,across_flats,ri,h,x,z):
+    blank=d.addObject('Part::Prism',name+'Blank');g.addObject(blank);blank.Polygon=6
+    blank.Circumradius=across_flats/math.sqrt(3);expr(blank,'Height',h)
+    expr(blank,'Placement.Base.x',x);expr(blank,'Placement.Base.z',z)
+    bore=cylinder(name+'Bore',g,ri,'('+h+')+2',x,'0','('+z+')-1')
+    return cut(name,g,blank,bore,(0.5,0.51,0.55))
+
 for j in (-1,1):
     y='Params.rail_gap/2' if j==1 else '-Params.rail_gap/2-Params.rail_width'
     ob=box('Rail'+str(j).replace('-','Minus'),rack,'Params.rack_length','Params.rail_width','Params.rail_height','Params.rack_start',y,'Params.tube_diameter/2')
@@ -157,6 +169,11 @@ for i in range(3):
     inner=cylinder('TubeBore%d'%i,rack,'Params.tube_inner_radius','Params.bracket_span+102',x,'-Params.bracket_span/2-51','0',axis=(0,1,0))
     ob=cut('Tube%d'%i,rack,outer,inner,(0.68,0.70,0.73));tubes.append(ob)
     ob.Label='Труба Ø35; стенка УСЛОВНО 2 мм';meta(ob,'OD photo 35; pitch ~280; wall 2 mm PLACEHOLDER','Aluminium, grade TBD')
+    for j in (-1,1):
+        ry='Params.rail_gap/2' if j==1 else '-Params.rail_gap/2-Params.rail_width'
+        for side in (-1,1):
+            seam=box('WeldEnvelope%d_%s_%s'%(i,j,side),rack,'4','Params.rail_width','4',x+'+%d*8-2'%side,ry,'Params.tube_diameter/2-2',(0.55,0.57,0.59))
+            seam.Label='Сварной шов / условная зона';meta(seam,'Symbolic weld envelope only; measure actual intrusion before fitting adapters','Existing aluminium weld')
 
 # Native boolean saddle / rigid isolation shell master, both editable.
 blank=box('SaddleBlank',masters,'2*Params.saddle_half_width','Params.saddle_length','Params.saddle_plane','-Params.saddle_half_width','-Params.saddle_length/2','0')
@@ -200,8 +217,8 @@ for n,centre in [('A','0'),('B','Params.B_centre')]:
         sh=cylinder('MountBolt_'+n+str(j).replace('-','Minus'),hardware,'5','30',x,'0','Params.rail_top+Params.bracket_thickness-30',(0.6,0.6,0.64))
         head=cylinder('MountHead_'+n+str(j).replace('-','Minus'),hardware,'8','6',x,'0','Params.rail_top+Params.bracket_thickness',(0.6,0.6,0.64))
         meta(head,'M10 envelope ONLY — original XTR interface must be measured and retained')
-        cylinder('MountWasher_'+n+str(j).replace('-','Minus'),hardware,'10','Params.washer_thickness',x,'0','Params.saddle_plane-Params.washer_thickness',(0.55,0.55,0.59))
-        cylinder('MountNut_'+n+str(j).replace('-','Minus'),hardware,'8.5','8',x,'0','Params.saddle_plane-Params.washer_thickness-8',(0.45,0.45,0.5))
+        ring('MountWasher_'+n+str(j).replace('-','Minus'),hardware,'10','5.25','Params.washer_thickness',x,'0','Params.saddle_plane-Params.washer_thickness')
+        hexnut('MountNut_'+n+str(j).replace('-','Minus'),hardware,17,'5','8',x,'Params.saddle_plane-Params.washer_thickness-8')
 spacer.Visibility=False;bracket.Visibility=False
 
 # Button heads are conservative cylindrical envelopes, hex socket shown; no threads.
@@ -214,9 +231,8 @@ for i in range(3):
         hexobj=d.addObject('Part::Prism','Socket_'+tag);hardware.addObject(hexobj);hexobj.Polygon=6;hexobj.Circumradius=4/math.sqrt(3);hexobj.Height=2.2
         expr(hexobj,'Placement.Base.x',x);expr(hexobj,'Placement.Base.z','Params.plate_top+Params.head_height-2')
         head=cut('ClampHead_'+tag,hardware,hd,hexobj,(0.7,0.71,0.75));meta(head,'M6 ISO 7380-1 provisional; head envelope Ø10.5 x 3.3. No countersink. Tighten before bracket installation.')
-        washer=cylinder('ClampWasher_'+tag,hardware,'6','Params.washer_thickness',x,'0','-Params.saddle_plane-Params.plate_thickness-Params.washer_thickness',(0.6,0.6,0.65))
-        nut=d.addObject('Part::Prism','ClampNut_'+tag);hardware.addObject(nut);nut.Polygon=6;nut.Circumradius=10/math.sqrt(3);expr(nut,'Height','Params.nut_height')
-        expr(nut,'Placement.Base.x',x);expr(nut,'Placement.Base.z','-Params.saddle_plane-Params.plate_thickness-Params.washer_thickness-Params.nut_height');nut.ViewObject.ShapeColor=(0.5,0.51,0.55)
+        washer=ring('ClampWasher_'+tag,hardware,'6','3.3','Params.washer_thickness',x,'0','-Params.saddle_plane-Params.plate_thickness-Params.washer_thickness')
+        nut=hexnut('ClampNut_'+tag,hardware,10,'3','Params.nut_height',x,'-Params.saddle_plane-Params.plate_thickness-Params.washer_thickness-Params.nut_height')
         meta(nut,'M6 locking nut envelope; nut locking method / grade / torque / engagement TBD')
 
 roof=box('RoofKeepout',rack,'Params.rack_length','Params.bracket_span+120','2','Params.rack_start','-Params.bracket_span/2-60','Params.roof_z-2',(0.65,0.25,0.24))
