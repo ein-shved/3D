@@ -42,6 +42,14 @@ report['fit']={
  'required_crown_to_rail_top_minimum_mm':v('plate_bottom')+v('plate_thickness')+v('head_height')+v('required_head_clearance')+3*v('coating_per_face')-v('tube_diameter')/2,
  'clamp_bolt_to_nominal_insulated_tube_radial_envelope_gap_mm':v('clamp_pitch')/2-v('clamp_diameter')/2-v('insulation_envelope_radius'),
  'minimum_clamp_hole_ligament_mm':v('edge_distance')-v('clamp_hole')/2,
+ 'lower_slot_end_ligament_mm':v('edge_distance')-v('lower_slot_length')/2,
+ 'lower_slot_size_mm':[v('clamp_hole'),v('lower_slot_length')],
+ 'lower_slot_adjustment_each_side_mm':v('lower_slot_allowance'),
+ 'lower_washer_diameter_mm':v('clamp_washer_diameter'),
+ 'lower_washer_coverage_beyond_farthest_slot_end_at_full_travel_mm':v('clamp_washer_diameter')/2-v('clamp_hole')/2-2*v('lower_slot_allowance'),
+ 'B_mount_slot_size_mm':[v('mount_hole'),v('mount_slot_length')],
+ 'B_adjustment_each_side_mm':v('mount_slot_allowance'),
+ 'B_mount_washer_transverse_bearing_each_side_mm':(v('mount_washer_diameter')-v('mount_hole'))/2,
  'minimum_mount_hole_ligament_mm':v('edge_distance')-v('mount_hole')/2,
  'spacer_height_nominal_mm':v('spacer_height'),
  'clamp_thread_protrusion_below_nut_mm':-v('plate_bottom')-v('plate_thickness')-v('washer_thickness')-v('nut_height')-v('bolt_tip'),
@@ -59,19 +67,42 @@ try:
 finally:
     S.set(aliascell,original);d.recompute()
 
+slotcell=S.getCellFromAlias('lower_slot_allowance');original=str(S.get(slotcell))
+try:
+    S.set(slotcell,str(v('lower_slot_allowance')+1));d.recompute()
+    report['slot_parameter_update_check']={'slot_length_mm':v('lower_slot_length'),'native_lower_volume_mm3':d.Lower.Shape.Volume,'sketch_fully_constrained':d.LowerHolePositions.FullyConstrained}
+finally:S.set(slotcell,original);d.recompute()
+offsetcell=S.getCellFromAlias('bracket_offset_b');original=str(S.get(offsetcell));travel_checks=[]
+try:
+    for offset in (-v('mount_slot_allowance'),v('mount_slot_allowance')):
+        S.set(offsetcell,str(offset));d.recompute()
+        moving=[d.XTRMount_B]+[o for o in d.Adapters.Group if o.Name.startswith('Spacer_B')]+[o for o in hardware if o.Name.startswith(('MountBolt_B','MountHead_B','MountNut_B','MountWasher_B'))]
+        fixed=[o for o in objects+hardware if o not in moving]
+        contacts=[]
+        for a1 in moving:
+            for b1 in fixed:
+                if not a1.Shape.BoundBox.intersect(b1.Shape.BoundBox):continue
+                volume=a1.Shape.common(b1.Shape).Volume
+                if volume>1e-4:contacts.append({'a':a1.Name,'b':b1.Name,'volume_mm3':volume})
+        travel_checks.append({'offset_mm':offset,'bracket_centre_x_mm':d.XTRMount_B.Placement.Base.x,'intersections':contacts})
+finally:S.set(offsetcell,original);d.recompute()
+report['B_mount_full_travel_check']=travel_checks
+
 m=v('loaded_mass');g=9.81;eta=v('bracket_load_fraction');L=v('tube_pitch');p=v('mount_pitch');b=v('plate_width');t=v('plate_thickness');E=210000.0
-I=b*t**3/12;Z=b*t**2/6;a=(L-p)/2
+I=b*t**3/12;Z=b*t**2/6;a=(L-p)/2;offset=v('bracket_offset_b');x1=a+offset;x2=L-a+offset
 rows=[]
 for n in (1,3,5):
-    F=m*g*n*eta;M=F*a/2
-    rows.append({'uplift_acceleration_g':n,'assumed_fraction_to_B':eta,'force_at_B_N':F,'moment_Nmm':M,'gross_bending_stress_MPa':M/Z,'stress_with_simple_hole_net_width_MPa':M/((b-v('mount_hole'))*t*t/6),'gross_midspan_deflection_mm':F*a*(3*L*L-4*a*a)/(48*E*I)})
+    F=m*g*n*eta;Rl=F*(L-(x1+x2)/2)/L;Rr=F-Rl;M=max(Rl*x1,Rr*(L-x2))
+    C1=-(Rl*L**3/6-F/2*(L-x1)**3/6-F/2*(L-x2)**3/6)/L
+    def deflection(x):return abs((Rl*x**3/6-F/2*max(0,x-x1)**3/6-F/2*max(0,x-x2)**3/6+C1*x)/(E*I))
+    rows.append({'uplift_acceleration_g':n,'assumed_fraction_to_B':eta,'force_at_B_N':F,'moment_Nmm':M,'gross_bending_stress_MPa':M/Z,'stress_with_simple_slot_net_width_MPa':M/((b-v('mount_hole'))*t*t/6),'gross_midspan_deflection_mm':deflection(L/2),'gross_maximum_deflection_mm':max(deflection(i*L/2000) for i in range(2001))})
 braking=[]
 for ax in (1,2,3):
-    force=m*g*ax;moment=force*v('cg_height');delta=moment/v('B_centre')
+    force=m*g*ax;moment=force*v('cg_height');delta=moment/(v('B_centre')+offset)
     braking.append({'ax_g':ax,'horizontal_inertia_N':force,'overturning_moment_Nm':moment/1000,'reaction_transfer_N':delta,'reaction_low_N_at_1g_down':m*g/2-delta,'reaction_high_N_at_1g_down':m*g/2+delta})
 report['structural_screen']={
- 'model':'Simply supported upper B at tube centre lines, two symmetric upward point loads at XTR mounting holes; effective width = full plate; no joint fixity credited. Sensitivity cases, NOT a design load specification.',
- 'assumptions':{'mass_kg':m,'fraction_to_B':eta,'E_MPa':E,'span_mm':L,'mount_pitch_placeholder_mm':p,'I_mm4':I,'Z_mm3':Z,'CG_height_placeholder_mm':v('cg_height')},
+ 'model':'Simply supported upper B at tube centre lines, two equal upward point loads at XTR fasteners, positions account for bracket offset; effective width = full plate; no joint fixity credited. Sensitivity cases, NOT a design load specification.',
+ 'assumptions':{'mass_kg':m,'fraction_to_B':eta,'E_MPa':E,'span_mm':L,'mount_pitch_placeholder_mm':p,'bracket_offset_B_mm':offset,'I_mm4':I,'Z_mm3':Z,'CG_height_placeholder_mm':v('cg_height')},
  'formulas':{'a':'(L-p)/2','moment':'F*a/2','stress':'M/Z','deflection':'F*a*(3*L^2-4*a^2)/(48*E*I)','overturning':'m*ax*h; reaction transfer = overturning / outer mount separation'},
  'uplift_cases':rows,'braking_sensitivity':braking,
  'not_covered':['Actual support stiffness and contact/slip','Plate stress concentration and local prying at holes','Tube ovalization, buckling, tube wall bending and weld stresses','Bolt preload, reduced head capacity, fatigue, loosening, combined tension and shear','XTR/stack extension and canister pull-through capacities','Rack/roof and vehicle dynamic load ratings','Wind and off-road shock spectrum','Simultaneous vertical, lateral and braking load combinations'],
@@ -95,8 +126,8 @@ for filename in sorted(os.listdir(os.path.join(ROOT,'exports','dxf_1to1_DRAFT'))
             cur={'type':val}
         elif cur:cur[code]=val
     if cur:entities.append(cur)
-    ls=[e for e in entities if e['type']=='LINE'];cs=[e for e in entities if e['type']=='CIRCLE']
-    dxfchecks[filename]={'lines':len(ls),'circles':len(cs),'radii_mm':[float(e['40']) for e in cs],'no_dimension_or_text_entities':not any(e['type'] in ('TEXT','MTEXT','DIMENSION') for e in entities)}
+    ls=[e for e in entities if e['type']=='LINE'];cs=[e for e in entities if e['type']=='CIRCLE'];arcs=[e for e in entities if e['type']=='ARC']
+    dxfchecks[filename]={'lines':len(ls),'circles':len(cs),'arcs':len(arcs),'radii_mm':[float(e['40']) for e in cs+arcs],'no_dimension_or_text_entities':not any(e['type'] in ('TEXT','MTEXT','DIMENSION') for e in entities)}
 report['cutting_dxf_check']=dxfchecks
 files={}
 for directory,_,filenames in os.walk(os.path.join(ROOT,'exports')):
