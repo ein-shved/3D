@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT / NOT FOR MANUFACTURE",
+  "status": "FOR MANUFACTURE / OWNER APPROVED REV03",
   "revision": 3,
   "units": "mm",
   "scale": 1,
@@ -173,5 +173,11 @@
     "thickness": 1.0,
     "material": "solid silicone rubber, 1 mm, no adhesive"
   },
-  "custom_saddles": false
+  "custom_saddles": false,
+  "release": {
+    "revision": 3,
+    "date": "2026-12-01",
+    "approved_by": "owner, explicit instruction to remove draft status",
+    "scope": "Fabrication drawing and cutting geometry; not a certified assembly load rating"
+  }
 }
