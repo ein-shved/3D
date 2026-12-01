@@ -108,7 +108,7 @@ for name,title,ob,Lkey,holes,scale in specs:
         for k in range(len(coords)-1):annotation.append(dimx(coords[k],coords[k+1],dimline,(bases[k],bases[k+1]),f(realcoords[k+1]-realcoords[k])))
     annotation+=[text(12,124,'ОТВЕРСТИЯ / НОМИНАЛЬНЫЕ ЦЕНТРЫ ОТ ЛЕВОГО НИЖНЕГО УГЛА (X; Y):',3),text(12,131,';  '.join('('+f(x+L/2)+';'+f(y+W/2)+') '+('паз '+f(diam)+'×'+f(diam+2*a) if a else 'Ø'+f(diam)) for x,y,diam,a in hp),2.6),text(12,138,'X вдоль длины, Y вдоль ширины. Контур прямоугольный, углы без радиуса.',2.8),text(12,146,'Материал: сталь, марка НЕ СОГЛАСОВАНА. Толщина '+f(v('plate_thickness'))+'.',2.8),text(12,153,'Профиль / отверстия: предложено ±0.2; согласовать с изготовителем.',2.8),text(12,160,'Зенковка НЕ НУЖНА. После резки: убрать грат, притупить кромки 0.3–0.5.',2.8),text(12,167,'Покрытие: защитить сталь от коррозии; изолировать от Al; посадки после покрытия.',2.8),text(12,174,'M10 подтверждён; шаг '+f(v('mount_pitch'))+' = 66.71−10 по фото. M6 — предварительно.',2.8,color='#ad302c')]
     if name=='02_UpperB':
-        annotation[-1]=text(12,174,'Трубы '+f(v('tube_pitch'))+'±'+f(v('tube_pitch_tolerance'))+'; делить погрешность поровну между двумя стяжками (до ±'+f(v('tube_pitch_tolerance')/2)+').',2.8)
+        annotation[-1]=text(12,174,'Трубы '+f(v('tube_pitch'))+'±'+f(v('tube_pitch_tolerance'))+'; делить погрешность поровну между двумя зажимами (до ±'+f(v('tube_pitch_tolerance')/2)+').',2.8)
         annotation.append(text(12,181,'Пазы XTR вдоль X: ±'+f(v('mount_slot_allowance'))+' мм. Шайбы M10 Ø'+f(v('mount_washer_diameter'))+'. Стяжные отверстия круглые.',2.7))
     if slotted:
         annotation[-1]=text(12,174,'Пазы вдоль X; смещение болта ±'+f(v('lower_slot_allowance'))+' мм. Шайбы M6 Ø'+f(v('clamp_washer_diameter'))+'.',2.8)
