@@ -179,14 +179,17 @@ for i in range(3):
 # Basic owner-selected variant: flat plates and cut sheet isolation only.
 # No custom machined saddles. Liner shown uncompressed; tangential contact
 # with the tube is not a contact-pressure / tube-ovalization solution.
-liner=box('Liner',masters,'Params.isolation_pad_width','Params.isolation_pad_length','Params.liner_thickness','-Params.isolation_pad_width/2','-Params.isolation_pad_length/2','Params.tube_diameter/2',(0.22,0.35,0.24))
+liner=d.addObject('PartDesign::Body','Liner');masters.addObject(liner)
+linprofile=rect_sketch(liner,'LinerOutline','isolation_pad_width','isolation_pad_length')
+linpad=liner.newObject('PartDesign::Pad','LinerPad');linpad.Profile=linprofile;expr(linpad,'Length','Params.liner_thickness');d.recompute()
+linprofile.Visibility=False;linpad.ViewObject.ShapeColor=(0.22,0.35,0.24)
 liner.Label='D • Листовая изоляция 30×60×1 • 6 шт.'
 meta(liner,'Flat cut sheet. Material and compressed thickness TBD. NOT a load-spreading saddle; tube contact pressure / creep / preload unresolved.','Thin sheet isolation, material to select; cut from sheet, no machining')
 for i in range(3):
     for side in (1,-1):
         rot=App.Rotation(V(1,0,0),180) if side==-1 else None
         for master,prefix in [(liner,'Liner')]:
-            link(master,prefix+'At%d_%s'%(i,'Top' if side==1 else 'Bottom'),assembly,('%d*Params.tube_pitch'%i,'0','0'),rot)
+            link(master,prefix+'At%d_%s'%(i,'Top' if side==1 else 'Bottom'),assembly,('%d*Params.tube_pitch'%i,'0','%d*Params.tube_diameter/2'%side),rot)
 liner.Visibility=False
 
 spouter=cylinder('SpacerOuter',masters,'Params.spacer_diameter/2','Params.spacer_height','0','0','0')

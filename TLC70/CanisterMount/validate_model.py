@@ -75,7 +75,7 @@ report['structural_screen']={
  'formulas':{'a':'(L-p)/2','moment':'F*a/2','stress':'M/Z','deflection':'F*a*(3*L^2-4*a^2)/(48*E*I)','overturning':'m*ax*h; reaction transfer = overturning / outer mount separation'},
  'uplift_cases':rows,'braking_sensitivity':braking,
  'not_covered':['Actual support stiffness and contact/slip','Plate stress concentration and local prying at holes','Tube ovalization, buckling, tube wall bending and weld stresses','Bolt preload, reduced head capacity, fatigue, loosening, combined tension and shear','XTR/stack extension and canister pull-through capacities','Rack/roof and vehicle dynamic load ratings','Wind and off-road shock spectrum','Simultaneous vertical, lateral and braking load combinations'],
- 'conclusion':'4 mm long flat plate is NOT APPROVED. At 3g / 50% share, gross elastic deflection ~3 mm. At 5g stresses approach mild-steel yield levels, which are not specified here. Obtain load specification and verify a stiffer section / rib or thicker plate; any change requires owner approval and clearance recheck.'}
+ 'conclusion':'Sensitivity calculation only; no verified design accelerations, actual CG or material grade supplied. Owner reports an earlier successful 40 kg roof tent installation on these tubes with similar steel plates, and selects the same flat 4 mm plate scheme here. No saddles or stiffeners selected. The calculation does not establish a load rating, fatigue life or required tightening torque.'}
 report['unresolved']=[
  'XTR original interface: bolt size / pitch / recess / bearing footprint; drawing M10 and 100 mm are placeholders.',
  'Tube pitch, bracket B offset and actual canister outer mounting separation. Current B is centred between tubes by assumption.',
