@@ -270,18 +270,8 @@ meta(roof,'Reference plane ONLY, roof contour and clearance unknown','Vehicle ro
 # Dashed outline in drawing will mark unused central position; no fictitious canister geometry.
 d.recompute()
 for ob in [short,long,lower,liner,spacer,bracket]:ob.Visibility=False
-import re
-roof.Visibility=False
-view=Gui.activeDocument().activeView()
-z=V(.35,-1,.65);x=V(1,.35,0)
-view.setCameraOrientation(App.Rotation(x,z.cross(x),z,'ZXY').Q);view.fitAll();Gui.updateGui()
-view.setCamera(re.sub(r'height [0-9.]+','height 500',view.getCamera()))
-view.saveImage(os.path.join(ROOT,'assembly.png'),1800,1000,'White')
-view.setCamera('#Inventor V2.1 ascii\nOrthographicCamera { viewportMapping ADJUST_CAMERA position 280 -1000 25 orientation 1 0 0 1.57079632679 nearDistance 1 farDistance 2000 aspectRatio 1 focalDistance 1000 height 280 }')
-Gui.updateGui()
-view.saveImage(os.path.join(ROOT,'assembly_side.png'),1800,600,'White')
-view.setCameraOrientation(App.Rotation(x,z.cross(x),z,'ZXY').Q);view.fitAll();Gui.updateGui()
-view.setCamera(re.sub(r'height [0-9.]+','height 500',view.getCamera()))
+capture_path=os.path.join(ROOT,'capture_views.py')
+exec(compile(open(capture_path,encoding='utf-8').read(),capture_path,'exec'),{'__file__':capture_path,'__name__':'__main__'})
 os.makedirs(os.path.join(ROOT,'exports'),exist_ok=True)
 Import.export([A,B]+bottoms+[ob for ob in assembly.Group if ob.Name.startswith(('SaddleAt','LinerAt','Spacer_'))]+tubes+[ob for ob in rack.Group if ob.Name.startswith('Rail')],os.path.join(ROOT,'exports','CanisterMount_DRAFT.step'))
 d.recompute();d.saveAs(os.path.join(ROOT,'CanisterMount.FCStd'))
