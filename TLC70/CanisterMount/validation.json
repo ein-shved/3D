@@ -576,5 +576,10 @@
     "scope": "Geometry only; no load calculation; same document, new native bodies; original cutting geometry retained.",
     "report": "references/kern_m8x36_fit_report.json",
     "updated": "2026-12-05"
+  },
+  "unified_plate_trial": {
+    "scope": "Geometry only;4 U-bolts on outer tubes; small middle rivet hole; handle clearance accepted by owner.",
+    "report": "references/unified_plate_fit.json",
+    "body": "UnifiedPlate"
   }
 }
