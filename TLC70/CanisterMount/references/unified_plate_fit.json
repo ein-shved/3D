@@ -1,0 +1,87 @@
+{
+  "status": "DIMENSIONAL TRIAL; FRONT CANISTER ENVELOPE COLLISION AT750mm",
+  "document": "CanisterMount.FCStd",
+  "group": "UnifiedTrial",
+  "body": "UnifiedPlate",
+  "plate_mm": {
+    "length": 673.355,
+    "width": 66.85,
+    "thickness": 4.0,
+    "corner_radius": 5.0,
+    "rear_limit": -46.355,
+    "front_limit": 627.0
+  },
+  "clamped_tube_centres_mm": [
+    0,
+    580.0
+  ],
+  "middle_tube_clamped": false,
+  "Ubolts": 4,
+  "thread_ends": 8,
+  "rear_holes_mm": 9,
+  "front_slots_mm": [
+    9,
+    29
+  ],
+  "mount_centres_mm": [
+    0,
+    370.0
+  ],
+  "canister": {
+    "source": "https://samaratara.ru/catalog/ekspeditsionnye-tovary/kanistry-ekstrim/665/",
+    "overall_dimensions_mm": [
+      750,
+      100,
+      350
+    ],
+    "equal_end_overhang_owner_assumption": true,
+    "derived_overhang_mm": 190.0,
+    "front_edge_x_mm": 560.0,
+    "bottom_z_mm": 26.5,
+    "exact_bottom_outline_known": false
+  },
+  "front_nut_min_x_mm": 551.1976584174146,
+  "front_nut_to_canister_signed_gap_mm": -8.802341582585427,
+  "canister_envelope_intersections": [
+    {
+      "part": "Unified_KERN_Nut_2_MinusY_1",
+      "canister_overlap_mm3": 110.41702199925052
+    },
+    {
+      "part": "Unified_KERN_Ubolt_2_MinusY",
+      "canister_overlap_mm3": 80.87704973713328
+    },
+    {
+      "part": "Unified_KERN_Nut_2_PlusY_1",
+      "canister_overlap_mm3": 110.41702199924995
+    },
+    {
+      "part": "Unified_KERN_Ubolt_2_PlusY",
+      "canister_overlap_mm3": 80.87704973713328
+    }
+  ],
+  "hardware_rigid_intersections": [],
+  "tube_position_sensitivity": [
+    {
+      "outer_tube_shift_mm": -10,
+      "front_nut_signed_gap_mm": -18.802341582585427
+    },
+    {
+      "outer_tube_shift_mm": 0,
+      "front_nut_signed_gap_mm": -8.802341582585427
+    },
+    {
+      "outer_tube_shift_mm": 10,
+      "front_nut_signed_gap_mm": 1.1976584174145728
+    }
+  ],
+  "alternative730mm_envelope_signed_gap_mm": 1.1976584174145728,
+  "limitations": [
+    "750 is the manufacturer overall dimension; actual bottom can be shorter near handles/spout/rounded ends.",
+    "Radius70 mount clearances in the slab are schematic; the front nut collision is outside these exclusions.",
+    "Rear nut/rib clearance0.36 from previous trial, nut orientation and actual included washer dimensions still unverified.",
+    "KERN inner36 around tube35 leaves0.5radial room; full uncompressed1mm sleeve does not fit.",
+    "Outer-tube tolerance modeled as +/-10mm consistent with existing assembly; independent +/-10 per bay could accumulate +/-20 and is not covered by these slots.",
+    "No load/deflection calculation. Existing release and all previous plate bodies/DXFs retained."
+  ]
+}
