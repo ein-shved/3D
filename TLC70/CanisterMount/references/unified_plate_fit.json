@@ -1,5 +1,5 @@
 {
-  "status": "GEOMETRY TRIAL COMPLETE; handle clearance accepted by owner; no strength calculation",
+  "status": "V2 GEOMETRY / four outer U-bolts plus real middle four-M6 clamp",
   "document": "CanisterMount.FCStd",
   "group": "UnifiedTrial",
   "body": "UnifiedPlate",
@@ -13,9 +13,10 @@
   },
   "clamped_tube_centres_mm": [
     0,
+    290.0,
     580.0
   ],
-  "middle_tube_clamped": false,
+  "middle_tube_clamped": true,
   "Ubolts": 4,
   "thread_ends": 8,
   "rear_holes_mm": 9,
@@ -66,7 +67,8 @@
     "KERN inner36 around tube35 leaves0.5radial room; full uncompressed1mm sleeve does not fit.",
     "Outer-tube tolerance modeled as +/-10mm consistent with existing assembly; independent +/-10 per bay could accumulate +/-20 and is not covered by these slots.",
     "No load/deflection calculation. Existing release and all previous plate bodies/DXFs retained.",
-    "New handle region is an illustrative contour, not a measured CAD model. No guaranteed fit until actual underside clearance/shoulder location established. The earlier8.8mm plan overlap can occur under the thinner handle without3D collision."
+    "New handle region is an illustrative contour, not a measured CAD model. No guaranteed fit until actual underside clearance/shoulder location established. The earlier8.8mm plan overlap can occur under the thinner handle without3D collision.",
+    "V2 adds a real middle M6 clamp and removes rivet hole. Previous two-station first-yield analysis is superseded; no ranking of whole-assembly failure mechanisms established."
   ],
   "initial_rectangular_envelope": {
     "signed_plan_gap_mm": -8.802341582585427,
@@ -107,14 +109,38 @@
     "clearance_owner_accepted": true,
     "further_clearance_check_waived_by_owner": true
   },
-  "middle_tube_hole": {
-    "centre_x_mm": 290.0,
-    "centre_y_mm": 0,
-    "diameter_mm": 5,
-    "diameter_is_design_choice": true,
-    "parameter": "UnifiedParams.middle_hole_diameter",
-    "clamp_on_middle_tube": false,
-    "assumed_rivet_diameter_mm": 4.8,
-    "purpose": "Owner requested small rivet hole; existing rack geometry not modified"
+  "middle_M6_clamp": {
+    "quantity": 4,
+    "bolts": "M6x60 ISO7380 low head, original selected product",
+    "pattern_XY_mm": [
+      56,
+      40
+    ],
+    "upper_slots_mm": [
+      6.6,
+      10.6
+    ],
+    "upper_slot_direction": "X",
+    "lower_original_unchanged": true,
+    "lower_master": "Lower",
+    "lower_plate_mm": [
+      86,
+      64,
+      4
+    ],
+    "lower_slots_mm": [
+      6.6,
+      10.6
+    ],
+    "centre_rivet_hole_removed": true,
+    "head_top_z_mm": 25.8,
+    "clearance_to_canister_body_lower_plane_mm": 0.6999999999999993,
+    "nominal_bolt_to_tube_side_gap_mm": 7.5,
+    "hardware_rigid_intersections": []
+  },
+  "cutting_profiles_v2": {
+    "folder": "exports/dxf_v2",
+    "one_unified_plate": 1,
+    "original_lower_plate": 1
   }
 }

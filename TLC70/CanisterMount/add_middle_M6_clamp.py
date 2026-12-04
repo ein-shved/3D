@@ -59,7 +59,8 @@ for suffix in ('Top','Bottom'):
  o.Placement=d.getObject('LinerAt1_'+suffix).Placement;group.addObject(o);liners.append(o)
 d.recompute()
 assert sk.FullyConstrained and d.UnifiedPlate.Shape.isValid() and len(d.UnifiedPlate.Shape.Solids)==1
-assert len(d.UnifiedPlate.Shape.Wires)==34 #17 profiles on each flat face
+flat_faces=[f for f in d.UnifiedPlate.Shape.Faces if f.BoundBox.ZLength<1e-7]
+assert len(max(flat_faces,key=lambda f:f.Area).Wires)==17 #Outline plus16 holes
 for n,original in old.items():
  cur=d.getObject(n).Shape
  assert abs(original.Volume-cur.Volume)<1e-5 and abs(original.Area-cur.Area)<1e-5,n
