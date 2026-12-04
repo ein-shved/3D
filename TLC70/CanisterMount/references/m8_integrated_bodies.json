@@ -1,0 +1,42 @@
+{
+  "group": "M8Trial",
+  "new_plate_bodies": [
+    "UpperA001",
+    "UpperB001"
+  ],
+  "parameters": "Params001",
+  "original_geometry_check": {
+    "UpperA": {
+      "volume_difference_mm3": 3.637978807091713e-12,
+      "area_difference_mm2": 7.275957614183426e-12,
+      "vertices_match": true
+    },
+    "UpperB": {
+      "volume_difference_mm3": 2.9103830456733704e-11,
+      "area_difference_mm2": 1.4551915228366852e-11,
+      "vertices_match": true
+    },
+    "Lower": {
+      "volume_difference_mm3": 0.0,
+      "area_difference_mm2": 0.0,
+      "vertices_match": true
+    },
+    "BracketReference": {
+      "volume_difference_mm3": 4.3655745685100555e-11,
+      "area_difference_mm2": 7.275957614183426e-12,
+      "vertices_match": true
+    },
+    "Tube0": {
+      "volume_difference_mm3": 0.0,
+      "area_difference_mm2": 0.0,
+      "vertices_match": true
+    },
+    "Rail1": {
+      "volume_difference_mm3": 0.0,
+      "area_difference_mm2": 0.0,
+      "vertices_match": true
+    }
+  },
+  "shared_rack": true,
+  "shared_XTR_master": true
+}
