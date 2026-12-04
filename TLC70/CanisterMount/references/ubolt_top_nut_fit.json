@@ -1,0 +1,30 @@
+{
+  "status": "PRELIMINARY PHOTO-APPROXIMATION ONLY; not a measured rejection of real XTR",
+  "cavity_clearance_above_plate_mm": 18,
+  "rib_clearance_above_plate_mm": 4,
+  "M6_nut_height_mm": 6,
+  "washer_thickness_mm": 1.6,
+  "positions": [
+    {
+      "x_mm": -28,
+      "y_mm": -20,
+      "hypothetical_M6_nut_overlap_mm3": 44.858650313922965
+    },
+    {
+      "x_mm": -28,
+      "y_mm": 20,
+      "hypothetical_M6_nut_overlap_mm3": 44.85865031392331
+    },
+    {
+      "x_mm": 28,
+      "y_mm": -20,
+      "hypothetical_M6_nut_overlap_mm3": 44.8586503139234
+    },
+    {
+      "x_mm": 28,
+      "y_mm": 20,
+      "hypothetical_M6_nut_overlap_mm3": 44.858650313923015
+    }
+  ],
+  "warning": "Rib angles inferred from photo. No replacement of released plate geometry. Candidate bolt lengths, thread engagement, fatigue and tube contact not evaluated."
+}
