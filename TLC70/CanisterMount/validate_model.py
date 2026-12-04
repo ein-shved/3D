@@ -34,6 +34,16 @@ def boundary_signature(edges):
     return sorted(lines)
 report={'status':'FOR MANUFACTURE REV03 / geometry checked; no certified load rating','geometry':{},'fit':{},'structural_screen':{},'unresolved':[]}
 report['plate_material_owner_confirmed']=json.load(open(os.path.join(ROOT,'parameters.json'),encoding='utf-8')).get('plate_material')
+report['XTR_underside_reference']={
+ 'updated':'2026-12-04',
+ 'rib_thickness_mm':v('bracket_rib_thickness'),
+ 'recess_depth_mm':v('bracket_recess_depth'),
+ 'outer_wall_thickness_mm':v('bracket_wall_thickness'),
+ 'stock_M10_washer_OD_mm':v('mount_washer_diameter'),
+ 'bearing_seats_coplanar_with_rim':True,
+ 'cavity_clearance_above_plate_mm':v('spacer_height')+v('bracket_recess_depth'),
+ 'clearance_above_plate_at_ribs_mm':v('spacer_height'),
+ 'approximate_features':'Rib angles, central hub, ear profiles and web thickness are photo approximations, not measured production geometry.'}
 for name in ['UpperA','UpperB','Lower','Liner','Spacer','BracketReference']:
     o=d.getObject(name)
     report['geometry'][name]={'valid':o.Shape.isValid(),'solids':len(o.Shape.Solids),'volume_mm3':o.Shape.Volume}
@@ -185,7 +195,7 @@ report['structural_screen']={
  'not_covered':['Actual support stiffness and contact/slip','Plate stress concentration and local prying at holes','Tube ovalization, buckling, tube wall bending and weld stresses','Bolt preload, reduced head capacity, fatigue, loosening, combined tension and shear','XTR/stack extension and canister pull-through capacities','Rack/roof and vehicle dynamic load ratings','Wind and off-road shock spectrum','Simultaneous vertical, lateral and braking load combinations'],
  'conclusion':'Sensitivity calculation only; no verified design accelerations, actual CG or material grade supplied. Owner reports an earlier successful 40 kg roof tent installation on these tubes with similar steel plates, and selects the same flat 4 mm plate scheme here. No saddles or stiffeners selected. The calculation does not establish a load rating, fatigue life or required tightening torque.'}
 report['unresolved']=[
- 'XTR M10 confirmed. Pitch estimated as 66.71 outside span minus nominal 10 mm diameter = 56.71; actual threaded major diameter / recesses and thickness not measured. Overall diameter 115.94 from second photo.',
+ 'XTR M10 confirmed. Pitch estimated as 66.71 outside span minus nominal 10 mm diameter = 56.71; owner ribs2, recess14, outer wall4 and washerOD25 recorded 2026-12-04. Rib angles, hub, ears, washer thickness and web thickness remain approximate. Overall diameter115.94 from owner photo.',
  'Tube span refined from clear gap about 255 plus OD35 to 290+/-10 mm. Canister outer/inner recess spans 500/240 => mount centre spacing about 370 mm; no further geometric measurements requested.',
  'Rail thickness 9 mm measured by owner; rail underside assumed directly on tube crown. M6 button head clearance only 0.7 mm before coatings, below the proposed 1 mm target; check selected head / compressed liner / finish stack before manufacture.',
  'Roof clearance accepted as owner estimate about 100 mm below tube; roof curvature and actual swept tool envelopes remain schematic.',
