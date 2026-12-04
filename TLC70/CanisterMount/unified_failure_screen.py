@@ -37,6 +37,8 @@ def section(x):
  Iz=t*w**3/12-sum(t*(hi**3-lo**3)/3 for lo,hi in merged)
  return b*t,b*t*t/6,Iz/(w/2),b
 def green(x,a):
+ if a<0:return a*(L*x/3-x*x/2+x*x*x/(6*L))
+ if a>L:return green(L-x,L-a)
  b=L-a
  return b*x*(L*L-b*b-x*x)/(6*L) if x<=a else a*(L-x)*(L*L-a*a-(L-x)**2)/(6*L)
 def beam(x,loads,middle=False):
@@ -104,6 +106,7 @@ for diameter in (8.,7.):
   limit=steel['Re_MPa']/maxcoef
   crown.append({'bar_diameter_mm':diameter,'contact_half_angle_deg':beta_deg,
                 'first_yield_leg_force_N':limit,'first_yield_total_Ubolt_N':2*limit,
+                'axial_first_yield_Ubolt_including_threads_N':2*min(limit,As*steel['Re_MPa']),
                 'per_leg_stress_coefficient_MPa_per_N':maxcoef,
                 'extra_uplift_station_at_preload_N':{str(pre):max(0,4*(limit-pre)) for pre in (0,250,500)}})
 thread={'stress_area_mm2':As,'pure_axial_first_yield_per_leg_N':As*steel['Re_MPa'],
@@ -149,6 +152,18 @@ report={'status':'CONDITIONAL FIRST-YIELD SCREENS; NO WHOLE-ASSEMBLY RUPTURE THR
  'sources':sources,
  'verification':'Static equilibrium, symmetry, section areas, circle neutral-axis limit and material scaling checked.',
  'input_sha256':{'unified_geometry':hashlib.sha256((ROOT/'references/unified_plate_fit.json').read_bytes()).hexdigest()}}
+report['normal_force_thread_section_limits_at_mounts']=[
+ {'mount_x_mm':x,'largest_station_fraction':fraction,
+  'ideal_thread_axial_first_yield_total_mount_force_N':4*As*steel['Re_MPa']/fraction,
+  'ideal_thread_axial_ultimate_total_mount_force_N':4*As*steel['Rm_MPa']/fraction,
+  'scope':'Four thread ends at most loaded station. No preload, unequal sharing, crown bending or nut stripping included.'}
+ for x,fraction in [(0,1),(370,370/580)]]
+report['ideal_pure_thread_shear_reference']={
+ 'assumed_ultimate_shear_to_tension_ratio':.6,
+ 'two_leading_legs_N':2*.6*steel['Rm_MPa']*As,
+ 'four_leading_legs_N':4*.6*steel['Rm_MPa']*As,
+ 'scope':'Illustrative gross shear reference only. Long projecting legs can bend well before this value; not an assembly forward-force limit.'}
+report['rivet_force_at_plate_B_first_yield_N']=plate_rows[3]['normal_unit_force_reactions']['middle']*plate_rows[3]['axis_first_yield_force_N']['z']
 assert abs(section(558)[0]-195.4)<1e-5
 assert 150<net<195.4  # Rear M10 and M8 cuts overlap in X, reducing net width further.
 assert abs(Zroot-math.pi*droot**3/32)<1e-10
@@ -162,7 +177,7 @@ for row in plate_rows:print('PLATE',json.dumps(row))
 print('THREAD',thread);print('CROWN',crown[0]);print('SHANK',[x for x in shank if x['effective_bending_arm_mm']==18.5]);print('STRIP',tension)
 def esc(v):return html.escape(str(v))
 table=''.join('<tr><td>%s</td><td>%s</td><td>%.0f</td><td>%.0f</td><td>%.0f</td></tr>'%(esc(x['mount_x_mm']), 'идеальная опора' if x['ideal_middle_rivet_restraint'] else 'не учитывается',*[x['axis_first_yield_force_N'][a] for a in ('x','y','z')]) for x in plate_rows)
-contact=''.join('<tr><td>%.0f</td><td>%.0f</td><td>%.0f</td></tr>'%(x['bar_diameter_mm'],x['contact_half_angle_deg'],x['first_yield_total_Ubolt_N']) for x in crown)
+contact=''.join('<tr><td>%.0f</td><td>%.0f</td><td>%.0f</td></tr>'%(x['bar_diameter_mm'],x['contact_half_angle_deg'],x['axial_first_yield_Ubolt_including_threads_N']) for x in crown)
 body='''<!doctype html><meta charset="utf-8"><title>TLC70 — единая лента и стремянки</title>
 <style>body{font:17px/1.6 system-ui;max-width:1050px;margin:40px auto;padding:0 20px;color:#183047}table{border-collapse:collapse;width:100%%}td,th{border:1px solid #bbc9d0;padding:8px}th{background:#edf1f4}</style>
 <h1>Единая лента и четыре стремянки: направление нагрузки</h1>
@@ -191,7 +206,7 @@ body='''<!doctype html><meta charset="utf-8"><title>TLC70 — единая ле�
 <p>Дуга отдельно: радиус по оси22мм. Условные варианты радиального контакта с трубой;
 таблица — сила на ОДНУ скобу до начала текучести, без предварительной затяжки.</p>
 <table><tr><th>Пруток,мм</th><th>Полуугол контакта,°</th><th>Начало текучести скобы,Н</th></tr>%s</table>
-<p>Точечный контакт даёт наибольший изгиб. Опора по дуге разгружает изгиб;
+<p>В каждой строке проверяется и резьба на растяжение. Точечный контакт даёт наибольший изгиб. Опора по дуге разгружает изгиб;
 фактический угол контакта не измерен. Диаметр7мм показан как чувствительность:
 обозначение M8 само по себе не подтверждает диаметр гладкой дуги.</p>
 <h2>Разрыв ленты растяжением вдоль плоскости</h2>
