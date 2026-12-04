@@ -28,5 +28,11 @@
     10.6
   ],
   "original_cutting_files_unchanged": true,
-  "assembly_file": "CanisterMount.FCStd"
+  "assembly_file": "CanisterMount.FCStd",
+  "document_pack": {
+    "combined_pdf": "CanisterMount_v2.pdf",
+    "sheets": 5,
+    "individual_drawings": "sheets/",
+    "final_pngs": "png/"
+  }
 }

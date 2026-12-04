@@ -539,7 +539,40 @@
     "exports/dxf_1to1/01_UpperA.dxf": "3e442d6a24807be1438ae4cf6559c54b48b32f8b9f2e7d0a4cb44972222942f9",
     "exports/dxf_1to1/02_UpperB.dxf": "3e08ee475a65d06d6beea34fc30d2dc859ad579d33d6ee49b877c664d8aeda36",
     "exports/dxf_1to1/03_Lower.dxf": "4613b4b03e7e4b297e21bc7462261f765071283f8c034066ff9e480d56f6fa7b",
-    "exports/dxf_1to1/04_Isolation.dxf": "3065a99dc2f047774e46404d60e5160646dcc369ed28fdb7d21d10e72f2f91d2"
+    "exports/dxf_1to1/04_Isolation.dxf": "3065a99dc2f047774e46404d60e5160646dcc369ed28fdb7d21d10e72f2f91d2",
+    "exports/dxf_v2/01_UnifiedPlate_v2.dxf": "6914872dd2f812151c234aae0f8a656710ec49b09d421c37b6718367e2a1dee1",
+    "exports/dxf_v2/02_MiddleLower_v2.dxf": "4613b4b03e7e4b297e21bc7462261f765071283f8c034066ff9e480d56f6fa7b",
+    "exports/dxf_v2/cutting_notes_v2.txt": "efb83293dc9925f56f73c9c35ca339a9f63af3dc2a569e7fa0e916eb7b284d34",
+    "exports/dxf_v2/manifest_v2.json": "7d6e455ee03237aa3d3d2fca3f56c814af658c158616a7f156bf3b9255871d2e",
+    "exports/dxf_v2/CanisterMount_v2.pdf": "45316e6e6cd4d43a5f609d00dae14e0956693448d28b170f336c2852a85d1cdf",
+    "exports/dxf_v2/sheets/01_UnifiedPlate_v2.svg": "9416b28495d17d64d36aff72ec027c011f5a5f02b1f80241d09989ffb6185632",
+    "exports/dxf_v2/sheets/01_UnifiedPlate_v2.pdf": "cfba618e7dc75a6037aa907219f5df916d6a2b55f7d9deefcae144cfeaffced5",
+    "exports/dxf_v2/sheets/01_UnifiedPlate_v2.png": "e596bc22ce8853725b62fbd5dc221660b02f6ad1348568d32b73f0bf7f5c8149",
+    "exports/dxf_v2/sheets/01_UnifiedPlate_v2_template.svg": "48b01c4831d8d64a4b31969bff316266fc5e286d185ec8e953b4a3924eb524bb",
+    "exports/dxf_v2/sheets/02_MiddleLower_v2.svg": "0e6abbc45148bd29186a0329fc4c1d556fdc281a63439efc7b2dceccff413c9e",
+    "exports/dxf_v2/sheets/02_MiddleLower_v2.pdf": "792ce04613e4d6e46ee45546dc73a1f2b202aa6456ef6877cf37e04f74490288",
+    "exports/dxf_v2/sheets/02_MiddleLower_v2.png": "dd50c88283a5daf1e21525c5d2f0821ce8cf95a5d25129e94dd46b4e046ceb12",
+    "exports/dxf_v2/sheets/02_MiddleLower_v2_template.svg": "bf23af2195a914970bf66e6e25d327193f7e8184130609189cb540cfa8adb081",
+    "exports/dxf_v2/sheets/03_Isolation_v2.svg": "0059f25abb835d7859d0658f48ff6f19509520c6e30a08630080ac808ba69428",
+    "exports/dxf_v2/sheets/03_Isolation_v2.pdf": "68ca1db3658859414481901b014aee7b06b3f807398742556f8e6da6b9fce5dd",
+    "exports/dxf_v2/sheets/03_Isolation_v2.png": "c3b7890d906df540b8b5056c4eed56aacae5845c3d6ee9c860ef62ddd54381a8",
+    "exports/dxf_v2/sheets/03_Isolation_v2_template.svg": "a1f0d6d67ef9bebd9ee83c750c9d85d543e6c5a92328390a0cbeb178dcf7bd3f",
+    "exports/dxf_v2/sheets/04_Spacers_v2.svg": "ebd2da7c8845d23af4a7f64ba18a8166ea7010276e229be74f58a2d33c3b3735",
+    "exports/dxf_v2/sheets/04_Spacers_v2.pdf": "5f391ad925798e712ab64442b9c11ccfa49143d24028039d29c6fab63724a8c5",
+    "exports/dxf_v2/sheets/04_Spacers_v2.png": "e40d57bf03c167f14add4a0bcf30bdab02fdf86ebd2f3c49ebcc34596b48f1f2",
+    "exports/dxf_v2/sheets/04_Spacers_v2_template.svg": "58cb4bb6928d094e5cf554e7df2529c6b2b4993587068fa56f4829ad2ed55ca9",
+    "exports/dxf_v2/sheets/05_Assembly_v2.svg": "1fbea39897e6f8d6a6600094bef22c6a37b8bb0e61f1ad0651deeaa7f885e8be",
+    "exports/dxf_v2/sheets/05_Assembly_v2.pdf": "8efabcb8e24194c77912a272472d09f10c5835065af69b3285a1b3c1db3ab564",
+    "exports/dxf_v2/sheets/05_Assembly_v2.png": "8d20add4d12acc87fb68ea2560e16d51adc82030d7bf0d505de6f1ae2aef723c",
+    "exports/dxf_v2/sheets/05_Assembly_v2_template.svg": "1fbea39897e6f8d6a6600094bef22c6a37b8bb0e61f1ad0651deeaa7f885e8be",
+    "exports/dxf_v2/png/assembly.png": "c01e76407bf99237e313baf5d44f92eca93d75a942c7bdd3f836787da9c048d2",
+    "exports/dxf_v2/png/assembly_top.png": "bb2535d280d3a62b5936fbb47393078be9a1a493335985089f43d7695bf39342",
+    "exports/dxf_v2/png/assembly_bottom.png": "e753b0129b7b74c657e88b61367af649b742141e491f6c1dcf6f2094edd2cd17",
+    "exports/dxf_v2/png/assembly_side.png": "5514f2045cd5af51b5a7a109137473030510041492eeb28b3c7c6d6474bffb47",
+    "exports/dxf_v2/png/middle_clamp.png": "6b84f09bb0f6a9f02c0f4741794cea08ad28dc6fac75403a970ca89e6c0c2efd",
+    "exports/dxf_v2/png/plates_separate.png": "131968123d4e51d49bbc62deba62d71186db65069f8cb058f3e0239f8a0c6a34",
+    "exports/dxf_v2/png/unified_plate.png": "5cfa3efc3c6b58b310ee54a0d1895d8d10e2f76a403e7be301cdd259aee7f5db",
+    "exports/dxf_v2/png/middle_lower.png": "2d5d74ea58086739d2e673c6d9ce4cb3832e76e9f18284ef0a2d0ecfc5a0a3d6"
   },
   "release": {
     "revision": 3,
@@ -578,13 +611,29 @@
     "updated": "2026-12-05"
   },
   "unified_plate_trial": {
-    "scope": "Geometry only;4 U-bolts on outer tubes; small middle rivet hole; handle clearance accepted by owner.",
+    "scope": "Latest V2:4 outer U-bolts plus4 middle M6, original lower plate; centre rivet hole removed; nominal collision checks passed; no updated failure ranking.",
     "report": "references/unified_plate_fit.json",
-    "body": "UnifiedPlate"
+    "DXF_check": "exports/dxf_v2/manifest_v2.json"
   },
   "unified_failure_screen": {
     "script": "unified_failure_screen.py",
     "report": "unified_failure_results.json",
-    "scope": "Conditional first-yield and section-strength comparisons; no assembly rupture rating; actual KERN steel unknown."
+    "scope": "Conditional first-yield and section-strength comparisons; no assembly rupture rating; actual KERN steel unknown.",
+    "superseded_by_middle_M6_clamp": true
+  },
+  "V2_document_pack": {
+    "combined_pdf_sheets": 5,
+    "individual_pdf_sheets": 5,
+    "drawing_pngs": 5,
+    "final_render_pngs": 8,
+    "native_TechDraw_pages": 5,
+    "pdf_page_counts": {
+      "CanisterMount_v2.pdf": 5,
+      "01_UnifiedPlate_v2.pdf": 1,
+      "02_MiddleLower_v2.pdf": 1,
+      "03_Isolation_v2.pdf": 1,
+      "04_Spacers_v2.pdf": 1,
+      "05_Assembly_v2.pdf": 1
+    }
   }
 }

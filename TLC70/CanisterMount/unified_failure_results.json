@@ -355,5 +355,7 @@
     "formula_source": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2022-06/06_Eurocodes_Steel_Workshop_WALD.pdf",
     "eight_legs_assumption": "All8 ends simultaneously share pure single-plane shear equally. This is not necessary for canister detachment and is not a full joint failure model."
   },
-  "rivet_force_at_plate_B_first_yield_N": 763.8618445849198
+  "rivet_force_at_plate_B_first_yield_N": 763.8618445849198,
+  "superseded_for_current_V2_geometry": true,
+  "superseded_reason": "V2 adds a real four-M6 middle clamp and removes rivet hole; archived two-station force values do not rate V2."
 }
