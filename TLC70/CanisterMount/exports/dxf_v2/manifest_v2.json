@@ -1,0 +1,32 @@
+{
+  "version": "V2",
+  "units": "mm",
+  "scale": 1,
+  "material": "AISI430",
+  "thickness_mm": 4,
+  "quantity_total": 2,
+  "profiles": {
+    "01_UnifiedPlate_v2.dxf": {
+      "quantity": 1,
+      "closed_cut_contours": 17,
+      "exact_native_boundary_matches": true,
+      "area_difference_mm2": 6.548361852765083e-11,
+      "sha256": "6914872dd2f812151c234aae0f8a656710ec49b09d421c37b6718367e2a1dee1"
+    },
+    "02_MiddleLower_v2.dxf": {
+      "quantity": 1,
+      "closed_cut_contours": 5,
+      "exact_native_boundary_matches": true,
+      "area_difference_mm2": 9.094947017729282e-13,
+      "sha256": "4613b4b03e7e4b297e21bc7462261f765071283f8c034066ff9e480d56f6fa7b"
+    }
+  },
+  "middle_lower_unchanged": true,
+  "small_centre_hole_removed": true,
+  "middle_M6_slots_mm": [
+    6.6,
+    10.6
+  ],
+  "original_cutting_files_unchanged": true,
+  "assembly_file": "CanisterMount.FCStd"
+}
