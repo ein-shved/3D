@@ -149,7 +149,8 @@ report={'status':'CONDITIONAL FIRST-YIELD SCREENS; NO WHOLE-ASSEMBLY RUPTURE THR
  'sources':sources,
  'verification':'Static equilibrium, symmetry, section areas, circle neutral-axis limit and material scaling checked.',
  'input_sha256':{'unified_geometry':hashlib.sha256((ROOT/'references/unified_plate_fit.json').read_bytes()).hexdigest()}}
-assert abs(net-195.4)<1e-5
+assert abs(section(558)[0]-195.4)<1e-5
+assert 150<net<195.4  # Rear M10 and M8 cuts overlap in X, reducing net width further.
 assert abs(Zroot-math.pi*droot**3/32)<1e-10
 for mount in (0.,370.):
  loads=unit_loads(mount,'z');_,(a,b,c)=beam(0,loads,False)
@@ -194,9 +195,9 @@ body='''<!doctype html><meta charset="utf-8"><title>TLC70 — единая ле�
 фактический угол контакта не измерен. Диаметр7мм показан как чувствительность:
 обозначение M8 само по себе не подтверждает диаметр гладкой дуги.</p>
 <h2>Разрыв ленты растяжением вдоль плоскости</h2>
-<p>Минимальное простое нетто-сечение195.4мм²: начало текучести40.06кН,
-идеальное разрушение растяжением87.93кН. Вырыв у отверстий, смятие, изгиб и
+<p>Минимальное простое нетто-сечение %.2fмм²: начало текучести %.2fкН,
+идеальное разрушение растяжением %.2fкН. Вырыв у отверстий, смятие, изгиб и
 маунт могут ограничить соединение раньше; это не нагрузка отделения.</p>
 <h2>Границы ответа</h2><ul>%s</ul><h2>Источники</h2><ul>%s</ul>'''
-document=body%(table,contact,''.join('<li>'+esc(v)+'</li>' for v in report['limitations']),''.join('<li><a href="'+esc(v)+'">'+esc(k)+'</a></li>' for k,v in sources.items()))
+document=body%(table,contact,net,tension['axial_first_yield_N']/1000,tension['ideal_axial_net_section_ultimate_N']/1000,''.join('<li>'+esc(v)+'</li>' for v in report['limitations']),''.join('<li><a href="'+esc(v)+'">'+esc(k)+'</a></li>' for k,v in sources.items()))
 (ROOT/'unified_failure_report.html').write_text(document)
