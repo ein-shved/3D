@@ -110,9 +110,11 @@
   "middle_tube_hole": {
     "centre_x_mm": 290.0,
     "centre_y_mm": 0,
-    "diameter_mm": 20,
+    "diameter_mm": 5,
     "diameter_is_design_choice": true,
     "parameter": "UnifiedParams.middle_hole_diameter",
-    "clamp_on_middle_tube": false
+    "clamp_on_middle_tube": false,
+    "assumed_rivet_diameter_mm": 4.8,
+    "purpose": "Owner requested small rivet hole; existing rack geometry not modified"
   }
 }
