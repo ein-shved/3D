@@ -168,9 +168,15 @@ assert abs(section(558)[0]-195.4)<1e-5
 assert 150<net<195.4  # Rear M10 and M8 cuts overlap in X, reducing net width further.
 assert abs(Zroot-math.pi*droot**3/32)<1e-10
 for mount in (0.,370.):
- loads=unit_loads(mount,'z');_,(a,b,c)=beam(0,loads,False)
- assert abs(a+b+c-1)<1e-10 and abs(b*290+c*L-sum(x*f for x,f in loads))<1e-8
- assert abs(beam(627,loads,False)[0])<1e-8
+ for middle in (False,True):
+  for axis in ('x','z'):
+   loads=unit_loads(mount,axis);_,(a,b,c)=beam(0,loads,middle)
+   assert abs(a+b+c-sum(v for x,v in loads))<1e-10
+   assert abs(b*290+c*L-sum(x*f for x,f in loads))<1e-8
+   assert abs(beam(627,loads,middle)[0])<1e-8
+for x,a in [(100,370),(290,398.355),(20,28.355)]:
+ assert abs(green(x,a)-green(a,x))<1e-8
+assert plate_rows[2]['weak_direction_first_yield']['first_yield_force_N'] <= plate_rows[2]['axis_first_yield_force_N']['z']
 assert crown[0]['first_yield_total_Ubolt_N']<thread['ideal_axial_ultimate_per_Ubolt_N']
 (ROOT/'unified_failure_results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
 for row in plate_rows:print('PLATE',json.dumps(row))
