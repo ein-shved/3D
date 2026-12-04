@@ -1,5 +1,6 @@
 {
-  "status": "PRELIMINARY PHOTO-APPROXIMATION ONLY; not a measured rejection of real XTR",
+  "updated": "2026-12-05",
+  "status": "Reference geometry updated to measured rib spans; existing M6 positions overlap ribs with top nuts. Physical fit not certified.",
   "cavity_clearance_above_plate_mm": 18,
   "rib_clearance_above_plate_mm": 4,
   "M6_nut_height_mm": 6,
@@ -8,23 +9,23 @@
     {
       "x_mm": -28,
       "y_mm": -20,
-      "hypothetical_M6_nut_overlap_mm3": 44.858650313922965
+      "hypothetical_M6_nut_overlap_mm3": 27.204159104096732
     },
     {
       "x_mm": -28,
       "y_mm": 20,
-      "hypothetical_M6_nut_overlap_mm3": 44.85865031392331
+      "hypothetical_M6_nut_overlap_mm3": 27.20415910409666
     },
     {
       "x_mm": 28,
       "y_mm": -20,
-      "hypothetical_M6_nut_overlap_mm3": 44.8586503139234
+      "hypothetical_M6_nut_overlap_mm3": 27.204159104096586
     },
     {
       "x_mm": 28,
       "y_mm": 20,
-      "hypothetical_M6_nut_overlap_mm3": 44.858650313923015
+      "hypothetical_M6_nut_overlap_mm3": 27.204159104096668
     }
   ],
-  "warning": "Rib angles inferred from photo. No replacement of released plate geometry. Candidate bolt lengths, thread engagement, fatigue and tube contact not evaluated."
+  "scope": "M6 AF10 hex nut, 6 mm tall with 1.6 mm washer; no protruding stud added. Alternative hole layouts not rejected. Rib angles inferred as40/35 degrees from measured38-39/~34 edge spans."
 }
