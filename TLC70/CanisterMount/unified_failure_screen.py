@@ -7,6 +7,7 @@ from pathlib import Path
 import math,json,html,hashlib
 ROOT=Path(__file__).resolve().parent
 G=json.loads((ROOT/'references/unified_plate_fit.json').read_text())
+assert not G.get('middle_M6_clamp'), 'Archived two-station analysis: current V2 has a real middle M6 clamp and new slots; this script must be revised before recalculating it.'
 L=580.;p=56.71;w=66.85;t=4.;g=9.81
 steel={'name':'Assumed weak St3 family, not verified KERN material','Re_MPa':235.,'Rm_MPa':360.}
 plate={'name':'AISI430, owner4mm; ASTM minimum-property screen','Re_MPa':205.,'Rm_MPa':450.}

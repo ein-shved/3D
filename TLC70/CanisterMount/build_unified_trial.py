@@ -39,7 +39,7 @@ params={
  'front_left_nut_centre':'=tube_span-clamp_pitch/2',
  'plate_bottom':'=Params.plate_bottom', 'plate_top':'=Params.plate_top',
  'canister_bottom':'=Params.rail_top',
- 'middle_hole_diameter':'5', 'middle_tube_x':'=Params.tube_pitch'}
+ 'middle_tube_x':'=Params.tube_pitch'}
 for row,(name,value) in enumerate(params.items(),3):
  S.set('A'+str(row),name);S.set('B'+str(row),value);S.setAlias('B'+str(row),name)
  S.set('C'+str(row),'Manufacturer catalogue; symmetry per owner; bottom outline approximate' if name.startswith('canister_') else 'Geometry trial / derived')
@@ -70,8 +70,6 @@ for sx in (-1,1):
 for sx in (-1,1):
  rounds.append(('%d*UnifiedParams.mount_pitch/2-UnifiedParams.plate_centre'%sx,
                 'UnifiedParams.mount_hole'))
-rounds.append(('UnifiedParams.middle_tube_x-UnifiedParams.plate_centre',
-               'UnifiedParams.middle_hole_diameter'))
 holes=hole_sketch(body,'UnifiedHoles',rounds,'UnifiedParams.plate_thickness')
 add_slots(holes,'clamp_pitch','clamp_hole','front_slot_allowance','clamp_y_offset','front_hole_centre')
 add_slots(holes,'mount_pitch','mount_hole','mount_slot_allowance',None,'front_mount_centre')
@@ -184,3 +182,8 @@ if App.GuiUp:
 print('Unified native plate:',report['plate_mm'])
 print('Nut signed clearance to750 envelope:',clearance,'mm; collisions:',clashes)
 print('Old plates preserved; four U-bolts only; no load calculation')
+# Latest V2 also includes the owner's original four-M6 middle clamp.
+if App.GuiUp:
+ middle_path=ROOT/'add_middle_M6_clamp.py'
+ exec(compile(middle_path.read_text(),str(middle_path),'exec'),
+      {'__file__':str(middle_path),'__name__':'__main__'})

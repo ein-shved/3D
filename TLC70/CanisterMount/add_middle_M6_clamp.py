@@ -18,7 +18,8 @@ for i in reversed(range(sk.GeometryCount)):
  geo=sk.Geometry[i]
  if isinstance(geo,Part.Circle) and abs(geo.Center.x-(float(S.get('middle_tube_x'))-float(S.get('plate_centre'))))<1e-5 and abs(geo.Center.y)<1e-5:
   sk.delGeometry(i)
-cell=S.getCellFromAlias('middle_hole_diameter')
+try:cell=S.getCellFromAlias('middle_hole_diameter')
+except Exception:cell=None
 if cell:
  S.setAlias(cell,'');S.set(cell,'')
  S.set('A'+cell[1:],'');S.set('C'+cell[1:],'')

@@ -38,7 +38,7 @@ frame.addProperty('App::PropertyString','GeometryNote','Documentation')
 frame.GeometryNote='Illustrative70mm end zone, span150, bars15 and underside lift10; NONE are owner measurements. Manufacturer side photographs show thinner inset handle. Required clearance for current shortened studs: lift>7.5mm; target8.5 for1mm gap. This is a feasibility illustration, not confirmed physical fit.'
 d.UnifiedCanisterBottom.Label='Условная нижняя поверхность корпуса • форма дна приближена'
 d.UnifiedCanisterBottom.GeometryNote='Catalogue750x100x350, equal end overhang190 per owner symmetry. Main body/handle boundary70mm from front is illustrative.2mm slab is only a lower-surface envelope. Mount recesses radius70 schematic. No exact bottom moulding or handle dimensions claimed.'
-d.UnifiedPlate.DesignStatus='One native plate on two outer tubes, four KERN M8x36 U-bolts, middle tube not clamped. Handle is inset per owner/photo; actual dimensions unknown. Conditional10mm handle lift clears current studs by2.5mm. Requires actual lift>7.5mm;1mm clearance at8.5mm. No structural assessment or cutting release.'
+d.UnifiedPlate.DesignStatus += ' Handle inset per owner/photo; dimensions illustrative.10mm lift is a visualization scenario. Owner accepted handle-to-nut clearance.'
 d.recompute()
 assert frame.Shape.isValid() and len(frame.Shape.Solids)==1
 report_path=ROOT/'references/unified_plate_fit.json'
