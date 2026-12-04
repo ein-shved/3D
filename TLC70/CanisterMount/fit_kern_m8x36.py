@@ -120,8 +120,26 @@ report={'status':'DIMENSIONAL TRIAL ONLY / no load calculation','product':'KERN 
                        'B holes shown round for nominal290 tube spacing; +/-10 pipe pitch requires slots or actual measurement before cutting.',
                        'Stock washer/nut dimensions not specified by product drawing; conventional M8 dimensions assumed. No loads calculated.']}
 (OUT/'fit_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
-assert not fits,fits
 assert all(x['gap_to_XTR_A_mm']>0 for x in gaps),gaps
-d.recompute();d.saveAs(str(OUT/'KERN_M8x36_fit.FCStd'))
+d.recompute();d.saveAs(str(OUT/'KERN_M8x36_nominal_interference.FCStd'))
+# A second, explicitly conditional pose uses5 mm of the existing M10 slots.
+# This changes mount centre spacing370->375, and must fit the actual canister.
+set_param('bracket_offset_b',5);d.recompute()
+shifted=[]
+for hardware in bolts+nuts+washers:
+    for other in rigid:
+        if not hardware.Shape.BoundBox.intersect(other.Shape.BoundBox):continue
+        vol=hardware.Shape.common(other.Shape).Volume
+        if vol>1e-4:shifted.append({'part':hardware.Name,'other':other.Name,'overlap_mm3':vol})
+report['shifted_B_trial']={'shift_B_mm':5,'mount_centre_spacing_mm':375,
+                          'owner_estimated_spacing_mm':370,
+                          'hardware_to_rigid_intersections':shifted,
+                          'needs_actual_canister_fit':True}
+report['baseline_sha256']=baseline_hash
+report['limitations'].append('At370 mm mount separation two B nuts overlap the XTR rim. Conditional375 mm pose is not a verified fit of the canister recesses.')
+(OUT/'fit_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+assert not shifted,shifted
+d.Label='TLC70 • КЕРН M8×36 • B+5 мм / условная примерка'
+d.recompute();d.saveAs(str(OUT/'KERN_M8x36_B_plus5_fit.FCStd'))
 assert hashlib.sha256(baseline.read_bytes()).hexdigest()==baseline_hash
 print(json.dumps(report,ensure_ascii=False))
