@@ -93,6 +93,15 @@
     "ID36 around OD35 leaves0.5 radial room; a full uncompressed1mm sleeve does not fit. No bottom flat liner used in this variant.",
     "Widths64 and66.85 are separate designs. Existing released plates and DXFs unchanged.",
     "B holes shown round for nominal290 tube spacing; +/-10 pipe pitch requires slots or actual measurement before cutting.",
-    "Stock washer/nut dimensions not specified by product drawing; conventional M8 dimensions assumed. No loads calculated."
-  ]
+    "Stock washer/nut dimensions not specified by product drawing; conventional M8 dimensions assumed. No loads calculated.",
+    "At370 mm mount separation two B nuts overlap the XTR rim. Conditional375 mm pose is not a verified fit of the canister recesses."
+  ],
+  "shifted_B_trial": {
+    "shift_B_mm": 5,
+    "mount_centre_spacing_mm": 375,
+    "owner_estimated_spacing_mm": 370,
+    "hardware_to_rigid_intersections": [],
+    "needs_actual_canister_fit": true
+  },
+  "baseline_sha256": "43072ded9c6579d49296b02381cc040084fd3be3c4da930373ce418ca675f2b4"
 }
