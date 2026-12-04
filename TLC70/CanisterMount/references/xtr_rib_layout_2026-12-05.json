@@ -1,0 +1,108 @@
+{
+  "owner_wide_outer_span_mm": [
+    38,
+    39
+  ],
+  "owner_other_outer_span_approx_mm": 34,
+  "edge_definition": "Far edges of adjacent ribs at their outer ends, not clear gap and not centre lines; interpreted at inner face of outer wall.",
+  "wide_bay_centres_deg": [
+    90,
+    270
+  ],
+  "rib_angles_deg": [
+    0,
+    35.0,
+    70.0,
+    110.0,
+    145.0,
+    180,
+    215.0,
+    250.0,
+    290.0,
+    325.0
+  ],
+  "model_spans": [
+    {
+      "rib_pair": [
+        0,
+        1
+      ],
+      "sector_deg": 35.0,
+      "outside_edge_span_at_inner_rim_mm": 34.36004570037161
+    },
+    {
+      "rib_pair": [
+        1,
+        2
+      ],
+      "sector_deg": 35.0,
+      "outside_edge_span_at_inner_rim_mm": 34.36004570037161
+    },
+    {
+      "rib_pair": [
+        2,
+        3
+      ],
+      "sector_deg": 40.0,
+      "outside_edge_span_at_inner_rim_mm": 38.79070174109228
+    },
+    {
+      "rib_pair": [
+        3,
+        4
+      ],
+      "sector_deg": 35.0,
+      "outside_edge_span_at_inner_rim_mm": 34.36004570037161
+    },
+    {
+      "rib_pair": [
+        4,
+        5
+      ],
+      "sector_deg": 35.0,
+      "outside_edge_span_at_inner_rim_mm": 34.36004570037161
+    },
+    {
+      "rib_pair": [
+        5,
+        6
+      ],
+      "sector_deg": 35.0,
+      "outside_edge_span_at_inner_rim_mm": 34.36004570037161
+    },
+    {
+      "rib_pair": [
+        6,
+        7
+      ],
+      "sector_deg": 35.0,
+      "outside_edge_span_at_inner_rim_mm": 34.36004570037161
+    },
+    {
+      "rib_pair": [
+        7,
+        8
+      ],
+      "sector_deg": 40.0,
+      "outside_edge_span_at_inner_rim_mm": 38.79070174109228
+    },
+    {
+      "rib_pair": [
+        8,
+        9
+      ],
+      "sector_deg": 35.0,
+      "outside_edge_span_at_inner_rim_mm": 34.36004570037161
+    },
+    {
+      "rib_pair": [
+        9,
+        0
+      ],
+      "sector_deg": 35.0,
+      "outside_edge_span_at_inner_rim_mm": 34.36004570037161
+    }
+  ],
+  "inference": "Closed ten-rib layout with two40deg bays and eight35deg bays; angle0 along M10 centre line from photo. No exact angular measurement claimed.",
+  "fit_status": "To be checked against normal M6 nuts at existing holes; no U-bolts installed."
+}
