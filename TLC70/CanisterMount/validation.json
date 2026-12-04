@@ -29,7 +29,7 @@
     "BracketReference": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 99589.49481411424
+      "volume_mm3": 99589.4948141149
     }
   },
   "fit": {
@@ -186,7 +186,7 @@
   ],
   "plate_material_owner_confirmed": "AISI 430, 4 mm, owner confirmed; mill certificate / delivery standard not supplied",
   "XTR_underside_reference": {
-    "updated": "2026-12-04",
+    "updated": "2026-12-05",
     "rib_thickness_mm": 2.0,
     "recess_depth_mm": 14.0,
     "outer_wall_thickness_mm": 4.0,
@@ -194,9 +194,115 @@
     "bearing_seats_coplanar_with_rim": true,
     "cavity_clearance_above_plate_mm": 18.0,
     "clearance_above_plate_at_ribs_mm": 4.0,
-    "approximate_features": "Rib angles, central hub, ear profiles and web thickness are photo approximations, not measured production geometry.",
-    "cutting_geometry_byte_identical_to_release": true,
-    "structural_reports_not_rerun": "Purchased-body visual refinement and washer OD25 only; no change to plate sections or nominal load paths. Previous strength reports retain their original input hashes."
+    "rib_layout": {
+      "owner_wide_outer_span_mm": [
+        38,
+        39
+      ],
+      "owner_other_outer_span_approx_mm": 34,
+      "edge_definition": "Far edges of adjacent ribs at their outer ends, not clear gap and not centre lines; interpreted at inner face of outer wall.",
+      "wide_bay_centres_deg": [
+        90,
+        270
+      ],
+      "rib_angles_deg": [
+        0,
+        35.0,
+        70.0,
+        110.0,
+        145.0,
+        180,
+        215.0,
+        250.0,
+        290.0,
+        325.0
+      ],
+      "model_spans": [
+        {
+          "rib_pair": [
+            0,
+            1
+          ],
+          "sector_deg": 35.0,
+          "outside_edge_span_at_inner_rim_mm": 34.36004570037161
+        },
+        {
+          "rib_pair": [
+            1,
+            2
+          ],
+          "sector_deg": 35.0,
+          "outside_edge_span_at_inner_rim_mm": 34.36004570037161
+        },
+        {
+          "rib_pair": [
+            2,
+            3
+          ],
+          "sector_deg": 40.0,
+          "outside_edge_span_at_inner_rim_mm": 38.79070174109228
+        },
+        {
+          "rib_pair": [
+            3,
+            4
+          ],
+          "sector_deg": 35.0,
+          "outside_edge_span_at_inner_rim_mm": 34.36004570037161
+        },
+        {
+          "rib_pair": [
+            4,
+            5
+          ],
+          "sector_deg": 35.0,
+          "outside_edge_span_at_inner_rim_mm": 34.36004570037161
+        },
+        {
+          "rib_pair": [
+            5,
+            6
+          ],
+          "sector_deg": 35.0,
+          "outside_edge_span_at_inner_rim_mm": 34.36004570037161
+        },
+        {
+          "rib_pair": [
+            6,
+            7
+          ],
+          "sector_deg": 35.0,
+          "outside_edge_span_at_inner_rim_mm": 34.36004570037161
+        },
+        {
+          "rib_pair": [
+            7,
+            8
+          ],
+          "sector_deg": 40.0,
+          "outside_edge_span_at_inner_rim_mm": 38.79070174109228
+        },
+        {
+          "rib_pair": [
+            8,
+            9
+          ],
+          "sector_deg": 35.0,
+          "outside_edge_span_at_inner_rim_mm": 34.36004570037161
+        },
+        {
+          "rib_pair": [
+            9,
+            0
+          ],
+          "sector_deg": 35.0,
+          "outside_edge_span_at_inner_rim_mm": 34.36004570037161
+        }
+      ],
+      "inference": "Closed ten-rib layout with two40deg bays and eight35deg bays; angle0 along M10 centre line from photo. No exact angular measurement claimed.",
+      "fit_status": "To be checked against normal M6 nuts at existing holes; no U-bolts installed."
+    },
+    "approximate_features": "Rib angles inferred from owner outer-edge spans38-39/~34 as40/35 degree sectors. Central hub, ear profiles and web thickness remain photo approximations, not measured production geometry."
   },
   "invalid_objects": [],
   "constrained_sketches": {
@@ -427,7 +533,7 @@
   },
   "export_sha256": {
     "exports/cutting_manifest.json": "e5ac56fd2a3b58f8a78abdf1dcee12964a53e422ef32386bf9673f784df2e1d6",
-    "exports/CanisterMount.step": "dbdb5eb966271b6186be47032c4d5e17db1a4909e003f1e081fcfc1721b5f394",
+    "exports/CanisterMount.step": "202b0086577f6a4c6c2d78ea1bca53bb26c9e6a3f7e9bf853d250db5b71ca72d",
     "exports/CanisterMount_steel_plates.zip": "ced97eb61d69d2568ab6dec52ec956b17d24489cf4c2d6841094755e1d8275ee",
     "exports/steel_plates.txt": "d088d39aa57af8598ef338a141461d12028ff2dc5c08cfb40a9cf5b9dac5ecf7",
     "exports/dxf_1to1/01_UpperA.dxf": "3e442d6a24807be1438ae4cf6559c54b48b32f8b9f2e7d0a4cb44972222942f9",
@@ -465,5 +571,10 @@
   "lateral_stop_correction": {
     "nominal_travel_mm": 2.425,
     "note": "REV03 width64: rail gap68.85; upper plates contact rails after nominal2.425 mm; stop capacity not checked."
+  },
+  "M8_fit_study": {
+    "scope": "Geometry only; owner explicitly deferred load calculation. Released M6 cutting geometry unchanged.",
+    "report": "references/m8_ubolt_fit_2026-12-05.json",
+    "updated": "2026-12-05"
   }
 }
