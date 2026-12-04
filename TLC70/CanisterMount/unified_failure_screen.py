@@ -162,6 +162,9 @@ report['ideal_pure_thread_shear_reference']={
  'assumed_ultimate_shear_to_tension_ratio':.6,
  'two_leading_legs_N':2*.6*steel['Rm_MPa']*As,
  'four_leading_legs_N':4*.6*steel['Rm_MPa']*As,
+ 'eight_legs_N':8*.6*steel['Rm_MPa']*As,
+ 'eight_legs_equivalent_g_for40kg':8*.6*steel['Rm_MPa']*As/(40*9.81),
+ 'formula_source':'https://eurocodes.jrc.ec.europa.eu/sites/default/files/2022-06/06_Eurocodes_Steel_Workshop_WALD.pdf',
  'scope':'Illustrative gross shear reference only. Long projecting legs can bend well before this value; not an assembly forward-force limit.'}
 report['rivet_force_at_plate_B_first_yield_N']=plate_rows[3]['normal_unit_force_reactions']['middle']*plate_rows[3]['axis_first_yield_force_N']['z']
 assert abs(section(558)[0]-195.4)<1e-5

@@ -349,7 +349,11 @@
     "assumed_ultimate_shear_to_tension_ratio": 0.6,
     "two_leading_legs_N": 15811.2,
     "four_leading_legs_N": 31622.4,
-    "scope": "Illustrative gross shear reference only. Long projecting legs can bend well before this value; not an assembly forward-force limit."
+    "scope": "Illustrative gross shear reference only. Long projecting legs can bend well before this value; not an assembly forward-force limit.",
+    "eight_legs_N": 63244.8,
+    "eight_legs_equivalent_g_for40kg": 161.1743119266055,
+    "formula_source": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2022-06/06_Eurocodes_Steel_Workshop_WALD.pdf",
+    "eight_legs_assumption": "All8 ends simultaneously share pure single-plane shear equally. This is not necessary for canister detachment and is not a full joint failure model."
   },
   "rivet_force_at_plate_B_first_yield_N": 763.8618445849198
 }
