@@ -1,0 +1,65 @@
+{
+  "checked": "2026-12-04",
+  "status": "CANDIDATES ONLY; no replacement of released plate geometry or strength approval",
+  "owner_request": "Two U-bolts per tube, six total, preferably stainless, search Vseinstrumenti.ru while refining XTR underside",
+  "existing_geometry": {
+    "tube_OD_mm": 35,
+    "current_leg_centre_spacing_mm": 56,
+    "current_hole_diameter_mm": 6.6,
+    "two_U_bolts_Y_spacing_mm": 40,
+    "tube_pitch_tolerance_mm": 10,
+    "clearance_above_plate_at_ribs_mm": 4,
+    "clearance_above_plate_in_cavities_mm": 18,
+    "rib_angles_pending_owner_clarification": true
+  },
+  "candidates": [
+    {
+      "name": "VERS AISI304 D42/H76 M8, VR001273, pack5",
+      "url": "https://www.vseinstrumenti.ru/product/u-obraznaya-skoba-vers-aisi-304-d42-h76-m8-5-sht-vr001273-1621942/",
+      "material": "stainless AISI304",
+      "pipe_range_mm": [33, 42],
+      "thread": "M8",
+      "height_mm": 76,
+      "catalog_width_B_mm": 57,
+      "supplier_table": "https://cdn.vseinstrumenti.ru/instruction/nomenclaturecontent/202104/6298920.pdf/1621591_other.pdf",
+      "availability_in_accessible_listing": "not in stock",
+      "warning": "Catalogue width B is not confirmed as thread-centre spacing. M8 does not fit existing6.6 holes; fit, thread protrusion and property class not established."
+    },
+    {
+      "name": "KERN stainless M8x40, RKU00080404004, pack4",
+      "url": "https://www.vseinstrumenti.ru/product/komplekt-homut-u-obraznyj-kern-nerzhaveyuschij-gost-24137-80-m8h40-4-sht-rku00080404004-27437802/",
+      "material": "stainless, exact grade not stated in available listing",
+      "thread": "M8",
+      "nominal_pipe_diameter_mm": 40,
+      "catalog_length_mm": 72,
+      "availability_in_accessible_listing": "not in stock",
+      "warning": "No confirmed leg-centre spacing or property class. Catalogue field depth8 appears to repeat bar diameter, not usable height."
+    },
+    {
+      "name": "MasterProf IS.140837 M8 D48",
+      "url": "https://www.vseinstrumenti.ru/product/homut-stremyanka-masterprof-m8-d48-is-140837-5204851/",
+      "material": "zinc-coated steel, not stainless",
+      "pipe_range_in_listing_mm": [35, 48],
+      "thread": "M8",
+      "leg_centre_spacing_mm": 57,
+      "catalog_height_mm": 68,
+      "thread_length_mm": 25,
+      "price_seen_RUB": 205,
+      "availability_in_accessible_listing": "add to cart offered",
+      "warning": "Candidate for dimensional check only. Whole product intended for exhaust pipes and includes a saddle; suitability of bare U-bolt with flat adapter, thread length and contact pressure not checked."
+    },
+    {
+      "name": "MasterProf IS.140835 M8 D41.5",
+      "url": "https://www.vseinstrumenti.ru/product/homut-stremyanka-masterprof-m8-d42-is-140835-5204869/",
+      "material": "zinc-coated steel",
+      "pipe_range_in_listing_mm": [31, 41.5],
+      "thread": "M8",
+      "leg_centre_spacing_mm": 50,
+      "catalog_height_mm": 55,
+      "thread_length_mm": 25,
+      "availability_in_accessible_listing": "add to cart offered",
+      "warning": "Shorter and narrower candidate; assembled height and nut engagement must be checked, not assumed sufficient."
+    }
+  ],
+  "conclusion": "No verified stainless drop-in for currentM6/56 layout found. Await measured rib positions before deciding top-nut fit. Prefer a documented dimensional drawing and strength basis for final selection. Prices and stock can change."
+}
