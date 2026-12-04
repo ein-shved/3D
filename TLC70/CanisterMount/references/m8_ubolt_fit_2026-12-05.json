@@ -185,5 +185,288 @@
       "hole_edge_ligament_mm": 3.5
     }
   ],
-  "conclusion": "No collision-free top-nut location in tested layouts. Current56mm M6 pattern cannot just be enlarged to9mm. This does not reject arbitrary redesigns of plate or mount orientation."
+  "conclusion": "Wide50/57 layouts collide with XTR. Narrow43..46 can be assessed independently; any clear positions must also satisfy liner clearance, plate edge distance, washer support, stud and tool clearance.",
+  "narrow_candidates": [
+    {
+      "pitch_mm": 43.0,
+      "y_mm": 22.0,
+      "clock_deg": 5,
+      "nut_overlap_mm3": 51.58752469440232,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 5.5,
+      "washer_OD16_overhang_mm": 0,
+      "inside_width_mm": 35.0
+    },
+    {
+      "pitch_mm": 43.0,
+      "y_mm": 23.0,
+      "clock_deg": 5,
+      "nut_overlap_mm3": 28.319058219963225,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 4.5,
+      "washer_OD16_overhang_mm": 0,
+      "inside_width_mm": 35.0
+    },
+    {
+      "pitch_mm": 43.0,
+      "y_mm": 24.0,
+      "clock_deg": 35,
+      "nut_overlap_mm3": 5.370663131278343,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 3.5,
+      "washer_OD16_overhang_mm": 0,
+      "inside_width_mm": 35.0
+    },
+    {
+      "pitch_mm": 43.0,
+      "y_mm": 24.5,
+      "clock_deg": 35,
+      "nut_overlap_mm3": 0.0,
+      "clearance_mm": 0.23733170353275726,
+      "hole_edge_ligament_mm": 3.0,
+      "washer_OD16_overhang_mm": 0.5,
+      "inside_width_mm": 35.0
+    },
+    {
+      "pitch_mm": 43.0,
+      "y_mm": 25.0,
+      "clock_deg": 35,
+      "nut_overlap_mm3": 0.0,
+      "clearance_mm": 0.6469077256772529,
+      "hole_edge_ligament_mm": 2.5,
+      "washer_OD16_overhang_mm": 1.0,
+      "inside_width_mm": 35.0
+    },
+    {
+      "pitch_mm": 43.0,
+      "y_mm": 25.5,
+      "clock_deg": 35,
+      "nut_overlap_mm3": 0.0,
+      "clearance_mm": 1.0564837478217504,
+      "hole_edge_ligament_mm": 2.0,
+      "washer_OD16_overhang_mm": 1.5,
+      "inside_width_mm": 35.0
+    },
+    {
+      "pitch_mm": 43.0,
+      "y_mm": 26.0,
+      "clock_deg": 35,
+      "nut_overlap_mm3": 0.0,
+      "clearance_mm": 1.4660597699662459,
+      "hole_edge_ligament_mm": 1.5,
+      "washer_OD16_overhang_mm": 2.0,
+      "inside_width_mm": 35.0
+    },
+    {
+      "pitch_mm": 44.0,
+      "y_mm": 22.0,
+      "clock_deg": 5,
+      "nut_overlap_mm3": 59.733925638633636,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 5.5,
+      "washer_OD16_overhang_mm": 0,
+      "inside_width_mm": 36.0
+    },
+    {
+      "pitch_mm": 44.0,
+      "y_mm": 23.0,
+      "clock_deg": 5,
+      "nut_overlap_mm3": 36.46539309738152,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 4.5,
+      "washer_OD16_overhang_mm": 0,
+      "inside_width_mm": 36.0
+    },
+    {
+      "pitch_mm": 44.0,
+      "y_mm": 24.0,
+      "clock_deg": 25,
+      "nut_overlap_mm3": 13.667049876235517,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 3.5,
+      "washer_OD16_overhang_mm": 0,
+      "inside_width_mm": 36.0
+    },
+    {
+      "pitch_mm": 44.0,
+      "y_mm": 24.5,
+      "clock_deg": 35,
+      "nut_overlap_mm3": 1.5277038069222515,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 3.0,
+      "washer_OD16_overhang_mm": 0.5,
+      "inside_width_mm": 36.0
+    },
+    {
+      "pitch_mm": 44.0,
+      "y_mm": 25.0,
+      "clock_deg": 35,
+      "nut_overlap_mm3": 0.0,
+      "clearance_mm": 0.36011950750172966,
+      "hole_edge_ligament_mm": 2.5,
+      "washer_OD16_overhang_mm": 1.0,
+      "inside_width_mm": 36.0
+    },
+    {
+      "pitch_mm": 44.0,
+      "y_mm": 25.5,
+      "clock_deg": 35,
+      "nut_overlap_mm3": 0.0,
+      "clearance_mm": 0.7696955296462261,
+      "hole_edge_ligament_mm": 2.0,
+      "washer_OD16_overhang_mm": 1.5,
+      "inside_width_mm": 36.0
+    },
+    {
+      "pitch_mm": 44.0,
+      "y_mm": 26.0,
+      "clock_deg": 35,
+      "nut_overlap_mm3": 0.0,
+      "clearance_mm": 1.1792715517907237,
+      "hole_edge_ligament_mm": 1.5,
+      "washer_OD16_overhang_mm": 2.0,
+      "inside_width_mm": 36.0
+    },
+    {
+      "pitch_mm": 45.0,
+      "y_mm": 22.0,
+      "clock_deg": 5,
+      "nut_overlap_mm3": 66.62189059816816,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 5.5,
+      "washer_OD16_overhang_mm": 0,
+      "inside_width_mm": 37.0
+    },
+    {
+      "pitch_mm": 45.0,
+      "y_mm": 23.0,
+      "clock_deg": 5,
+      "nut_overlap_mm3": 44.61179404161288,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 4.5,
+      "washer_OD16_overhang_mm": 0,
+      "inside_width_mm": 37.0
+    },
+    {
+      "pitch_mm": 45.0,
+      "y_mm": 24.0,
+      "clock_deg": 15,
+      "nut_overlap_mm3": 21.649472328474435,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 3.5,
+      "washer_OD16_overhang_mm": 0,
+      "inside_width_mm": 37.0
+    },
+    {
+      "pitch_mm": 45.0,
+      "y_mm": 24.5,
+      "clock_deg": 30,
+      "nut_overlap_mm3": 10.140588979594654,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 3.0,
+      "washer_OD16_overhang_mm": 0.5,
+      "inside_width_mm": 37.0
+    },
+    {
+      "pitch_mm": 45.0,
+      "y_mm": 25.0,
+      "clock_deg": 35,
+      "nut_overlap_mm3": 0.0,
+      "clearance_mm": 0.07333128932620817,
+      "hole_edge_ligament_mm": 2.5,
+      "washer_OD16_overhang_mm": 1.0,
+      "inside_width_mm": 37.0
+    },
+    {
+      "pitch_mm": 45.0,
+      "y_mm": 25.5,
+      "clock_deg": 35,
+      "nut_overlap_mm3": 0.0,
+      "clearance_mm": 0.4829073114707037,
+      "hole_edge_ligament_mm": 2.0,
+      "washer_OD16_overhang_mm": 1.5,
+      "inside_width_mm": 37.0
+    },
+    {
+      "pitch_mm": 45.0,
+      "y_mm": 26.0,
+      "clock_deg": 35,
+      "nut_overlap_mm3": 0.0,
+      "clearance_mm": 0.8924833336152014,
+      "hole_edge_ligament_mm": 1.5,
+      "washer_OD16_overhang_mm": 2.0,
+      "inside_width_mm": 37.0
+    },
+    {
+      "pitch_mm": 46.0,
+      "y_mm": 22.0,
+      "clock_deg": 5,
+      "nut_overlap_mm3": 70.9320470723204,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 5.5,
+      "washer_OD16_overhang_mm": 0,
+      "inside_width_mm": 38.0
+    },
+    {
+      "pitch_mm": 46.0,
+      "y_mm": 23.0,
+      "clock_deg": 5,
+      "nut_overlap_mm3": 52.75819498584421,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 4.5,
+      "washer_OD16_overhang_mm": 0,
+      "inside_width_mm": 38.0
+    },
+    {
+      "pitch_mm": 46.0,
+      "y_mm": 24.0,
+      "clock_deg": 5,
+      "nut_overlap_mm3": 29.489662444592067,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 3.5,
+      "washer_OD16_overhang_mm": 0,
+      "inside_width_mm": 38.0
+    },
+    {
+      "pitch_mm": 46.0,
+      "y_mm": 24.5,
+      "clock_deg": 20,
+      "nut_overlap_mm3": 18.282841287856037,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 3.0,
+      "washer_OD16_overhang_mm": 0.5,
+      "inside_width_mm": 38.0
+    },
+    {
+      "pitch_mm": 46.0,
+      "y_mm": 25.0,
+      "clock_deg": 30,
+      "nut_overlap_mm3": 6.615826904925632,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 2.5,
+      "washer_OD16_overhang_mm": 1.0,
+      "inside_width_mm": 38.0
+    },
+    {
+      "pitch_mm": 46.0,
+      "y_mm": 25.5,
+      "clock_deg": 35,
+      "nut_overlap_mm3": 0.0,
+      "clearance_mm": 0.1961190932951814,
+      "hole_edge_ligament_mm": 2.0,
+      "washer_OD16_overhang_mm": 1.5,
+      "inside_width_mm": 38.0
+    },
+    {
+      "pitch_mm": 46.0,
+      "y_mm": 26.0,
+      "clock_deg": 35,
+      "nut_overlap_mm3": 0.0,
+      "clearance_mm": 0.605695115439677,
+      "hole_edge_ligament_mm": 1.5,
+      "washer_OD16_overhang_mm": 2.0,
+      "inside_width_mm": 38.0
+    }
+  ],
+  "narrow_scope": "Pitch43..46 inferred for appropriate inside widths35..38, not confirmed supplier leg dimensions. Y22..26, nut clock5deg increments. Hole9, washer16. Physical geometry approximate."
 }
