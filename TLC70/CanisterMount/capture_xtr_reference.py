@@ -51,34 +51,6 @@ try:
     view.saveImage(str(ROOT/'previews/xtr_underside.png'), 1300, 1300, 'White')
     camera(view, App.Vector(0, 0, 0), App.Vector(.25, -.45, -1), App.Vector(0, 1, 0), 165)
     view.saveImage(str(ROOT/'previews/xtr_underside_oblique.png'), 1500, 1300, 'White')
-    # Dimensional trial only: M8 pitch45, two rows50 apart, not a released part.
-    # Each nut is mirrored to give the most favourable flat orientation at its rib.
-    for o in preview.Objects:
-        if o.Name != 'XTRMount':o.Visibility = False
-    preview.XTRMount.ViewObject.Transparency = 65
-    plate = Part.makeBox(92.71, 64, 4, App.Vector(-92.71/2, -32, -8))
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            x, y = sx*22.5, sy*25
-            plate = plate.cut(Part.makeCylinder(4.5, 4, App.Vector(x,y,-8)))
-            pts = [App.Vector(sx*(22.5+13/math.sqrt(3)*math.cos(math.radians(35)+i*math.pi/3)),
-                              sy*(25+13/math.sqrt(3)*math.sin(math.radians(35)+i*math.pi/3)),
-                              -2.4) for i in range(6)]
-            nut = Part.Face(Part.makePolygon(pts+[pts[0]])).extrude(App.Vector(0,0,6.5))
-            nut = nut.cut(Part.makeCylinder(4.3,6.5,App.Vector(x,y,-2.4)))
-            item('TrialM8Nut%d%d' % (sx+1,sy+1),nut,(0.9,0.2,0.12))
-            washer = Part.makeCylinder(8,1.6,App.Vector(x,y,-4)).cut(
-                Part.makeCylinder(4.2,1.6,App.Vector(x,y,-4)))
-            item('TrialM8Washer%d%d' % (sx+1,sy+1),washer,(0.95,0.65,0.12))
-        plate = plate.cut(Part.makeCylinder(5.5,4,App.Vector(sx*float(source.Params.get('mount_pitch'))/2,0,-8)))
-    item('TrialPlate',plate,(0.45,0.65,0.85)).ViewObject.DisplayMode = 'Wireframe'
-    # Washers below the nuts hide the hexagons in a true underside projection.
-    # Keep only their circular outline so the rib-to-nut gap remains visible.
-    for o in preview.Objects:
-        if o.Name.startswith('TrialM8Washer'):o.ViewObject.DisplayMode = 'Wireframe'
-    preview.recompute()
-    camera(view, App.Vector(0,0,0), App.Vector(0,0,-1), App.Vector(0,1,0), 155)
-    view.saveImage(str(ROOT/'previews/m8_nut_fit_trial.png'),1300,1300,'White')
 finally:
     App.closeDocument(preview.Name)
     App.setActiveDocument(source.Name)

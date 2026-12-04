@@ -573,8 +573,8 @@
     "note": "REV03 width64: rail gap68.85; upper plates contact rails after nominal2.425 mm; stop capacity not checked."
   },
   "M8_fit_study": {
-    "scope": "Geometry only; owner explicitly deferred load calculation. Released M6 cutting geometry unchanged.",
-    "report": "references/m8_ubolt_fit_2026-12-05.json",
+    "scope": "Geometry only; no load calculation; same document, new native bodies; original cutting geometry retained.",
+    "report": "references/kern_m8x36_fit_report.json",
     "updated": "2026-12-05"
   }
 }
