@@ -1,0 +1,57 @@
+{
+  "scope": "Illustrative road scenarios, NOT detachment predictions; point-force first yield only. No simultaneous bump, roll, clamp preload or dynamic resonance. CG not measured.",
+  "pure_braking_B_uplift": [
+    {
+      "CG_height_mm": 100,
+      "longitudinal_deceleration_g_for_B_first_yield_proxy": 4.177298693964684
+    },
+    {
+      "CG_height_mm": 180,
+      "longitudinal_deceleration_g_for_B_first_yield_proxy": 2.320721496647047
+    },
+    {
+      "CG_height_mm": 250,
+      "longitudinal_deceleration_g_for_B_first_yield_proxy": 1.670919477585874
+    }
+  ],
+  "pulses": [
+    {
+      "delta_v_kmh": 5,
+      "duration_ms": 50,
+      "mean_g": 2.8315777551251555,
+      "constant_force_for40kg_N": 1111.111111111111
+    },
+    {
+      "delta_v_kmh": 5,
+      "duration_ms": 100,
+      "mean_g": 1.4157888775625778,
+      "constant_force_for40kg_N": 555.5555555555555
+    },
+    {
+      "delta_v_kmh": 5,
+      "duration_ms": 200,
+      "mean_g": 0.7078944387812889,
+      "constant_force_for40kg_N": 277.77777777777777
+    },
+    {
+      "delta_v_kmh": 10,
+      "duration_ms": 50,
+      "mean_g": 5.663155510250311,
+      "constant_force_for40kg_N": 2222.222222222222
+    },
+    {
+      "delta_v_kmh": 10,
+      "duration_ms": 100,
+      "mean_g": 2.8315777551251555,
+      "constant_force_for40kg_N": 1111.111111111111
+    },
+    {
+      "delta_v_kmh": 10,
+      "duration_ms": 200,
+      "mean_g": 1.4157888775625778,
+      "constant_force_for40kg_N": 555.5555555555555
+    }
+  ],
+  "source_real_crash_pulses": "https://www.nhtsa.gov/sites/nhtsa.gov/files/18esv-000285.pdf",
+  "conclusion": "Cannot classify whole-assembly detachment as limited to serious crashes or rollover. Small deltaV can generate several g; force/time histories and nonlinear joint failure unknown."
+}
