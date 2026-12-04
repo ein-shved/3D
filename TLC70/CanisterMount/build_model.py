@@ -316,7 +316,7 @@ for ob in [short,long,lower,liner,spacer,bracket]:ob.Visibility=False
 capture_path=os.path.join(ROOT,'capture_views.py')
 exec(compile(open(capture_path,encoding='utf-8').read(),capture_path,'exec'),{'__file__':capture_path,'__name__':'__main__'})
 os.makedirs(os.path.join(ROOT,'exports'),exist_ok=True)
-Import.export([A,B]+bottoms+[ob for ob in assembly.Group if ob.Name.startswith(('SaddleAt','LinerAt','Spacer_'))]+tubes+[ob for ob in rack.Group if ob.Name.startswith('Rail')],os.path.join(ROOT,'exports','CanisterMount.step'))
+Import.export([A,B]+bottoms+[ob for ob in assembly.Group if ob.Name.startswith(('SaddleAt','LinerAt','Spacer_'))]+tubes+[ob for ob in rack.Group if ob.Name.startswith('Rail')]+[d.XTRMount_A,d.XTRMount_B],os.path.join(ROOT,'exports','CanisterMount.step'))
 d.recompute();d.saveAs(os.path.join(ROOT,'CanisterMount.FCStd'))
 print('Created',len(d.Objects),'native objects; file:',d.FileName)
 print('Head clearance raw =',value('head_clearance'),'mm; required >=',P['required_head_clearance'])
