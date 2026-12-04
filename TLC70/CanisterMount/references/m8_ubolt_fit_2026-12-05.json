@@ -1,0 +1,189 @@
+{
+  "updated": "2026-12-05",
+  "scope": "Geometric fit only. M8 regular AF13 nut height6.5 on washer1.6. Current XTR orientation and 64mm wide plates. One symmetric quadrant tested; nut rotation optimized in10deg increments. Y14..24 gives hole edge ligament>=3.5. Stud protrusion not included. Candidate lengths and U-bolt bends not inferred from catalogue height.",
+  "tube_OD_mm": 35,
+  "upper_plate_top_z": 22.5,
+  "XTR_bearing_z": 26.5,
+  "under_rib_gap_mm": 4,
+  "nut_plus_washer_mm": 8.1,
+  "nominal_interference_under_rib_mm": 4.1,
+  "rows": [
+    {
+      "pitch_mm": 50.0,
+      "y_mm": 14,
+      "clock_deg": 30,
+      "nut_overlap_mm3": 164.2084845957719,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 13.5
+    },
+    {
+      "pitch_mm": 50.0,
+      "y_mm": 15,
+      "clock_deg": 40,
+      "nut_overlap_mm3": 139.3234449770402,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 12.5
+    },
+    {
+      "pitch_mm": 50.0,
+      "y_mm": 16,
+      "clock_deg": 50,
+      "nut_overlap_mm3": 117.3656840029033,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 11.5
+    },
+    {
+      "pitch_mm": 50.0,
+      "y_mm": 17,
+      "clock_deg": 0,
+      "nut_overlap_mm3": 82.97989301272906,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 10.5
+    },
+    {
+      "pitch_mm": 50.0,
+      "y_mm": 18,
+      "clock_deg": 10,
+      "nut_overlap_mm3": 52.84275439868206,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 9.5
+    },
+    {
+      "pitch_mm": 50.0,
+      "y_mm": 19,
+      "clock_deg": 10,
+      "nut_overlap_mm3": 40.13800253674583,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 8.5
+    },
+    {
+      "pitch_mm": 50.0,
+      "y_mm": 20,
+      "clock_deg": 30,
+      "nut_overlap_mm3": 43.24172621913916,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 7.5
+    },
+    {
+      "pitch_mm": 50.0,
+      "y_mm": 21,
+      "clock_deg": 30,
+      "nut_overlap_mm3": 45.54164572817577,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 6.5
+    },
+    {
+      "pitch_mm": 50.0,
+      "y_mm": 22,
+      "clock_deg": 30,
+      "nut_overlap_mm3": 57.59179914531845,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 5.5
+    },
+    {
+      "pitch_mm": 50.0,
+      "y_mm": 23,
+      "clock_deg": 30,
+      "nut_overlap_mm3": 69.69926842505706,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 4.5
+    },
+    {
+      "pitch_mm": 50.0,
+      "y_mm": 24,
+      "clock_deg": 10,
+      "nut_overlap_mm3": 63.183783132625415,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 3.5
+    },
+    {
+      "pitch_mm": 57.0,
+      "y_mm": 14,
+      "clock_deg": 0,
+      "nut_overlap_mm3": 196.2802515600153,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 13.5
+    },
+    {
+      "pitch_mm": 57.0,
+      "y_mm": 15,
+      "clock_deg": 30,
+      "nut_overlap_mm3": 168.32707699951473,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 12.5
+    },
+    {
+      "pitch_mm": 57.0,
+      "y_mm": 16,
+      "clock_deg": 30,
+      "nut_overlap_mm3": 130.6121039950835,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 11.5
+    },
+    {
+      "pitch_mm": 57.0,
+      "y_mm": 17,
+      "clock_deg": 30,
+      "nut_overlap_mm3": 97.20275355324137,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 10.5
+    },
+    {
+      "pitch_mm": 57.0,
+      "y_mm": 18,
+      "clock_deg": 10,
+      "nut_overlap_mm3": 66.75806968623112,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 9.5
+    },
+    {
+      "pitch_mm": 57.0,
+      "y_mm": 19,
+      "clock_deg": 0,
+      "nut_overlap_mm3": 38.341705905609196,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 8.5
+    },
+    {
+      "pitch_mm": 57.0,
+      "y_mm": 20,
+      "clock_deg": 10,
+      "nut_overlap_mm3": 37.13066974661456,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 7.5
+    },
+    {
+      "pitch_mm": 57.0,
+      "y_mm": 21,
+      "clock_deg": 10,
+      "nut_overlap_mm3": 38.57858734834361,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 6.5
+    },
+    {
+      "pitch_mm": 57.0,
+      "y_mm": 22,
+      "clock_deg": 10,
+      "nut_overlap_mm3": 42.88241022584732,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 5.5
+    },
+    {
+      "pitch_mm": 57.0,
+      "y_mm": 23,
+      "clock_deg": 30,
+      "nut_overlap_mm3": 43.80651552277328,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 4.5
+    },
+    {
+      "pitch_mm": 57.0,
+      "y_mm": 24,
+      "clock_deg": 30,
+      "nut_overlap_mm3": 50.533029246343474,
+      "clearance_mm": 0.0,
+      "hole_edge_ligament_mm": 3.5
+    }
+  ],
+  "conclusion": "No collision-free top-nut location in tested layouts. Current56mm M6 pattern cannot just be enlarged to9mm. This does not reject arbitrary redesigns of plate or mount orientation."
+}
