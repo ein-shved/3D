@@ -35,7 +35,7 @@ def boundary_signature(edges):
 report={'status':'FOR MANUFACTURE REV03 / geometry checked; no certified load rating','geometry':{},'fit':{},'structural_screen':{},'unresolved':[]}
 report['plate_material_owner_confirmed']=json.load(open(os.path.join(ROOT,'parameters.json'),encoding='utf-8')).get('plate_material')
 report['XTR_underside_reference']={
- 'updated':'2026-12-04',
+ 'updated':'2026-12-05',
  'rib_thickness_mm':v('bracket_rib_thickness'),
  'recess_depth_mm':v('bracket_recess_depth'),
  'outer_wall_thickness_mm':v('bracket_wall_thickness'),
@@ -43,7 +43,8 @@ report['XTR_underside_reference']={
  'bearing_seats_coplanar_with_rim':True,
  'cavity_clearance_above_plate_mm':v('spacer_height')+v('bracket_recess_depth'),
  'clearance_above_plate_at_ribs_mm':v('spacer_height'),
- 'approximate_features':'Rib angles, central hub, ear profiles and web thickness are photo approximations, not measured production geometry.'}
+ 'rib_layout':json.load(open(os.path.join(ROOT,'references','xtr_rib_layout_2026-12-05.json'),encoding='utf-8')),
+ 'approximate_features':'Rib angles inferred from owner outer-edge spans38-39/~34 as40/35 degree sectors. Central hub, ear profiles and web thickness remain photo approximations, not measured production geometry.'}
 for name in ['UpperA','UpperB','Lower','Liner','Spacer','BracketReference']:
     o=d.getObject(name)
     report['geometry'][name]={'valid':o.Shape.isValid(),'solids':len(o.Shape.Solids),'volume_mm3':o.Shape.Volume}
