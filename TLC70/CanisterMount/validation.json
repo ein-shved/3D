@@ -581,5 +581,10 @@
     "scope": "Geometry only;4 U-bolts on outer tubes; small middle rivet hole; handle clearance accepted by owner.",
     "report": "references/unified_plate_fit.json",
     "body": "UnifiedPlate"
+  },
+  "unified_failure_screen": {
+    "script": "unified_failure_screen.py",
+    "report": "unified_failure_results.json",
+    "scope": "Conditional first-yield and section-strength comparisons; no assembly rupture rating; actual KERN steel unknown."
   }
 }
