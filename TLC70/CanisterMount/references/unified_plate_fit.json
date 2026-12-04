@@ -1,5 +1,5 @@
 {
-  "status": "DIMENSIONAL TRIAL; FRONT CANISTER ENVELOPE COLLISION AT750mm",
+  "status": "CONDITIONAL GEOMETRIC FIT WITH ILLUSTRATIVE INSET HANDLE / actual handle dimensions unknown",
   "document": "CanisterMount.FCStd",
   "group": "UnifiedTrial",
   "body": "UnifiedPlate",
@@ -42,24 +42,7 @@
   },
   "front_nut_min_x_mm": 551.1976584174146,
   "front_nut_to_canister_signed_gap_mm": -8.802341582585427,
-  "canister_envelope_intersections": [
-    {
-      "part": "Unified_KERN_Nut_2_MinusY_1",
-      "canister_overlap_mm3": 110.41702199925052
-    },
-    {
-      "part": "Unified_KERN_Ubolt_2_MinusY",
-      "canister_overlap_mm3": 80.87704973713328
-    },
-    {
-      "part": "Unified_KERN_Nut_2_PlusY_1",
-      "canister_overlap_mm3": 110.41702199924995
-    },
-    {
-      "part": "Unified_KERN_Ubolt_2_PlusY",
-      "canister_overlap_mm3": 80.87704973713328
-    }
-  ],
+  "canister_envelope_intersections": [],
   "hardware_rigid_intersections": [],
   "tube_position_sensitivity": [
     {
@@ -82,6 +65,44 @@
     "Rear nut/rib clearance0.36 from previous trial, nut orientation and actual included washer dimensions still unverified.",
     "KERN inner36 around tube35 leaves0.5radial room; full uncompressed1mm sleeve does not fit.",
     "Outer-tube tolerance modeled as +/-10mm consistent with existing assembly; independent +/-10 per bay could accumulate +/-20 and is not covered by these slots.",
-    "No load/deflection calculation. Existing release and all previous plate bodies/DXFs retained."
-  ]
+    "No load/deflection calculation. Existing release and all previous plate bodies/DXFs retained.",
+    "New handle region is an illustrative contour, not a measured CAD model. No guaranteed fit until actual underside clearance/shoulder location established. The earlier8.8mm plan overlap can occur under the thinner handle without3D collision."
+  ],
+  "initial_rectangular_envelope": {
+    "signed_plan_gap_mm": -8.802341582585427,
+    "intersections": [
+      {
+        "part": "Unified_KERN_Nut_2_MinusY_1",
+        "canister_overlap_mm3": 110.41702199925052
+      },
+      {
+        "part": "Unified_KERN_Ubolt_2_MinusY",
+        "canister_overlap_mm3": 80.87704973713328
+      },
+      {
+        "part": "Unified_KERN_Nut_2_PlusY_1",
+        "canister_overlap_mm3": 110.41702199924995
+      },
+      {
+        "part": "Unified_KERN_Ubolt_2_PlusY",
+        "canister_overlap_mm3": 80.87704973713328
+      }
+    ],
+    "scope": "Conservative rectangular750x350 lower plane; superseded near handle, not proof of actual canister collision."
+  },
+  "handle_trial": {
+    "side_photo_source": "https://samaratara.ru/upload/iblock/b76/spd6ljtq8phs4k3biz27lpc71hyqeptp.jpg",
+    "owner_observation": "Handle thinner than body, mounting bracket fully recessed; body lower plane flush with XTR lower plane.",
+    "dimensions_are_illustrative_not_measured": true,
+    "front_zone_length_mm": 70.0,
+    "span_mm": 150.0,
+    "bar_mm": 15.0,
+    "assumed_lift_mm": 10.0,
+    "required_lift_above_body_bottom_for_studs_mm": 7.5,
+    "required_lift_above_body_bottom_for_nuts_mm": 4.100000000000001,
+    "required_lift_for1mm_stud_clearance_mm": 8.5,
+    "stud_vertical_clearance_in10mm_trial_mm": 2.5,
+    "hardware_intersections_in_trial": [],
+    "scope": "Applies only where each hardware footprint is inside the raised handle region or outside the canister. Handle roots/shoulders require the actual contour."
+  }
 }
