@@ -2,12 +2,44 @@
 
 Origin Z=0 is the lower bearing plane: rim, ribs and two M10 seats.
 Rib thickness 2, cavity depth 14, outer wall 4 and washers OD25 are owner
-measurements. Web thickness 5, hub, ear profiles and ten rib angles remain
-photo approximations. This is not a manufacturing model of the plastic mount.
+measurements. Two opposite rib bays have outer-edge spans38-39 at the rim;
+the other eight are approximately34 (owner2026-12-05). A closed ten-bay
+layout uses40 degree wide bays and35 degree other bays. This predicts38.79
+and34.36 mm at the inner rim, including rib thickness. Web thickness5,
+hub and ear profiles remain approximations. This is not a manufacturing model.
 All geometry uses native Part primitives and booleans; no Python Proxy needed.
 """
 import math
 import FreeCAD as App
+
+
+def rib_layout(sheet):
+    wide = float(sheet.get('bracket_wide_rib_angle'))
+    other = (180-wide)/4
+    return [0, other, 2*other, 2*other+wide, 3*other+wide,
+            180, 180+other, 180+2*other, 180+2*other+wide, 180+3*other+wide]
+
+
+def update_xtr_rib_layout(doc, sheet):
+    """Update the existing native rib/ear placements without replacing the body."""
+    angles = rib_layout(sheet)
+    def pose(o, angle, start, width):
+        c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+        o.setExpression('Placement.Base.x', f'({start})*{c:.14g}+({width})*{s:.14g}/2')
+        o.setExpression('Placement.Base.y', f'({start})*{s:.14g}-({width})*{c:.14g}/2')
+        o.Placement.Rotation = App.Rotation(App.Vector(0,0,1), angle)
+    for i, angle in enumerate(angles):
+        pose(doc.getObject('XTRRefRib%02d' % i), angle, '12', 'Params.bracket_rib_thickness')
+    for i, angle in enumerate(angles[k] for k in (1,4,6,9)):
+        c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+        for prefix, radius in [('Ear','7'),('EarSlot','7-Params.bracket_wall_thickness')]:
+            pose(doc.getObject('XTRRef'+prefix+str(i)+'Bridge'), angle, '52', '2*('+radius+')')
+            for j, position in enumerate((52,61)):
+                o = doc.getObject('XTRRef'+prefix+str(i)+'End'+str(j))
+                o.setExpression('Placement.Base.x', str(position*c))
+                o.setExpression('Placement.Base.y', str(position*s))
+    doc.recompute()
+    return angles
 
 
 def create_xtr_reference(doc, sheet, group, existing=None):
@@ -68,7 +100,8 @@ def create_xtr_reference(doc, sheet, group, existing=None):
     rib = 'Params.bracket_rib_thickness'
     outer = [cylinder('OuterBlank', radius, total)]
     holes = []
-    for i, angle in enumerate((40, 140, 220, 320)):
+    angles = rib_layout(sheet)
+    for i, angle in enumerate(angles[k] for k in (1,4,6,9)):
         outer += ear_capsule('Ear' + str(i), angle, '7', total)
         holes += ear_capsule('EarSlot' + str(i), angle, '7-' + wall,
                              total + '+2', '-1')
@@ -77,7 +110,7 @@ def create_xtr_reference(doc, sheet, group, existing=None):
 
     ribs = [radial_box('Rib%02d' % i, angle, '12', radius + '-' + wall + '-12+0.5',
                        rib, depth)
-            for i, angle in enumerate((0, 40, 70, 110, 140, 180, 220, 250, 290, 320))]
+            for i, angle in enumerate(angles)]
     hub = cut('CentralHub', cylinder('HubBlank', '13', depth),
               cylinder('HubRecess', '10', depth))
     seats = []
