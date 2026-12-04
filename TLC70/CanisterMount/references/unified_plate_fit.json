@@ -1,5 +1,5 @@
 {
-  "status": "CONDITIONAL GEOMETRIC FIT WITH ILLUSTRATIVE INSET HANDLE / actual handle dimensions unknown",
+  "status": "GEOMETRY TRIAL COMPLETE; handle clearance accepted by owner; no strength calculation",
   "document": "CanisterMount.FCStd",
   "group": "UnifiedTrial",
   "body": "UnifiedPlate",
@@ -103,6 +103,16 @@
     "required_lift_for1mm_stud_clearance_mm": 8.5,
     "stud_vertical_clearance_in10mm_trial_mm": 2.5,
     "hardware_intersections_in_trial": [],
-    "scope": "Applies only where each hardware footprint is inside the raised handle region or outside the canister. Handle roots/shoulders require the actual contour."
+    "scope": "Applies only where each hardware footprint is inside the raised handle region or outside the canister. Handle roots/shoulders require the actual contour.",
+    "clearance_owner_accepted": true,
+    "further_clearance_check_waived_by_owner": true
+  },
+  "middle_tube_hole": {
+    "centre_x_mm": 290.0,
+    "centre_y_mm": 0,
+    "diameter_mm": 20,
+    "diameter_is_design_choice": true,
+    "parameter": "UnifiedParams.middle_hole_diameter",
+    "clamp_on_middle_tube": false
   }
 }
