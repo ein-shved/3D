@@ -20,7 +20,7 @@ S = d.addObject('Spreadsheet::Sheet', 'Params')
 S.Label = 'Параметры — жёлтые значения требуют замера'
 S.set('A1', 'ДЛЯ ИЗГОТОВЛЕНИЯ / РЕВ.03')
 S.set('A2', 'Parameter'); S.set('B2', 'Value (mm unless stated)'); S.set('C2', 'Source / status')
-measured = {'tube_diameter', 'rail_width', 'rail_gap','rail_height','canister_mount_outer_span','canister_mount_inner_span','mount_outer_span','bracket_diameter','mount_bolt_diameter','mount_bolt_projection'}
+measured = {'tube_diameter', 'rail_width', 'rail_gap','rail_height','canister_mount_outer_span','canister_mount_inner_span','mount_outer_span','bracket_diameter','mount_bolt_diameter','mount_bolt_projection','bracket_rib_thickness','bracket_recess_depth','bracket_wall_thickness','mount_washer_diameter'}
 design = {'plate_thickness','plate_width','clamp_pitch','clamp_hole','edge_distance',
           'isolation_pad_width','isolation_pad_length','liner_thickness',
           'spacer_diameter','washer_thickness','nut_height','coating_per_face',
@@ -273,23 +273,20 @@ for ob in spacer_washers:ob.Visibility=False
 spacer.Label='F • 2 шайбы M10 DIN125 по 2 мм • 4 стопки'
 meta(spacer,'Purchased M10 flat washers, OD20, bore11 per selected card, 2 mm thick; 2 per M10, 8 total. Actual finished gap must match 4 mm stack; do not pull bracket down or lift it off rails.','Stainless steel A2, DIN125 washers')
 
-brblank=cylinder('BracketBlank',masters,'Params.bracket_diameter/2','Params.bracket_thickness','0','0','0',(0.13,0.14,0.16))
-brholes=[]
-for j in (-1,1):
-    brholes.append(cylinder('BracketHole'+str(j).replace('-','Minus'),masters,'Params.mount_hole/2','Params.bracket_thickness+2','%d*Params.mount_pitch/2'%j,'0','-1'))
-brtool=d.addObject('Part::MultiFuse','BracketHoleTools');masters.addObject(brtool);brtool.Shapes=brholes
-bracket=cut('BracketReference',masters,brblank,brtool,(0.12,0.13,0.15))
-for ob in brholes:ob.Visibility=False
-meta(bracket,'Reference envelope only: photo overall diameter 115.94; M10 confirmed; bolt outside span 66.71 => pitch 56.71 using nominal 10 mm diameter. Support pads coplanar with rim: owner confirmed. Thickness 5 and recesses NOT measured.','Purchased XTR-MOUNT — outer scale updated from owner photo, detail simplified')
+xtr_path=os.path.join(ROOT,'xtr_reference.py')
+xtr_scope={}
+exec(compile(open(xtr_path,encoding='utf-8').read(),xtr_path,'exec'),xtr_scope)
+bracket=xtr_scope['create_xtr_reference'](d,S,masters)
+meta(bracket,'Purchased reference: owner ribs 2 mm, cavity depth 14 mm, outer wall 4 mm; lower M10 seats coplanar with rim. Washers OD25 fit outside below bearing plane, installed under steel plates. Web thickness 5 mm, hub, ears and rib angles approximated from photos; not a production model of XTR.','Purchased XTR-MOUNT — underside refined 2026-12-04')
 for n,centre in [('A','0'),('B','Params.B_mount_centre')]:
-    br=link(bracket,'XTRMount_'+n,references,(centre,'0','Params.rail_top'));br.Label='XTR-MOUNT '+n+' • УСЛОВНЫЙ ГАБАРИТ'
-    stem=cylinder('Spindle_'+n,references,'10','65',centre,'0','Params.rail_top+Params.bracket_thickness',(0.1,0.1,0.12))
+    br=link(bracket,'XTRMount_'+n,references,(centre,'0','Params.rail_top'));br.Label='XTR-MOUNT '+n+' • рёбра 2×14, стенка 4 мм'
+    stem=cylinder('Spindle_'+n,references,'10','65',centre,'0','Params.rail_top+Params.bracket_recess_depth+Params.bracket_thickness',(0.1,0.1,0.12))
     meta(stem,'Visual marker ONLY; spindle / extension geometry and height unknown','Purchased assembly')
     for j in (-1,1):
         x='('+centre+')+%d*Params.mount_pitch/2'%j
         link(spacer,'Spacer_'+n+str(j).replace('-','Minus'),assembly,(x,'0','Params.plate_top'))
-        sh=cylinder('MountBolt_'+n+str(j).replace('-','Minus'),hardware,'Params.mount_bolt_diameter/2','Params.bracket_thickness+Params.mount_bolt_projection',x,'0','Params.rail_top-Params.mount_bolt_projection',(0.6,0.6,0.64))
-        head=cylinder('MountHead_'+n+str(j).replace('-','Minus'),hardware,'8','6',x,'0','Params.rail_top+Params.bracket_thickness',(0.6,0.6,0.64))
+        sh=cylinder('MountBolt_'+n+str(j).replace('-','Minus'),hardware,'Params.mount_bolt_diameter/2','Params.bracket_recess_depth+Params.bracket_thickness+Params.mount_bolt_projection',x,'0','Params.rail_top-Params.mount_bolt_projection',(0.6,0.6,0.64))
+        head=cylinder('MountHead_'+n+str(j).replace('-','Minus'),hardware,'8','6',x,'0','Params.rail_top+Params.bracket_recess_depth+Params.bracket_thickness',(0.6,0.6,0.64))
         meta(head,'M10 envelope ONLY — original XTR interface must be measured and retained')
         ring('MountWasher_'+n+str(j).replace('-','Minus'),hardware,'Params.mount_washer_diameter/2','5.25','Params.mount_washer_thickness',x,'0','Params.plate_bottom-Params.mount_washer_thickness')
         hexnut('MountNut_'+n+str(j).replace('-','Minus'),hardware,17,'5','8',x,'Params.plate_bottom-Params.mount_washer_thickness-8')
