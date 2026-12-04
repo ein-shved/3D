@@ -71,7 +71,11 @@ try:
                 Part.makeCylinder(4.2,1.6,App.Vector(x,y,-4)))
             item('TrialM8Washer%d%d' % (sx+1,sy+1),washer,(0.95,0.65,0.12))
         plate = plate.cut(Part.makeCylinder(5.5,4,App.Vector(sx*float(source.Params.get('mount_pitch'))/2,0,-8)))
-    item('TrialPlate',plate,(0.45,0.65,0.85)).ViewObject.Transparency = 80
+    item('TrialPlate',plate,(0.45,0.65,0.85)).ViewObject.DisplayMode = 'Wireframe'
+    # Washers below the nuts hide the hexagons in a true underside projection.
+    # Keep only their circular outline so the rib-to-nut gap remains visible.
+    for o in preview.Objects:
+        if o.Name.startswith('TrialM8Washer'):o.ViewObject.DisplayMode = 'Wireframe'
     preview.recompute()
     camera(view, App.Vector(0,0,0), App.Vector(0,0,-1), App.Vector(0,1,0), 155)
     view.saveImage(str(ROOT/'previews/m8_nut_fit_trial.png'),1300,1300,'White')
