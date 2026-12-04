@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>TLC70 — единая лента и стремянки</title>
+<style>body{font:17px/1.6 system-ui;max-width:1050px;margin:40px auto;padding:0 20px;color:#183047}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbc9d0;padding:8px}th{background:#edf1f4}</style>
+<h1>Единая лента и четыре стремянки: направление нагрузки</h1>
+<p>Ст3 условно: текучесть235, прочность360МПа; КЕРН эту марку не подтверждает.
+Лента AISI430 66.85×4мм: текучесть205МПа, растяжение450МПа по минимальным свойствам ASTM.
+Трубы X=0/580, маунты X=0/370. Нагрузки приложены к нижней плоскости маунта Z26.5.
+Расчёт статический, без коэффициента запаса. Начало пластической деформации не означает разрыв.</p>
+<h2>Лента: начало остаточного изгиба, Н</h2>
+<p>Одна сила в одном маунте. X вдоль машины, Y поперёк, Z вверх. Балочная модель
+на крайних трубах. Колонка с идеальной средней опорой — чувствительность к заклёпке;
+её фактическая прочность и податливость неизвестны. Вниз могут добавляться опоры
+рейками/средней трубой, поэтому отрицательноеZ не симметрично отрыву.</p>
+<table><tr><th>Маунт X,мм</th><th>Заклёпка</th><th>ВдольX</th><th>ПоперёкY</th><th>ВверхZ</th></tr><tr><td>0.0</td><td>не учитывается</td><td>4010</td><td>4622</td><td>2578</td></tr><tr><td>0.0</td><td>идеальная опора</td><td>4279</td><td>4622</td><td>2578</td></tr><tr><td>370.0</td><td>не учитывается</td><td>7268</td><td>3770</td><td>247</td></tr><tr><td>370.0</td><td>идеальная опора</td><td>7874</td><td>4622</td><td>862</td></tr></table>
+<p>Наименьшая сила начала изгиба в модели почти вертикальна вверх у маунтаB.
+Нормы и компоненты худшего вектора сохранены в JSON. После изгиба меняются опоры,
+появляется мембранное натяжение: нельзя подставить предел прочности вместо текучести
+и назвать полученное число нагрузкой отрыва.</p>
+<h2>Стремянки</h2>
+<p>Площадь резьбы M8×1.25 —36.6мм². Идеальный осевой разрыв одного конца при360МПа —
+13.18кН, обоих концов одной скобы —26.35кН. Это свойства сечения, без изгиба дуги,
+срыва резьбы гайки и неравномерности. Сумма таких чисел не является прочностью сборки.</p>
+<p>При продольной нагрузке после выбора зазора ножка получает изгиб у контакта с трубой.
+В аналогии консоли с плечом18.5мм и диаметром впадин6.466мм начало текучести получается
+около0.67кН при двух нагруженных ножках либо1.35кН при четырёх. Это чувствительность
+к контакту и распределению, не установленная сила разрыва. Прижим и трение изменяют путь нагрузки.</p>
+<p>Дуга отдельно: радиус по оси22мм. Условные варианты радиального контакта с трубой;
+таблица — сила на ОДНУ скобу до начала текучести, без предварительной затяжки.</p>
+<table><tr><th>Пруток,мм</th><th>Полуугол контакта,°</th><th>Начало текучести скобы,Н</th></tr><tr><td>8</td><td>0</td><td>929</td></tr><tr><td>8</td><td>30</td><td>1250</td></tr><tr><td>8</td><td>60</td><td>2085</td></tr><tr><td>8</td><td>90</td><td>23625</td></tr><tr><td>7</td><td>0</td><td>634</td></tr><tr><td>7</td><td>30</td><td>855</td></tr><tr><td>7</td><td>60</td><td>1432</td></tr><tr><td>7</td><td>90</td><td>18088</td></tr></table>
+<p>Точечный контакт даёт наибольший изгиб. Опора по дуге разгружает изгиб;
+фактический угол контакта не измерен. Диаметр7мм показан как чувствительность:
+обозначение M8 само по себе не подтверждает диаметр гладкой дуги.</p>
+<h2>Разрыв ленты растяжением вдоль плоскости</h2>
+<p>Минимальное простое нетто-сечение 175.79мм²: начало текучести 36.04кН,
+идеальное разрушение растяжением 79.11кН. Вырыв у отверстий, смятие, изгиб и
+маунт могут ограничить соединение раньше; это не нагрузка отделения.</p>
+<h2>Границы ответа</h2><ul><li>St3 assumed by owner request; actual KERN steel, bend diameter and property class are unverified.</li><li>Rupture after plastic deformation requires nonlinear geometry/contact, hardening/fracture and actual defects; yield numbers are not detachment loads.</li><li>Unknown nut class/thread engagement may cause stripping; low-temperature toughness, fatigue and weld/rack strength omitted.</li><li>Small rivet receives no strength credit by default; ideal restraint case shows sensitivity, not a confirmed4.8mm rivet capacity.</li><li>Thin strip beam assumes spreading over the net width; washer contact/local prying/stress concentrations and clamp fixity need refined modelling.</li><li>Straight U-bolt leg bending is a stated post-slip cantilever scenario, not a calibrated prediction of actual load sharing.</li><li>Crown uniform radial contact angles are hypothetical; neither actual beta nor tightening preload is established.</li><li>Point-force results are not accelerations of the canisters. Inertia at the CG also applies moments; rear/front orientation must be specified.</li></ul><h2>Источники</h2><ul><li><a href="https://sp-rezerv.ru/opory-truboprovodov/kreplenie-truboprovodov/xomut-gost-24137-80.html">typical_Ubolt_material</a></li><li><a href="https://www.tecsna.ru/files/gost/gost535-88.pdf">St3_properties_GOST535_table5</a></li><li><a href="https://otke-cdn.outokumpu.com/-/media/files/products/moda/outokumpu-moda-range-datasheet.pdf">430_properties</a></li><li><a href="https://courses.washington.edu/mengr354/jenkins/notes/chap4.pdf">curved_beam_equation</a></li><li><a href="https://www.vseinstrumenti.ru/product/homut-u-obraznyj-kern-komplekt-gost-24137-80-m8h36-2-gajki-2shajby-otsinkovannyj-10-komplektov-rku00080362010-21096272/">product</a></li></ul>

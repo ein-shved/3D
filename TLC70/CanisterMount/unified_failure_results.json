@@ -1,0 +1,324 @@
+{
+  "status": "CONDITIONAL FIRST-YIELD SCREENS; NO WHOLE-ASSEMBLY RUPTURE THRESHOLD",
+  "date": "2026-12-05",
+  "steel_assumption": {
+    "name": "Assumed weak St3 family, not verified KERN material",
+    "Re_MPa": 235.0,
+    "Rm_MPa": 360.0
+  },
+  "plate_assumption": {
+    "name": "AISI430, owner4mm; ASTM minimum-property screen",
+    "Re_MPa": 205.0,
+    "Rm_MPa": 450.0
+  },
+  "coordinates": {
+    "X": "vehicle/rack longitudinal",
+    "Y": "across rack / along tubes",
+    "Z": "up"
+  },
+  "geometry": {
+    "clamp_station_X_mm": [
+      0,
+      580
+    ],
+    "mount_X_mm": [
+      0,
+      370
+    ],
+    "Ubolts": 4,
+    "plate_width_mm": 66.85,
+    "plate_thickness_mm": 4.0,
+    "force_plane_Z_mm": 26.5,
+    "plate_neutral_Z_mm": 20.5
+  },
+  "load_definition": "One force at either mount lower bearing plane; no additional CG moment, no gravity/preload subtraction in plate-direction table. Both mount loads superpose before yield.",
+  "plate_direction_cases": [
+    {
+      "mount_x_mm": 0.0,
+      "ideal_middle_rivet_restraint": false,
+      "normal_unit_force_reactions": {
+        "rear": 1.0,
+        "middle": 0.0,
+        "front": 0.0
+      },
+      "axis_first_yield_force_N": {
+        "x": 4009.950349218131,
+        "y": 4621.966154261869,
+        "z": 2577.6523834714626
+      },
+      "weak_direction_first_yield": {
+        "section_x_mm": 0.0,
+        "equivalent_stress_per_N": 0.08230389698067242,
+        "unit_force_XYZ": [
+          0.2498399500209851,
+          0.06609238523698292,
+          0.9660288794788683
+        ],
+        "first_yield_force_N": 2490.769058579821
+      }
+    },
+    {
+      "mount_x_mm": 0.0,
+      "ideal_middle_rivet_restraint": true,
+      "normal_unit_force_reactions": {
+        "rear": 1.0,
+        "middle": 0.0,
+        "front": 0.0
+      },
+      "axis_first_yield_force_N": {
+        "x": 4279.28168062339,
+        "y": 4621.966154261869,
+        "z": 2577.6523834714626
+      },
+      "weak_direction_first_yield": {
+        "section_x_mm": 0.0,
+        "equivalent_stress_per_N": 0.08230389698067242,
+        "unit_force_XYZ": [
+          0.2498399500209851,
+          0.06609238523698292,
+          0.9660288794788683
+        ],
+        "first_yield_force_N": 2490.769058579821
+      }
+    },
+    {
+      "mount_x_mm": 370.0,
+      "ideal_middle_rivet_restraint": false,
+      "normal_unit_force_reactions": {
+        "rear": 0.3620689655172413,
+        "middle": 0.0,
+        "front": 0.6379310344827587
+      },
+      "axis_first_yield_force_N": {
+        "x": 7267.763943630371,
+        "y": 3770.1378140257893,
+        "z": 246.81946148966009
+      },
+      "weak_direction_first_yield": {
+        "section_x_mm": 341.645,
+        "equivalent_stress_per_N": 0.8320930891547923,
+        "unit_force_XYZ": [
+          0.03389847575409507,
+          -0.05020943589046518,
+          0.9981632661489352
+        ],
+        "first_yield_force_N": 246.3666657876356
+      }
+    },
+    {
+      "mount_x_mm": 370.0,
+      "ideal_middle_rivet_restraint": true,
+      "normal_unit_force_reactions": {
+        "rear": -0.08091225761870108,
+        "middle": 0.8859624462718849,
+        "front": 0.19494981134681616
+      },
+      "axis_first_yield_force_N": {
+        "x": 7874.219093444102,
+        "y": 4622.193357039744,
+        "z": 862.1830956822579
+      },
+      "weak_direction_first_yield": {
+        "section_x_mm": 398.355,
+        "equivalent_stress_per_N": 0.23949382122439655,
+        "unit_force_XYZ": [
+          -0.10870264179365624,
+          0.05093115980555208,
+          0.992768730686025
+        ],
+        "first_yield_force_N": 855.9719785335207
+      }
+    }
+  ],
+  "thread_axial_sections": {
+    "stress_area_mm2": 36.6,
+    "pure_axial_first_yield_per_leg_N": 8601.0,
+    "ideal_axial_ultimate_per_leg_N": 13176.0,
+    "ideal_axial_ultimate_per_Ubolt_N": 26352.0,
+    "weaker_GOST294MPa_ultimate_per_leg_N": 10767.72,
+    "meaning": "Section capacity only, assuming adequate nuts/engagement; not curved U-bolt or assembly rupture load."
+  },
+  "crown_contact_sensitivity": [
+    {
+      "bar_diameter_mm": 8.0,
+      "contact_half_angle_deg": 0,
+      "first_yield_leg_force_N": 464.27641446952765,
+      "first_yield_total_Ubolt_N": 928.5528289390553,
+      "per_leg_stress_coefficient_MPa_per_N": 0.5061639848074255,
+      "extra_uplift_station_at_preload_N": {
+        "0": 1857.1056578781106,
+        "250": 857.1056578781106,
+        "500": 0
+      }
+    },
+    {
+      "bar_diameter_mm": 8.0,
+      "contact_half_angle_deg": 30,
+      "first_yield_leg_force_N": 625.2187706165124,
+      "first_yield_total_Ubolt_N": 1250.4375412330248,
+      "per_leg_stress_coefficient_MPa_per_N": 0.37586843364966865,
+      "extra_uplift_station_at_preload_N": {
+        "0": 2500.8750824660497,
+        "250": 1500.8750824660497,
+        "500": 500.87508246604966
+      }
+    },
+    {
+      "bar_diameter_mm": 8.0,
+      "contact_half_angle_deg": 60,
+      "first_yield_leg_force_N": 1042.5165275290733,
+      "first_yield_total_Ubolt_N": 2085.0330550581466,
+      "per_leg_stress_coefficient_MPa_per_N": 0.2254160905793855,
+      "extra_uplift_station_at_preload_N": {
+        "0": 4170.066110116293,
+        "250": 3170.066110116293,
+        "500": 2170.066110116293
+      }
+    },
+    {
+      "bar_diameter_mm": 8.0,
+      "contact_half_angle_deg": 90,
+      "first_yield_leg_force_N": 11812.388377497557,
+      "first_yield_total_Ubolt_N": 23624.776754995113,
+      "per_leg_stress_coefficient_MPa_per_N": 0.01989436788648703,
+      "extra_uplift_station_at_preload_N": {
+        "0": 47249.553509990226,
+        "250": 46249.553509990226,
+        "500": 45249.553509990226
+      }
+    },
+    {
+      "bar_diameter_mm": 7.0,
+      "contact_half_angle_deg": 0,
+      "first_yield_leg_force_N": 317.10562925023845,
+      "first_yield_total_Ubolt_N": 634.2112585004769,
+      "per_leg_stress_coefficient_MPa_per_N": 0.7410779826130233,
+      "extra_uplift_station_at_preload_N": {
+        "0": 1268.4225170009538,
+        "250": 268.4225170009538,
+        "500": 0
+      }
+    },
+    {
+      "bar_diameter_mm": 7.0,
+      "contact_half_angle_deg": 30,
+      "first_yield_leg_force_N": 427.68543889200413,
+      "first_yield_total_Ubolt_N": 855.3708777840083,
+      "per_leg_stress_coefficient_MPa_per_N": 0.5494692562103813,
+      "extra_uplift_station_at_preload_N": {
+        "0": 1710.7417555680165,
+        "250": 710.7417555680165,
+        "500": 0
+      }
+    },
+    {
+      "bar_diameter_mm": 7.0,
+      "contact_half_angle_deg": 60,
+      "first_yield_leg_force_N": 715.9863305127885,
+      "first_yield_total_Ubolt_N": 1431.972661025577,
+      "per_leg_stress_coefficient_MPa_per_N": 0.32821855667508804,
+      "extra_uplift_station_at_preload_N": {
+        "0": 2863.945322051154,
+        "250": 1863.945322051154,
+        "500": 863.9453220511541
+      }
+    },
+    {
+      "bar_diameter_mm": 7.0,
+      "contact_half_angle_deg": 90,
+      "first_yield_leg_force_N": 9043.85985152156,
+      "first_yield_total_Ubolt_N": 18087.71970304312,
+      "per_leg_stress_coefficient_MPa_per_N": 0.025984480504799404,
+      "extra_uplift_station_at_preload_N": {
+        "0": 36175.43940608624,
+        "250": 35175.43940608624,
+        "500": 34175.43940608624
+      }
+    }
+  ],
+  "longitudinal_shank_bending_sensitivity": [
+    {
+      "leading_legs_sharing_force": 2,
+      "effective_bending_arm_mm": 10.0,
+      "assumed_thread_root_diameter_mm": 6.46641375,
+      "first_yield_total_Fx_N": 1237.9073354402108,
+      "gross_fully_plastic_moment_proxy_Nmm": 10590.27114724085,
+      "scope": "Post-slip cantilever analogy; actual pipe contact, end rotation and force sharing unknown; no rupture prediction."
+    },
+    {
+      "leading_legs_sharing_force": 2,
+      "effective_bending_arm_mm": 18.5,
+      "assumed_thread_root_diameter_mm": 6.46641375,
+      "first_yield_total_Fx_N": 672.8488652181337,
+      "gross_fully_plastic_moment_proxy_Nmm": 10590.27114724085,
+      "scope": "Post-slip cantilever analogy; actual pipe contact, end rotation and force sharing unknown; no rupture prediction."
+    },
+    {
+      "leading_legs_sharing_force": 2,
+      "effective_bending_arm_mm": 25.0,
+      "assumed_thread_root_diameter_mm": 6.46641375,
+      "first_yield_total_Fx_N": 498.4259068525402,
+      "gross_fully_plastic_moment_proxy_Nmm": 10590.27114724085,
+      "scope": "Post-slip cantilever analogy; actual pipe contact, end rotation and force sharing unknown; no rupture prediction."
+    },
+    {
+      "leading_legs_sharing_force": 4,
+      "effective_bending_arm_mm": 10.0,
+      "assumed_thread_root_diameter_mm": 6.46641375,
+      "first_yield_total_Fx_N": 2475.8146708804215,
+      "gross_fully_plastic_moment_proxy_Nmm": 10590.27114724085,
+      "scope": "Post-slip cantilever analogy; actual pipe contact, end rotation and force sharing unknown; no rupture prediction."
+    },
+    {
+      "leading_legs_sharing_force": 4,
+      "effective_bending_arm_mm": 18.5,
+      "assumed_thread_root_diameter_mm": 6.46641375,
+      "first_yield_total_Fx_N": 1345.6977304362674,
+      "gross_fully_plastic_moment_proxy_Nmm": 10590.27114724085,
+      "scope": "Post-slip cantilever analogy; actual pipe contact, end rotation and force sharing unknown; no rupture prediction."
+    },
+    {
+      "leading_legs_sharing_force": 4,
+      "effective_bending_arm_mm": 25.0,
+      "assumed_thread_root_diameter_mm": 6.46641375,
+      "first_yield_total_Fx_N": 996.8518137050804,
+      "gross_fully_plastic_moment_proxy_Nmm": 10590.27114724085,
+      "scope": "Post-slip cantilever analogy; actual pipe contact, end rotation and force sharing unknown; no rupture prediction."
+    }
+  ],
+  "strip_in_plane_tension": {
+    "minimum_net_area_mm2": 175.79238481750184,
+    "axial_first_yield_N": 36037.43888758788,
+    "ideal_axial_net_section_ultimate_N": 79106.57316787583,
+    "meaning": "In-plane strip tension only; hole-edge tearout, local prying and plastic bending can govern first."
+  },
+  "rack_support_section": {
+    "width_mm": 120,
+    "thickness_mm": 6,
+    "weak_section_modulus_mm3": 720.0,
+    "strong_section_modulus_mm3": 14400.0,
+    "ratio": 20,
+    "scope": "Alloy,height,bends,number of feet and attachments unknown; no capacity comparison."
+  },
+  "limitations": [
+    "St3 assumed by owner request; actual KERN steel, bend diameter and property class are unverified.",
+    "Rupture after plastic deformation requires nonlinear geometry/contact, hardening/fracture and actual defects; yield numbers are not detachment loads.",
+    "Unknown nut class/thread engagement may cause stripping; low-temperature toughness, fatigue and weld/rack strength omitted.",
+    "Small rivet receives no strength credit by default; ideal restraint case shows sensitivity, not a confirmed4.8mm rivet capacity.",
+    "Thin strip beam assumes spreading over the net width; washer contact/local prying/stress concentrations and clamp fixity need refined modelling.",
+    "Straight U-bolt leg bending is a stated post-slip cantilever scenario, not a calibrated prediction of actual load sharing.",
+    "Crown uniform radial contact angles are hypothetical; neither actual beta nor tightening preload is established.",
+    "Point-force results are not accelerations of the canisters. Inertia at the CG also applies moments; rear/front orientation must be specified."
+  ],
+  "sources": {
+    "typical_Ubolt_material": "https://sp-rezerv.ru/opory-truboprovodov/kreplenie-truboprovodov/xomut-gost-24137-80.html",
+    "St3_properties_GOST535_table5": "https://www.tecsna.ru/files/gost/gost535-88.pdf",
+    "430_properties": "https://otke-cdn.outokumpu.com/-/media/files/products/moda/outokumpu-moda-range-datasheet.pdf",
+    "curved_beam_equation": "https://courses.washington.edu/mengr354/jenkins/notes/chap4.pdf",
+    "product": "https://www.vseinstrumenti.ru/product/homut-u-obraznyj-kern-komplekt-gost-24137-80-m8h36-2-gajki-2shajby-otsinkovannyj-10-komplektov-rku00080362010-21096272/"
+  },
+  "verification": "Static equilibrium, symmetry, section areas, circle neutral-axis limit and material scaling checked.",
+  "input_sha256": {
+    "unified_geometry": "32ef0ddca59345bb42725682162a686d41904772440eecb78f9006a29e5c7455"
+  }
+}
