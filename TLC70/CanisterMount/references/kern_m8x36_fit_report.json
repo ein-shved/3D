@@ -1,0 +1,118 @@
+{
+  "status": "DIMENSIONAL TRIAL ONLY; loads deferred by owner",
+  "document": "CanisterMount.FCStd",
+  "group": "M8Trial",
+  "new_plate_bodies": [
+    "UpperA001",
+    "UpperB001"
+  ],
+  "shared_rack": true,
+  "shared_XTR_master": "BracketReference",
+  "product": "KERN RKU00080362010",
+  "drawing_url": "https://cdn.vseinstrumenti.ru/images/goods/krepezh/metizy/21096272/560x504/207052334.jpg",
+  "drawing_dimensions_mm": {
+    "inner_diameter": 36,
+    "overall_height": 68,
+    "thread_length": 40,
+    "thread_major_diameter": 8,
+    "derived_leg_centres": 44,
+    "derived_outer_width": 52
+  },
+  "new_plate_dimensions_mm": {
+    "width": 66.85,
+    "hole_diameter": 9,
+    "hole_pattern": [
+      44,
+      50
+    ],
+    "rail_side_gap": 1,
+    "washer_to_plate_edge": 0.425,
+    "hole_edge_ligament": 3.925
+  },
+  "original_plate_dimensions_unchanged_mm": {
+    "width": 64,
+    "hole_diameter": 6.6,
+    "hole_pattern": [
+      56,
+      40
+    ]
+  },
+  "poses": [
+    {
+      "B_offset_mm": 0,
+      "mount_spacing_mm": 370.0,
+      "intersections": [
+        {
+          "part": "KERN_Nut_1_MinusY1",
+          "other": "M8MountB_FitPose",
+          "overlap_mm3": 53.37614080330333
+        },
+        {
+          "part": "KERN_Nut_1_PlusY1",
+          "other": "M8MountB_FitPose",
+          "overlap_mm3": 53.37614080330409
+        }
+      ]
+    },
+    {
+      "B_offset_mm": 5,
+      "mount_spacing_mm": 375.0,
+      "intersections": []
+    }
+  ],
+  "A_nut_gaps": [
+    {
+      "nut": "KERN_Nut_0_MinusY_1",
+      "gap_to_rib_mm": 0.36011950750172556
+    },
+    {
+      "nut": "KERN_Nut_0_MinusY1",
+      "gap_to_rib_mm": 0.3601195075017157
+    },
+    {
+      "nut": "KERN_Nut_0_PlusY_1",
+      "gap_to_rib_mm": 0.3601195075017305
+    },
+    {
+      "nut": "KERN_Nut_0_PlusY1",
+      "gap_to_rib_mm": 0.3601195075017267
+    }
+  ],
+  "untrimmed_stud_collisions_A": [
+    {
+      "x_mm": -22,
+      "y_mm": -25,
+      "overlap_mm3": 75.39822368615503
+    },
+    {
+      "x_mm": -22,
+      "y_mm": 25,
+      "overlap_mm3": 75.39822368615503
+    },
+    {
+      "x_mm": 22,
+      "y_mm": -25,
+      "overlap_mm3": 75.39822368615502
+    },
+    {
+      "x_mm": 22,
+      "y_mm": 25,
+      "overlap_mm3": 75.39822368615502
+    }
+  ],
+  "trim_proposal_each_end_mm": 8,
+  "assumptions": {
+    "nut_AF_mm": 13,
+    "nut_height_mm": 6.5,
+    "washer_OD_mm": 16,
+    "washer_thickness_mm": 1.6
+  },
+  "limitations": [
+    "Ribs updated to owner38-39/~34 spans; exact angles and local details inferred.",
+    "A clearance0.36 depends on nut flats facing ribs; tightened clock angle and wrench envelope unverified.",
+    "ID36 around OD35 allows0.5 radial liner; full uncompressed1mm sleeve does not fit.",
+    "Conditional B+5 pose requires375mm spacing to fit the actual canister, owner estimate370mm.",
+    "B holes round at nominal290mm tube pitch; +/-10 requires slots or measurement before manufacture.",
+    "No revised cutting files released. Original plates and DXFs retained. No strength calculation."
+  ]
+}
