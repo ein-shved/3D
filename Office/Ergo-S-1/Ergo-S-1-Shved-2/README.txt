@@ -149,6 +149,12 @@ Original hardware copyright Wizard Keyboards, LLC 2022; CERN-OHL-S-v2.
   https://github.com/wizarddata/Ergo-S-1/blob/main/Ergo%20S-1%20OE%20Assembly%20Instructions.pdf
   WristFlange — Pad внутрь от плоскости полки, толщина связана
   с MainParameters.PlateDepth (сейчас 3 мм).
+  WristFlangeAligned корректирует нижний контур по торцевым
+  плоскостям исходной базы. Слева сохраняется общая плоскость
+  печати X=MainPlate.BuildPlaneX, справа — торцевая плоскость C4.
+  WristFlangeLowerProfile лежит на 3 мм ниже верхней полки
+  по её нормали. Все боковые грани построены как точные плоскости;
+  каждый торец объединён с торцом базы в одну плоскую грань.
   WristBoltHoles и WristBoltPocket — два сквозных отверстия Ø4,5 мм.
   Центры отверстий полностью сохранены от варианта с ушками.
   От центра до передней кромки 6 мм; от стенки отверстия — 3,75 мм.
