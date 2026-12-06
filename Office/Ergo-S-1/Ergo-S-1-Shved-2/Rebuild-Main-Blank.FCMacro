@@ -36,3 +36,8 @@ printed.translate(App.Vector(-b.XMin,-b.YMin,-b.ZMin))
 mesh=MeshPart.meshFromShape(Shape=printed,LinearDeflection=.07,AngularDeflection=math.radians(12),Relative=False)
 mesh.write(str(root/'MainPlate-print-left.stl'))
 print('Main-plate stock rebuilt from current reference poses; FreeCAD model and print-oriented STL saved.')
+
+# Keep the wrist-side mounting cornice aligned after changing the main plate.
+if doc.getObject('MainBase') is not None:
+    mount_macro=root/'Rebuild-Wrist-Mount.FCMacro'
+    exec(compile(mount_macro.read_text(),str(mount_macro),'exec'),{'__file__':str(mount_macro)})
