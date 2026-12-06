@@ -1,0 +1,45 @@
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+import MeshPart
+import json, math
+from pathlib import Path
+
+root=Path(__file__).resolve().parent
+path=root/'Ergo-S-1-Shved-2.FCStd'
+doc=next((d for d in App.listDocuments().values() if d.FileName==str(path)),None)
+if doc is None:doc=App.openDocument(str(path))
+params=doc.WristMountParameters
+shelf=float(params.get('B1').Value)
+wall=float(params.get('B2').Value)
+overlap=float(params.get('B3').Value)
+assert shelf>0 and wall>0 and overlap>=0
+namespace={'__name__':'wrist_mount_geometry'}
+exec(compile((root/'wrist_mount_geometry.py').read_text(),'wrist_mount_geometry.py','exec'),namespace)
+components,mount,assembled,report=namespace['build_wrist_mount'](doc,shelf,wall,overlap)
+for name,shape in components.items():doc.getObject(name).Shape=shape
+doc.recompute(None,True,True)
+assert doc.MainBase.Shape.isValid() and len(doc.MainBase.Shape.Solids)==1
+normal=App.Vector(*report['plane_normal'])
+height=report['plane_offset']
+colours=[]
+for face in doc.MainBase.Shape.Faces:
+    u0,u1,v0,v1=face.ParameterRange
+    n=face.normalAt((u0+u1)/2,(v0+v1)/2)
+    is_roof=n.dot(normal)>.999999 and abs(normal.dot(face.CenterOfMass)-height)<1e-5
+    colours.append((.90,.75,.43) if is_roof else (.72,.79,.87))
+doc.MainBase.ViewObject.DiffuseColor=colours
+doc.MainBase.Visibility=True
+doc.MainPlate.Visibility=False
+App.setActiveDocument(doc.Name)
+Gui.activeDocument().activeView().fitAll()
+doc.save()
+printed=doc.MainBase.Shape.copy()
+printed.Placement=App.Placement(App.Vector(),App.Rotation(App.Vector(0,1,0),-90)).multiply(printed.Placement)
+b=printed.optimalBoundingBox()
+printed.translate(App.Vector(-b.XMin,-b.YMin,-b.ZMin))
+mesh=MeshPart.meshFromShape(Shape=printed,LinearDeflection=.07,AngularDeflection=math.radians(12),Relative=False)
+assert mesh.isSolid()
+mesh.write(str(root/'MainBase-print-left.stl'))
+(root/'wrist-mount-solid-report.json').write_text(json.dumps(report,indent=2)+'\n')
+print('Wrist mount and complete base rebuilt and saved; no slicing performed.')
