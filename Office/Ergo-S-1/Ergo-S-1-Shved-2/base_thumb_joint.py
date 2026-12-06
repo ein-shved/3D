@@ -42,6 +42,44 @@ def sketch(doc, body, name, label, placement, geometry):
     return obj
 
 
+def triangulate_xy(indices, points):
+    """Ear-clip a planar footprint; retain its actual 3D vertex heights."""
+    ids = list(indices)
+    area = sum(points[a].x*points[b].y-points[b].x*points[a].y
+               for a,b in zip(ids,ids[1:]+ids[:1]))
+    if area < 0:
+        ids.reverse()
+
+    def cross(a,b,c):
+        return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x)
+
+    triangles = []
+    while len(ids) > 3:
+        found = False
+        for i,b in enumerate(ids):
+            a,c = ids[i-1],ids[(i+1)%len(ids)]
+            if cross(points[a],points[b],points[c]) < 1e-8:
+                continue
+            inside = False
+            for other in ids:
+                if other in (a,b,c):
+                    continue
+                p = points[other]
+                if min(cross(points[a],points[b],p), cross(points[b],points[c],p),
+                       cross(points[c],points[a],p)) >= -1e-8:
+                    inside = True
+                    break
+            if inside:
+                continue
+            triangles.append([a,b,c])
+            ids.pop(i)
+            found = True
+            break
+        assert found, 'Corner continuation footprint cannot be triangulated.'
+    triangles.append(ids)
+    return triangles
+
+
 def build_joint(doc):
     par = parameters(doc)
     pose = App.Placement(doc.Socket_T01.Placement)
@@ -67,48 +105,40 @@ def build_joint(doc):
     def circle(r):
         return Part.Circle(App.Vector(cx, cy, 0), App.Vector(0, 0, 1), r)
 
-    # Follow the real perimeter in the C5-R5 / C6-R4 valley. Move the root
-    # 0.4 mm into the stock, while staying outside the switch reliefs.
+    # Continue the entire corner skin, retaining the actual upper/lower
+    # heights along both adjacent switch rows, into a broad contact area.
     hx = doc.MainParameters.TileWidth.Value/2
     overlap = par.RootOverlap.Value
     x_right = hx+doc.MainParameters.BridgeSag.Value-overlap
     c5, c54, c6 = doc.Socket_C5_R5, doc.Socket_C5_R4, doc.Socket_C6_R4
-    anchors = [inverse.multVec(c5.Placement.multVec(App.Vector(x_right, 2, 0))),
-               inverse.multVec(c5.Placement.multVec(App.Vector(x_right, hx, 0))),
-               inverse.multVec(c54.Placement.multVec(App.Vector(x_right, -hx, 0))),
-               inverse.multVec(c6.Placement.multVec(App.Vector(-hx+overlap, -hx-doc.MainParameters.EndExtension.Value+overlap, 0))),
-               inverse.multVec(c6.Placement.multVec(App.Vector(-3, -hx-doc.MainParameters.EndExtension.Value+overlap, 0)))]
-    roots = [App.Vector(p.x, p.y, contact_z) for p in anchors]
+    root_specs = [(c5,x_right,-3.), (c5,x_right,hx), (c54,x_right,-hx),
+                  (c6,-hx+overlap,-hx-doc.MainParameters.EndExtension.Value+overlap),
+                  (c6,hx+doc.MainParameters.BridgeSag.Value,-hx-doc.MainParameters.EndExtension.Value+overlap)]
+    tops = [inverse.multVec(s.Placement.multVec(App.Vector(x,y,0))) for s,x,y in root_specs]
+    bottoms = [inverse.multVec(s.Placement.multVec(App.Vector(x,y,-plate_depth))) for s,x,y in root_specs]
     centre = App.Vector(cx, cy, contact_z)
-
-    def tangent_from(point, upper):
-        dx, dy = point.x-cx, point.y-cy
-        distance = math.hypot(dx, dy)
-        angle = math.atan2(dy, dx)
-        delta = math.acos(radius/distance)
-        candidates = [App.Vector(cx+radius*math.cos(angle+s*delta), cy+radius*math.sin(angle+s*delta), contact_z) for s in (-1, 1)]
-        return (max if upper else min)(candidates, key=lambda p: p.y)
-
-    low = tangent_from(roots[0], False)
-    high = tangent_from(roots[-1], True)
-    edges = [Part.makeLine(a, b) for a, b in zip(roots, roots[1:])]
-    edges += [Part.makeLine(roots[-1], high),
-              Part.Arc(high, App.Vector(cx+radius, cy, contact_z), low).toShape(),
-              Part.makeLine(low, roots[0])]
-    tongue_face = Part.Face(Part.Wire(edges))
-    raw_stock = tongue_face.extrude(App.Vector(0, 0, -9))
-    # Keep a flat 3 mm bolt seat under the boss, with a deeper sloping
-    # reinforcement only at the root where the keywell valley drops away.
-    xmin = min(p.x for p in roots)-1
-    xmax = cx+radius+1
-    split = cx-radius
-    ymin, ymax = min(p.y for p in roots+[low])-2, max(p.y for p in roots+[high])+2
-    slope = par.RootRibSlope
-    profile = [App.Vector(xmin, ymin, contact_z), App.Vector(xmax, ymin, contact_z),
-               App.Vector(xmax, ymin, bottom_z), App.Vector(split, ymin, bottom_z),
-               App.Vector(xmin, ymin, bottom_z+slope*(xmin-split))]
-    limit = Part.Face(Part.makePolygon(profile+[profile[0]])).extrude(App.Vector(0, ymax-ymin, 0))
-    tongue_local = raw_stock.common(limit).removeSplitter()
+    rectangle = [(cx-radius,cy-radius-.7), (cx-radius,cy+radius+2.),
+                 (cx+radius,cy+radius+2.), (cx+radius,cy-radius-.7)]
+    tops += [App.Vector(x,y,contact_z) for x,y in rectangle]
+    bottoms += [App.Vector(x,y,bottom_z) for x,y in rectangle]
+    polygons = [[0,1,2,3,4,6,5], [4,7,6], [5,6,7,8]]
+    triangles = [tri for poly in polygons for tri in triangulate_xy(poly,tops)]
+    boundary = [0,1,2,3,4,7,8,5]
+    def face(points):
+        return Part.Face(Part.makePolygon(points+[points[0]]))
+    faces = []
+    for tri in triangles:
+        faces.append(face([tops[i] for i in tri]))
+        faces.append(face([bottoms[i] for i in reversed(tri)]))
+    for i,j in zip(boundary,boundary[1:]+boundary[:1]):
+        faces.append(face([tops[i],tops[j],bottoms[j]]))
+        faces.append(face([tops[i],bottoms[j],bottoms[i]]))
+    shell = Part.makeShell(faces)
+    shell.sewShape()
+    tongue_local = Part.makeSolid(shell)
+    if tongue_local.Volume < 0:
+        tongue_local.reverse()
+    tongue_local = tongue_local.removeSplitter()
     assert tongue_local.isValid() and len(tongue_local.Solids) == 1
     tongue = tongue_local.copy()
     tongue.Placement = pose.multiply(tongue.Placement)
@@ -119,6 +149,17 @@ def build_joint(doc):
         envelope = Part.makeBox(15.6,15.6,8.6,App.Vector(-7.8,-7.8,-11.6))
         envelope.Placement = socket.Placement.multiply(envelope.Placement)
         tongue = tongue.cut(envelope).removeSplitter()
+    # Leave space for the thumb housings and for the plate itself. The
+    # only intentional clamping contact is the insert boss below it.
+    for i in range(1,7):
+        socket = doc.getObject('Socket_T%02d'%i)
+        envelope = Part.makeBox(15.6,15.6,8.6,App.Vector(-7.8,-7.8,-11.6))
+        envelope.Placement = socket.Placement.multiply(envelope.Placement)
+        tongue = tongue.cut(envelope).removeSplitter()
+    clearance_pose = at_z(-plate_depth-.3)
+    plate_face = Part.Face(doc.ThumbOutline.Shape.Wires[0]).copy()
+    plate_face.Placement = clearance_pose.multiply(pose.inverse().multiply(plate_face.Placement))
+    tongue = tongue.cut(plate_face.extrude(normal*20)).removeSplitter()
     base_source = doc.WristBoltPocket
     thumb_source = doc.ThumbMountPocket
 
@@ -127,7 +168,7 @@ def build_joint(doc):
         main = doc.Body.newObject('PartDesign::Feature', 'BaseThumbTab')
         main.addProperty('App::PropertyLink', 'JointParameters', 'Construction')
         main.addProperty('App::PropertyLinkList', 'RootSockets', 'Construction')
-    main.Label = 'Base — reinforced tongue beneath thumb'
+    main.Label = 'Base — continuous corner beneath thumb'
     main.BaseFeature = base_source
     main.JointParameters = par
     main.RootSockets = [c5, c54, c6]
