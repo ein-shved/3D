@@ -27,6 +27,12 @@ for face in doc.MainBase.Shape.Faces:
 doc.MainBase.ViewObject.DiffuseColor=colours
 doc.MainBase.Visibility=True
 doc.MainPlate.Visibility=False
+for body in doc.Objects:
+    if body.TypeId=='PartDesign::Body' and body.BaseFeature==doc.MainBase:
+        doc.MainBase.Visibility=False
+        body.Visibility=True
+        if body.Tip is not None and body.Tip.TypeId=='PartDesign::FeatureBase':
+            body.Tip.ViewObject.DiffuseColor=colours
 App.setActiveDocument(doc.Name)
 Gui.activeDocument().activeView().fitAll()
 doc.save()
