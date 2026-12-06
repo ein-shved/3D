@@ -22,6 +22,25 @@
   "thickness_mm": 3.0,
   "front_edge_material_mm": 3.75,
   "continuous_shelf": true,
+  "ends_aligned_to_base": true,
+  "end_planes": [
+    {
+      "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "offset": -11.243212665030693
+    },
+    {
+      "normal": [
+        0.9485859731492979,
+        -0.021623267531075917,
+        0.31578012262597976
+      ],
+      "offset": 90.8491163101893
+    }
+  ],
   "front_edge_world": [
     [
       11.243212665030693,
@@ -37,8 +56,8 @@
   "solid_count": 1,
   "shell_count": 1,
   "valid": true,
-  "base_volume_mm3": 25438.85727705564,
-  "added_volume_mm3": 2529.5184739349825,
+  "base_volume_mm3": 25457.172301583596,
+  "added_volume_mm3": 2547.83349846294,
   "left_print_plane_x": 11.24321266503069,
   "sliced": false,
   "closed_mesh": true
