@@ -60,11 +60,12 @@
   "sliced": false,
   "solid_count": 1,
   "valid": true,
-  "volume_mm3": 18569.454887717322,
-  "faces": 579,
+  "volume_mm3": 17756.506519302216,
+  "faces": 571,
   "print_envelope_mm": [
     45.09363473595653,
     105.05348942167511,
     122.75391377552673
-  ]
+  ],
+  "hand_side_triangle_C1_R4_C2_R5": false
 }

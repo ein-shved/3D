@@ -29,10 +29,6 @@ def build_skin(keys, width=16.4, depth=3.0, width_x=None, centre_x=0.0):
             if all(n in keys for n in names):
                 a,b,c1,d=[cells[n] for n in names]
                 polygons.append([a[1],b[0],c1[3],d[2]])
-    # Row 5 starts at C2. Without this tapered hand-side corner, C2_R5
-    # would begin as an unsupported island when building from C1 toward C6.
-    a=cells['C1_R4'];b=cells['C2_R4'];c=cells['C2_R5']
-    polygons.extend([[a[0],a[1],b[0]],[a[0],b[0],c[3]],[a[0],c[3],c[0]]])
     # One planar landing edge, continuous along C1.
     left=[i for key,ids in cells.items() if key.startswith('C1_') for i in [ids[0],ids[3]]]
     bed_x=min(min(tops[i].x,bottoms[i].x) for i in left)-0.6
