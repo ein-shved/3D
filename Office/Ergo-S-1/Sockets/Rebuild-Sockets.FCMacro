@@ -1,0 +1,69 @@
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+import Sketcher
+import json
+from pathlib import Path
+
+root=Path(__file__).resolve().parent.parent
+layout=json.loads((root/'Sockets'/'socket-layout.json').read_text())
+path=root/'Sockets'/'Ergo-S-1-Sockets-Left.FCStd'
+for existing in list(App.listDocuments().values()):
+    if existing.FileName==str(path):
+        App.closeDocument(existing.Name)
+doc=App.newDocument('Ergo_S_1_Sockets_Left')
+doc.Label='Ergo-S-1 — left socket edge grid (34)'
+meta=doc.addObject('App::DocumentObjectGroup','Provenance')
+for name,value in {
+    'Source':'https://github.com/wizarddata/Ergo-S-1',
+    'StepBlobSHA1':'174c5ad40b6e68010760609e927ada608e28ceb6',
+    'Description':'34 upper seat contours: closed 14.097 mm squares, wires only, no faces or solids.',
+    'Coordinates':'Original switch seating centres and rotations; rigid conversion from Y-up to Z-up only.',
+    'Editing':'Each contour is a native fully constrained Sketcher sketch. Edit Placement for pose; Width and Height constraints for size.'
+}.items():
+    meta.addProperty('App::PropertyString',name,'Source')
+    setattr(meta,name,value)
+    meta.setEditorMode(name,1)
+fingers=doc.addObject('App::DocumentObjectGroup','FingerContours')
+fingers.Label='Finger contours — 28'
+thumbs=doc.addObject('App::DocumentObjectGroup','ThumbContours')
+thumbs.Label='Thumb contours — 6'
+for record in layout['sockets']:
+    key=record['id']
+    sketch=doc.addObject('Sketcher::SketchObject','Socket_'+key)
+    sketch.Label=key
+    (thumbs if key.startswith('T') else fingers).addObject(sketch)
+    width=14.097
+    h=width/2
+    points=[App.Vector(-h,-h,0),App.Vector(h,-h,0),App.Vector(h,h,0),App.Vector(-h,h,0)]
+    sketch.addGeometry([Part.LineSegment(points[i],points[(i+1)%4]) for i in range(4)],False)
+    for i in range(4):
+        sketch.addConstraint(Sketcher.Constraint('Coincident',i,2,(i+1)%4,1))
+    for i in [0,2]:sketch.addConstraint(Sketcher.Constraint('Horizontal',i))
+    for i in [1,3]:sketch.addConstraint(Sketcher.Constraint('Vertical',i))
+    wi=sketch.addConstraint(Sketcher.Constraint('Distance',0,width))
+    hi=sketch.addConstraint(Sketcher.Constraint('Distance',1,width))
+    sketch.renameConstraint(wi,'Width')
+    sketch.renameConstraint(hi,'Height')
+    sketch.addConstraint(Sketcher.Constraint('Symmetric',0,1,1,2,-1,1))
+    sketch.Placement=App.Placement(App.Vector(*record['position_mm']),App.Rotation(*record['quaternion_xyzw']))
+    sketch.addProperty('App::PropertyString','SourceLatchFaces','Source')
+    sketch.SourceLatchFaces=', '.join(map(str,record['source_faces']))
+    sketch.setEditorMode('SourceLatchFaces',1)
+    sketch.ViewObject.LineColor=(1.0,.68,.25) if key.startswith('T') else (.36,.76,1.0)
+    sketch.ViewObject.PointColor=sketch.ViewObject.LineColor
+    sketch.ViewObject.LineWidth=2.5
+    sketch.Visibility=True
+doc.recompute()
+contours=[o for o in doc.Objects if o.TypeId=='Sketcher::SketchObject']
+assert len(contours)==34
+for sketch in contours:
+    assert sketch.FullyConstrained,sketch.Name
+    assert len(sketch.Shape.Edges)==4,sketch.Name
+    assert len(sketch.Shape.Wires)==1 and sketch.Shape.Wires[0].isClosed(),sketch.Name
+    assert len(sketch.Shape.Faces)==0 and len(sketch.Shape.Solids)==0,sketch.Name
+Gui.activeDocument().activeView().viewTop()
+Gui.activeDocument().activeView().fitAll()
+Gui.updateGui()
+doc.saveAs(str(path))
+print('Saved 34 closed sketch wires, 136 edges, 0 faces, 0 solids. All sketches fully constrained.')
