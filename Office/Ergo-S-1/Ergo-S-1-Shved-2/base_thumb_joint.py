@@ -111,6 +111,12 @@ def build_joint(doc):
     tongue = tongue_local.copy()
     tongue.Placement = pose.multiply(tongue.Placement)
     tongue = tongue.cut(doc.AllSwitchCutouts.Shape).removeSplitter()
+    # Keep the new root reinforcement outside the lower housings too.
+    # Trim only the addition; the existing switch seats stay unchanged.
+    for socket in (c5, c6):
+        envelope = Part.makeBox(15.6,15.6,8.6,App.Vector(-7.8,-7.8,-11.6))
+        envelope.Placement = socket.Placement.multiply(envelope.Placement)
+        tongue = tongue.cut(envelope).removeSplitter()
     base_source = doc.WristBoltPocket
     thumb_source = doc.ThumbMountPocket
 
@@ -202,8 +208,13 @@ def build_joint(doc):
         envelope = Part.makeBox(15.6,15.6,11.6,App.Vector(-7.8,-7.8,0))
         envelope.Placement = socket.Placement.multiply(envelope.Placement)
         intersection = added_main.common(envelope).Volume+added_thumb.common(envelope).Volume
-        clearance.append({'socket': socket.Name, 'added_material_in_upper_envelope_mm3': intersection})
+        lower = Part.makeBox(15.6,15.6,8.6,App.Vector(-7.8,-7.8,-11.6))
+        lower.Placement = socket.Placement.multiply(lower.Placement)
+        lower_intersection = added_main.common(lower).Volume+added_thumb.common(lower).Volume
+        clearance.append({'socket': socket.Name, 'added_material_in_upper_envelope_mm3': intersection,
+                          'added_material_in_lower_envelope_mm3': lower_intersection})
         assert intersection < 1e-5, (socket.Name, intersection)
+        assert lower_intersection < 1e-5, (socket.Name, lower_intersection)
     for ob in [base_source, thumb_source, main, hole_profile, boss]+boss_sections+seat_sections:
         ob.Visibility = False
     bolt.Visibility = seat.Visibility = True
