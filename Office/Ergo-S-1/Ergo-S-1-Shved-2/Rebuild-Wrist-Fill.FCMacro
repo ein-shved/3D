@@ -53,3 +53,7 @@ report['closed_mesh']=True
 report['sliced']=False
 (root/'wrist-fill-report.json').write_text(json.dumps(report,indent=2)+'\n')
 print('Filled continuation, mounting shelf and complete base rebuilt and saved; no slicing performed.')
+
+if doc.getObject('BaseThumbJointParameters') is not None:
+    joint_macro=root/'Rebuild-Base-Thumb-Joint.FCMacro'
+    exec(compile(joint_macro.read_text(),str(joint_macro),'exec'),{'__file__':str(joint_macro)})

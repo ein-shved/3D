@@ -14,7 +14,7 @@ def parameters(doc):
                         ('BossRootDiameter', 14.5), ('BossDepth', 7.),
                         ('SeatDepth', 5.7), ('SeatSmallDiameter', 5.74),
                         ('SeatMouthDiameter', 5.94), ('BaseThickness', 3.),
-                        ('BoltDiameter', 4.5), ('RootOverlap', .4)]:
+                        ('BoltDiameter', 4.5), ('BoltLength', 8.), ('RootOverlap', .4)]:
         if prop not in obj.PropertiesList:
             obj.addProperty('App::PropertyLength', prop, 'Dimensions')
             setattr(obj, prop, value)
@@ -56,6 +56,8 @@ def build_joint(doc):
     plate_depth = doc.MainParameters.PlateDepth.Value
     assert 2*radius >= 12.7 and par.SeatDepth.Value >= 4.7+.77
     assert par.BossDepth.Value-par.SeatDepth.Value >= 1.
+    bolt_penetration = par.BoltLength.Value-thickness
+    assert 4. <= bolt_penetration <= par.SeatDepth.Value-.3
 
     def at_z(z):
         result = App.Placement(pose)
@@ -238,6 +240,9 @@ def build_joint(doc):
             'insert_seat_mouth_diameter_mm': 2*mouth, 'seat_taper_included_deg': par.SeatIncludedAngle.Value,
             'seat_taper_depth_mm': taper_length, 'roof_mm': par.BossDepth.Value-par.SeatDepth.Value,
             'base_bolt_diameter_mm': par.BoltDiameter.Value, 'base_bolt_seat_thickness_mm': thickness,
+            'bolt': 'M4 x 8, head with a flat bearing surface; insert installed from the mating side',
+            'bolt_penetration_past_contact_mm': bolt_penetration,
+            'bolt_tip_to_blind_end_mm': par.SeatDepth.Value-bolt_penetration,
             'solid_counts': [len(bolt.Shape.Solids),len(seat.Shape.Solids)],
             'volumes_mm3': [bolt.Shape.Volume,seat.Shape.Volume],
             'assembly_intersection_mm3': bolt.Shape.common(seat.Shape).Volume,
