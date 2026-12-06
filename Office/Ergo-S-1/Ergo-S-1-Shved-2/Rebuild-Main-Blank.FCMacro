@@ -18,7 +18,7 @@ depth=float(params.get('B2').Value)
 land=float(params.get('B3').Value)
 opening=float(params.get('B1').Value)
 sag=float(params.get('B4').Value)
-end_extension=float(params.get('B9').Value) if params.getContents('A9')=='EndExtension' else 0.0
+end_extension=float(params.get('B9').Value) if str(params.getContents('A9')).lstrip("'")=='EndExtension' else 0.0
 assert width>opening and depth>land>0 and sag>=0
 shape,bed_x=namespace['build_skin'](keys,width,depth,width_x=width+sag,centre_x=sag/2,end_extension=end_extension)
 doc.MainPlateBlank.Shape=shape

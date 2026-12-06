@@ -13,7 +13,7 @@ def rebuild_wrist_layout(doc,root):
     half=float(doc.MainParameters.get('B5').Value)/2
     sag=float(doc.MainParameters.get('B4').Value)
     depth=float(doc.MainParameters.get('B2').Value)
-    extension=float(doc.MainParameters.get('B9').Value) if doc.MainParameters.getContents('A9')=='EndExtension' else 0.0
+    extension=float(doc.MainParameters.get('B9').Value) if str(doc.MainParameters.getContents('A9')).lstrip("'")=='EndExtension' else 0.0
     upper_tips=[];lower_tips=[];lower_records=[];upper_records=[]
     for col,row in [(1,4),(2,5),(3,5),(4,5)]:
         pose=doc.getObject('Socket_C%d_R%d'%(col,row)).Placement
