@@ -1,0 +1,88 @@
+{
+  "extrusion_layers": 625,
+  "extrusion_roles": {
+    "Skirt/Brim": 380,
+    "Perimeter": 78429,
+    "External perimeter": 28599,
+    "Overhang perimeter": 946,
+    "Solid infill": 2665
+  },
+  "longest_bridge_segments": [
+    [
+      15.184519913385474,
+      428,
+      85.8,
+      "Overhang perimeter"
+    ],
+    [
+      14.966730604911673,
+      212,
+      42.6,
+      "Overhang perimeter"
+    ],
+    [
+      14.936178393417777,
+      521,
+      104.4,
+      "Overhang perimeter"
+    ],
+    [
+      14.692524800047137,
+      319,
+      64.0,
+      "Overhang perimeter"
+    ],
+    [
+      14.527943866906972,
+      97,
+      19.6,
+      "Overhang perimeter"
+    ],
+    [
+      14.16412425813895,
+      212,
+      42.6,
+      "Overhang perimeter"
+    ],
+    [
+      14.074914138281628,
+      427,
+      85.6,
+      "Overhang perimeter"
+    ],
+    [
+      14.035245491262343,
+      520,
+      104.2,
+      "Overhang perimeter"
+    ],
+    [
+      13.773923261003018,
+      516,
+      103.4,
+      "Overhang perimeter"
+    ],
+    [
+      13.610727570559927,
+      519,
+      104.0,
+      "Overhang perimeter"
+    ],
+    [
+      13.600591531253354,
+      211,
+      42.4,
+      "Overhang perimeter"
+    ],
+    [
+      13.600066801306525,
+      211,
+      42.4,
+      "Overhang perimeter"
+    ]
+  ],
+  "estimates": [
+    "; total filament used [g] = 25.68",
+    "; estimated printing time (normal mode) = 3h 33m 50s"
+  ]
+}
