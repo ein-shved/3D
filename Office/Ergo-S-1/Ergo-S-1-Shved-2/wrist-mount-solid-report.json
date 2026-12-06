@@ -15,7 +15,9 @@
   "root_overlap_mm": 0.8,
   "root_common_volume_mm3": 592.6742839856336,
   "mount_volume_mm3": 7998.211424029637,
-  "assembly_volume_mm3": 25974.992027735912,
+  "assembly_volume_mm3": 25974.99205992708,
+  "filled_micro_void_count": 1,
+  "filled_micro_void_volume_mm3": 3.219122335797462e-05,
   "clearance_envelope_intersections": [],
   "envelopes_note": "Housing 15.6 mm square, Z 0..11.6 mm; illustrative keycap 18.5 mm square, Z 10..22 mm. Clearance check only, not a guarantee for all switches/caps."
 }

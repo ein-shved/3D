@@ -17,7 +17,17 @@ assert shelf>0 and wall>0 and overlap>=0
 namespace={'__name__':'wrist_mount_geometry'}
 exec(compile((root/'wrist_mount_geometry.py').read_text(),'wrist_mount_geometry.py','exec'),namespace)
 components,mount,assembled,report=namespace['build_wrist_mount'](doc,shelf,wall,overlap)
-for name,shape in components.items():doc.getObject(name).Shape=shape
+for name,shape in components.items():
+    obj=doc.getObject(name)
+    if obj is None:
+        obj=doc.addObject('Part::Feature',name)
+        doc.WristMount.addObject(obj)
+    obj.Shape=shape
+    obj.Visibility=False
+if 'WristRootSeal' in components:
+    doc.MainBase.Shapes=[doc.MainPlate,doc.WristCornice,doc.WristRootSeal]
+else:
+    doc.MainBase.Shapes=[doc.MainPlate,doc.WristCornice]
 doc.recompute(None,True,True)
 assert doc.MainBase.Shape.isValid() and len(doc.MainBase.Shape.Solids)==1
 normal=App.Vector(*report['plane_normal'])

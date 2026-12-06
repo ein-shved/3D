@@ -130,4 +130,16 @@ def build_wrist_mount(doc,shelf_thickness=3.0,wall=2.4,root_overlap=.8):
     assembled=doc.MainPlate.Shape.fuse(mount,1e-6).removeSplitter()
     print('Assembled',assembled.isValid(),len(assembled.Solids),assembled.Volume,flush=True)
     assert assembled.isValid() and len(assembled.Solids)==1
-    return components,mount,assembled,{'plane_normal':list(n),'plane_offset':height,'support_point':list(support),'shelf_thickness_mm':shelf_thickness,'wall_thickness_mm':wall,'root_overlap_mm':root_overlap,'root_common_volume_mm3':common.Volume,'mount_volume_mm3':mount.Volume,'assembly_volume_mm3':assembled.Volume}
+    # Boolean seams can enclose sub-micron sliver voids at the root. Fill only
+    # microscopic closed cavities, leaving the intended hollow chambers intact.
+    seals=[]
+    for shell in assembled.Shells:
+        if shell.Area>=1.0:continue
+        void=Part.makeSolid(shell.copy())
+        if void.Volume<0:void.reverse()
+        if 0<void.Volume<.001:seals.append(void)
+    if seals:
+        assembled=assembled.multiFuse(seals,1e-6).removeSplitter()
+        components['WristRootSeal']=Part.makeCompound(seals)
+    assert assembled.isValid() and len(assembled.Solids)==1
+    return components,mount,assembled,{'plane_normal':list(n),'plane_offset':height,'support_point':list(support),'shelf_thickness_mm':shelf_thickness,'wall_thickness_mm':wall,'root_overlap_mm':root_overlap,'root_common_volume_mm3':common.Volume,'mount_volume_mm3':mount.Volume,'assembly_volume_mm3':assembled.Volume,'filled_micro_void_count':len(seals),'filled_micro_void_volume_mm3':sum(x.Volume for x in seals)}
