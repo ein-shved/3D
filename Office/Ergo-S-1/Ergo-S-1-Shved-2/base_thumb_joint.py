@@ -1,4 +1,4 @@
-"""Clamped M4 joint: finger-base tongue below a heat-set boss on the thumb."""
+"""Clamped M4 joint in a continuous extension of the finger-base corner."""
 import math
 import FreeCAD as App
 import Part
@@ -23,8 +23,8 @@ def parameters(doc):
         obj.InsertPart = 'McMaster 94180A351 / M4 x 0.7, installed length 4.7 mm'
         obj.addProperty('App::PropertyAngle', 'SeatIncludedAngle', 'Hardware')
         obj.SeatIncludedAngle = 8
-        obj.addProperty('App::PropertyFloat', 'RootRibSlope', 'Dimensions')
-        obj.RootRibSlope = .25
+    if 'RootRibSlope' in obj.PropertiesList:
+        obj.removeProperty('RootRibSlope')
     return obj
 
 
@@ -174,7 +174,7 @@ def build_joint(doc):
     main.RootSockets = [c5, c54, c6]
     main.Shape = base_source.Shape.fuse(tongue).removeSplitter()
     doc.recompute()
-    assert main.Shape.isValid() and len(main.Shape.Solids) == 1, 'Tongue must join the base.'
+    assert main.Shape.isValid() and len(main.Shape.Solids) == 1, 'Corner continuation must join the base.'
     hole_profile = sketch(doc, doc.Body, 'BaseThumbBoltProfile', 'Base–thumb — coaxial M4 bolt',
                           at_z(contact_z), [circle(par.BoltDiameter.Value/2)])
     bolt = doc.getObject('BaseThumbBoltHole')
@@ -272,7 +272,8 @@ def build_joint(doc):
         colours.append((.95,.85,.4) if cap else (.72,.79,.87))
     bolt.ViewObject.DiffuseColor = colours
     bolt.ViewObject.DisplayMode = 'Flat Lines'
-    return {'insert': par.InsertPart, 'centre_in_thumb_plane_mm': [cx,cy],
+    return {'base_geometry': 'continuous upper/lower corner skin across C5-R5 and C6-R4',
+            'insert': par.InsertPart, 'centre_in_thumb_plane_mm': [cx,cy],
             'axis_world': list(normal), 'contact_point_world': list(pose.multVec(centre)),
             'contact_z_in_thumb_plane_mm': contact_z, 'contact_area_mm2': contact_area,
             'boss_diameter_mm': 2*radius, 'boss_root_diameter_mm': 2*root_radius,
