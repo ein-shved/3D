@@ -2,8 +2,6 @@
   "holes": [
     {
       "column": 1,
-      "root_width_mm": 14.0,
-      "projection_mm": 9.0,
       "centre_world": [
         18.70746018647035,
         58.79545771408453,
@@ -12,8 +10,6 @@
     },
     {
       "column": 4,
-      "root_width_mm": 14.0,
-      "projection_mm": 9.0,
       "centre_world": [
         80.68728339976182,
         66.5412092234377,
@@ -22,15 +18,28 @@
     }
   ],
   "hole_diameter_mm": 4.5,
-  "ear_radius_mm": 6.0,
+  "front_margin_mm": 6.0,
   "thickness_mm": 3.0,
-  "minimum_radial_material_mm": 3.75,
+  "front_edge_material_mm": 3.75,
+  "continuous_shelf": true,
+  "front_edge_world": [
+    [
+      11.243212665030693,
+      51.935796126304474,
+      13.721763601250967
+    ],
+    [
+      88.80714448396972,
+      61.62912713001532,
+      25.145749437486568
+    ]
+  ],
   "solid_count": 1,
   "shell_count": 1,
   "valid": true,
-  "base_volume_mm3": 23521.336752430954,
-  "added_volume_mm3": 611.9979493102983,
-  "left_print_plane_x": 11.243212665030697,
+  "base_volume_mm3": 25438.85727705564,
+  "added_volume_mm3": 2529.5184739349825,
+  "left_print_plane_x": 11.24321266503069,
   "sliced": false,
   "closed_mesh": true
 }
