@@ -14,17 +14,25 @@ def rebuild_wrist_layout(doc,root):
     sag=float(doc.MainParameters.get('B4').Value)
     depth=float(doc.MainParameters.get('B2').Value)
     extension=float(doc.MainParameters.get('B9').Value) if str(doc.MainParameters.getContents('A9')).lstrip("'")=='EndExtension' else 0.0
+    left_edge_x=float(doc.MainPlate.BuildPlaneX.Value)
     upper_tips=[];lower_tips=[];lower_records=[];upper_records=[]
     for col,row in [(1,4),(2,5),(3,5),(4,5)]:
         pose=doc.getObject('Socket_C%d_R%d'%(col,row)).Placement
         direction=-pose.Rotation.multVec(App.Vector(0,1,0))
         for prefix,z,tip_list,records in [('WristContinuation_C',-depth,lower_tips,lower_records),('WristUpperContinuation_C',0.0,upper_tips,upper_records)]:
             starts=[pose.multVec(App.Vector(x,-half-extension,z)) for x in [-half,half+sag]]
+            directions=[direction,direction]
+            if col==1:
+                # Extend C1 to the actual planar left landing, while keeping
+                # each continuation coplanar with its original seating plane.
+                across=pose.Rotation.multVec(App.Vector(1,0,0))
+                starts[0]+=across*((left_edge_x-starts[0].x)/across.x)
+                directions[0]=direction-across*(direction.x/across.x)
             ends=[]
-            for start in starts:
-                distance=(height-normal.dot(start))/normal.dot(direction)
+            for start,ray in zip(starts,directions):
+                distance=(height-normal.dot(start))/normal.dot(ray)
                 assert distance>0,(col,prefix,distance)
-                ends.append(start+direction*distance)
+                ends.append(start+ray*distance)
             face=Part.Face(Part.makePolygon([starts[0],starts[1],ends[1],ends[0],starts[0]]))
             assert face.isValid()
             obj=doc.getObject(prefix+str(col))
@@ -39,5 +47,5 @@ def rebuild_wrist_layout(doc,root):
     doc.WristShelfSupportPoint.Shape=Part.Vertex(support)
     path=root/'wrist-mount-layout.json'
     data=json.loads(path.read_text()) if path.exists() else {}
-    data.update({'plane_normal':list(normal),'plane_point':list(support),'plane_offset':height,'end_extension_mm':extension,'columns':lower_records,'upper_columns':upper_records,'status':'Construction surfaces only; not a solid mounting part.','shelf_boundary':{'type':'strip between upper and lower column-plane intersections','upper_points':[list(p) for p in upper_tips],'lower_points':[list(p) for p in lower_tips],'area_mm2':face.Area}})
+    data.update({'plane_normal':list(normal),'plane_point':list(support),'plane_offset':height,'end_extension_mm':extension,'c1_left_edge_plane_x_mm':left_edge_x,'columns':lower_records,'upper_columns':upper_records,'status':'Construction surfaces only; not a solid mounting part.','shelf_boundary':{'type':'strip between upper and lower column-plane intersections','upper_points':[list(p) for p in upper_tips],'lower_points':[list(p) for p in lower_tips],'area_mm2':face.Area}})
     path.write_text(json.dumps(data,indent=2)+'\n')
