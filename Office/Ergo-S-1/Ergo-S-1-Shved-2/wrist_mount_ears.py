@@ -7,6 +7,7 @@ import Sketcher
 
 def build_mounts(doc):
     body = doc.Body
+    previous_tip = body.Tip
     normal = doc.WristMountLayout.PlaneNormal
     height = doc.WristMountLayout.PlaneOffset.Value
     xaxis = App.Vector(1, 0, 0) - normal * normal.x
@@ -26,7 +27,7 @@ def build_mounts(doc):
         ('EarRadius', 6., 'Outer radius; leaves 3.75 mm around the 4.5 mm hole.'),
         ('RootBlend', 1., 'Concave root blend in the shelf plane.'),
         ('HoleOffset', 3., 'Hole centre beyond the original lower continuation edge.'),
-        ('RootOverlap', 1.5, 'Overlap inside the original shelf to join the pad.')]:
+        ('RootOverlap', 3., 'Full-depth overlap inside the shelf; preserves the complete ring around the hole.')]:
         if prop not in profile.PropertiesList:
             profile.addProperty('App::PropertyLength', prop, 'Mounting ears', description)
             setattr(profile, prop, value)
@@ -35,6 +36,7 @@ def build_mounts(doc):
     offset = profile.HoleOffset.Value
     overlap = profile.RootOverlap.Value
     assert radius > 2.25 and blend > 0 and offset >= blend
+    assert overlap >= radius-offset, 'Overlap must include the complete circular ring.'
     while profile.GeometryCount:
         profile.delGeometry(profile.GeometryCount - 1)
     profile.Placement = placement
@@ -125,6 +127,11 @@ def build_mounts(doc):
         colours.append((.95, .85, .4) if cap else (.72, .79, .87))
     pocket.ViewObject.DiffuseColor = colours
     pocket.ViewObject.DisplayMode = 'Flat Lines'
+    if previous_tip and previous_tip.Name not in ('BaseFeature', 'WristFlange', 'WristBoltPocket'):
+        body.Tip = previous_tip
+        pocket.Visibility = False
+        previous_tip.Visibility = True
+        doc.recompute()
     return {'holes': roots, 'hole_diameter_mm': 4.5, 'ear_radius_mm': radius,
             'thickness_mm': pad.Length.Value, 'minimum_radial_material_mm': radius-2.25,
             'solid_count': len(pocket.Shape.Solids), 'shell_count': len(pocket.Shape.Shells),
