@@ -14,7 +14,7 @@ def parameters(doc):
                         ('BossRootDiameter', 14.5), ('BossDepth', 7.),
                         ('SeatDepth', 5.7), ('SeatSmallDiameter', 5.74),
                         ('SeatMouthDiameter', 5.94), ('BaseThickness', 3.),
-                        ('BoltDiameter', 4.5), ('BoltLength', 8.), ('RootOverlap', .4)]:
+                        ('BoltDiameter', 4.5), ('BoltLength', 8.)]:
         if prop not in obj.PropertiesList:
             obj.addProperty('App::PropertyLength', prop, 'Dimensions')
             setattr(obj, prop, value)
@@ -25,6 +25,8 @@ def parameters(doc):
         obj.SeatIncludedAngle = 8
     if 'RootRibSlope' in obj.PropertiesList:
         obj.removeProperty('RootRibSlope')
+    if 'RootOverlap' in obj.PropertiesList:
+        obj.removeProperty('RootOverlap')
     return obj
 
 
@@ -105,13 +107,14 @@ def build_joint(doc):
     def circle(r):
         return Part.Circle(App.Vector(cx, cy, 0), App.Vector(0, 0, 1), r)
 
-    # Continue the entire corner skin, retaining the actual upper/lower
-    # heights along both adjacent switch rows, into a broad contact area.
+    # Choose the existing outer corners of the C5/C6 stock. The planar
+    # envelope between them fills the valley, instead of preserving its
+    # zigzag as small intersecting triangles.
     hx = doc.MainParameters.TileWidth.Value/2
-    overlap = par.RootOverlap.Value
+    overlap = 0.
     x_right = hx+doc.MainParameters.BridgeSag.Value-overlap
     c5, c54, c6 = doc.Socket_C5_R5, doc.Socket_C5_R4, doc.Socket_C6_R4
-    root_specs = [(c5,x_right,-3.), (c5,x_right,hx), (c54,x_right,-hx),
+    root_specs = [(c5,x_right,-hx-doc.MainParameters.EndExtension.Value), (c5,x_right,hx), (c54,x_right,-hx),
                   (c6,-hx+overlap,-hx-doc.MainParameters.EndExtension.Value+overlap),
                   (c6,hx+doc.MainParameters.BridgeSag.Value,-hx-doc.MainParameters.EndExtension.Value+overlap)]
     tops = [inverse.multVec(s.Placement.multVec(App.Vector(x,y,0))) for s,x,y in root_specs]
@@ -121,24 +124,26 @@ def build_joint(doc):
                  (cx+radius,cy+radius+2.), (cx+radius,cy-radius-.7)]
     tops += [App.Vector(x,y,contact_z) for x,y in rectangle]
     bottoms += [App.Vector(x,y,bottom_z) for x,y in rectangle]
-    polygons = [[0,1,2,3,4,6,5], [4,7,6], [5,6,7,8]]
-    triangles = [tri for poly in polygons for tri in triangulate_xy(poly,tops)]
-    boundary = [0,1,2,3,4,7,8,5]
-    def face(points):
-        return Part.Face(Part.makePolygon(points+[points[0]]))
-    faces = []
-    for tri in triangles:
-        faces.append(face([tops[i] for i in tri]))
-        faces.append(face([bottoms[i] for i in reversed(tri)]))
-    for i,j in zip(boundary,boundary[1:]+boundary[:1]):
-        faces.append(face([tops[i],tops[j],bottoms[j]]))
-        faces.append(face([tops[i],bottoms[j],bottoms[i]]))
-    shell = Part.makeShell(faces)
-    shell.sewShape()
-    tongue_local = Part.makeSolid(shell)
-    if tongue_local.Volume < 0:
-        tongue_local.reverse()
-    tongue_local = tongue_local.removeSplitter()
+    from scipy.spatial import ConvexHull
+    def convex_solid(points):
+        hull = ConvexHull([[p.x,p.y,p.z] for p in points])
+        faces = []
+        for indices,equation in zip(hull.simplices,hull.equations):
+            a,b,c = [points[i] for i in indices]
+            outward = App.Vector(*equation[:3])
+            if (b-a).cross(c-a).dot(outward) < 0:
+                b,c = c,b
+            faces.append(Part.Face(Part.makePolygon([a,b,c,a])))
+        shell = Part.makeShell(faces)
+        shell.sewShape()
+        solid = Part.makeSolid(shell).removeSplitter()
+        assert solid.isValid() and len(solid.Solids) == 1
+        return solid
+    transition = convex_solid(tops[:5]+bottoms[:5]+[tops[5],tops[6],bottoms[5],bottoms[6]])
+    rear = convex_solid([tops[i] for i in [4,7,6]]+[bottoms[i] for i in [4,7,6]])
+    cap = Part.Face(Part.makePolygon([tops[i] for i in [5,6,7,8,5]])).extrude(App.Vector(0,0,-thickness))
+    contact_clearance = Part.makeBox(2*radius,2*radius+2.7,30,App.Vector(cx-radius,cy-radius-.7,contact_z))
+    tongue_local = transition.fuse(rear).cut(contact_clearance).fuse(cap).removeSplitter()
     assert tongue_local.isValid() and len(tongue_local.Solids) == 1
     tongue = tongue_local.copy()
     tongue.Placement = pose.multiply(tongue.Placement)
@@ -166,8 +171,11 @@ def build_joint(doc):
     main = doc.getObject('BaseThumbTab')
     if main is None:
         main = doc.Body.newObject('PartDesign::Feature', 'BaseThumbTab')
-        main.addProperty('App::PropertyLink', 'JointParameters', 'Construction')
-        main.addProperty('App::PropertyLinkList', 'RootSockets', 'Construction')
+    for prop,kind in [('JointParameters','App::PropertyLinkGlobal'),('RootSockets','App::PropertyLinkListGlobal')]:
+        if prop in main.PropertiesList and main.getTypeIdOfProperty(prop) != kind:
+            main.removeProperty(prop)
+        if prop not in main.PropertiesList:
+            main.addProperty(kind,prop,'Construction')
     main.Label = 'Base — continuous corner beneath thumb'
     main.BaseFeature = base_source
     main.JointParameters = par
@@ -272,7 +280,7 @@ def build_joint(doc):
         colours.append((.95,.85,.4) if cap else (.72,.79,.87))
     bolt.ViewObject.DiffuseColor = colours
     bolt.ViewObject.DisplayMode = 'Flat Lines'
-    return {'base_geometry': 'continuous upper/lower corner skin across C5-R5 and C6-R4',
+    return {'base_geometry': 'planar envelope of existing C5/C6 outer corners; valleys filled and coplanar faces merged',
             'insert': par.InsertPart, 'centre_in_thumb_plane_mm': [cx,cy],
             'axis_world': list(normal), 'contact_point_world': list(pose.multVec(centre)),
             'contact_z_in_thumb_plane_mm': contact_z, 'contact_area_mm2': contact_area,
