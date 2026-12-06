@@ -1,4 +1,5 @@
 {
+  "base_geometry": "continuous upper/lower corner skin across C5-R5 and C6-R4",
   "insert": "McMaster 94180A351 / M4 x 0.7, installed length 4.7 mm",
   "centre_in_thumb_plane_mm": [
     5.6,
@@ -15,7 +16,7 @@
     26.95759048516583
   ],
   "contact_z_in_thumb_plane_mm": -7.0,
-  "contact_area_mm2": 105.02061497611835,
+  "contact_area_mm2": 105.02061497611854,
   "boss_diameter_mm": 13.0,
   "boss_root_diameter_mm": 14.5,
   "total_boss_depth_from_thumb_top_mm": 7.0,
@@ -35,7 +36,7 @@
     1
   ],
   "volumes_mm3": [
-    26683.467131824505,
+    26754.91636072646,
     7334.961460798745
   ],
   "assembly_intersection_mm3": 0.0,
@@ -88,7 +89,7 @@
       "print_bounds_mm": [
         45.36353398841715,
         129.47687110459776,
-        126.82106232711827
+        128.56410355912908
       ]
     },
     "ThumbPlate-print-flat.stl": {
