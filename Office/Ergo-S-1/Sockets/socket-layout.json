@@ -1012,5 +1012,14 @@
     "side_mm": 14.097,
     "plane": "Upper switch seating plane",
     "representation": "34 closed square wires; 136 edges; no faces or solids"
+  },
+  "wrist_rest": {
+    "source_solid": 2,
+    "source_face": 222,
+    "wire": "OuterWire",
+    "edges": 16,
+    "closed": true,
+    "length_mm": 551.8810741385892,
+    "representation": "Original non-planar upper surface boundary; edges only."
   }
 }

@@ -34,3 +34,9 @@ In the converted FreeCAD coordinates that plane is X=209.5501 mm.
 2026-12-06: original assembly converted to FreeCAD; left switch seating
 poses extracted; wire-only sketch grid created. Original hardware and
 derived geometry: CERN-OHL-S-v2, Copyright Wizard Keyboards, LLC 2022.
+
+2026-12-06: Added WristRestContour: exact closed 3D outer boundary
+of the original left wrist-rest upper surface (left keywell face 222),
+16 edges, no face or thickness. Original curvature and position retained.
+The grid FCStd is self-contained; the rebuild macro also reads the
+original sibling FCStd to reconstruct this boundary.

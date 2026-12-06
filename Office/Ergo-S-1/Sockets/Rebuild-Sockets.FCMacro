@@ -62,8 +62,29 @@ for sketch in contours:
     assert len(sketch.Shape.Edges)==4,sketch.Name
     assert len(sketch.Shape.Wires)==1 and sketch.Shape.Wires[0].isClosed(),sketch.Name
     assert len(sketch.Shape.Faces)==0 and len(sketch.Shape.Solids)==0,sketch.Name
+# Preserve the original non-planar wrist-rest boundary as a wire.
+original_path=root/'Ergo-S-1'/'Ergo-S-1.FCStd'
+source_doc=next((x for x in App.listDocuments().values() if x.FileName==str(original_path)),None)
+opened_source=source_doc is None
+if opened_source:
+    source_doc=App.openDocument(str(original_path),True)
+face_index=layout.get('wrist_rest',{}).get('source_face',222)-1
+boundary=source_doc.LeftKeywell.Shape.Faces[face_index].OuterWire.copy()
+boundary.Placement=source_doc.Left.Placement.multiply(boundary.Placement)
+wrist=doc.addObject('Part::Feature','WristRestContour')
+wrist.Label='Wrist rest — original upper contour'
+wrist.Shape=boundary
+wrist.addProperty('App::PropertyString','SourceFace','Source')
+wrist.SourceFace='OE rev0 STEP: left keywell, solid 2, face 222, outer wire'
+wrist.setEditorMode('SourceFace',1)
+wrist.ViewObject.LineColor=(.6,1.0,.55)
+wrist.ViewObject.LineWidth=2.5
+wrist.Visibility=True
+if opened_source:App.closeDocument(source_doc.Name)
+App.setActiveDocument(doc.Name)
+doc.recompute()
 Gui.activeDocument().activeView().viewTop()
 Gui.activeDocument().activeView().fitAll()
 Gui.updateGui()
 doc.saveAs(str(path))
-print('Saved 34 closed sketch wires, 136 edges, 0 faces, 0 solids. All sketches fully constrained.')
+print('Saved 34 socket sketch wires and the original wrist-rest boundary; no faces or solids.')
