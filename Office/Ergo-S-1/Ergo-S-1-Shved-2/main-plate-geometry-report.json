@@ -1,0 +1,21 @@
+{
+  "parameters": {
+    "Opening": 14.0,
+    "PlateDepth": 3.0,
+    "LatchLand": 1.5,
+    "BridgeSag": 0.3,
+    "TileWidth": 19.05,
+    "ToolTop": 3.0,
+    "ToolBottom": 10.0
+  },
+  "build_plane_x": 9.905583025585385,
+  "solid_count": 1,
+  "valid": true,
+  "volume_mm3": 20352.06078498547,
+  "faces": 544,
+  "print_envelope_mm": [
+    46.174618004216335,
+    107.17607302967471,
+    125.04948668679648
+  ]
+}
