@@ -1,0 +1,21 @@
+{
+  "plane_normal": [
+    -0.116085762812614,
+    -0.2141484183264611,
+    0.9698786267366081
+  ],
+  "plane_offset": 0.2851667406256979,
+  "support_point": [
+    108.614857527789,
+    82.972775505276,
+    31.6145681767466
+  ],
+  "shelf_thickness_mm": 3.0,
+  "wall_thickness_mm": 2.4,
+  "root_overlap_mm": 0.8,
+  "root_common_volume_mm3": 592.6742839856336,
+  "mount_volume_mm3": 7998.211424029637,
+  "assembly_volume_mm3": 25974.992027735912,
+  "clearance_envelope_intersections": [],
+  "envelopes_note": "Housing 15.6 mm square, Z 0..11.6 mm; illustrative keycap 18.5 mm square, Z 10..22 mm. Clearance check only, not a guarantee for all switches/caps."
+}
