@@ -17,7 +17,7 @@ meta=doc.addObject('App::DocumentObjectGroup','Provenance')
 for name,value in {
     'Source':'https://github.com/wizarddata/Ergo-S-1',
     'StepBlobSHA1':'174c5ad40b6e68010760609e927ada608e28ceb6',
-    'Description':'34 upper seat contours: closed 14.097 mm squares, wires only, no faces or solids.',
+    'Description':'34 upper seat contours: closed standard 14 mm squares, wires only, no faces or solids.',
     'Coordinates':'Original switch seating centres and rotations; rigid conversion from Y-up to Z-up only.',
     'Editing':'Each contour is a native fully constrained Sketcher sketch. Edit Placement for pose; Width and Height constraints for size.'
 }.items():
@@ -33,7 +33,7 @@ for record in layout['sockets']:
     sketch=doc.addObject('Sketcher::SketchObject','Socket_'+key)
     sketch.Label=key
     (thumbs if key.startswith('T') else fingers).addObject(sketch)
-    width=14.097
+    width=float(layout.get('contour',{}).get('side_mm',14.0))
     h=width/2
     points=[App.Vector(-h,-h,0),App.Vector(h,-h,0),App.Vector(h,h,0),App.Vector(-h,h,0)]
     sketch.addGeometry([Part.LineSegment(points[i],points[(i+1)%4]) for i in range(4)],False)

@@ -1009,9 +1009,11 @@
     }
   ],
   "contour": {
-    "side_mm": 14.097,
+    "side_mm": 14.0,
     "plane": "Upper switch seating plane",
-    "representation": "34 closed square wires; 136 edges; no faces or solids"
+    "representation": "34 closed square wires; 136 edges; no faces or solids",
+    "original_side_mm": 14.097,
+    "size_note": "Nominal Cherry MX plate cutout: 14 x 14 mm; original seating centres and rotations retained."
   },
   "wrist_rest": {
     "source_solid": 2,

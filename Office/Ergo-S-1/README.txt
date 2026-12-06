@@ -18,7 +18,7 @@ Sockets/Ergo-S-1-Sockets-Left.FCStd
   and no solids. Each square is a native, fully constrained Sketcher
   sketch in the original upper seating plane, with original position
   and orientation. No mounts, housing or hidden solid references.
-  Inner nominal switch envelope: 14.097 x 14.097 mm. The outline closes
+  Inner nominal switch envelope: 14 x 14 mm (nominal Cherry MX standard). The outline closes
   the original hand-wiring openings; latch shapes are not included.
   28 finger positions (C1..C6, outer to inner; R1..R5, rear to palm)
   and 6 thumb positions (T01..T06).
@@ -40,3 +40,6 @@ of the original left wrist-rest upper surface (left keywell face 222),
 16 edges, no face or thickness. Original curvature and position retained.
 The grid FCStd is self-contained; the rebuild macro also reads the
 original sibling FCStd to reconstruct this boundary.
+
+2026-12-06: Socket contour sizes changed from original 14.097 mm to
+nominal Cherry MX 14.0 mm. All socket poses and wrist-rest edges retained.
