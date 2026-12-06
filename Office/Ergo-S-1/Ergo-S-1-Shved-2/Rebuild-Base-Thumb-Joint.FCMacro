@@ -1,0 +1,29 @@
+import FreeCAD as App
+import FreeCADGui as Gui
+import json
+from pathlib import Path
+
+root=Path(__file__).resolve().parent
+path=root/'Ergo-S-1-Shved-2.FCStd'
+doc=next((d for d in App.listDocuments().values() if d.FileName==str(path)),None)
+if doc is None:
+    doc=App.openDocument(str(path))
+namespace={}
+script=root/'base_thumb_joint.py'
+exec(compile(script.read_text(),str(script),'exec'),namespace)
+report=namespace['build_joint'](doc)
+report['exports']=namespace['export_prints'](doc,root)
+(root/'base-thumb-joint-report.json').write_text(json.dumps(report,indent=2)+'\n')
+thumb_report=root/'thumb-plate-report.json'
+if thumb_report.exists():
+    data=json.loads(thumb_report.read_text())
+    data['with_base_joint']=True
+    data['volume_mm3']=doc.ThumbBody.Shape.Volume
+    data['print_orientation']='flat switch seating face on bed; insert boss upward'
+    data['print_bounds_mm']=report['exports']['ThumbPlate-print-flat.stl']['print_bounds_mm']
+    thumb_report.write_text(json.dumps(data,indent=2)+'\n')
+App.setActiveDocument(doc.Name)
+Gui.activeDocument().activeView().fitAll()
+doc.save()
+print('Base/thumb clamping joint and both print STLs saved; no slicing performed.')
+print(json.dumps(report,indent=2))
