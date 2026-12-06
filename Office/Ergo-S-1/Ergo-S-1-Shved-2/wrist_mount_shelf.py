@@ -115,6 +115,71 @@ def build_mounts(doc):
     doc.recompute()
     assert pad.Shape.isValid() and len(pad.Shape.Solids) == 1, pad.getStatusString()
 
+    # A normal pad leans away from the original end planes. Construct its
+    # lower outline at the same normal thickness, intersecting both ends
+    # with the actual base planes instead. This also keeps the front and
+    # rear side faces in their original planes.
+    def end_plane(a, b):
+        a, b = placement.multVec(a), placement.multVec(b)
+        candidates = []
+        for face in doc.BaseFeature.Shape.Faces:
+            if not isinstance(face.Surface, Part.Plane):
+                continue
+            n = face.normalAt(0, 0)
+            if abs(n.dot(normal)) > 1-1e-8:
+                continue
+            h = n.dot(face.CenterOfMass)
+            if max(abs(n.dot(p)-h) for p in (a, b)) < 1e-6:
+                candidates.append((face.Area, n, h))
+        assert candidates, 'Original end plane not found.'
+        _, n, h = max(candidates, key=lambda item: item[0])
+        return n, h
+
+    left_plane = end_plane(left_back, left_front)
+    right_plane = end_plane(right_back, right_front)
+    depth = pad.Length.Value
+    bottom_placement = App.Placement(placement)
+    bottom_placement.Base = placement.Base-normal*depth
+    bottom_inverse = bottom_placement.inverse()
+    lower_outline = [App.Vector(p) for p in outline]
+    # End corners move along the adjacent front/rear edge, so those faces
+    # also stay planar. The upper outline and mounting holes do not move.
+    adjustments = [(0, 1, left_plane),
+                   (len(outline)-1, len(outline)-2, left_plane),
+                   (len(rear)-1, len(rear)-2, right_plane),
+                   (len(rear), len(rear)+1, right_plane)]
+    for index, neighbour, (n, h) in adjustments:
+        point = bottom_placement.multVec(outline[index])
+        direction = placement.Rotation.multVec(outline[neighbour]-outline[index])
+        denominator = n.dot(direction)
+        assert abs(denominator) > 1e-8
+        point += direction*((h-n.dot(point))/denominator)
+        local = bottom_inverse.multVec(point)
+        lower_outline[index] = App.Vector(local.x, local.y, 0)
+        assert abs(n.dot(point)-h) < 1e-7
+
+    lower = doc.getObject('WristFlangeLowerProfile')
+    if lower is None:
+        lower = body.newObject('Sketcher::SketchObject', 'WristFlangeLowerProfile')
+    lower.Label = 'Wrist shelf underside — aligned ends'
+    while lower.GeometryCount:
+        lower.delGeometry(lower.GeometryCount-1)
+    lower.Placement = bottom_placement
+    for i, point in enumerate(lower_outline):
+        index = lower.addGeometry(Part.LineSegment(point, lower_outline[(i+1) % len(lower_outline)]), False)
+        lower.addConstraint(Sketcher.Constraint('Block', index))
+    aligned = doc.getObject('WristFlangeAligned')
+    if aligned is None:
+        aligned = body.newObject('PartDesign::AdditiveLoft', 'WristFlangeAligned')
+    aligned.Label = 'Wrist shelf — aligned end planes'
+    aligned.BaseFeature = pad
+    aligned.Profile = profile
+    aligned.Sections = [lower]
+    aligned.Ruled = True
+    aligned.Refine = True
+    doc.recompute()
+    assert aligned.Shape.isValid() and len(aligned.Shape.Solids) == 1, aligned.getStatusString()
+
     holes = doc.getObject('WristBoltHoles')
     if holes is None:
         holes = body.newObject('Sketcher::SketchObject', 'WristBoltHoles')
@@ -131,6 +196,7 @@ def build_mounts(doc):
     if pocket is None:
         pocket = body.newObject('PartDesign::Pocket', 'WristBoltPocket')
     pocket.Label = 'M4 through holes'
+    pocket.BaseFeature = aligned
     pocket.Profile = holes
     pocket.setExpression('Length', 'MainParameters.PlateDepth')
     pocket.Reversed = False
@@ -138,7 +204,7 @@ def build_mounts(doc):
     body.Tip = pocket
     doc.recompute()
     assert pocket.Shape.isValid() and len(pocket.Shape.Solids) == 1, pocket.getStatusString()
-    for ob in (doc.MainBase, doc.BaseFeature, profile, pad, holes):
+    for ob in (doc.MainBase, doc.BaseFeature, profile, pad, lower, aligned, holes):
         ob.Visibility = False
     if doc.getObject('Sketch'):
         doc.Sketch.Visibility = False
@@ -160,6 +226,8 @@ def build_mounts(doc):
     return {'holes': roots, 'hole_diameter_mm': 4.5, 'front_margin_mm': margin,
             'thickness_mm': pad.Length.Value, 'front_edge_material_mm': margin-2.25,
             'continuous_shelf': True,
+            'ends_aligned_to_base': True,
+            'end_planes': [{'normal': list(n), 'offset': h} for n, h in (left_plane, right_plane)],
             'front_edge_world': [list(placement.multVec(p)) for p in (new_left, new_right)],
             'solid_count': len(pocket.Shape.Solids), 'shell_count': len(pocket.Shape.Shells),
             'valid': pocket.Shape.isValid(), 'base_volume_mm3': pocket.Shape.Volume,
