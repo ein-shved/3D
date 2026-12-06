@@ -1,5 +1,5 @@
 {
-  "base_geometry": "continuous upper/lower corner skin across C5-R5 and C6-R4",
+  "base_geometry": "planar envelope of existing C5/C6 outer corners; valleys filled and coplanar faces merged",
   "insert": "McMaster 94180A351 / M4 x 0.7, installed length 4.7 mm",
   "centre_in_thumb_plane_mm": [
     5.6,
@@ -36,7 +36,7 @@
     1
   ],
   "volumes_mm3": [
-    26754.91636072646,
+    27840.599731355596,
     7334.961460798745
   ],
   "assembly_intersection_mm3": 0.0,
@@ -89,7 +89,7 @@
       "print_bounds_mm": [
         45.36353398841715,
         129.47687110459776,
-        128.56410355912908
+        128.5541529128013
       ]
     },
     "ThumbPlate-print-flat.stl": {
