@@ -1,0 +1,161 @@
+{
+  "from": "Office/Ergo-S-1",
+  "to": "Office/Ergo-S-1/Ergo-S-1-Shved-1",
+  "files": [
+    {
+      "file": "Base_Left.stl",
+      "bytes": 528784,
+      "sha256": "cf5199a29e772e6e62f73ff86762174d47f76ba8d8a3ae410b72a824cc24af23"
+    },
+    {
+      "file": "Ergo S-1 OE rev0.step",
+      "bytes": 11481637,
+      "sha256": "f3ad68619aefb3b1e84ecc66f0217fb19955d7e6b41681d2738966cfebe062e0"
+    },
+    {
+      "file": "Ergo-S-1-BaseLeftEdited.3mf",
+      "bytes": 1699645,
+      "sha256": "62ce3a3490b1dee2602187edeecfa7ccecae5e60e1250a9af3ee106bf4f57aa2"
+    },
+    {
+      "file": "Ergo-S-1-BaseLeftEdited.step",
+      "bytes": 1467649,
+      "sha256": "c2f95e619a15973234d6db24b1a138666ee3f044af2d781c65847631b9c2ba1f"
+    },
+    {
+      "file": "Ergo-S-1.20250119-173742.FCBak",
+      "bytes": 17786508,
+      "sha256": "af51d463e47615c65f7f74bb5f139d85a5e0910c8e47ea73087acfc6e5b72b7b"
+    },
+    {
+      "file": "Ergo-S-1.FCStd",
+      "bytes": 17787478,
+      "sha256": "c38b661d660dc2b657e969ca0efa859e29854de52244d1660406848520cf431a"
+    },
+    {
+      "file": "Keywell_Left.stl",
+      "bytes": 3270484,
+      "sha256": "992a9b34024da46319a51812287e803fe6521d0366d573a136415f8af32f416c"
+    },
+    {
+      "file": "Keywell_Right.stl",
+      "bytes": 3272484,
+      "sha256": "883999181ce263cd74087c0550595f1d7cc0f91777bc43fcaef5583075cfe269"
+    },
+    {
+      "file": "Keywell_Right.3mf",
+      "bytes": 938455,
+      "sha256": "538b01a22fa30cbba06a5529a09b53594827a1b7975b8b17518c77bcc9d75a8a"
+    },
+    {
+      "file": "Ergo S-1 OE rev1.step",
+      "bytes": 9530611,
+      "sha256": "2beea6c6e5e98693a8a486a748023fbf4839e8929e9f42b706aea09390290832"
+    },
+    {
+      "file": "Keywell_Left.3mf",
+      "bytes": 945124,
+      "sha256": "c388ff1e08985c1649ccc498cbfff125c8fc38e6190b17d702dbe475c261c3ad"
+    },
+    {
+      "file": "TestBat.step",
+      "bytes": 109131,
+      "sha256": "3322dfc9365d58d8a71a8b1eb97796efdc1272ac0434b69e2fc42cc341cfb51c"
+    },
+    {
+      "file": "TestMK.step",
+      "bytes": 67616,
+      "sha256": "582b71d5da5fe0d18f6a80757f8eaaeb5475dae3d3912af9ca4621923f01b776"
+    },
+    {
+      "file": "TestBat.3mf",
+      "bytes": 103543,
+      "sha256": "09bdcd4bfdbfdd41ef101472ef662727cdbb651eb0f116f03b9d56103679c36c"
+    },
+    {
+      "file": "TestMK.3mf",
+      "bytes": 63715,
+      "sha256": "e8f5a351b8518b80619b60db8620a187619bd6c0afba8dde9b43cd752416d239"
+    },
+    {
+      "file": "Leg-Short.step",
+      "bytes": 14565,
+      "sha256": "d3cb449b872db815861557290dda87933e5789f57d83c0925dd89d900a698c88"
+    },
+    {
+      "file": "Leg-Long.step",
+      "bytes": 18588,
+      "sha256": "159adf763501c8e1cb7c2a45e6fb08e5ca4efaa02874d1237d4ee1eb235bf55a"
+    },
+    {
+      "file": "Leg-Short.3mf",
+      "bytes": 147350,
+      "sha256": "da00e0c266d86a417d4628aadb2dc566b17c33091eacbb34ce52bd6a0b69bc41"
+    },
+    {
+      "file": "Leg-Long.3mf",
+      "bytes": 153014,
+      "sha256": "c3283e2d17bfaa85cf47389a255ceb3af0d261458fb07b78bcaf02ea0a9e9fb3"
+    },
+    {
+      "file": "TestCover.step",
+      "bytes": 286191,
+      "sha256": "9ac73b78a9ec89b51905768b85f7d9eeb4fe03a32328e4005eb47a6082da182b"
+    },
+    {
+      "file": "TestCover.3mf",
+      "bytes": 125918,
+      "sha256": "43a62a907e5fa3d8a3b00446cff3d16d980b773c904aadf3b4acc7c5234f94ff"
+    },
+    {
+      "file": "CoverBack.step",
+      "bytes": 172727,
+      "sha256": "301530429dd79a71d72798a7aed38addbbaba63418819302322cf17bfa5795ff"
+    },
+    {
+      "file": "CoverSide.step",
+      "bytes": 466036,
+      "sha256": "6a60e69be937e8a82c1485227a03f78c84d3ae1b301e31ca2c8f826863c11b48"
+    },
+    {
+      "file": "BaseRight.stl",
+      "bytes": 4233884,
+      "sha256": "de8c77dca9030fcb9e06824a8512ae79a1951c22c08c6f944b9d1187340cfafe"
+    },
+    {
+      "file": "TestNano.step",
+      "bytes": 92466,
+      "sha256": "5d9acf41589cd3b4dec853c6919d14a9daa43005a3aa78248a92e3cb440ee35a"
+    },
+    {
+      "file": "BaseRight.step",
+      "bytes": 1740923,
+      "sha256": "7170740571a290fa8454f94de5c9a2029d3721e4cc84eb1fc9b2a34386a20cfd"
+    },
+    {
+      "file": "BaseRight.3mf",
+      "bytes": 910960,
+      "sha256": "cdb5bb7993ba37d3d358df842327297c9f37f4c908d006876df88f85012935b5"
+    },
+    {
+      "file": "Ergo-S-1-rev1.20250315-142333.FCBak",
+      "bytes": 17523681,
+      "sha256": "039449dc354d3efcab167ecbf95993a7b7f776f852322bfc7129456dc5284f61"
+    },
+    {
+      "file": "Ergo-S-1-rev1.FCStd",
+      "bytes": 17521969,
+      "sha256": "dec38a11ad4adbbd5f2899132ec04762b069db65c6a7f4f1afb06134b615f9bc"
+    },
+    {
+      "file": "CoverBack.3mf",
+      "bytes": 209188,
+      "sha256": "7def99c9ca6c01bf4d9df0b1e2dd39ddaad14b592478dc7f0af0bb366096d4af"
+    },
+    {
+      "file": "CoverSide.3mf",
+      "bytes": 262099,
+      "sha256": "c85b12647705527db5f404b68b2952dc0c04210ddda2a2b8fd426d88f4eaa98a"
+    }
+  ]
+}
