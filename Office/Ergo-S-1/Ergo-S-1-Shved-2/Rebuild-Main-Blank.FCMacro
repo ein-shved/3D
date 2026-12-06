@@ -42,3 +42,8 @@ printed.translate(App.Vector(-b.XMin,-b.YMin,-b.ZMin))
 mesh=MeshPart.meshFromShape(Shape=printed,LinearDeflection=.07,AngularDeflection=math.radians(12),Relative=False)
 mesh.write(str(root/'MainPlate-print-left.stl'))
 print('Main-plate stock rebuilt from current reference poses; FreeCAD model and print-oriented STL saved.')
+
+# Refill the approved continuation after updating its construction surfaces.
+if doc.getObject('WristContinuationBlank') is not None:
+    fill_macro=root/'Rebuild-Wrist-Fill.FCMacro'
+    exec(compile(fill_macro.read_text(),str(fill_macro),'exec'),{'__file__':str(fill_macro)})
