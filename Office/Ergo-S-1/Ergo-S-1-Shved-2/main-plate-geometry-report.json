@@ -1,21 +1,70 @@
 {
-  "parameters": {
-    "Opening": 14.0,
-    "PlateDepth": 3.0,
-    "LatchLand": 1.5,
-    "BridgeSag": 0.3,
-    "TileWidth": 19.05,
-    "ToolTop": 3.0,
-    "ToolBottom": 10.0
-  },
-  "build_plane_x": 9.905583025585385,
+  "shelf_mm": 1.2,
+  "seat_patch_x_mm": 16.7,
+  "seat_patch_y_mm": 16.4,
+  "bed_plane_x": 11.299546229819102,
+  "old_c3_c4": [
+    {
+      "row": 1,
+      "max_seat_transition_deg": 43.929291415386295,
+      "worst_print_slope_from_vertical_deg": 26.864110043657004
+    },
+    {
+      "row": 2,
+      "max_seat_transition_deg": 61.242380844579884,
+      "worst_print_slope_from_vertical_deg": 43.164078248358486
+    },
+    {
+      "row": 3,
+      "max_seat_transition_deg": 62.68533041997276,
+      "worst_print_slope_from_vertical_deg": 44.244231755630196
+    },
+    {
+      "row": 4,
+      "max_seat_transition_deg": 62.588163612601726,
+      "worst_print_slope_from_vertical_deg": 44.71297854031305
+    },
+    {
+      "row": 5,
+      "max_seat_transition_deg": 58.421744427374406,
+      "worst_print_slope_from_vertical_deg": 41.931969807887974
+    }
+  ],
+  "new_c3_c4": [
+    {
+      "row": 1,
+      "max_seat_transition_deg": 15.815451549323715,
+      "worst_print_slope_from_vertical_deg": 4.374784660641283
+    },
+    {
+      "row": 2,
+      "max_seat_transition_deg": 40.79622162543058,
+      "worst_print_slope_from_vertical_deg": 22.810287570654417
+    },
+    {
+      "row": 3,
+      "max_seat_transition_deg": 43.66449577744302,
+      "worst_print_slope_from_vertical_deg": 25.226248014493798
+    },
+    {
+      "row": 4,
+      "max_seat_transition_deg": 43.27815750069139,
+      "worst_print_slope_from_vertical_deg": 25.452929046261247
+    },
+    {
+      "row": 5,
+      "max_seat_transition_deg": 35.8746989628155,
+      "worst_print_slope_from_vertical_deg": 19.369602829701943
+    }
+  ],
+  "sliced": false,
   "solid_count": 1,
   "valid": true,
-  "volume_mm3": 20352.06078498547,
-  "faces": 544,
+  "volume_mm3": 18569.454887717322,
+  "faces": 579,
   "print_envelope_mm": [
-    46.174618004216335,
-    107.17607302967471,
-    125.04948668679648
+    45.09363473595653,
+    105.05348942167511,
+    122.75391377552673
   ]
 }
