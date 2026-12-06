@@ -60,12 +60,17 @@
   "sliced": false,
   "solid_count": 1,
   "valid": true,
-  "volume_mm3": 17756.506519302216,
-  "faces": 571,
+  "volume_mm3": 18479.165797082063,
+  "faces": 559,
   "print_envelope_mm": [
-    45.09363473595653,
-    105.05348942167511,
-    122.75391377552673
+    45.36353398841715,
+    106.53066476024722,
+    122.81024724031455
   ],
-  "hand_side_triangle_C1_R4_C2_R5": false
+  "hand_side_triangle_C1_R4_C2_R5": false,
+  "end_extension_mm": 1.0,
+  "terminal_wall_residual_beyond_bevel_mm": 0.6999999999999993,
+  "construction_plane_offset": 0.8812997243274872,
+  "shelf_band_area_mm2": 395.2871193589875,
+  "angle_comparison_note": "C3-C4 angle comparison records the earlier shelf-width change; terminal extension has since been added."
 }
