@@ -169,14 +169,45 @@ def build_mounts(doc):
         index = lower.addGeometry(Part.LineSegment(point, lower_outline[(i+1) % len(lower_outline)]), False)
         lower.addConstraint(Sketcher.Constraint('Block', index))
     aligned = doc.getObject('WristFlangeAligned')
+    if aligned is not None and aligned.TypeId != 'PartDesign::Feature':
+        # Replace the temporary ruled loft with analytic plane faces so
+        # coincident end faces merge cleanly with the original base.
+        if doc.getObject('WristBoltPocket'):
+            doc.WristBoltPocket.BaseFeature = pad
+        body.Tip = pad
+        doc.removeObject(aligned.Name)
+        aligned = None
     if aligned is None:
-        aligned = body.newObject('PartDesign::AdditiveLoft', 'WristFlangeAligned')
+        aligned = body.newObject('PartDesign::Feature', 'WristFlangeAligned')
+        aligned.addProperty('App::PropertyLink', 'Profile', 'Construction')
+        aligned.addProperty('App::PropertyLinkList', 'Sections', 'Construction')
+        aligned.addProperty('App::PropertyLength', 'Thickness', 'Construction')
     aligned.Label = 'Wrist shelf — aligned end planes'
     aligned.BaseFeature = pad
     aligned.Profile = profile
     aligned.Sections = [lower]
-    aligned.Ruled = True
-    aligned.Refine = True
+    aligned.setExpression('Thickness', 'MainParameters.PlateDepth')
+    upper_points = [placement.multVec(p) for p in outline]
+    lower_points = [bottom_placement.multVec(p) for p in lower_outline]
+    top_face = Part.Face(Part.makePolygon(upper_points+[upper_points[0]]))
+    bottom_face = Part.Face(Part.makePolygon(lower_points+[lower_points[0]]))
+    winding = top_face.normalAt(0, 0).dot(normal)
+    if winding < 0:
+        top_face.reverse()
+    if bottom_face.normalAt(0, 0).dot(normal) > 0:
+        bottom_face.reverse()
+    faces = [top_face, bottom_face]
+    for i in range(len(upper_points)):
+        j = (i+1) % len(upper_points)
+        points = [upper_points[i], upper_points[j], lower_points[j], lower_points[i], upper_points[i]]
+        face = Part.Face(Part.makePolygon(points))
+        assert isinstance(face.Surface, Part.Plane)
+        if winding > 0:
+            face.reverse()
+        faces.append(face)
+    shelf = Part.makeSolid(Part.makeShell(faces))
+    assert shelf.isValid() and shelf.Volume > 0
+    aligned.Shape = pad.Shape.fuse(shelf).removeSplitter()
     doc.recompute()
     assert aligned.Shape.isValid() and len(aligned.Shape.Solids) == 1, aligned.getStatusString()
 
