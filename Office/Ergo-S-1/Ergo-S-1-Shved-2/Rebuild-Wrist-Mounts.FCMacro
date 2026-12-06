@@ -11,7 +11,7 @@ doc=next((d for d in App.listDocuments().values() if d.FileName==str(path)),None
 if doc is None:
     doc=App.openDocument(str(path))
 namespace={}
-script=root/'wrist_mount_ears.py'
+script=root/'wrist_mount_shelf.py'
 exec(compile(script.read_text(),str(script),'exec'),namespace)
 report=namespace['build_mounts'](doc)
 printed=doc.Body.Shape.copy()
@@ -27,4 +27,4 @@ App.setActiveDocument(doc.Name)
 Gui.activeDocument().activeView().setActiveObject('pdbody',doc.Body)
 Gui.activeDocument().activeView().fitAll()
 doc.save()
-print('Compact M4 mounting ears and complete base saved; no slicing performed.')
+print('Continuous M4 mounting shelf and complete base saved; no slicing performed.')

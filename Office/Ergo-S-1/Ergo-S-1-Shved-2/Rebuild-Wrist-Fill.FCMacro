@@ -35,7 +35,7 @@ for body in doc.Objects:
             body.Tip.ViewObject.DiffuseColor=colours
 if doc.getObject('WristFlangeProfile') is not None:
     mounts={}
-    script=root/'wrist_mount_ears.py'
+    script=root/'wrist_mount_shelf.py'
     exec(compile(script.read_text(),str(script),'exec'),mounts)
     mount_report=mounts['build_mounts'](doc)
     (root/'wrist-mount-report.json').write_text(json.dumps(mount_report,indent=2)+'\n')
@@ -52,4 +52,4 @@ mesh.write(str(root/'MainBase-print-left.stl'))
 report['closed_mesh']=True
 report['sliced']=False
 (root/'wrist-fill-report.json').write_text(json.dumps(report,indent=2)+'\n')
-print('Filled continuation, existing mounting ears and complete base rebuilt and saved; no slicing performed.')
+print('Filled continuation, mounting shelf and complete base rebuilt and saved; no slicing performed.')

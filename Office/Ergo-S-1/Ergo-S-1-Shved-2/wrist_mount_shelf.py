@@ -1,5 +1,4 @@
-"""Two compact M4 mounting ears; regenerate after rebuilding the wrist fill."""
-import math
+"""Continuous wrist shelf, ending at the former ears; hole centres unchanged."""
 import FreeCAD as App
 import Part
 import Sketcher
@@ -19,24 +18,22 @@ def build_mounts(doc):
     profile = doc.getObject('WristFlangeProfile')
     if profile is None:
         profile = body.newObject('Sketcher::SketchObject', 'WristFlangeProfile')
-    profile.Label = 'M4 ears — rounded outline'
+    profile.Label = 'Wrist shelf — continuous outline'
     # The user's Sketch marks a direction only. Its geometry is preserved.
     if 'OutlineReference' in profile.PropertiesList:
         profile.removeProperty('OutlineReference')
     for prop, value, description in [
-        ('EarRadius', 6., 'Outer radius; leaves 3.75 mm around the 4.5 mm hole.'),
-        ('RootBlend', 1., 'Concave root blend in the shelf plane.'),
-        ('HoleOffset', 3., 'Hole centre beyond the original lower continuation edge.'),
-        ('RootOverlap', 3., 'Full-depth overlap inside the shelf; preserves the complete ring around the hole.')]:
+        ('FrontMargin', 6., 'Hole centre to the straight front edge, tangent to the former 6 mm ears.'),
+        ('HoleOffset', 3., 'Hole centre beyond the original lower continuation edge; keeps the original mounting positions.')]:
         if prop not in profile.PropertiesList:
-            profile.addProperty('App::PropertyLength', prop, 'Mounting ears', description)
+            profile.addProperty('App::PropertyLength', prop, 'Mounting shelf', description)
             setattr(profile, prop, value)
-    radius = profile.EarRadius.Value
-    blend = profile.RootBlend.Value
+    for obsolete in ('EarRadius', 'RootBlend', 'RootOverlap'):
+        if obsolete in profile.PropertiesList:
+            profile.removeProperty(obsolete)
+    margin = profile.FrontMargin.Value
     offset = profile.HoleOffset.Value
-    overlap = profile.RootOverlap.Value
-    assert radius > 2.25 and blend > 0 and offset >= blend
-    assert overlap >= radius-offset, 'Overlap must include the complete circular ring.'
+    assert margin > 2.25
     while profile.GeometryCount:
         profile.delGeometry(profile.GeometryCount - 1)
     profile.Placement = placement
@@ -50,39 +47,67 @@ def build_mounts(doc):
         ends.sort(key=lambda p: p.x)
         a, b = [inverse.multVec(p) for p in ends]
         tangent = b - a
-        length = tangent.Length
         tangent.normalize()
         outward = App.Vector(tangent.y, -tangent.x, 0)
         midpoint = (a + b) * .5
-        assert length > 2 * (radius + blend)
+        centre = midpoint + outward * offset
+        centres.append(App.Vector(centre.x, centre.y, 0))
+        roots.append({'column': column, 'centre_world': list(placement.multVec(centres[-1]))})
 
-        def point(u, v):
-            p = midpoint + tangent * u + outward * v
-            return App.Vector(p.x, p.y, 0)
+    # Continue the original left/right sides to one common external tangent
+    # of the former circular ears. The rear edge follows the existing shelf.
+    def guide_ends(name):
+        points = [inverse.multVec(v.Point) for v in doc.getObject(name).Shape.Vertexes
+                  if abs(normal.dot(v.Point)-height) < 1e-6]
+        assert len(points) == 2
+        points.sort(key=lambda p: p.x)
+        return [App.Vector(p.x, p.y, 0) for p in points]
 
-        r, f, d = radius, blend, offset
-        q = math.sqrt(.5)
-        geometry = [
-            Part.LineSegment(point(-r-f, -overlap), point(-r-f, 0)),
-            Part.Arc(point(-r-f, 0), point(-r-f+f*q, f-f*q), point(-r, f)),
-            Part.LineSegment(point(-r, f), point(-r, d)),
-            Part.Arc(point(-r, d), point(0, d+r), point(r, d)),
-            Part.LineSegment(point(r, d), point(r, f)),
-            Part.Arc(point(r, f), point(r+f-f*q, f-f*q), point(r+f, 0)),
-            Part.LineSegment(point(r+f, 0), point(r+f, -overlap)),
-            Part.LineSegment(point(r+f, -overlap), point(-r-f, -overlap)),
-        ]
-        for g in geometry:
-            index = profile.addGeometry(g, False)
-            profile.addConstraint(Sketcher.Constraint('Block', index))
-        centres.append(point(0, d))
-        roots.append({'column': column, 'root_width_mm': 2*(r+f),
-                      'projection_mm': d+r, 'centre_world': list(placement.multVec(centres[-1]))})
+    left_back = guide_ends('WristUpperContinuation_C1')[0]
+    left_front = guide_ends('WristContinuation_C1')[0]
+    right_back = guide_ends('WristUpperContinuation_C4')[1]
+    right_front = guide_ends('WristContinuation_C4')[1]
+    along = centres[1]-centres[0]
+    along.normalize()
+    outward = App.Vector(along.y, -along.x, 0)
+    front_anchor = centres[0]+outward*margin
+
+    def intersect_side(back, front):
+        direction = front-back
+        denominator = outward.dot(direction)
+        assert abs(denominator) > 1e-8
+        return back+direction*(outward.dot(front_anchor-back)/denominator)
+
+    new_left = intersect_side(left_back, left_front)
+    new_right = intersect_side(right_back, right_front)
+    cap = next(face for face in doc.BaseFeature.Shape.Faces
+               if face.normalAt(0, 0).dot(normal) > 1-1e-8
+               and abs(normal.dot(face.CenterOfMass)-height) < 1e-6)
+    boundary = [inverse.multVec(v.Point) for v in cap.OuterWire.OrderedVertexes]
+    boundary = [App.Vector(p.x, p.y, 0) for p in boundary]
+    first = min(range(len(boundary)), key=lambda i: (boundary[i]-left_back).Length)
+    last = min(range(len(boundary)), key=lambda i: (boundary[i]-right_back).Length)
+    assert (boundary[first]-left_back).Length < 1e-6
+    assert (boundary[last]-right_back).Length < 1e-6
+    paths = []
+    for step in (1, -1):
+        path, i = [], first
+        while True:
+            path.append(boundary[i])
+            if i == last:
+                break
+            i = (i+step) % len(boundary)
+        paths.append(path)
+    rear = max(paths, key=lambda path: sum(p.y for p in path)/len(path))
+    outline = rear+[new_right, new_left]
+    for i, point in enumerate(outline):
+        index = profile.addGeometry(Part.LineSegment(point, outline[(i+1) % len(outline)]), False)
+        profile.addConstraint(Sketcher.Constraint('Block', index))
 
     pad = doc.getObject('WristFlange')
     if pad is None:
         pad = body.newObject('PartDesign::Pad', 'WristFlange')
-    pad.Label = 'M4 ears — panel thickness'
+    pad.Label = 'Wrist shelf — panel thickness'
     pad.Profile = profile
     pad.setExpression('Length', 'MainParameters.PlateDepth')
     pad.Reversed = True
@@ -132,8 +157,10 @@ def build_mounts(doc):
         pocket.Visibility = False
         previous_tip.Visibility = True
         doc.recompute()
-    return {'holes': roots, 'hole_diameter_mm': 4.5, 'ear_radius_mm': radius,
-            'thickness_mm': pad.Length.Value, 'minimum_radial_material_mm': radius-2.25,
+    return {'holes': roots, 'hole_diameter_mm': 4.5, 'front_margin_mm': margin,
+            'thickness_mm': pad.Length.Value, 'front_edge_material_mm': margin-2.25,
+            'continuous_shelf': True,
+            'front_edge_world': [list(placement.multVec(p)) for p in (new_left, new_right)],
             'solid_count': len(pocket.Shape.Solids), 'shell_count': len(pocket.Shape.Shells),
             'valid': pocket.Shape.isValid(), 'base_volume_mm3': pocket.Shape.Volume,
             'added_volume_mm3': pocket.Shape.Volume-doc.MainBase.Shape.Volume,
