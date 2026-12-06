@@ -44,44 +44,6 @@ def sketch(doc, body, name, label, placement, geometry):
     return obj
 
 
-def triangulate_xy(indices, points):
-    """Ear-clip a planar footprint; retain its actual 3D vertex heights."""
-    ids = list(indices)
-    area = sum(points[a].x*points[b].y-points[b].x*points[a].y
-               for a,b in zip(ids,ids[1:]+ids[:1]))
-    if area < 0:
-        ids.reverse()
-
-    def cross(a,b,c):
-        return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x)
-
-    triangles = []
-    while len(ids) > 3:
-        found = False
-        for i,b in enumerate(ids):
-            a,c = ids[i-1],ids[(i+1)%len(ids)]
-            if cross(points[a],points[b],points[c]) < 1e-8:
-                continue
-            inside = False
-            for other in ids:
-                if other in (a,b,c):
-                    continue
-                p = points[other]
-                if min(cross(points[a],points[b],p), cross(points[b],points[c],p),
-                       cross(points[c],points[a],p)) >= -1e-8:
-                    inside = True
-                    break
-            if inside:
-                continue
-            triangles.append([a,b,c])
-            ids.pop(i)
-            found = True
-            break
-        assert found, 'Corner continuation footprint cannot be triangulated.'
-    triangles.append(ids)
-    return triangles
-
-
 def build_joint(doc):
     par = parameters(doc)
     pose = App.Placement(doc.Socket_T01.Placement)
