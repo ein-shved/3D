@@ -16,8 +16,10 @@ params=doc.MainParameters
 width=float(params.get('B5').Value)
 depth=float(params.get('B2').Value)
 land=float(params.get('B3').Value)
-assert width>14 and depth>=land>0
-shape,bed_x=namespace['build_skin'](keys,width,depth)
+opening=float(params.get('B1').Value)
+sag=float(params.get('B4').Value)
+assert width>opening and depth>land>0 and sag>=0
+shape,bed_x=namespace['build_skin'](keys,width,depth,width_x=width+sag,centre_x=sag/2)
 doc.MainPlateBlank.Shape=shape
 doc.MainPlate.BuildPlaneX=bed_x
 doc.recompute(None,True,True)

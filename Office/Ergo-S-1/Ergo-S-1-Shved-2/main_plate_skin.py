@@ -3,14 +3,17 @@ import FreeCAD as App
 import Part
 from collections import Counter
 
-def build_skin(keys, width=19.05, depth=3.0):
+def build_skin(keys, width=16.4, depth=3.0, width_x=None, centre_x=0.0):
+    # width is the Y dimension. X can include the one-sided bridge allowance
+    # while retaining the same shelf on both actual opening edges.
     h=width/2
+    hx=(width if width_x is None else width_x)/2
     tops=[];bottoms=[];cells={};polygons=[]
     def vertex(top,bottom):
         index=len(tops);tops.append(top);bottoms.append(bottom);return index
     for key in sorted(keys):
         pose=keys[key].Placement
-        cells[key]=[vertex(pose.multVec(App.Vector(x,y,0)),pose.multVec(App.Vector(x,y,-depth))) for x,y in [(-h,-h),(h,-h),(h,h),(-h,h)]]
+        cells[key]=[vertex(pose.multVec(App.Vector(x,y,0)),pose.multVec(App.Vector(x,y,-depth))) for x,y in [(centre_x-hx,-h),(centre_x+hx,-h),(centre_x+hx,h),(centre_x-hx,h)]]
         polygons.append(cells[key])
     for key in sorted(keys):
         c=int(key[1]);r=int(key[-1]);a=cells[key]
