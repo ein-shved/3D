@@ -18,13 +18,19 @@ depth=float(params.get('B2').Value)
 land=float(params.get('B3').Value)
 opening=float(params.get('B1').Value)
 sag=float(params.get('B4').Value)
+end_extension=float(params.get('B9').Value) if params.getContents('A9')=='EndExtension' else 0.0
 assert width>opening and depth>land>0 and sag>=0
-shape,bed_x=namespace['build_skin'](keys,width,depth,width_x=width+sag,centre_x=sag/2)
+shape,bed_x=namespace['build_skin'](keys,width,depth,width_x=width+sag,centre_x=sag/2,end_extension=end_extension)
 doc.MainPlateBlank.Shape=shape
 doc.MainPlate.BuildPlaneX=bed_x
 doc.recompute(None,True,True)
 main=doc.MainPlate
 assert main.Shape.isValid() and len(main.Shape.Solids)==1
+if doc.getObject('WristMountLayout') is not None:
+    layout_namespace={}
+    layout_file=root/'wrist_mount_layout.py'
+    exec(compile(layout_file.read_text(),str(layout_file),'exec'),layout_namespace)
+    layout_namespace['rebuild_wrist_layout'](doc,root)
 App.setActiveDocument(doc.Name)
 main.Visibility=True
 Gui.activeDocument().activeView().fitAll()
