@@ -97,17 +97,12 @@
   "outline_in_thumb_plane_mm": [
     [
       -8.2,
-      -9.2,
-      0.0
-    ],
-    [
-      29.9,
-      -18.725,
+      -32.9691696782,
       0.0
     ],
     [
       46.3,
-      -18.725,
+      -32.9691696782,
       0.0
     ],
     [
@@ -126,17 +121,59 @@
       0.0
     ]
   ],
+  "mounting": {
+    "holes": [
+      {
+        "centre_in_thumb_plane_mm": [
+          0.0,
+          -26.969169678208782,
+          0.0
+        ],
+        "centre_world": [
+          111.16979141987892,
+          48.49696087515959,
+          25.59191487176103
+        ],
+        "wrist_entry_y_mm": -20.66916967820878,
+        "wrist_outline_clearance_mm": 6.299968010386702
+      },
+      {
+        "centre_in_thumb_plane_mm": [
+          38.100000000000264,
+          -26.9446806327954,
+          0.0
+        ],
+        "centre_world": [
+          146.98030213258508,
+          35.48858279124325,
+          25.596587601914035
+        ],
+        "wrist_entry_y_mm": -20.6446806327954,
+        "wrist_outline_clearance_mm": 6.299656754110426
+      }
+    ],
+    "hole_diameter_mm": 4.5,
+    "edge_margin_mm": 6.0,
+    "under_wrist_mm": 6.3,
+    "front_y_mm": -32.969169678208786,
+    "axis_world": [
+      -0.06526051994650367,
+      -0.17930180493491107,
+      0.9816271834476646
+    ],
+    "same_plane_as_thumb_sockets": true
+  },
   "solid_count": 1,
   "shell_count": 1,
   "valid": true,
-  "volume_mm3": 4159.865625000037,
+  "volume_mm3": 6937.715240532944,
   "clearance_probe_count": 96,
   "intersection_with_main_body_mm3": 0.0,
   "sliced": false,
   "closed_mesh": true,
   "print_bounds_mm": [
     54.500000000000114,
-    56.500000000000085,
-    3.000000200000058
+    70.74416967820014,
+    3.0000002000000534
   ]
 }

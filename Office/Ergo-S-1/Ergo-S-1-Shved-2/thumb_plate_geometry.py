@@ -72,6 +72,50 @@ def build_thumb(doc):
     for socket in sockets:
         for x, y in [(-half_x, -half_y), (half_x, -half_y), (half_x, half_y), (-half_x, half_y)]:
             outer_points.append(inverse.multVec(socket.Placement.multVec(App.Vector(x, y, 0))))
+
+    # Each part has its own mounting plane: continue the planar stock
+    # toward the wrist, using the wrist outline only to locate the overlap.
+    for prop, value, description in [
+        ('MountHoleDiameter', 4.5, 'M4 through-hole diameter.'),
+        ('MountEdgeMargin', 6., 'Mounting-hole centre to the front edge.'),
+        ('MountUnderWrist', 6.3, 'Hole-centre depth inside the wrist footprint, measured in the thumb plane.')]:
+        if prop not in body.PropertiesList:
+            body.addProperty('App::PropertyLength', prop, 'Wrist mounting', description)
+            setattr(body, prop, value)
+    hole_diameter = body.MountHoleDiameter.Value
+    edge_margin = body.MountEdgeMargin.Value
+    under_wrist = body.MountUnderWrist.Value
+    assert edge_margin > hole_diameter/2 and under_wrist > hole_diameter/2
+    wrist_points = [inverse.multVec(v) for v in doc.WristRestContour.Shape.Wires[0].discretize(Deflection=.05)]
+    wrist_points = [App.Vector(p.x, p.y, 0) for p in wrist_points]
+    if (wrist_points[0]-wrist_points[-1]).Length > 1e-8:
+        wrist_points.append(wrist_points[0])
+    wrist_footprint = Part.Face(Part.makePolygon(wrist_points))
+    mount_centres = []
+    wrist_entries = []
+    # Keep the holes apart, below the first and last thumb columns.
+    for socket in (sockets[0], sockets[3]):
+        x = inverse.multVec(socket.Placement.Base).x
+        intersections = []
+        for a, b in zip(wrist_points, wrist_points[1:]):
+            if abs(b.x-a.x) < 1e-10:
+                continue
+            fraction = (x-a.x)/(b.x-a.x)
+            if -1e-9 <= fraction <= 1+1e-9:
+                y = a.y+fraction*(b.y-a.y)
+                if y < -half_y:
+                    intersections.append(y)
+        assert intersections, 'Wrist footprint entry not found.'
+        entry = max(intersections)
+        centre = App.Vector(x, entry-under_wrist, 0)
+        assert wrist_footprint.isInside(centre, 1e-6, True)
+        assert Part.Vertex(centre).distToShape(wrist_footprint.OuterWire)[0] > hole_diameter/2
+        mount_centres.append(centre)
+        wrist_entries.append(entry)
+    left = min(p.x for p in outer_points)
+    right = max(p.x for p in outer_points)
+    front = min(p.y for p in mount_centres)-edge_margin
+    outer_points.extend([App.Vector(left, front, 0), App.Vector(right, front, 0)])
     outline = convex_hull(outer_points)
     profile = polygon_sketch(body, 'ThumbOutline', 'Thumb plate — outer contour', placement, outline)
     pad = doc.getObject('ThumbBlank')
@@ -120,23 +164,46 @@ def build_thumb(doc):
         socket_report.append({'id': key, 'centre_world': list(socket.Placement.Base),
                               'position_in_thumb_plane_mm': list(inverse.multVec(socket.Placement.Base))})
 
-    body.Tip = previous
+    holes = doc.getObject('ThumbMountHoles')
+    if holes is None:
+        holes = body.newObject('Sketcher::SketchObject', 'ThumbMountHoles')
+    holes.Label = 'Thumb wrist mount — two M4 clearance holes'
+    while holes.GeometryCount:
+        holes.delGeometry(holes.GeometryCount-1)
+    holes.Placement = placement
+    for centre in mount_centres:
+        index = holes.addGeometry(Part.Circle(centre, App.Vector(0, 0, 1), hole_diameter/2), False)
+        holes.addConstraint(Sketcher.Constraint('DistanceX', index, 3, centre.x))
+        holes.addConstraint(Sketcher.Constraint('DistanceY', index, 3, centre.y))
+        holes.addConstraint(Sketcher.Constraint('Diameter', index, hole_diameter))
+    pocket = doc.getObject('ThumbMountPocket')
+    if pocket is None:
+        pocket = body.newObject('PartDesign::Pocket', 'ThumbMountPocket')
+    pocket.Label = 'Thumb wrist mount — M4 through holes'
+    pocket.BaseFeature = previous
+    pocket.Profile = holes
+    pocket.setExpression('Length', 'MainParameters.PlateDepth')
+    pocket.Reversed = False
+    pocket.Refine = True
+    construction.extend([holes, pocket])
+    body.Tip = pocket
     doc.recompute()
+    assert pocket.Shape.isValid() and len(pocket.Shape.Solids) == 1, pocket.getStatusString()
     for obj in construction:
         obj.Visibility = False
-    previous.Visibility = True
-    previous.ViewObject.ShapeColor = (.73, .85, .79)
-    previous.ViewObject.LineColor = (.2, .28, .25)
-    previous.ViewObject.DisplayMode = 'Flat Lines'
+    pocket.Visibility = True
+    pocket.ViewObject.ShapeColor = (.73, .85, .79)
+    pocket.ViewObject.LineColor = (.2, .28, .25)
+    pocket.ViewObject.DisplayMode = 'Flat Lines'
     body.Visibility = True
     doc.ThumbContours.Visibility = False
-    if previous_tip and previous_tip.Name not in ['ThumbBlank']+[c.Name for c in cuts]:
+    if previous_tip and previous_tip.Name not in ['ThumbBlank', 'ThumbMountPocket']+[c.Name for c in cuts]:
         body.Tip = previous_tip
-        previous.Visibility = False
+        pocket.Visibility = False
         previous_tip.Visibility = True
         doc.recompute()
 
-    shape = previous.Shape
+    shape = pocket.Shape
     # Verify the actual release geometry and continuous apertures against
     # the original local axes, not just the BRep validity flag.
     probes = 0
@@ -150,6 +217,17 @@ def build_thumb(doc):
             assert not shape.isInside(socket.Placement.multVec(App.Vector(0, sign*(opening/2+.15), -land-.3)), 1e-6, False)
             probes += 2
     assert len(shape.Shells) == 1
+    mount_report = []
+    for centre, entry in zip(mount_centres, wrist_entries):
+        world = placement.multVec(centre)
+        void = Part.makeCylinder(hole_diameter/2-.001, depth, world, -normal)
+        ring = Part.makeCylinder(edge_margin, depth, world, -normal).cut(
+            Part.makeCylinder(hole_diameter/2+.001, depth, world, -normal))
+        assert void.common(shape).Volume < 1e-6
+        assert ring.cut(shape).Volume < 1e-6
+        mount_report.append({'centre_in_thumb_plane_mm': list(centre), 'centre_world': list(world),
+                             'wrist_entry_y_mm': entry,
+                             'wrist_outline_clearance_mm': Part.Vertex(centre).distToShape(wrist_footprint.OuterWire)[0]})
     return {'sockets': socket_report, 'socket_count': len(sockets), 'opening_mm': [opening, opening],
             'plate_thickness_mm': depth, 'latch_land_mm': land, 'underside_bevel_deg': 45,
             'minimum_side_rim_mm': rim, 'end_extension_mm': extension,
@@ -157,6 +235,10 @@ def build_thumb(doc):
             'bridge_sag_compensation_mm': 0, 'print_orientation': 'flat underside on bed',
             'coplanarity_error_mm': plane_error, 'normal_difference': normal_error,
             'outline_in_thumb_plane_mm': [list(p) for p in outline],
+            'mounting': {'holes': mount_report, 'hole_diameter_mm': hole_diameter,
+                         'edge_margin_mm': edge_margin, 'under_wrist_mm': under_wrist,
+                         'front_y_mm': front, 'axis_world': list(normal),
+                         'same_plane_as_thumb_sockets': True},
             'solid_count': len(shape.Solids), 'shell_count': len(shape.Shells),
             'valid': shape.isValid(), 'volume_mm3': shape.Volume, 'clearance_probe_count': probes,
             'intersection_with_main_body_mm3': shape.common(doc.Body.Shape).Volume,
