@@ -1,0 +1,30 @@
+{
+  "tip": "OriginalBridgeRecessFill",
+  "recess_faces": [
+    "Face139",
+    "Face57",
+    "Face55"
+  ],
+  "front_plane": "Face13",
+  "front_normal_world": [
+    -0.18391271620606323,
+    -0.900619088448618,
+    0.39377832639657606
+  ],
+  "front_point_world": [
+    93.04777532736576,
+    82.37465085280137,
+    25.515535575966805
+  ],
+  "added_volume_mm3": 56.87279877722063,
+  "final_volume_mm3": 26524.79393953061,
+  "is_valid": true,
+  "solid_count": 1,
+  "shell_count": 1,
+  "new_front_plane_area_mm2": 15.068477351074867,
+  "new_material_minimum_gap_to_thumb_mm": 1.214175959108492e-13,
+  "assembly_intersection_mm3": 0.0,
+  "removed_existing_base_mm3": 0.0,
+  "sliced": false,
+  "closed_mesh": true
+}
