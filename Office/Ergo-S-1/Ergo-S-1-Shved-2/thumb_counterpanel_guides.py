@@ -34,6 +34,7 @@ def build_guides(doc,root):
         params.setEditorMode('NominalContactGap',1)
         params.addProperty('App::PropertyString','SelectedBoundaries','Mating')
         params.SelectedBoundaries='OriginalBridgeCountersink: Edge572 (C–L trim), Edge722 (C–D)'
+    params.setExpression('BoreDiameter','OriginalBridgeParameters.BoreDiameter')
     originals=[doc.BaseThumbGuide_Lower_Centre1.Shape.copy(),doc.BaseThumbGuide_Lower_Centre2.Shape.copy()]
     vertices={k:App.Vector(*v) for k,v in source['layers']['Lower']['vertices_world'].items()}
     outline=[vertices[k] for k in ['L','J','D','C']]
@@ -137,6 +138,7 @@ def build_guides(doc,root):
         if abs(face.normalAt((u0+u1)/2,(v0+v1)/2).dot(axis))<1e-6:
             intersection=face.common(trial)
             if intersection.Area>1e-6:
+                intersection.reverse()
                 walls.append(intersection)
     assert len(walls)==6
     for i,shape in enumerate(walls,1):
