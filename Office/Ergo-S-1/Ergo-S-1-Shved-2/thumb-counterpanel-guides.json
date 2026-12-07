@@ -109,7 +109,7 @@
   ],
   "thumb_root_fraction": 0.6972432328026553,
   "closing_edge_length_mm": 4.027706314829099,
-  "new_point_on_thumb_distance_mm": 9.127086697919487e-14,
+  "new_point_on_thumb_distance_mm": 7.105427357601002e-15,
   "temporary_face_objects": [
     "ThumbCounterContact1",
     "ThumbCounterContact2",
