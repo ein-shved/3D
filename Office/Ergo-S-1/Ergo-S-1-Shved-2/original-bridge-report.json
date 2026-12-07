@@ -59,9 +59,9 @@
   ],
   "radial_material_checked_mm": 1.0,
   "missing_head_support_ring_mm3": 0.0,
-  "blank_volume_mm3": 26508.463887538896,
-  "final_volume_mm3": 26467.921161762642,
-  "removed_volume_mm3": 40.542725776253064,
+  "blank_volume_mm3": 28008.086176199686,
+  "final_volume_mm3": 27967.543449948378,
+  "removed_volume_mm3": 40.54272625130761,
   "solid_count": 1,
   "shell_count": 1,
   "thumb_volume_mm3": 7575.54797938207,
@@ -69,7 +69,7 @@
   "assembly_intersection_mm3": 0.0,
   "sliced": false,
   "complete_base_tip": "ManualRecessFill",
-  "complete_base_volume_mm3": 26533.688905894684,
+  "complete_base_volume_mm3": 26531.80132641019,
   "manual_recess_report": "manual-recess-fill-report.json",
   "closed_mesh": true
 }
