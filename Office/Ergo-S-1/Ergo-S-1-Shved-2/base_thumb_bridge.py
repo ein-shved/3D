@@ -87,27 +87,48 @@ def build_bridge(doc, root):
     axis = n1+n2
     axis.normalize()
     rotation = App.Rotation(App.Vector(0,0,1),axis)
-    bore, mouth = par.BoreDiameter.Value, par.HeadDiameter.Value
-    head_radius = (mouth-.5)/2
-    roof,underside = [],[]
-    for i in range(32):
-        angle = 2*math.pi*i/32
-        point = centre+rotation.multVec(App.Vector(head_radius*math.cos(angle),head_radius*math.sin(angle),0))
-        intersections = Part.makeLine(point-axis*10,point+axis*4).common(blank_shape)
-        assert intersections.Vertexes, 'Insufficient material for the screw head.'
-        distances = [(v.Point-point).dot(axis) for v in intersections.Vertexes]
-        roof.append(max(distances))
-        underside.append(min(distances))
-    head_offset = min(roof)-par.HeadFlushMargin.Value
-    head_centre = centre+axis*head_offset
     half_angle = math.radians(par.CountersinkAngle.Value/2)
-    cone_depth = (mouth-bore)/(2*math.tan(half_angle))
-    ring_outer = mouth/2+1.
-    ring = Part.makeCylinder(ring_outer,.2,head_centre-axis*.2,-axis).cut(
-        Part.makeCylinder(mouth/2+.1,.2,head_centre-axis*.2,-axis))
-    missing_ring = ring.cut(blank_shape).Volume
-    assert missing_ring < 1e-5, 'M4 head needs a wider web; reduce screw size.'
-    assert head_offset-cone_depth-min(underside) > .8, 'Insufficient material below the countersink.'
+    def cross_section(radius):
+        high,low = [],[]
+        for i in range(32):
+            angle = 2*math.pi*i/32
+            point = centre+rotation.multVec(App.Vector(radius*math.cos(angle),radius*math.sin(angle),0))
+            intersections = Part.makeLine(point-axis*10,point+axis*4).common(blank_shape)
+            if not intersections.Vertexes:
+                return None,None
+            distances = [(v.Point-point).dot(axis) for v in intersections.Vertexes]
+            high.append(max(distances))
+            low.append(min(distances))
+        return high,low
+    candidates = [(par.BoreDiameter.Value,par.HeadDiameter.Value)]
+    if par.BoreDiameter.Value >= 4:
+        candidates.append((3.4,6.1))
+    fit_trials = []
+    for bore,mouth in candidates:
+        roof,_ = cross_section((mouth-.5)/2)
+        if roof is None:
+            fit_trials.append({'bore_mm':bore,'fits':False,'reason':'head lacks support'})
+            continue
+        head_offset = min(roof)-par.HeadFlushMargin.Value
+        head_centre = centre+axis*head_offset
+        cone_depth = (mouth-bore)/(2*math.tan(half_angle))
+        _,neck_bottom = cross_section(bore/2+.1)
+        assert neck_bottom is not None
+        minimum_neck = head_offset-cone_depth-max(neck_bottom)
+        ring = Part.makeCylinder(mouth/2+1.,.2,head_centre-axis*.2,-axis).cut(
+            Part.makeCylinder(mouth/2+.1,.2,head_centre-axis*.2,-axis))
+        missing_ring = ring.cut(blank_shape).Volume
+        fits = minimum_neck >= 1. and missing_ring < 1e-5
+        fit_trials.append({'bore_mm':bore,'head_diameter_mm':mouth,'minimum_neck_mm':minimum_neck,
+                           'missing_support_mm3':missing_ring,'fits':fits})
+        if fits:
+            break
+    else:
+        raise ValueError('Neither permitted screw has sufficient support at the selected position.')
+    par.BoreDiameter = bore
+    par.HeadDiameter = mouth
+    thread = 'M3' if bore < 4 else 'M4'
+    par.Fastener = thread+', 90 degree countersunk head'
 
     def circle_sketch(name,label,offset,radius):
         sketch = doc.getObject(name)
@@ -121,11 +142,11 @@ def build_bridge(doc, root):
         sketch.addConstraint(Sketcher.Constraint('Block',index))
         return sketch
 
-    hole_sketch = circle_sketch('OriginalBridgeBoreProfile','Bridge — M4 clearance bore',1,bore/2)
+    hole_sketch = circle_sketch('OriginalBridgeBoreProfile','Bridge — '+thread+' clearance bore',1,bore/2)
     pocket = doc.getObject('OriginalBridgeBore')
     if pocket is None:
         pocket = doc.Body.newObject('PartDesign::Pocket','OriginalBridgeBore')
-    pocket.Label = 'Bridge — through bore 4.5 mm'
+    pocket.Label = 'Bridge — through bore %.1f mm'%bore
     pocket.BaseFeature = blank
     pocket.Profile = hole_sketch
     pocket.Type = 'ThroughAll'
@@ -139,7 +160,7 @@ def build_bridge(doc, root):
     countersink = doc.getObject('OriginalBridgeCountersink')
     if countersink is None:
         countersink = doc.Body.newObject('PartDesign::SubtractiveLoft','OriginalBridgeCountersink')
-    countersink.Label = 'Bridge — M4 countersink, 90 degrees, head 8 mm'
+    countersink.Label = 'Bridge — '+thread+' countersink, 90 degrees, head %.1f mm'%mouth
     countersink.BaseFeature = pocket
     countersink.Profile = sections[0]
     countersink.Sections = sections[1:]
@@ -176,9 +197,9 @@ def build_bridge(doc, root):
               'edge_fraction':par.EdgeFraction,'centre_world':list(centre),'axis_world':list(axis),
               'axis_definition':'mean normal of the two faces adjoining selected J-C edge',
               'adjoining_face_angle_deg':math.degrees(n1.getAngle(n2)),
-              'fastener':'M4 countersunk, 90 degree head','bore_mm':bore,'head_diameter_mm':mouth,
+              'fastener':thread+' countersunk, 90 degree head','bore_mm':bore,'head_diameter_mm':mouth,
               'countersink_depth_mm':cone_depth,'head_plane_offset_from_edge_mm':head_offset,
-              'minimum_countersink_neck_mm':head_offset-cone_depth-min(underside),
+              'minimum_countersink_neck_mm':minimum_neck,'fit_trials':fit_trials,
               'radial_material_checked_mm':1.,'missing_head_support_ring_mm3':missing_ring,
               'blank_volume_mm3':blank_shape.Volume,'final_volume_mm3':result.Volume,
               'removed_volume_mm3':removed,'solid_count':len(result.Solids),'shell_count':len(result.Shells),
