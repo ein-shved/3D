@@ -91,7 +91,7 @@
   "end_extension_mm": 1.0,
   "minimum_end_rim_after_bevel_mm": 0.7000000000000002,
   "bridge_sag_compensation_mm": 0,
-  "print_orientation": "flat underside on bed",
+  "print_orientation": "Thumb local XY; bounding box minimum at zero. Print orientation not reviewed.",
   "coplanarity_error_mm": 1.1368683772161603e-13,
   "normal_difference": 1.7680977025406038e-15,
   "outline_in_thumb_plane_mm": [
@@ -166,14 +166,17 @@
   "solid_count": 1,
   "shell_count": 1,
   "valid": true,
-  "volume_mm3": 6937.715240532944,
+  "volume_mm3": 7575.816106748197,
   "clearance_probe_count": 96,
   "intersection_with_main_body_mm3": 0.0,
   "sliced": false,
   "closed_mesh": true,
   "print_bounds_mm": [
-    54.500000000000114,
-    70.74416967820014,
-    3.0000002000000534
-  ]
+    58.443101906029156,
+    70.74416967820005,
+    13.945538957054593
+  ],
+  "baseline_volume_mm3": 6937.715240532944,
+  "tip": "ThumbCounterpanelBore",
+  "counterpanel_report": "thumb-counterpanel-solid-report.json"
 }
