@@ -1,0 +1,33 @@
+{
+  "tip": "ManualRecessFill",
+  "guide_faces": [
+    "RecessGuideFace",
+    "RecessGuideFace001",
+    "RecessGuideLowerFace",
+    "RecessGuideLowerFace001"
+  ],
+  "closing_face_count": 10,
+  "added_volume_mm3": 65.76772535976424,
+  "final_base_volume_mm3": 26533.68890589469,
+  "is_valid": true,
+  "solid_count": 1,
+  "shell_count": 1,
+  "minimum_new_material_gap_to_thumb_mm": 0.3494402417136745,
+  "corner_thicknesses_mm": {
+    "S": 3.000000000000002,
+    "A": 2.9999999999999956,
+    "R": 2.9999999999999964,
+    "E": 3.000000000000002
+  },
+  "guide_area_errors_mm2": {
+    "RecessGuideFace": 0.0,
+    "RecessGuideFace001": 0.0,
+    "RecessGuideLowerFace": 0.0,
+    "RecessGuideLowerFace001": 0.0
+  },
+  "removed_existing_base_mm3": 0.0,
+  "assembly_intersection_mm3": 0.0,
+  "thumb_volume_change_mm3": 0.0,
+  "sliced": false,
+  "closed_mesh": true
+}
