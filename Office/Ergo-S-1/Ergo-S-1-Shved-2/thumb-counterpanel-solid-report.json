@@ -1,0 +1,37 @@
+{
+  "body": "ThumbBody",
+  "tip": "ThumbCounterpanelBore",
+  "raw_counterpanel_volume_mm3": 684.652107933995,
+  "socket_trimmed_counterpanel_volume_mm3": 665.479061068118,
+  "baseline_volume_mm3": 6937.715240532944,
+  "final_volume_mm3": 7575.816106748197,
+  "net_added_volume_mm3": 638.1008662152526,
+  "solid_count": 1,
+  "shell_count": 1,
+  "is_valid": true,
+  "closed_mesh": true,
+  "assembly_intersection_mm3": 0.0,
+  "clamping_contact_area_mm2": 0.0,
+  "side_gap_to_original_thumb_mm": 0.2999999999999762,
+  "material_removed_from_original_thumb_mm3": 0.0,
+  "guide_face_area_errors_mm2": {
+    "ThumbCounterContact1": 0.0,
+    "ThumbCounterContact2": 0.0,
+    "ThumbCounterContact3": 0.0,
+    "ThumbCounterOutside1": 2.842170943040401e-14
+  },
+  "bore_mm": 3.4,
+  "bore_axis_world": [
+    -0.4578171563096915,
+    0.30811148218424633,
+    0.8339488988749456
+  ],
+  "nut": "external ordinary M3 nut; no recess",
+  "print_bounds_mm": [
+    58.443101906029156,
+    70.74416967820005,
+    13.945538957054593
+  ],
+  "stl_axes": "Thumb local XY; bounding box minimum at zero. Print orientation not reviewed.",
+  "sliced": false
+}
