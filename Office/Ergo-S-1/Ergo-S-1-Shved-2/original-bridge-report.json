@@ -69,7 +69,7 @@
   "assembly_intersection_mm3": 0.0,
   "sliced": false,
   "complete_base_tip": "ManualRecessFill",
-  "complete_base_volume_mm3": 26531.80132641019,
+  "complete_base_volume_mm3": 28031.423614434407,
   "manual_recess_report": "manual-recess-fill-report.json",
   "closed_mesh": true
 }
