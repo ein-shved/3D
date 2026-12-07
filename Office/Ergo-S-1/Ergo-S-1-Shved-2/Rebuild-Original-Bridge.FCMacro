@@ -31,3 +31,7 @@ Gui.updateGui()
 doc.save()
 print('Original-style base transition and countersunk screw bore saved; no slicing performed.')
 print(json.dumps(report,indent=2))
+
+if doc.getObject('ThumbCounterpanelBlank') is not None:
+    counterpanel_macro=root/'Rebuild-Thumb-Counterpanel.FCMacro'
+    exec(compile(counterpanel_macro.read_text(),str(counterpanel_macro),'exec'),{'__file__':str(counterpanel_macro)})

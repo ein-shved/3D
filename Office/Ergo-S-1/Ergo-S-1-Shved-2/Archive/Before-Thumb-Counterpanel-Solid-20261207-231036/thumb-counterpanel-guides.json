@@ -1,0 +1,120 @@
+{
+  "representation": "open temporary faces and wires only; solids unchanged",
+  "base_boundaries": "OriginalBridgeCountersink: Edge572 (C\u2013L trim), Edge722 (C\u2013D)",
+  "contact_source_faces": [
+    "Lower_Centre1",
+    "Lower_Centre2",
+    "Lower_ThumbEdge (partial J/D/Q, bounded by projected C-D)"
+  ],
+  "nominal_contact_gap_mm": 0.0,
+  "contact_area_mm2": 145.4914708334448,
+  "trial_thickness_mm": 3.0,
+  "thickness_reference": "At screw axis; outside plane perpendicular to screw axis",
+  "outside_plane_point_world": [
+    122.53817129091846,
+    94.04410735402182,
+    25.34986732860177
+  ],
+  "outside_plane_normal_world": [
+    -0.4578171563096915,
+    0.30811148218424633,
+    0.8339488988749456
+  ],
+  "projection_direction_world": [
+    0.4578171563096915,
+    -0.30811148218424633,
+    -0.8339488988749456
+  ],
+  "local_axial_thickness_range_mm": [
+    2.5171719493829157,
+    3.8606040648692828
+  ],
+  "outside_planarity_error_mm": 7.993605777301127e-15,
+  "outside_extended_to": "Thumb underside; right side follows selected C-D projected along screw axis and continued beyond D",
+  "projection_reference_edge": "OriginalBridgeCountersink.Edge722 (C-D)",
+  "projected_reference_world": [
+    [
+      118.16106748171846,
+      99.07428017406102,
+      21.088494447338032
+    ],
+    [
+      132.6767687888102,
+      98.41848021407935,
+      29.299545029907073
+    ]
+  ],
+  "projected_reference_continuation_endpoint_world": [
+    140.13503002142718,
+    98.08152595231776,
+    33.51843593592982
+  ],
+  "upper_reference_projection_world": [
+    [
+      115.33843994745988,
+      100.9739118091983,
+      26.23012597356403
+    ],
+    [
+      131.20365706331893,
+      99.40988612997535,
+      31.982930491683426
+    ]
+  ],
+  "outside_area_before_socket_trim_mm2": 275.99378895138045,
+  "outside_area_after_socket_trim_mm2": 258.9649852638443,
+  "socket_clearance": "All six 14 x 17 mm underside exit profiles projected along Thumb switch axes",
+  "socket_overlap_area_mm2": 0.0,
+  "underside_join_world": {
+    "L": [
+      117.3415541489603,
+      78.16244615079813,
+      28.364706359990464
+    ],
+    "Q": [
+      140.13503002142718,
+      98.08152595231776,
+      33.51843593592982
+    ]
+  },
+  "underside_join_remaining_length_mm": 24.44930073161245,
+  "bore_mm": 3.4,
+  "axis_world": [
+    -0.4578171563096915,
+    0.30811148218424633,
+    0.8339488988749456
+  ],
+  "axis_point_world": [
+    119.96648855754749,
+    95.77485284436898,
+    30.034383743490487
+  ],
+  "nut": "external M3 nut; no recess and no nut geometry",
+  "new_edge_world": [
+    [
+      131.20365706331893,
+      99.40988612997535,
+      31.982930491683426
+    ],
+    [
+      134.97396465775952,
+      99.03820146576865,
+      33.35006227472825
+    ]
+  ],
+  "new_face_vertices": [
+    "J",
+    "D",
+    "Q"
+  ],
+  "thumb_root_fraction": 0.6972432328026553,
+  "closing_edge_length_mm": 4.027706314829099,
+  "new_point_on_thumb_distance_mm": 9.127086697919487e-14,
+  "temporary_face_objects": [
+    "ThumbCounterContact1",
+    "ThumbCounterContact2",
+    "ThumbCounterContact3",
+    "ThumbCounterOutside1"
+  ],
+  "solid_count_in_guides": 0
+}
