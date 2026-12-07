@@ -148,4 +148,16 @@ def build_counterpanel(doc, root):
         'sliced': False,
     }
     (root/'thumb-counterpanel-solid-report.json').write_text(json.dumps(summary, indent=2)+'\n')
+    plate_path = root/'thumb-plate-report.json'
+    if plate_path.exists():
+        plate_report = json.loads(plate_path.read_text())
+        plate_report.update({
+            'baseline_volume_mm3': baseline.Shape.Volume,
+            'volume_mm3': result.Volume, 'tip': pocket.Name,
+            'counterpanel_report': 'thumb-counterpanel-solid-report.json',
+            'print_bounds_mm': summary['print_bounds_mm'],
+            'print_orientation': summary['stl_axes'],
+            'closed_mesh': True, 'sliced': False,
+        })
+        plate_path.write_text(json.dumps(plate_report, indent=2)+'\n')
     return summary
