@@ -8,7 +8,7 @@
   ],
   "nominal_contact_gap_mm": 0.0,
   "contact_area_mm2": 142.41185972403434,
-  "trial_thickness_mm": 4.2,
+  "trial_thickness_mm": 3.0,
   "bore_mm": 3.4,
   "axis_world": [
     -0.4578171563096915,

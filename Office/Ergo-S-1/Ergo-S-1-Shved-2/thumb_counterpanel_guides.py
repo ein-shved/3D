@@ -18,7 +18,7 @@ def build_guides(doc,root):
         params=doc.addObject('App::FeaturePython','ThumbCounterpanelGuideParameters')
         params.Label='Thumb mating-panel draft parameters'
     for prop,value,description in [
-        ('TrialThickness',4.2,'Draft thickness along the screw axis; not yet a solid.'),
+        ('TrialThickness',3.0,'Draft thickness along the screw axis; not yet a solid.'),
         ('BoreDiameter',report['bore_mm'],'Same through-bore as the base.'),
         ]:
         if prop not in params.PropertiesList:
