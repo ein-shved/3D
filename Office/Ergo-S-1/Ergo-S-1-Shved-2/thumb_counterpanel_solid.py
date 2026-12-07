@@ -74,7 +74,8 @@ def build_counterpanel(doc, root):
         sketch = doc.ThumbBody.newObject('Sketcher::SketchObject', 'ThumbCounterpanelBoreProfile')
     sketch.Label = 'Thumb mating panel — coaxial M3 bore'
     sketch.Placement = App.Placement(centre+axis, App.Rotation(App.Vector(0, 0, 1), axis))
-    sketch.delAllGeometry()
+    for index in reversed(range(sketch.GeometryCount)):
+        sketch.delGeometry(index)
     radius = report['bore_mm']/2
     circle = sketch.addGeometry(Part.Circle(App.Vector(), App.Vector(0, 0, 1), radius), False)
     sketch.addConstraint(Sketcher.Constraint('Coincident', circle, 3, -1, 1))
