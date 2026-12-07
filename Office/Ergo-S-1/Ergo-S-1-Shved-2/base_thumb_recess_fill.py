@@ -15,7 +15,10 @@ def build_fill(doc, root):
         params.addProperty('App::PropertyLength', 'AssemblyGap', 'Dimensions')
         params.RecessFaces = (source, ['Face139', 'Face57', 'Face55'])
         params.FrontPlane = (source, ['Face13'])
+        params.AssemblyGap = doc.OriginalBridgeParameters.AssemblyGap.Value
         params.setExpression('AssemblyGap', 'OriginalBridgeParameters.AssemblyGap')
+    doc.recompute()
+    assert params.AssemblyGap.Value > 0
     front_object, front_names = params.FrontPlane
     reference = front_object.Shape.getElement(front_names[0])
     normal = reference.normalAt(0, 0)
