@@ -1,0 +1,59 @@
+{
+  "source_guides": [
+    "BaseThumbGuide_Upper_C5Edge",
+    "BaseThumbGuide_Upper_Corner",
+    "BaseThumbGuide_Upper_CornerToBrace",
+    "BaseThumbGuide_Upper_BraceToThumb",
+    "BaseThumbGuide_Upper_Centre1",
+    "BaseThumbGuide_Upper_Centre2",
+    "BaseThumbGuide_Upper_ThumbEdge",
+    "BaseThumbGuide_Upper_C6Edge",
+    "BaseThumbGuide_Lower_C5Edge",
+    "BaseThumbGuide_Lower_Corner",
+    "BaseThumbGuide_Lower_CornerToBrace",
+    "BaseThumbGuide_Lower_BraceToThumb",
+    "BaseThumbGuide_Lower_Centre1",
+    "BaseThumbGuide_Lower_Centre2",
+    "BaseThumbGuide_Lower_ThumbEdge",
+    "BaseThumbGuide_Lower_C6Edge"
+  ],
+  "assembly_gap_mm": 0.3,
+  "actual_minimum_gap_mm": 0.30000000000001725,
+  "reference_edge": [
+    "BaseThumbGuide_Upper_Centre1",
+    [
+      "Edge2"
+    ]
+  ],
+  "edge_fraction": 0.5,
+  "centre_world": [
+    119.96648855754749,
+    95.77485284436898,
+    30.034383743490487
+  ],
+  "axis_world": [
+    -0.4578171563096915,
+    0.30811148218424633,
+    0.8339488988749456
+  ],
+  "axis_definition": "mean normal of the two faces adjoining selected J-C edge",
+  "adjoining_face_angle_deg": 6.5712111557877035,
+  "fastener": "M4 countersunk, 90 degree head",
+  "bore_mm": 4.5,
+  "head_diameter_mm": 8.0,
+  "countersink_depth_mm": 1.7500000000000002,
+  "head_plane_offset_from_edge_mm": -0.09638165439643598,
+  "minimum_countersink_neck_mm": 0.9475631691485176,
+  "radial_material_checked_mm": 1.0,
+  "missing_head_support_ring_mm3": 0.0,
+  "blank_volume_mm3": 26508.463839320404,
+  "final_volume_mm3": 26430.872620520495,
+  "removed_volume_mm3": 77.59121879990926,
+  "solid_count": 1,
+  "shell_count": 1,
+  "thumb_volume_mm3": 6937.715240532937,
+  "removed_from_original_base_mm3": 0.0,
+  "assembly_intersection_mm3": 0.0,
+  "sliced": false,
+  "closed_mesh": true
+}
