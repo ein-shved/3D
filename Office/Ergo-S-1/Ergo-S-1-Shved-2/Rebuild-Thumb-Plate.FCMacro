@@ -33,6 +33,3 @@ doc.save()
 print('Independent six-switch thumb plate saved; no slicing performed.')
 print(json.dumps(report,indent=2))
 
-if doc.getObject('BaseThumbJointParameters') is not None:
-    joint_macro=root/'Rebuild-Base-Thumb-Joint.FCMacro'
-    exec(compile(joint_macro.read_text(),str(joint_macro),'exec'),{'__file__':str(joint_macro)})

@@ -29,6 +29,3 @@ Gui.activeDocument().activeView().fitAll()
 doc.save()
 print('Continuous M4 mounting shelf and complete base saved; no slicing performed.')
 
-if doc.getObject('BaseThumbJointParameters') is not None:
-    joint_macro=root/'Rebuild-Base-Thumb-Joint.FCMacro'
-    exec(compile(joint_macro.read_text(),str(joint_macro),'exec'),{'__file__':str(joint_macro)})
