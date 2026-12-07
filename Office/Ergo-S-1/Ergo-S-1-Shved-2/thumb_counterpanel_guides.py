@@ -53,7 +53,11 @@ def build_guides(doc,root):
     assert 0<fraction<1
     if 'ProjectionReferenceEdge' not in params.PropertiesList:
         params.addProperty('App::PropertyLinkSub','ProjectionReferenceEdge','Mating','C-D edge projected along the screw axis to the upper closing face and outside plane.')
-    params.ProjectionReferenceEdge=(doc.OriginalBridgeCountersink,['Edge722'])
+    reference_edges=[i+1 for i,e in enumerate(doc.OriginalBridgeCountersink.Shape.Edges)
+                     if len(e.Vertexes)==2 and
+                     all(any((v.Point-vertices[k]).Length<1e-6 for v in e.Vertexes) for k in ['C','D'])]
+    assert len(reference_edges)==1
+    params.ProjectionReferenceEdge=(doc.OriginalBridgeCountersink,['Edge%d'%reference_edges[0]])
     assert Part.Vertex(vertices['Q']).distToShape(thumb_reference)[0]<1e-6
     closing=Part.Face(Part.makePolygon([vertices[k] for k in ['J','D','Q','J']]))
     if closing.normalAt(0,0).dot(axis)>0:closing.reverse()
@@ -197,7 +201,7 @@ def build_guides(doc,root):
             'local_axial_thickness_range_mm':[min(local_thicknesses),max(local_thicknesses)],
             'outside_planarity_error_mm':max(abs((v.Point-plane_point).dot(axis)) for v in outside.Vertexes),
             'outside_extended_to':'Thumb underside; right side follows selected C-D projected along screw axis and continued beyond D',
-            'projection_reference_edge':'OriginalBridgeCountersink.Edge722 (C-D)',
+            'projection_reference_edge':'OriginalBridgeCountersink.Edge%d (C-D)'%reference_edges[0],
             'projected_reference_world':[list(project(vertices[k])) for k in ['C','D']],
             'projected_reference_continuation_endpoint_world':list(join['Q']),
             'upper_reference_projection_world':[list(upper_c),list(vertices['D'])],

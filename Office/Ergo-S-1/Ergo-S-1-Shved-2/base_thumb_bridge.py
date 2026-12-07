@@ -63,7 +63,19 @@ def build_bridge(doc, root):
     polygon = [App.Vector(p.x,p.y,-100) for p in polygon]
     keep = face(polygon).extrude(App.Vector(0,0,200))
     keep.Placement = pose.multiply(keep.Placement)
+    gap_offcuts = bridge.cut(keep)
     bridge = bridge.common(keep).removeSplitter()
+    # The infinite clearance plane also grazes the remote A corner of the
+    # main plate. Preserve its isolated micro-chip so both adjoining planes
+    # merge cleanly when the bridge is joined to the original plate.
+    corner_repairs = []
+    for chip in gap_offcuts.Solids:
+        if (chip.Volume < 1e-3
+                and max(chip.BoundBox.XLength,chip.BoundBox.YLength,chip.BoundBox.ZLength) < .2
+                and Part.Vertex(bottom['A']).distToShape(chip)[0] < 1e-6
+                and chip.distToShape(doc.ThumbBody.Shape)[0] >= par.AssemblyGap.Value):
+            corner_repairs.append(chip.Volume)
+            bridge = bridge.fuse(chip).removeSplitter()
     blank_shape = doc.WristBoltPocket.Shape.fuse(bridge).removeSplitter()
     assert blank_shape.isValid() and len(blank_shape.Solids) == len(blank_shape.Shells) == 1
 
@@ -195,6 +207,7 @@ def build_bridge(doc, root):
         countersink.ViewObject.DiffuseColor = colours
         countersink.ViewObject.DisplayMode = 'Flat Lines'
     report = {'source_guides':[o.Name for o in face_objects],
+              'remote_corner_repair_volumes_mm3':corner_repairs,
               'assembly_gap_mm':par.AssemblyGap.Value,'actual_minimum_gap_mm':distance,
               'whole_thumb_minimum_distance_mm':result.distToShape(doc.ThumbBody.Shape)[0],
               'reference_edge':[par.ReferenceEdge[0].Name,list(par.ReferenceEdge[1])],
