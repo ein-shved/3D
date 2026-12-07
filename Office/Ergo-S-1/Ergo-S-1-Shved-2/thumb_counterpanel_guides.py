@@ -1,6 +1,5 @@
 """Mating-panel construction faces beneath the selected central base patch."""
 import json
-import math
 import FreeCAD as App
 import Part
 
@@ -11,14 +10,13 @@ def build_guides(doc,root):
     centre=App.Vector(*report['centre_world'])
     axis=App.Vector(*report['axis_world'])
     rotation=App.Rotation(App.Vector(0,0,1),axis)
-    inverse=rotation.inverted()
     bodies_before=[doc.Body.Shape.Volume,doc.ThumbBody.Shape.Volume]
     params=doc.getObject('ThumbCounterpanelGuideParameters')
     if params is None:
         params=doc.addObject('App::FeaturePython','ThumbCounterpanelGuideParameters')
         params.Label='Thumb mating-panel draft parameters'
     for prop,value,description in [
-        ('TrialThickness',3.0,'Draft thickness along the screw axis; not yet a solid.'),
+        ('TrialThickness',3.0,'Thickness at the screw axis to the single planar outside face; not yet a solid.'),
         ('BoreDiameter',report['bore_mm'],'Same through-bore as the base.'),
         ]:
         if prop not in params.PropertiesList:
@@ -48,12 +46,34 @@ def build_guides(doc,root):
     originals=[doc.BaseThumbGuide_Lower_Centre1.Shape.copy(),doc.BaseThumbGuide_Lower_Centre2.Shape.copy(),closing]
     outline=[vertices[k] for k in ['L','J','Q','D','C']]
     thickness=params.TrialThickness.Value
+    # Locate the actual contact surface on the screw axis. The outside is
+    # one plane normal to that axis, rather than a translated faceted skin.
+    intersections=[]
+    for face in originals:
+        normal=face.normalAt(0,0)
+        height=normal.dot(face.Vertexes[0].Point-centre)/normal.dot(axis)
+        point=centre+axis*height
+        if Part.Vertex(point).distToShape(face)[0]<1e-6:
+            intersections.append(height)
+    assert intersections
+    contact_height=max(intersections)
+    plane_point=centre+axis*(contact_height-thickness)
+    def project(point):
+        return point-axis*((point-plane_point).dot(axis))
+    lower_outline=[project(p) for p in outline]
+    outside=Part.Face(Part.makePolygon(lower_outline+[lower_outline[0]]))
+    if outside.normalAt(0,0).dot(axis)>0:outside.reverse()
+    local_thicknesses=[(p-plane_point).dot(axis) for p in outline]
+    assert min(local_thicknesses)>0
     bore=Part.makeCylinder(params.BoreDiameter.Value/2,24,centre+axis*5,-axis)
     # These solids exist only in the calculation namespace to validate the
     # draft. The document receives individual faces and wires exclusively.
-    trial=originals[0].extrude(-axis*thickness)
-    for f in originals[1:]:trial=trial.fuse(f.extrude(-axis*thickness))
-    trial=trial.removeSplitter()
+    extrusion=max(local_thicknesses)+1.
+    trial=originals[0].extrude(-axis*extrusion)
+    for f in originals[1:]:trial=trial.fuse(f.extrude(-axis*extrusion))
+    half_space=Part.makeBox(500,500,500,App.Vector(-250,-250,0))
+    half_space.Placement=App.Placement(plane_point,rotation)
+    trial=trial.common(half_space).removeSplitter()
     assert trial.isValid() and len(trial.Solids)==1
     assert trial.common(doc.Body.Shape).Volume<1e-6
     assert trial.common(doc.ThumbBody.Shape).Volume<1e-6
@@ -65,7 +85,7 @@ def build_guides(doc,root):
         group=doc.addObject('App::DocumentObjectGroup','ThumbCounterpanelGuides')
     group.Label='Thumb — mating panel, temporary faces'
     for prop,value in [('Contact','Zero nominal gap; lower Centre1/Centre2 plus a new J-D-Q face closing onto the thumb.'),
-                       ('Construction','No solid. Upper surface continues across the existing 0.3 mm side gap to the thumb bottom edge.'),
+                       ('Construction','No solid. Upper surface continues to the thumb bottom edge. Single outside plane normal to screw; upper outline projected along screw axis.'),
                        ('Hardware','External ordinary M3 nut; plain coaxial bore only, no nut recess.')]:
         if prop not in group.PropertiesList:
             group.addProperty('App::PropertyString',prop,'Draft')
@@ -76,7 +96,7 @@ def build_guides(doc,root):
         obj.Label=label;group.addObject(obj);obj.Visibility=True
         return obj
     contact_group=subgroup('ThumbCounterpanelContact','Upper — matching base contact')
-    lower_group=subgroup('ThumbCounterpanelOutside','Lower — trial thickness')
+    lower_group=subgroup('ThumbCounterpanelOutside','Lower — single projected plane')
     lines=subgroup('ThumbCounterpanelLines','Boundaries and screw axis')
     def feature(name,label,shape,parent,colour,transparency=40):
         obj=doc.getObject(name)
@@ -96,12 +116,10 @@ def build_guides(doc,root):
         contact=source_face.cut(bore)
         contact.reverse()
         drawn.append(feature('ThumbCounterContact%d'%i,'Contact face %d'%i,contact,contact_group,(1.,.66,.25),55))
-        outside=source_face.copy()
-        outside.translate(-axis*thickness)
-        outside=outside.cut(bore)
-        drawn.append(feature('ThumbCounterOutside%d'%i,'Outside face %d'%i,outside,lower_group,(.25,.84,.76),40))
+    for name in ['ThumbCounterOutside2','ThumbCounterOutside3']:
+        if doc.getObject(name) is not None:doc.removeObject(name)
+    drawn.append(feature('ThumbCounterOutside1','Outside — single planar projection',outside.cut(bore),lower_group,(.25,.84,.76),40))
     feature('ThumbCounterTopBoundary','Contact boundary — L/J/Q/D/C',Part.makePolygon(outline+[outline[0]]),lines,(1.,.6,.18),0)
-    lower_outline=[p-axis*thickness for p in outline]
     feature('ThumbCounterBottomBoundary','Outside boundary',Part.makePolygon(lower_outline+[lower_outline[0]]),lines,(.2,.9,.8),0)
     feature('ThumbCounterScrewAxis','Coaxial M3 screw axis',Part.makeLine(centre+axis,centre-axis*13),lines,(1.,.3,.3),0)
     feature('ThumbCounterRootEdge','Thumb root — existing lower edge L/Q',Part.makeLine(vertices['L'],vertices['Q']),lines,(.35,.95,.45),0)
@@ -115,6 +133,11 @@ def build_guides(doc,root):
     result={'representation':'open temporary faces and wires only; solids unchanged',
             'base_boundaries':params.SelectedBoundaries,'contact_source_faces':['Lower_Centre1','Lower_Centre2','Lower_ThumbEdge (partial J/D/Q)'],
             'nominal_contact_gap_mm':0.,'contact_area_mm2':contact_area,'trial_thickness_mm':thickness,
+            'thickness_reference':'At screw axis; outside plane perpendicular to screw axis',
+            'outside_plane_point_world':list(plane_point),'outside_plane_normal_world':list(axis),
+            'projection_direction_world':list(-axis),
+            'local_axial_thickness_range_mm':[min(local_thicknesses),max(local_thicknesses)],
+            'outside_planarity_error_mm':max(abs((v.Point-plane_point).dot(axis)) for v in outside.Vertexes),
             'bore_mm':params.BoreDiameter.Value,'axis_world':list(axis),'axis_point_world':list(centre),
             'nut':'external M3 nut; no recess and no nut geometry',
             'new_edge_world':[list(vertices[k]) for k in ['D','Q']],

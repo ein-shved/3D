@@ -8,7 +8,28 @@
   ],
   "nominal_contact_gap_mm": 0.0,
   "contact_area_mm2": 142.41185972403434,
-  "trial_thickness_mm": 3.0,
+  "trial_thickness_mm": 4.2,
+  "thickness_reference": "At screw axis; outside plane perpendicular to screw axis",
+  "outside_plane_point_world": [
+    123.08755187849009,
+    93.67437357540072,
+    24.349128649951837
+  ],
+  "outside_plane_normal_world": [
+    -0.4578171563096915,
+    0.30811148218424633,
+    0.8339488988749456
+  ],
+  "projection_direction_world": [
+    0.4578171563096915,
+    -0.30811148218424633,
+    -0.8339488988749456
+  ],
+  "local_axial_thickness_range_mm": [
+    3.840632595812142,
+    5.060604064869285
+  ],
+  "outside_planarity_error_mm": 5.329070518200751e-15,
   "bore_mm": 3.4,
   "axis_world": [
     -0.4578171563096915,
@@ -43,11 +64,9 @@
   "new_point_on_thumb_distance_mm": 9.209686451197087e-14,
   "temporary_face_objects": [
     "ThumbCounterContact1",
-    "ThumbCounterOutside1",
     "ThumbCounterContact2",
-    "ThumbCounterOutside2",
     "ThumbCounterContact3",
-    "ThumbCounterOutside3"
+    "ThumbCounterOutside1"
   ],
   "solid_count_in_guides": 0
 }
