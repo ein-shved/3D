@@ -19,6 +19,10 @@ def build_fill(doc, root):
         params.setExpression('AssemblyGap', 'OriginalBridgeParameters.AssemblyGap')
     doc.recompute()
     assert params.AssemblyGap.Value > 0
+    if 'AlignToThumbTop' not in params.PropertiesList:
+        params.addProperty('App::PropertyBool', 'AlignToThumbTop', 'Dimensions',
+                           'Limit the added material to the upper seating plane of Thumb.')
+        params.AlignToThumbTop = True
     front_object, front_names = params.FrontPlane
     reference = front_object.Shape.getElement(front_names[0])
     normal = reference.normalAt(0, 0)
@@ -49,6 +53,10 @@ def build_fill(doc, root):
     offset_face.translate(-thumb_normal*100)
     thumb_keepout = offset_face.extrude(thumb_normal*200)
     fill = fill.cut(thumb_keepout).removeSplitter()
+    if params.AlignToThumbTop:
+        top_limit = Part.makeBox(500, 500, 500, App.Vector(-250, -250, -500))
+        top_limit.Placement = doc.Socket_T01.Placement
+        fill = fill.common(top_limit).removeSplitter()
     addition = fill.cut(source.Shape).removeSplitter()
     result = source.Shape.fuse(fill).removeSplitter()
     assert result.isValid() and len(result.Solids) == len(result.Shells) == 1
@@ -56,6 +64,10 @@ def build_fill(doc, root):
     assert addition.common(doc.ThumbBody.Shape).Volume < 1e-6
     distance = addition.distToShape(doc.ThumbBody.Shape)[0]
     assert distance >= params.AssemblyGap.Value-1e-5
+    inverse = doc.Socket_T01.Placement.inverse()
+    maximum_top = max(inverse.multVec(v.Point).z for v in addition.Vertexes)
+    if params.AlignToThumbTop:
+        assert maximum_top < 1e-6
     front_faces = [f for f in addition.Faces
                    if abs(abs(f.normalAt(0, 0).dot(normal))-1) < 1e-8
                    and abs(normal.dot(f.Vertexes[0].Point-origin)) < 1e-6]
@@ -98,6 +110,8 @@ def build_fill(doc, root):
         'shell_count': len(result.Shells),
         'new_front_plane_area_mm2': sum(f.Area for f in front_faces),
         'new_material_minimum_gap_to_thumb_mm': distance,
+        'align_to_thumb_top': params.AlignToThumbTop,
+        'new_material_maximum_height_above_thumb_top_mm': maximum_top,
         'assembly_intersection_mm3': result.common(doc.ThumbBody.Shape).Volume,
         'removed_existing_base_mm3': source.Shape.cut(result).Volume,
         'sliced': False,
