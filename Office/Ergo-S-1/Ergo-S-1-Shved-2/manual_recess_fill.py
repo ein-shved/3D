@@ -65,6 +65,16 @@ def build_fill(doc, root):
     trim_reference = None
     if feature is not None and 'TrimFrontToPlane' in feature.PropertiesList and feature.TrimFrontToPlane:
         trim_obj, trim_names = feature.FrontTrimPlane
+        if 'FrontTrimNormal' in feature.PropertiesList:
+            reference_normal = feature.FrontTrimNormal
+            reference_point = feature.FrontTrimPoint
+            matches = [(f.Area, i+1) for i, f in enumerate(trim_obj.Shape.Faces)
+                       if isinstance(f.Surface, Part.Plane)
+                       and f.normalAt(0, 0).dot(reference_normal) > 1-1e-8
+                       and abs(reference_normal.dot(f.Vertexes[0].Point-reference_point)) < 1e-6]
+            assert matches, 'The approved front trimming plane no longer exists.'
+            trim_names = ['Face%d'%max(matches)[1]]
+            feature.FrontTrimPlane = (trim_obj, trim_names)
         trim_face = trim_obj.Shape.getElement(trim_names[0])
         assert isinstance(trim_face.Surface, Part.Plane)
         trim_normal = trim_face.normalAt(0, 0)
