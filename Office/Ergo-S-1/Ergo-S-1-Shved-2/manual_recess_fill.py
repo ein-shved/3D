@@ -121,7 +121,9 @@ def build_fill(doc, root):
     feature.Shape = result
     doc.Body.Tip = feature
     doc.recompute()
+    doc.Body.recompute()
     assert feature.Shape.isValid() and len(feature.Shape.Solids) == 1
+    assert abs(doc.Body.Shape.Volume-result.Volume) < 1e-5
     assert abs(doc.ThumbBody.Shape.Volume-thumb_before) < 1e-6
     baseline.Visibility = False
     doc.BaseThumbRecessGuides.Visibility = False

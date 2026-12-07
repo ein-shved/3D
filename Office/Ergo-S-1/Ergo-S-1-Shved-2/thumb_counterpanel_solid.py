@@ -101,7 +101,9 @@ def build_counterpanel(doc, root):
     pocket.Refine = True
     doc.ThumbBody.Tip = pocket
     doc.recompute()
+    doc.ThumbBody.recompute()
     result = pocket.Shape
+    assert abs(doc.ThumbBody.Shape.Volume-result.Volume) < 1e-5
     assert result.isValid() and len(result.Solids) == len(result.Shells) == 1, pocket.getStatusString()
     bore = Part.makeCylinder(radius, 40, centre+axis*5, -axis)
     expected = combined.cut(bore).removeSplitter()
