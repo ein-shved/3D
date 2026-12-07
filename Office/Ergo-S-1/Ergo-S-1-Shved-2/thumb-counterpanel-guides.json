@@ -65,6 +65,8 @@
   "outside_area_after_socket_trim_mm2": 258.9649852638443,
   "socket_clearance": "All six 14 x 17 mm underside exit profiles projected along Thumb switch axes",
   "socket_overlap_area_mm2": 0.0,
+  "first_socket_end_trim_y_mm": 8.500000000000014,
+  "removed_fin_surface_area_mm2": 0.0,
   "underside_join_world": {
     "L": [
       117.3415541489603,

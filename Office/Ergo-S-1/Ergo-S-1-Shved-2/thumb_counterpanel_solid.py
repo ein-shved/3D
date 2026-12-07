@@ -50,6 +50,15 @@ def build_counterpanel(doc, root):
         tools.append(profile.extrude(thumb_normal*100))
     socket_clearance = Part.makeCompound(tools)
     addition = addition.cut(socket_clearance).removeSplitter()
+    # Remove the thin triangular tail left outside the first socket tool.
+    # Only the new panel is trimmed; the switch plate stays intact.
+    thumb_pose = doc.Socket_T01.Placement
+    first_socket_end_y = max(thumb_pose.inverse().multVec(v.Point).y
+                             for v in doc.ThumbCut_T01_Exit.Shape.Vertexes)
+    fin_tool = Part.makeBox(500, 500, 500, App.Vector(-250, first_socket_end_y-500, -250))
+    fin_tool.Placement = thumb_pose
+    removed_fin_volume = addition.common(fin_tool).Volume
+    addition = addition.cut(fin_tool).removeSplitter()
     assert addition.isValid() and len(addition.Solids) == 1
     assert addition.common(socket_clearance).Volume < 1e-6
     assert addition.common(doc.Body.Shape).Volume < 1e-6
@@ -132,6 +141,8 @@ def build_counterpanel(doc, root):
         'body': doc.ThumbBody.Name, 'tip': pocket.Name,
         'raw_counterpanel_volume_mm3': raw_volume,
         'socket_trimmed_counterpanel_volume_mm3': addition.Volume,
+        'removed_first_socket_fin_mm3': removed_fin_volume,
+        'first_socket_end_trim_y_mm': first_socket_end_y,
         'baseline_volume_mm3': baseline.Shape.Volume, 'final_volume_mm3': result.Volume,
         'net_added_volume_mm3': result.Volume-baseline.Shape.Volume,
         'solid_count': len(result.Solids), 'shell_count': len(result.Shells),

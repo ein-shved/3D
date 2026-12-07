@@ -105,12 +105,19 @@ def build_guides(doc,root):
         socket_tools.append(profile.extrude(thumb_normal*100))
     socket_clearance=Part.makeCompound(socket_tools)
     outside=outside.cut(socket_clearance).removeSplitter()
+    # The first aperture can leave a disconnected-looking triangular fin
+    # below its thin side rim. End the added surface flush with its end wall.
+    first_socket_end_y=max(thumb_pose.inverse().multVec(v.Point).y for v in doc.ThumbCut_T01_Exit.Shape.Vertexes)
+    fin_tool=Part.makeBox(500,500,500,App.Vector(-250,first_socket_end_y-500,-250))
+    fin_tool.Placement=thumb_pose
+    socket_trimmed_area=outside.Area
+    outside=outside.cut(fin_tool).removeSplitter()
     assert outside.isValid() and len(outside.Faces)==1
     outside=outside.Faces[0]
     if outside.normalAt(0,0).dot(axis)>0:outside.reverse()
     assert outside.common(socket_clearance).Area<1e-6
     assert outside.common(thumb_reference).Area<1e-6
-    join_edge=Part.makeLine(join['L'],join['Q']).cut(socket_clearance)
+    join_edge=Part.makeLine(join['L'],join['Q']).cut(socket_clearance).cut(fin_tool)
     assert join_edge.Length>0
     assert all(Part.Vertex(v.Point).distToShape(thumb_reference)[0]<1e-6 for v in join_edge.Vertexes)
     local_thicknesses=[(p-plane_point).dot(axis) for p in outline]
@@ -198,6 +205,8 @@ def build_guides(doc,root):
             'outside_area_after_socket_trim_mm2':outside.Area,
             'socket_clearance':'All six 14 x 17 mm underside exit profiles projected along Thumb switch axes',
             'socket_overlap_area_mm2':outside.common(socket_clearance).Area,
+            'first_socket_end_trim_y_mm':first_socket_end_y,
+            'removed_fin_surface_area_mm2':socket_trimmed_area-outside.Area,
             'underside_join_world':{k:list(p) for k,p in join.items()},
             'underside_join_remaining_length_mm':join_edge.Length,
             'bore_mm':params.BoreDiameter.Value,'axis_world':list(axis),'axis_point_world':list(centre),
