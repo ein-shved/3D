@@ -29,3 +29,7 @@ Gui.activeDocument().activeView().fitAll()
 doc.save()
 print('Continuous M4 mounting shelf and complete base saved; no slicing performed.')
 
+if doc.getObject('OriginalBridgeParameters') is not None:
+    bridge_macro=root/'Rebuild-Original-Bridge.FCMacro'
+    exec(compile(bridge_macro.read_text(),str(bridge_macro),'exec'),{'__file__':str(bridge_macro)})
+

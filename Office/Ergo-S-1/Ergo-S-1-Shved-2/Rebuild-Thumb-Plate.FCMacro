@@ -33,3 +33,7 @@ doc.save()
 print('Independent six-switch thumb plate saved; no slicing performed.')
 print(json.dumps(report,indent=2))
 
+if doc.getObject('OriginalBridgeParameters') is not None:
+    bridge_macro=root/'Rebuild-Original-Bridge.FCMacro'
+    exec(compile(bridge_macro.read_text(),str(bridge_macro),'exec'),{'__file__':str(bridge_macro)})
+

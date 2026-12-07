@@ -54,3 +54,7 @@ report['sliced']=False
 (root/'wrist-fill-report.json').write_text(json.dumps(report,indent=2)+'\n')
 print('Filled continuation, mounting shelf and complete base rebuilt and saved; no slicing performed.')
 
+if doc.getObject('OriginalBridgeParameters') is not None:
+    bridge_macro=root/'Rebuild-Original-Bridge.FCMacro'
+    exec(compile(bridge_macro.read_text(),str(bridge_macro),'exec'),{'__file__':str(bridge_macro)})
+
