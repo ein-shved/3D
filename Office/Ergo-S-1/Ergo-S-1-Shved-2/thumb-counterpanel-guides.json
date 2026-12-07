@@ -4,10 +4,10 @@
   "contact_source_faces": [
     "Lower_Centre1",
     "Lower_Centre2",
-    "Lower_ThumbEdge (partial J/D/Q)"
+    "Lower_ThumbEdge (full J/D/U)"
   ],
   "nominal_contact_gap_mm": 0.0,
-  "contact_area_mm2": 142.41185972403434,
+  "contact_area_mm2": 156.09146315092423,
   "trial_thickness_mm": 3.0,
   "thickness_reference": "At screw axis; outside plane perpendicular to screw axis",
   "outside_plane_point_world": [
@@ -26,13 +26,13 @@
     -0.8339488988749456
   ],
   "local_axial_thickness_range_mm": [
-    2.64063259581214,
+    1.933827221032061,
     3.8606040648692828
   ],
-  "outside_planarity_error_mm": 1.9539925233402755e-14,
-  "outside_extended_to": "Intersection with Thumb underside plane, along existing C-L and D-Q side boundaries",
-  "outside_area_before_socket_trim_mm2": 256.0302087681665,
-  "outside_area_after_socket_trim_mm2": 239.00140508063026,
+  "outside_planarity_error_mm": 6.217248937900877e-15,
+  "outside_extended_to": "Thumb underside and right end plane at U; C-L and D-U side boundaries continued in the same planes",
+  "outside_area_before_socket_trim_mm2": 317.1542882512914,
+  "outside_area_after_socket_trim_mm2": 295.312183307649,
   "socket_clearance": "All six 14 x 17 mm underside exit profiles projected along Thumb switch axes",
   "socket_overlap_area_mm2": 0.0,
   "underside_join_world": {
@@ -42,12 +42,12 @@
       28.364706359990464
     ],
     "Q": [
-      135.27744437789175,
-      93.83651143072046,
-      32.42010925074937
+      152.27679853909032,
+      108.69214354254909,
+      36.26375621370619
     ]
   },
-  "underside_join_remaining_length_mm": 17.905402193261416,
+  "underside_join_remaining_length_mm": 29.009234293880063,
   "bore_mm": 3.4,
   "axis_world": [
     -0.4578171563096915,
@@ -67,19 +67,21 @@
       31.982930491683426
     ],
     [
-      132.5555270758677,
-      97.292824908667,
-      32.87047321182316
+      143.29820394564308,
+      105.04577107085692,
+      35.000803294205355
     ]
   ],
   "new_face_vertices": [
     "J",
     "D",
-    "Q"
+    "U"
   ],
-  "thumb_root_fraction": 0.6092834422872754,
-  "closing_edge_length_mm": 2.6640632172809355,
-  "new_point_on_thumb_distance_mm": 9.209686451197087e-14,
+  "thumb_root_fraction": 1.0,
+  "right_end_plane_thumb_local_y_mm": 37.77499999999998,
+  "outside_maximum_thumb_local_y_mm": 37.77499999999998,
+  "closing_edge_length_mm": 13.68023463277564,
+  "new_point_on_thumb_distance_mm": 8.987733679556355e-14,
   "temporary_face_objects": [
     "ThumbCounterContact1",
     "ThumbCounterContact2",

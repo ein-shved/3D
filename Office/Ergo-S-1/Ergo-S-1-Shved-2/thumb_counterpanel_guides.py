@@ -34,10 +34,10 @@ def build_guides(doc,root):
     for name in ['ThumbCounterNutBearing','ThumbCounterNutOutline']+['ThumbCounterNutWall%d'%i for i in range(1,7)]+['ThumbCounterpanelNutSeat']:
         if doc.getObject(name) is not None:doc.removeObject(name)
     vertices={k:App.Vector(*v) for k,v in source['layers']['Lower']['vertices_world'].items()}
-    root_direction=vertices['U']-vertices['L']
-    fraction=(vertices['D']-vertices['L']).dot(root_direction)/root_direction.dot(root_direction)
-    assert 0<fraction<1
-    vertices['Q']=vertices['L']+root_direction*fraction
+    # Carry the upper closing face all the way to the existing right corner U.
+    # Q remains an alias used by the lower-plane intersection construction.
+    fraction=1.
+    vertices['Q']=vertices['U']
     assert Part.Vertex(vertices['Q']).distToShape(doc.ThumbBody.Shape)[0]<1e-6
     closing=Part.Face(Part.makePolygon([vertices[k] for k in ['J','D','Q','J']]))
     if closing.normalAt(0,0).dot(axis)>0:closing.reverse()
@@ -77,6 +77,12 @@ def build_guides(doc,root):
         join[end]=projected[end]+direction*parameter
     extension=Part.Face(Part.makePolygon([projected['L'],join['L'],join['Q'],projected['Q'],projected['L']]))
     outside=outside.fuse(extension).removeSplitter()
+    # The unbounded underside intersection would run beyond the right end
+    # of Thumb. Trim both the outside face and its junction to that end plane.
+    end_y=thumb_pose.inverse().multVec(vertices['U']).y
+    end_limit=Part.makeBox(500,500,500,App.Vector(-250,end_y-500,-250))
+    end_limit.Placement=thumb_pose
+    outside=outside.common(end_limit).removeSplitter()
     untrimmed_area=outside.Area
     # Keep the entire underside opening clear, including the latch bevel.
     # Exit profiles are 14 x 17 mm; project them along the switch axes.
@@ -92,7 +98,7 @@ def build_guides(doc,root):
     if outside.normalAt(0,0).dot(axis)>0:outside.reverse()
     assert outside.common(socket_clearance).Area<1e-6
     assert outside.common(doc.ThumbBody.Shape).Area<1e-6
-    join_edge=Part.makeLine(join['L'],join['Q']).cut(socket_clearance)
+    join_edge=Part.makeLine(join['L'],join['Q']).common(end_limit).cut(socket_clearance)
     assert join_edge.Length>0
     assert all(Part.Vertex(v.Point).distToShape(doc.ThumbBody.Shape)[0]<1e-6 for v in join_edge.Vertexes)
     local_thicknesses=[(p-plane_point).dot(axis) for p in outline]
@@ -116,8 +122,8 @@ def build_guides(doc,root):
     if group is None:
         group=doc.addObject('App::DocumentObjectGroup','ThumbCounterpanelGuides')
     group.Label='Thumb — mating panel, temporary faces'
-    for prop,value in [('Contact','Zero nominal gap; lower Centre1/Centre2 plus a new J-D-Q face closing onto the thumb.'),
-                       ('Construction','No solid. Single outside plane normal to screw; projected upper outline extended to Thumb underside, with all socket underside openings removed.'),
+    for prop,value in [('Contact','Zero nominal gap; lower Centre1/Centre2 plus J-D-U extended to the right Thumb corner.'),
+                       ('Construction','No solid. Single outside plane normal to screw, continued to Thumb underside and right end plane; socket underside openings removed.'),
                        ('Hardware','External ordinary M3 nut; plain coaxial bore only, no nut recess.')]:
         if prop not in group.PropertiesList:
             group.addProperty('App::PropertyString',prop,'Draft')
@@ -151,12 +157,12 @@ def build_guides(doc,root):
     for name in ['ThumbCounterOutside2','ThumbCounterOutside3']:
         if doc.getObject(name) is not None:doc.removeObject(name)
     drawn.append(feature('ThumbCounterOutside1','Outside — single planar projection',outside.cut(bore),lower_group,(.25,.84,.76),40))
-    feature('ThumbCounterTopBoundary','Contact boundary — L/J/Q/D/C',Part.makePolygon(outline+[outline[0]]),lines,(1.,.6,.18),0)
+    feature('ThumbCounterTopBoundary','Contact boundary — L/J/U/D/C',Part.makePolygon(outline+[outline[0]]),lines,(1.,.6,.18),0)
     feature('ThumbCounterBottomBoundary','Outside boundary — extended and socket-trimmed',outside.OuterWire,lines,(.2,.9,.8),0)
     feature('ThumbCounterLowerJoinEdge','Outside plane — junction with Thumb underside',join_edge,lines,(.35,.95,.45),0)
     feature('ThumbCounterScrewAxis','Coaxial M3 screw axis',Part.makeLine(centre+axis,centre-axis*13),lines,(1.,.3,.3),0)
-    feature('ThumbCounterRootEdge','Thumb root — existing lower edge L/Q',Part.makeLine(vertices['L'],vertices['Q']),lines,(.35,.95,.45),0)
-    edge=feature('ThumbCounterClosingEdge','New edge — selected D to thumb Q',Part.makeLine(vertices['D'],vertices['Q']),lines,(1.,.5,.1),0)
+    feature('ThumbCounterRootEdge','Thumb root — existing lower edge L/U',Part.makeLine(vertices['L'],vertices['U']),lines,(.35,.95,.45),0)
+    edge=feature('ThumbCounterClosingEdge','Extended upper edge — D to right corner U',Part.makeLine(vertices['D'],vertices['U']),lines,(1.,.5,.1),0)
     if edge.ViewObject is not None:edge.ViewObject.LineWidth=3.
     group.Visibility=True
     doc.recompute()
@@ -164,14 +170,14 @@ def build_guides(doc,root):
     contact_area=sum(obj.Shape.common(doc.Body.Shape).Area for obj in contact_group.Group)
     assert contact_area>100.
     result={'representation':'open temporary faces and wires only; solids unchanged',
-            'base_boundaries':params.SelectedBoundaries,'contact_source_faces':['Lower_Centre1','Lower_Centre2','Lower_ThumbEdge (partial J/D/Q)'],
+            'base_boundaries':params.SelectedBoundaries,'contact_source_faces':['Lower_Centre1','Lower_Centre2','Lower_ThumbEdge (full J/D/U)'],
             'nominal_contact_gap_mm':0.,'contact_area_mm2':contact_area,'trial_thickness_mm':thickness,
             'thickness_reference':'At screw axis; outside plane perpendicular to screw axis',
             'outside_plane_point_world':list(plane_point),'outside_plane_normal_world':list(axis),
             'projection_direction_world':list(-axis),
             'local_axial_thickness_range_mm':[min(local_thicknesses),max(local_thicknesses)],
             'outside_planarity_error_mm':max(abs((v.Point-plane_point).dot(axis)) for v in outside.Vertexes),
-            'outside_extended_to':'Intersection with Thumb underside plane, along existing C-L and D-Q side boundaries',
+            'outside_extended_to':'Thumb underside and right end plane at U; C-L and D-U side boundaries continued in the same planes',
             'outside_area_before_socket_trim_mm2':untrimmed_area,
             'outside_area_after_socket_trim_mm2':outside.Area,
             'socket_clearance':'All six 14 x 17 mm underside exit profiles projected along Thumb switch axes',
@@ -181,7 +187,9 @@ def build_guides(doc,root):
             'bore_mm':params.BoreDiameter.Value,'axis_world':list(axis),'axis_point_world':list(centre),
             'nut':'external M3 nut; no recess and no nut geometry',
             'new_edge_world':[list(vertices[k]) for k in ['D','Q']],
-            'new_face_vertices':['J','D','Q'],'thumb_root_fraction':fraction,
+            'new_face_vertices':['J','D','U'],'thumb_root_fraction':fraction,
+            'right_end_plane_thumb_local_y_mm':end_y,
+            'outside_maximum_thumb_local_y_mm':max(thumb_pose.inverse().multVec(v.Point).y for v in outside.Vertexes),
             'closing_edge_length_mm':(vertices['D']-vertices['Q']).Length,
             'new_point_on_thumb_distance_mm':Part.Vertex(vertices['Q']).distToShape(doc.ThumbBody.Shape)[0],
             'temporary_face_objects':[o.Name for o in drawn],'solid_count_in_guides':sum(len(o.Shape.Solids) for o in drawn)}
