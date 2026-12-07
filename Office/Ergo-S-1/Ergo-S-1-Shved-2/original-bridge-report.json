@@ -18,7 +18,8 @@
     "BaseThumbGuide_Lower_C6Edge"
   ],
   "assembly_gap_mm": 0.3,
-  "actual_minimum_gap_mm": 0.30000000000001725,
+  "actual_minimum_gap_mm": 0.2999999999999762,
+  "whole_thumb_minimum_distance_mm": 0.0,
   "reference_edge": [
     "BaseThumbGuide_Upper_Centre1",
     [
@@ -46,13 +47,6 @@
   "minimum_countersink_neck_mm": 1.0281869320483865,
   "fit_trials": [
     {
-      "bore_mm": 4.5,
-      "head_diameter_mm": 8.0,
-      "minimum_neck_mm": 0.5857803527076002,
-      "missing_support_mm3": 0.0,
-      "fits": false
-    },
-    {
       "bore_mm": 3.4,
       "head_diameter_mm": 6.1,
       "minimum_neck_mm": 1.0281869320483865,
@@ -67,7 +61,7 @@
   "removed_volume_mm3": 40.54272598987882,
   "solid_count": 1,
   "shell_count": 1,
-  "thumb_volume_mm3": 6937.715240532937,
+  "thumb_volume_mm3": 7575.8161067482015,
   "removed_from_original_base_mm3": 0.0,
   "assembly_intersection_mm3": 0.0,
   "sliced": false,
