@@ -171,7 +171,10 @@ def build_bridge(doc, root):
     result = countersink.Shape
     assert result.isValid() and len(result.Solids) == len(result.Shells) == 1
     assert result.common(doc.ThumbBody.Shape).Volume < 1e-6
-    distance = result.distToShape(doc.ThumbBody.Shape)[0]
+    # The counterpanel intentionally contacts the underside of this bridge.
+    # Side clearance is measured to the original thumb plate separately.
+    thumb_side_reference=doc.ThumbMountPocket.Shape
+    distance = result.distToShape(thumb_side_reference)[0]
     assert distance >= par.AssemblyGap.Value-1e-5
     source_removed = doc.WristBoltPocket.Shape.cut(result).Volume
     assert source_removed < 1e-4, 'Hole must not alter existing switch seats.'
@@ -193,6 +196,7 @@ def build_bridge(doc, root):
         countersink.ViewObject.DisplayMode = 'Flat Lines'
     report = {'source_guides':[o.Name for o in face_objects],
               'assembly_gap_mm':par.AssemblyGap.Value,'actual_minimum_gap_mm':distance,
+              'whole_thumb_minimum_distance_mm':result.distToShape(doc.ThumbBody.Shape)[0],
               'reference_edge':[par.ReferenceEdge[0].Name,list(par.ReferenceEdge[1])],
               'edge_fraction':par.EdgeFraction,'centre_world':list(centre),'axis_world':list(axis),
               'axis_definition':'mean normal of the two faces adjoining selected J-C edge',

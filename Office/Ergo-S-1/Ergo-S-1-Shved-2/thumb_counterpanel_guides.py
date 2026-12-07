@@ -11,6 +11,7 @@ def build_guides(doc,root):
     axis=App.Vector(*report['axis_world'])
     rotation=App.Rotation(App.Vector(0,0,1),axis)
     bodies_before=[doc.Body.Shape.Volume,doc.ThumbBody.Shape.Volume]
+    thumb_reference=doc.ThumbMountPocket.Shape
     params=doc.getObject('ThumbCounterpanelGuideParameters')
     if params is None:
         params=doc.addObject('App::FeaturePython','ThumbCounterpanelGuideParameters')
@@ -53,7 +54,7 @@ def build_guides(doc,root):
     if 'ProjectionReferenceEdge' not in params.PropertiesList:
         params.addProperty('App::PropertyLinkSub','ProjectionReferenceEdge','Mating','C-D edge projected along the screw axis to the upper closing face and outside plane.')
     params.ProjectionReferenceEdge=(doc.OriginalBridgeCountersink,['Edge722'])
-    assert Part.Vertex(vertices['Q']).distToShape(doc.ThumbBody.Shape)[0]<1e-6
+    assert Part.Vertex(vertices['Q']).distToShape(thumb_reference)[0]<1e-6
     closing=Part.Face(Part.makePolygon([vertices[k] for k in ['J','D','Q','J']]))
     if closing.normalAt(0,0).dot(axis)>0:closing.reverse()
     assert all(Part.Vertex(v.Point).distToShape(reference)[0]<1e-6 for v in closing.Vertexes)
@@ -108,10 +109,10 @@ def build_guides(doc,root):
     outside=outside.Faces[0]
     if outside.normalAt(0,0).dot(axis)>0:outside.reverse()
     assert outside.common(socket_clearance).Area<1e-6
-    assert outside.common(doc.ThumbBody.Shape).Area<1e-6
+    assert outside.common(thumb_reference).Area<1e-6
     join_edge=Part.makeLine(join['L'],join['Q']).cut(socket_clearance)
     assert join_edge.Length>0
-    assert all(Part.Vertex(v.Point).distToShape(doc.ThumbBody.Shape)[0]<1e-6 for v in join_edge.Vertexes)
+    assert all(Part.Vertex(v.Point).distToShape(thumb_reference)[0]<1e-6 for v in join_edge.Vertexes)
     local_thicknesses=[(p-plane_point).dot(axis) for p in outline]
     assert min(local_thicknesses)>0
     bore=Part.makeCylinder(params.BoreDiameter.Value/2,24,centre+axis*5,-axis)
@@ -125,7 +126,7 @@ def build_guides(doc,root):
     trial=trial.common(half_space).removeSplitter()
     assert trial.isValid() and len(trial.Solids)==1
     assert trial.common(doc.Body.Shape).Volume<1e-6
-    assert trial.common(doc.ThumbBody.Shape).Volume<1e-6
+    assert trial.common(thumb_reference).Volume<1e-6
     cut_trial=trial.cut(bore).removeSplitter()
     assert cut_trial.isValid() and len(cut_trial.Solids)==len(cut_trial.Shells)==1
 
@@ -204,7 +205,7 @@ def build_guides(doc,root):
             'new_edge_world':[list(vertices[k]) for k in ['D','Q']],
             'new_face_vertices':['J','D','Q'],'thumb_root_fraction':fraction,
             'closing_edge_length_mm':(vertices['D']-vertices['Q']).Length,
-            'new_point_on_thumb_distance_mm':Part.Vertex(vertices['Q']).distToShape(doc.ThumbBody.Shape)[0],
+            'new_point_on_thumb_distance_mm':Part.Vertex(vertices['Q']).distToShape(thumb_reference)[0],
             'temporary_face_objects':[o.Name for o in drawn],'solid_count_in_guides':sum(len(o.Shape.Solids) for o in drawn)}
     (root/'thumb-counterpanel-guides.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
