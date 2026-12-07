@@ -19,7 +19,7 @@
   ],
   "assembly_gap_mm": 0.3,
   "actual_minimum_gap_mm": 0.2999999999999762,
-  "whole_thumb_minimum_distance_mm": 0.30000000000001725,
+  "whole_thumb_minimum_distance_mm": 0.0,
   "reference_edge": [
     "BaseThumbGuide_Upper_Centre1",
     [
@@ -61,12 +61,12 @@
   "removed_volume_mm3": 40.54272598987882,
   "solid_count": 1,
   "shell_count": 1,
-  "thumb_volume_mm3": 6937.715240532937,
+  "thumb_volume_mm3": 7575.54797938207,
   "removed_from_original_base_mm3": 0.0,
   "assembly_intersection_mm3": 0.0,
   "sliced": false,
   "complete_base_tip": "OriginalBridgeRecessFill",
-  "complete_base_volume_mm3": 26522.699132301972,
+  "complete_base_volume_mm3": 26541.696759549926,
   "recess_fill_report": "base-thumb-recess-fill.json",
   "closed_mesh": true
 }
