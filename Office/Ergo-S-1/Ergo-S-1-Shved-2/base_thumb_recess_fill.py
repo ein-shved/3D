@@ -19,10 +19,14 @@ def build_fill(doc, root):
         params.setExpression('AssemblyGap', 'OriginalBridgeParameters.AssemblyGap')
     doc.recompute()
     assert params.AssemblyGap.Value > 0
-    if 'AlignToThumbTop' not in params.PropertiesList:
-        params.addProperty('App::PropertyBool', 'AlignToThumbTop', 'Dimensions',
-                           'Limit the added material to the upper seating plane of Thumb.')
-        params.AlignToThumbTop = True
+    if 'AlignToThumbTop' in params.PropertiesList:
+        params.removeProperty('AlignToThumbTop')
+    if 'PlateThickness' not in params.PropertiesList:
+        params.addProperty('App::PropertyLength', 'PlateThickness', 'Dimensions',
+                           'Separation of the two panel planes along the Thumb normal.')
+        params.PlateThickness = doc.MainParameters.PlateDepth.Value
+        params.setExpression('PlateThickness', 'MainParameters.PlateDepth')
+    doc.recompute()
     front_object, front_names = params.FrontPlane
     reference = front_object.Shape.getElement(front_names[0])
     normal = reference.normalAt(0, 0)
@@ -33,30 +37,69 @@ def build_fill(doc, root):
     assert all(isinstance(f.Surface, Part.Plane) for f in faces)
     thumb_before = doc.ThumbBody.Shape.Volume
 
-    # Sweep the selected inward walls out to the approved exterior plane.
-    # Their shared edges stay shared, so the recess closes without free fins.
-    back_halfspace = Part.makeBox(500, 500, 500, App.Vector(-250, -250, -500))
-    back_halfspace.Placement = App.Placement(origin, App.Rotation(App.Vector(0, 0, 1), normal))
-    parts = [f.extrude(normal*30).common(back_halfspace) for f in faces]
-    fill = parts[0].multiFuse(parts[1:]).removeSplitter()
+    # Construct the panel directly from six planes. Its upper face is in
+    # the Thumb seating plane and its lower face is a full plate thickness
+    # below it. The approved front plane and the selected left wall locate
+    # their corners; no tall blank is subsequently truncated.
+    pose = doc.Socket_T01.Placement
+    inverse = pose.inverse()
+    local_rotation = pose.Rotation.inverted()
+    front_normal = local_rotation.multVec(normal)
+    front_offset = front_normal.dot(inverse.multVec(origin))
+    left = faces[1]
+    left_normal = local_rotation.multVec(left.normalAt(0, 0))
+    left_offset = left_normal.dot(inverse.multVec(left.Vertexes[0].Point))
+    back_y = max(inverse.multVec(v.Point).y for v in faces[0].Vertexes)
+    thumb_left_x = min(inverse.multVec(v.Point).x for v in doc.ThumbOutline.Shape.Vertexes)
+    right_top_x = thumb_left_x-params.AssemblyGap.Value
+    depth = params.PlateThickness.Value
+    assert depth > 0
+    right_bottom_x = right_top_x
+    # The counterpanel below Thumb leans a little outside its original edge.
+    # Locate the lower right corner at the same actual assembly clearance.
+    def corner_gap(x):
+        corner = Part.Vertex(pose.multVec(App.Vector(x, back_y, -depth)))
+        return corner.distToShape(doc.ThumbBody.Shape)[0]
+    if corner_gap(right_bottom_x) < params.AssemblyGap.Value:
+        low = right_top_x-params.AssemblyGap.Value
+        high = right_top_x
+        assert corner_gap(low) >= params.AssemblyGap.Value
+        for _ in range(28):
+            mid = (low+high)/2
+            if corner_gap(mid) >= params.AssemblyGap.Value+1e-8:
+                low = mid
+            else:
+                high = mid
+        right_bottom_x = low
+    determinant = left_normal.x*front_normal.y-left_normal.y*front_normal.x
+    assert abs(determinant) > 1e-6
+    layers = []
+    for z, right_x in [(0., right_top_x), (-depth, right_bottom_x)]:
+        front_h = front_offset-front_normal.z*z
+        left_h = left_offset-left_normal.z*z
+        front_left_x = (left_h*front_normal.y-left_normal.y*front_h)/determinant
+        front_left_y = (left_normal.x*front_h-left_h*front_normal.x)/determinant
+        front_right_y = (front_h-front_normal.x*right_x)/front_normal.y
+        back_left_x = (left_h-left_normal.y*back_y)/left_normal.x
+        layers.append([App.Vector(front_left_x, front_left_y, z),
+                       App.Vector(right_x, front_right_y, z),
+                       App.Vector(right_x, back_y, z),
+                       App.Vector(back_left_x, back_y, z)])
+    world = [[pose.multVec(p) for p in layer] for layer in layers]
+    def planar_face(points):
+        face = Part.Face(Part.makePolygon(points+[points[0]]))
+        assert isinstance(face.Surface, Part.Plane)
+        return face
+    panel_faces = [planar_face(world[0]), planar_face(list(reversed(world[1])))]
+    for i in range(4):
+        j = (i+1)%4
+        panel_faces.append(planar_face([world[0][i], world[0][j], world[1][j], world[1][i]]))
+    shell = Part.makeShell(panel_faces)
+    assert shell.isClosed()
+    fill = Part.makeSolid(shell)
+    if fill.Volume < 0:
+        fill.reverse()
     assert fill.isValid() and len(fill.Solids) == 1
-
-    # Offset the whole plate outline, including its vertical/diagonal corner.
-    # This leaves the same clearance around Thumb throughout the new wall.
-    outline = doc.ThumbOutline.Shape.Wires[0]
-    offset = outline.makeOffset2D(params.AssemblyGap.Value, 0, False, False, False)
-    offset_face = Part.Face(offset.Wires[0])
-    if offset_face.Area < Part.Face(outline).Area:
-        offset = outline.makeOffset2D(-params.AssemblyGap.Value, 0, False, False, False)
-        offset_face = Part.Face(offset.Wires[0])
-    thumb_normal = doc.Socket_T01.Placement.Rotation.multVec(App.Vector(0, 0, 1))
-    offset_face.translate(-thumb_normal*100)
-    thumb_keepout = offset_face.extrude(thumb_normal*200)
-    fill = fill.cut(thumb_keepout).removeSplitter()
-    if params.AlignToThumbTop:
-        top_limit = Part.makeBox(500, 500, 500, App.Vector(-250, -250, -500))
-        top_limit.Placement = doc.Socket_T01.Placement
-        fill = fill.common(top_limit).removeSplitter()
     addition = fill.cut(source.Shape).removeSplitter()
     result = source.Shape.fuse(fill).removeSplitter()
     assert result.isValid() and len(result.Solids) == len(result.Shells) == 1
@@ -64,10 +107,10 @@ def build_fill(doc, root):
     assert addition.common(doc.ThumbBody.Shape).Volume < 1e-6
     distance = addition.distToShape(doc.ThumbBody.Shape)[0]
     assert distance >= params.AssemblyGap.Value-1e-5
-    inverse = doc.Socket_T01.Placement.inverse()
     maximum_top = max(inverse.multVec(v.Point).z for v in addition.Vertexes)
-    if params.AlignToThumbTop:
-        assert maximum_top < 1e-6
+    assert maximum_top < 1e-6
+    assert all(abs(p.z) < 1e-8 for p in layers[0])
+    assert all(abs(p.z+depth) < 1e-8 for p in layers[1])
     front_faces = [f for f in addition.Faces
                    if abs(abs(f.normalAt(0, 0).dot(normal))-1) < 1e-8
                    and abs(normal.dot(f.Vertexes[0].Point-origin)) < 1e-6]
@@ -110,7 +153,10 @@ def build_fill(doc, root):
         'shell_count': len(result.Shells),
         'new_front_plane_area_mm2': sum(f.Area for f in front_faces),
         'new_material_minimum_gap_to_thumb_mm': distance,
-        'align_to_thumb_top': params.AlignToThumbTop,
+        'construction': 'Six planar faces; upper and lower corner sets constructed at full panel thickness',
+        'plate_thickness_mm': depth, 'panel_face_count': len(panel_faces),
+        'panel_corner_layers_thumb_local': [[list(p) for p in layer] for layer in layers],
+        'right_top_x_mm': right_top_x, 'right_bottom_x_mm': right_bottom_x,
         'new_material_maximum_height_above_thumb_top_mm': maximum_top,
         'assembly_intersection_mm3': result.common(doc.ThumbBody.Shape).Volume,
         'removed_existing_base_mm3': source.Shape.cut(result).Volume,
