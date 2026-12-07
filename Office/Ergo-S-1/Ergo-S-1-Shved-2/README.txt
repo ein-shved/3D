@@ -366,3 +366,25 @@ Original hardware copyright Wizard Keyboards, LLC 2022; CERN-OHL-S-v2.
   новая ориентация печати не проверялась, нарезка не выполнялась.
   Снимок перед превращением прикидки в тело:
   Archive/Before-Thumb-Counterpanel-Solid-20261207-231036
+
+Заполнение выемки базы возле большого пальца
+  OriginalBridgeRecessFill добавляет материал перед выбранными
+  Face139, Face57 и Face55 исходного OriginalBridgeCountersink.
+  Новая торцевая поверхность продолжает подтверждённую пользователем
+  соседнюю плоскость Face13. Выделенные стенки выемки продлены до неё,
+  а объём обрезан по внешнему контуру Thumb с отступом 0,3 мм.
+  Операция добавляет около 54,78 мм³, сохраняя исходный материал базы,
+  посадочные места свитчей и проход крепёжного винта. Проверены одно
+  корректное тело и одна оболочка, отсутствие пересечения с текущим
+  Thumb, минимальный зазор нового материала 0,3 мм и совпадение
+  наружной стенки с подтверждённой плоскостью.
+
+  BaseThumbRecessParameters хранит ссылки RecessFaces, FrontPlane
+  и AssemblyGap (выражение OriginalBridgeParameters.AssemblyGap).
+  Геометрия: base_thumb_recess_fill.py. Пересборка:
+  Rebuild-Base-Thumb-Recess.FCMacro; также выполняется при пересборке
+  Rebuild-Original-Bridge.FCMacro, если заполнение уже существует.
+  Проверки записаны в base-thumb-recess-fill.json.
+  Текущая вершина основной базы — OriginalBridgeRecessFill.
+  FCStd и MainBase-print-left.stl обновлены; STL замкнут.
+  Архив перед заполнением: Archive/Before-Base-Recess-Fill-20261207-232957.
