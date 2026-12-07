@@ -17,6 +17,9 @@
     "BaseThumbGuide_Lower_ThumbEdge",
     "BaseThumbGuide_Lower_C6Edge"
   ],
+  "remote_corner_repair_volumes_mm3": [
+    6.463614993369123e-05
+  ],
   "assembly_gap_mm": 0.3,
   "actual_minimum_gap_mm": 0.2999999999999762,
   "whole_thumb_minimum_distance_mm": 0.0,
@@ -56,9 +59,9 @@
   ],
   "radial_material_checked_mm": 1.0,
   "missing_head_support_ring_mm3": 0.0,
-  "blank_volume_mm3": 26508.463839320404,
-  "final_volume_mm3": 26467.921113330525,
-  "removed_volume_mm3": 40.54272598987882,
+  "blank_volume_mm3": 26508.463887538896,
+  "final_volume_mm3": 26467.921161762642,
+  "removed_volume_mm3": 40.542725776253064,
   "solid_count": 1,
   "shell_count": 1,
   "thumb_volume_mm3": 7575.54797938207,
