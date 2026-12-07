@@ -1,0 +1,76 @@
+{
+  "shelf_mm": 1.2,
+  "seat_patch_x_mm": 16.7,
+  "seat_patch_y_mm": 16.4,
+  "bed_plane_x": 11.299546229819102,
+  "old_c3_c4": [
+    {
+      "row": 1,
+      "max_seat_transition_deg": 43.929291415386295,
+      "worst_print_slope_from_vertical_deg": 26.864110043657004
+    },
+    {
+      "row": 2,
+      "max_seat_transition_deg": 61.242380844579884,
+      "worst_print_slope_from_vertical_deg": 43.164078248358486
+    },
+    {
+      "row": 3,
+      "max_seat_transition_deg": 62.68533041997276,
+      "worst_print_slope_from_vertical_deg": 44.244231755630196
+    },
+    {
+      "row": 4,
+      "max_seat_transition_deg": 62.588163612601726,
+      "worst_print_slope_from_vertical_deg": 44.71297854031305
+    },
+    {
+      "row": 5,
+      "max_seat_transition_deg": 58.421744427374406,
+      "worst_print_slope_from_vertical_deg": 41.931969807887974
+    }
+  ],
+  "new_c3_c4": [
+    {
+      "row": 1,
+      "max_seat_transition_deg": 15.815451549323715,
+      "worst_print_slope_from_vertical_deg": 4.374784660641283
+    },
+    {
+      "row": 2,
+      "max_seat_transition_deg": 40.79622162543058,
+      "worst_print_slope_from_vertical_deg": 22.810287570654417
+    },
+    {
+      "row": 3,
+      "max_seat_transition_deg": 43.66449577744302,
+      "worst_print_slope_from_vertical_deg": 25.226248014493798
+    },
+    {
+      "row": 4,
+      "max_seat_transition_deg": 43.27815750069139,
+      "worst_print_slope_from_vertical_deg": 25.452929046261247
+    },
+    {
+      "row": 5,
+      "max_seat_transition_deg": 35.8746989628155,
+      "worst_print_slope_from_vertical_deg": 19.369602829701943
+    }
+  ],
+  "sliced": false,
+  "solid_count": 1,
+  "valid": true,
+  "volume_mm3": 18479.165797082063,
+  "faces": 559,
+  "print_envelope_mm": [
+    45.36353398841715,
+    106.53066476024722,
+    122.81024724031455
+  ],
+  "hand_side_triangle_C1_R4_C2_R5": false,
+  "end_extension_mm": 1.0,
+  "terminal_wall_residual_beyond_bevel_mm": 0.6999999999999993,
+  "construction_plane_offset": 0.8812997243274872,
+  "shelf_band_area_mm2": 395.2871193589875,
+  "angle_comparison_note": "C3-C4 angle comparison records the earlier shelf-width change; terminal extension has since been added."
+}

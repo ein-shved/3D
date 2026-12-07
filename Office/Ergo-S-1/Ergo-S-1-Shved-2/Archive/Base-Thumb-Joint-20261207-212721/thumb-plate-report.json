@@ -1,0 +1,180 @@
+{
+  "sockets": [
+    {
+      "id": "T01",
+      "centre_world": [
+        120.22431985196656,
+        73.37407328613304,
+        30.737875044199523
+      ],
+      "position_in_thumb_plane_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "T02",
+      "centre_world": [
+        138.12546427793828,
+        66.85858955577962,
+        30.73787504419953
+      ],
+      "position_in_thumb_plane_mm": [
+        19.04999999999997,
+        -9.947598300641403e-14,
+        4.973799150320701e-14
+      ]
+    },
+    {
+      "id": "T03",
+      "centre_world": [
+        147.71912819247711,
+        93.21696453081456,
+        36.19024208708423
+      ],
+      "position_in_thumb_plane_mm": [
+        19.049999999999983,
+        28.575000000000074,
+        5.684341886080802e-14
+      ]
+    },
+    {
+      "id": "T04",
+      "centre_world": [
+        152.82872073239747,
+        51.55698083374803,
+        28.92041936323792
+      ],
+      "position_in_thumb_plane_mm": [
+        38.100000000000264,
+        -9.524999999999977,
+        -7.105427357601002e-15
+      ]
+    },
+    {
+      "id": "T05",
+      "centre_world": [
+        159.2244966754228,
+        69.12923081710468,
+        32.55533072516103
+      ],
+      "position_in_thumb_plane_mm": [
+        38.09999999999975,
+        9.524999999999949,
+        7.105427357601002e-15
+      ]
+    },
+    {
+      "id": "T06",
+      "centre_world": [
+        165.6202726184486,
+        86.70148080046114,
+        36.19024208708422
+      ],
+      "position_in_thumb_plane_mm": [
+        38.09999999999974,
+        28.574999999999903,
+        1.1368683772161603e-13
+      ]
+    }
+  ],
+  "socket_count": 6,
+  "opening_mm": [
+    14.0,
+    14.0
+  ],
+  "plate_thickness_mm": 3.0,
+  "latch_land_mm": 1.5,
+  "underside_bevel_deg": 45,
+  "minimum_side_rim_mm": 1.2,
+  "end_extension_mm": 1.0,
+  "minimum_end_rim_after_bevel_mm": 0.7000000000000002,
+  "bridge_sag_compensation_mm": 0,
+  "print_orientation": "flat switch seating face on bed; insert boss upward",
+  "coplanarity_error_mm": 1.1368683772161603e-13,
+  "normal_difference": 1.7680977025406038e-15,
+  "outline_in_thumb_plane_mm": [
+    [
+      -8.2,
+      -32.9691696782,
+      0.0
+    ],
+    [
+      46.3,
+      -32.9691696782,
+      0.0
+    ],
+    [
+      46.3,
+      37.775,
+      0.0
+    ],
+    [
+      10.85,
+      37.775,
+      0.0
+    ],
+    [
+      -8.2,
+      9.2,
+      0.0
+    ]
+  ],
+  "mounting": {
+    "holes": [
+      {
+        "centre_in_thumb_plane_mm": [
+          0.0,
+          -26.969169678208782,
+          0.0
+        ],
+        "centre_world": [
+          111.16979141987892,
+          48.49696087515959,
+          25.59191487176103
+        ],
+        "wrist_entry_y_mm": -20.66916967820878,
+        "wrist_outline_clearance_mm": 6.299968010386702
+      },
+      {
+        "centre_in_thumb_plane_mm": [
+          38.100000000000264,
+          -26.9446806327954,
+          0.0
+        ],
+        "centre_world": [
+          146.98030213258508,
+          35.48858279124325,
+          25.596587601914035
+        ],
+        "wrist_entry_y_mm": -20.6446806327954,
+        "wrist_outline_clearance_mm": 6.299656754110426
+      }
+    ],
+    "hole_diameter_mm": 4.5,
+    "edge_margin_mm": 6.0,
+    "under_wrist_mm": 6.3,
+    "front_y_mm": -32.969169678208786,
+    "axis_world": [
+      -0.06526051994650367,
+      -0.17930180493491107,
+      0.9816271834476646
+    ],
+    "same_plane_as_thumb_sockets": true
+  },
+  "solid_count": 1,
+  "shell_count": 1,
+  "valid": true,
+  "volume_mm3": 7334.961460798754,
+  "clearance_probe_count": 96,
+  "intersection_with_main_body_mm3": 0.0,
+  "sliced": false,
+  "closed_mesh": true,
+  "print_bounds_mm": [
+    54.5000000000001,
+    70.74416967820021,
+    7.000000200000065
+  ],
+  "with_base_joint": true
+}

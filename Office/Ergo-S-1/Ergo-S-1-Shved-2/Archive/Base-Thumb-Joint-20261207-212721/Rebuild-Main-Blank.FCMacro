@@ -1,0 +1,49 @@
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+import MeshPart
+import math
+from pathlib import Path
+
+root=Path(__file__).resolve().parent
+path=root/'Ergo-S-1-Shved-2.FCStd'
+doc=next((d for d in App.listDocuments().values() if d.FileName==str(path)),None)
+if doc is None:doc=App.openDocument(str(path))
+keys={o.Name.removeprefix('Socket_'):o for o in doc.Objects if o.TypeId=='Sketcher::SketchObject' and o.Name.startswith('Socket_C')}
+namespace={'__name__':'shved2_skin'}
+exec(compile((root/'main_plate_skin.py').read_text(),'main_plate_skin.py','exec'),namespace)
+params=doc.MainParameters
+width=float(params.get('B5').Value)
+depth=float(params.get('B2').Value)
+land=float(params.get('B3').Value)
+opening=float(params.get('B1').Value)
+sag=float(params.get('B4').Value)
+end_extension=float(params.get('B9').Value) if str(params.getContents('A9')).lstrip("'")=='EndExtension' else 0.0
+assert width>opening and depth>land>0 and sag>=0
+shape,bed_x=namespace['build_skin'](keys,width,depth,width_x=width+sag,centre_x=sag/2,end_extension=end_extension)
+doc.MainPlateBlank.Shape=shape
+doc.MainPlate.BuildPlaneX=bed_x
+doc.recompute(None,True,True)
+main=doc.MainPlate
+assert main.Shape.isValid() and len(main.Shape.Solids)==1
+if doc.getObject('WristMountLayout') is not None:
+    layout_namespace={}
+    layout_file=root/'wrist_mount_layout.py'
+    exec(compile(layout_file.read_text(),str(layout_file),'exec'),layout_namespace)
+    layout_namespace['rebuild_wrist_layout'](doc,root)
+App.setActiveDocument(doc.Name)
+main.Visibility=True
+Gui.activeDocument().activeView().fitAll()
+doc.save()
+printed=main.Shape.copy()
+printed.Placement=App.Placement(App.Vector(),App.Rotation(App.Vector(0,1,0),-90)).multiply(printed.Placement)
+b=printed.optimalBoundingBox()
+printed.translate(App.Vector(-b.XMin,-b.YMin,-b.ZMin))
+mesh=MeshPart.meshFromShape(Shape=printed,LinearDeflection=.07,AngularDeflection=math.radians(12),Relative=False)
+mesh.write(str(root/'MainPlate-print-left.stl'))
+print('Main-plate stock rebuilt from current reference poses; FreeCAD model and print-oriented STL saved.')
+
+# Refill the approved continuation after updating its construction surfaces.
+if doc.getObject('WristContinuationBlank') is not None:
+    fill_macro=root/'Rebuild-Wrist-Fill.FCMacro'
+    exec(compile(fill_macro.read_text(),str(fill_macro),'exec'),{'__file__':str(fill_macro)})

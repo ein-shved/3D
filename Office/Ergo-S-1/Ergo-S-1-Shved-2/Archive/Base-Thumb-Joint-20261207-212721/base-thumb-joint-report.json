@@ -1,0 +1,104 @@
+{
+  "base_geometry": "planar envelope of existing C5/C6 outer corners; valleys filled and coplanar faces merged",
+  "insert": "McMaster 94180A351 / M4 x 0.7, installed length 4.7 mm",
+  "centre_in_thumb_plane_mm": [
+    5.6,
+    16.2
+  ],
+  "axis_world": [
+    -0.06526051994650367,
+    -0.17930180493491107,
+    0.9816271834476646
+  ],
+  "contact_point_world": [
+    131.38234974159002,
+    87.65720381256179,
+    26.95759048516583
+  ],
+  "contact_z_in_thumb_plane_mm": -7.0,
+  "contact_area_mm2": 105.02061497611854,
+  "boss_diameter_mm": 13.0,
+  "boss_root_diameter_mm": 14.5,
+  "total_boss_depth_from_thumb_top_mm": 7.0,
+  "insert_seat_depth_mm": 5.7,
+  "insert_seat_small_diameter_mm": 5.74,
+  "insert_seat_mouth_diameter_mm": 5.94,
+  "seat_taper_included_deg": 8.0,
+  "seat_taper_depth_mm": 1.430066625671194,
+  "roof_mm": 1.2999999999999998,
+  "base_bolt_diameter_mm": 4.5,
+  "base_bolt_seat_thickness_mm": 3.0,
+  "bolt": "M4 x 8, head with a flat bearing surface; insert installed from the mating side",
+  "bolt_penetration_past_contact_mm": 5.0,
+  "bolt_tip_to_blind_end_mm": 0.7000000000000002,
+  "solid_counts": [
+    1,
+    1
+  ],
+  "volumes_mm3": [
+    27840.599731355596,
+    7334.961460798745
+  ],
+  "assembly_intersection_mm3": 0.0,
+  "switch_clearance_checks": [
+    {
+      "socket": "Socket_C5_R5",
+      "added_material_in_upper_envelope_mm3": 0.0,
+      "added_material_in_lower_envelope_mm3": 0.0
+    },
+    {
+      "socket": "Socket_C6_R4",
+      "added_material_in_upper_envelope_mm3": 0.0,
+      "added_material_in_lower_envelope_mm3": 0.0
+    },
+    {
+      "socket": "Socket_T01",
+      "added_material_in_upper_envelope_mm3": 0.0,
+      "added_material_in_lower_envelope_mm3": 0.0
+    },
+    {
+      "socket": "Socket_T02",
+      "added_material_in_upper_envelope_mm3": 0.0,
+      "added_material_in_lower_envelope_mm3": 0.0
+    },
+    {
+      "socket": "Socket_T03",
+      "added_material_in_upper_envelope_mm3": 0.0,
+      "added_material_in_lower_envelope_mm3": 0.0
+    },
+    {
+      "socket": "Socket_T04",
+      "added_material_in_upper_envelope_mm3": 0.0,
+      "added_material_in_lower_envelope_mm3": 0.0
+    },
+    {
+      "socket": "Socket_T05",
+      "added_material_in_upper_envelope_mm3": 0.0,
+      "added_material_in_lower_envelope_mm3": 0.0
+    },
+    {
+      "socket": "Socket_T06",
+      "added_material_in_upper_envelope_mm3": 0.0,
+      "added_material_in_lower_envelope_mm3": 0.0
+    }
+  ],
+  "sliced": false,
+  "exports": {
+    "MainBase-print-left.stl": {
+      "closed_mesh": true,
+      "print_bounds_mm": [
+        45.36353398841715,
+        129.47687110459776,
+        128.5541529128013
+      ]
+    },
+    "ThumbPlate-print-flat.stl": {
+      "closed_mesh": true,
+      "print_bounds_mm": [
+        54.5000000000001,
+        70.74416967820021,
+        7.000000200000065
+      ]
+    }
+  }
+}

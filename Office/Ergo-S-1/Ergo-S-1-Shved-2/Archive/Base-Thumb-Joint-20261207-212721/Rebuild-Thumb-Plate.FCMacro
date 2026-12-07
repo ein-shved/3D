@@ -1,0 +1,38 @@
+import FreeCAD as App
+import FreeCADGui as Gui
+import MeshPart
+import math
+import json
+from pathlib import Path
+
+root=Path(__file__).resolve().parent
+path=root/'Ergo-S-1-Shved-2.FCStd'
+doc=next((d for d in App.listDocuments().values() if d.FileName==str(path)),None)
+if doc is None:
+    doc=App.openDocument(str(path))
+namespace={}
+script=root/'thumb_plate_geometry.py'
+exec(compile(script.read_text(),str(script),'exec'),namespace)
+report=namespace['build_thumb'](doc)
+assert report['intersection_with_main_body_mm3'] < 1e-6
+printed=doc.ThumbBody.Shape.copy()
+printed.Placement=doc.Socket_T01.Placement.inverse().multiply(printed.Placement)
+printed.translate(App.Vector(0,0,doc.MainParameters.PlateDepth.Value))
+b=printed.optimalBoundingBox()
+printed.translate(App.Vector(-b.XMin,-b.YMin,-b.ZMin))
+mesh=MeshPart.meshFromShape(Shape=printed,LinearDeflection=.07,AngularDeflection=math.radians(12),Relative=False)
+assert mesh.isSolid() and not mesh.hasNonManifolds()
+mesh.write(str(root/'ThumbPlate-print-flat.stl'))
+report['closed_mesh']=True
+report['print_bounds_mm']=[b.XLength,b.YLength,b.ZLength]
+(root/'thumb-plate-report.json').write_text(json.dumps(report,indent=2)+'\n')
+App.setActiveDocument(doc.Name)
+Gui.activeDocument().activeView().setActiveObject('pdbody',doc.ThumbBody)
+Gui.activeDocument().activeView().fitAll()
+doc.save()
+print('Independent six-switch thumb plate saved; no slicing performed.')
+print(json.dumps(report,indent=2))
+
+if doc.getObject('BaseThumbJointParameters') is not None:
+    joint_macro=root/'Rebuild-Base-Thumb-Joint.FCMacro'
+    exec(compile(joint_macro.read_text(),str(joint_macro),'exec'),{'__file__':str(joint_macro)})
