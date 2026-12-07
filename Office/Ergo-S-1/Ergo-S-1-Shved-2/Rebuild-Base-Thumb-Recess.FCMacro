@@ -1,0 +1,29 @@
+import FreeCAD as App
+import FreeCADGui as Gui
+import MeshPart
+import math,json
+from pathlib import Path
+
+root=Path(__file__).resolve().parent
+path=root/'Ergo-S-1-Shved-2.FCStd'
+doc=next((d for d in App.listDocuments().values() if d.FileName==str(path)),None)
+if doc is None:doc=App.openDocument(str(path))
+namespace={}
+script=root/'base_thumb_recess_fill.py'
+exec(compile(script.read_text(),str(script),'exec'),namespace)
+report=namespace['build_fill'](doc,root)
+printed=doc.Body.Shape.copy()
+printed.Placement=App.Placement(App.Vector(),App.Rotation(App.Vector(0,1,0),-90)).multiply(printed.Placement)
+b=printed.optimalBoundingBox()
+printed.translate(App.Vector(-b.XMin,-b.YMin,-b.ZMin))
+mesh=MeshPart.meshFromShape(Shape=printed,LinearDeflection=.07,AngularDeflection=math.radians(12),Relative=False)
+assert mesh.isSolid() and not mesh.hasNonManifolds()
+mesh.write(str(root/'MainBase-print-left.stl'))
+report['closed_mesh']=True
+(root/'base-thumb-recess-fill.json').write_text(json.dumps(report,indent=2)+'\n')
+App.setActiveDocument(doc.Name)
+Gui.Selection.clearSelection()
+Gui.updateGui()
+doc.save()
+print('Base recess filled in approved front plane; 0.3 mm thumb clearance, no slicing.')
+print(json.dumps(report,indent=2))
