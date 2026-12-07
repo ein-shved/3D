@@ -60,6 +60,20 @@ def build_fill(doc, root):
     if fill.Volume < 0:
         fill.reverse()
     assert fill.isValid() and len(fill.Solids) == 1
+    untrimmed_volume = fill.Volume
+    trim_keep = None
+    trim_reference = None
+    if feature is not None and 'TrimFrontToPlane' in feature.PropertiesList and feature.TrimFrontToPlane:
+        trim_obj, trim_names = feature.FrontTrimPlane
+        trim_face = trim_obj.Shape.getElement(trim_names[0])
+        assert isinstance(trim_face.Surface, Part.Plane)
+        trim_normal = trim_face.normalAt(0, 0)
+        trim_origin = trim_face.Vertexes[0].Point
+        trim_keep = Part.makeBox(500, 500, 500, App.Vector(-250, -250, -500))
+        trim_keep.Placement = App.Placement(trim_origin, App.Rotation(App.Vector(0, 0, 1), trim_normal))
+        fill = fill.common(trim_keep).removeSplitter()
+        assert fill.isValid() and len(fill.Solids) == 1
+        trim_reference = [trim_obj.Name, list(trim_names)]
     assert fill.common(baseline.Shape).Volume < 1e-6
     gap = fill.distToShape(doc.ThumbBody.Shape)[0]
     assert gap >= doc.OriginalBridgeParameters.AssemblyGap.Value-1e-5
@@ -68,7 +82,8 @@ def build_fill(doc, root):
     assert result.isValid() and len(result.Solids) == len(result.Shells) == 1
     assert baseline.Shape.cut(result).Volume < 1e-6
     assert result.common(doc.ThumbBody.Shape).Volume < 1e-6
-    match_errors = {g.Name: abs(g.Shape.Area-g.Shape.common(result).Area) for g in guides}
+    expected_guides = {g.Name: g.Shape.common(trim_keep) if trim_keep is not None else g.Shape for g in guides}
+    match_errors = {name: abs(shape.Area-shape.common(result).Area) for name, shape in expected_guides.items()}
     assert max(match_errors.values()) < 1e-6
     bridge_report = json.loads((root/'original-bridge-report.json').read_text())
     centre = App.Vector(*bridge_report['centre_world'])
@@ -110,6 +125,9 @@ def build_fill(doc, root):
         'front_projected_to_upper_plane': projected_front,
         'front_projection_length_mm': projection_length,
         'projected_bottom_front_corner_world': list(bottom['E']),
+        'front_trim_reference': trim_reference,
+        'removed_by_front_trim_mm3': untrimmed_volume-fill.Volume,
+        'retained_guide_areas_mm2': {name: shape.Area for name, shape in expected_guides.items()},
         'removed_existing_base_mm3': baseline.Shape.cut(result).Volume,
         'assembly_intersection_mm3': result.common(doc.ThumbBody.Shape).Volume,
         'thumb_volume_change_mm3': doc.ThumbBody.Shape.Volume-thumb_before,
