@@ -1,0 +1,74 @@
+{
+  "plane_reference": "Socket_T01",
+  "plane_normal": [
+    -0.06526051994650367,
+    -0.17930180493491107,
+    0.9816271834476646
+  ],
+  "plane_offset": 9.171128305419643,
+  "normal_error": 0.0,
+  "offset_error": 0.0,
+  "shelf_top_plane_error": 7.105427357601002e-15,
+  "shelf_bottom_plane_error": 7.105427357601002e-15,
+  "thickness": 3.0,
+  "holes": [
+    {
+      "centre": [
+        18.69260263694772,
+        48.711730965172826,
+        19.483077566218576
+      ],
+      "diameter": 4.5,
+      "centre_plane_error": 0.0,
+      "blocked_volume": 0.0,
+      "missing_support_ring": 0.0
+    },
+    {
+      "centre": [
+        80.41969959313664,
+        64.65629596523938,
+        26.499215507074886
+      ],
+      "diameter": 4.5,
+      "centre_plane_error": 0.0,
+      "blocked_volume": 0.0,
+      "missing_support_ring": 0.0
+    }
+  ],
+  "front_margin": 6.0,
+  "hole_offset": 3.0,
+  "base_valid": true,
+  "base_solids": 1,
+  "base_shells": 1,
+  "body_tip_volume_error": 1.4551915228366852e-11,
+  "thumb_volume_change": 0.0,
+  "assembly_intersection": 0.0,
+  "main_plate_material_removed": 0.0,
+  "print_plane_x_error": 3.552713678800501e-15,
+  "manual_geometry_errors": {
+    "RecessGuideFace": {
+      "area_error": 0.0,
+      "vertex_error": 0.0
+    },
+    "RecessGuideEdge": {
+      "area_error": 0.0,
+      "vertex_error": 0.0
+    },
+    "RecessGuideFace001": {
+      "area_error": 0.0,
+      "vertex_error": 0.0
+    },
+    "RecessGuideLowerFace": {
+      "area_error": 0.0,
+      "vertex_error": 0.0
+    },
+    "RecessGuideLowerFace001": {
+      "area_error": 0.0,
+      "vertex_error": 0.0
+    },
+    "ThumbUpperGapFace": {
+      "area_error": 0.0,
+      "vertex_error": 0.0
+    }
+  }
+}
