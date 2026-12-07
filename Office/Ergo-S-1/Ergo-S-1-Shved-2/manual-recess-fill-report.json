@@ -7,8 +7,8 @@
     "RecessGuideLowerFace001"
   ],
   "closing_face_count": 9,
-  "added_volume_mm3": 69.23750410474938,
-  "final_base_volume_mm3": 26537.158681667348,
+  "added_volume_mm3": 63.8801523148189,
+  "final_base_volume_mm3": 26531.801326410157,
   "is_valid": true,
   "solid_count": 1,
   "shell_count": 1,
@@ -32,6 +32,19 @@
     78.86992075392031,
     28.21292192070941
   ],
+  "front_trim_reference": [
+    "OriginalBridgeCountersink",
+    [
+      "Face13"
+    ]
+  ],
+  "removed_by_front_trim_mm3": 5.357351789930476,
+  "retained_guide_areas_mm2": {
+    "RecessGuideFace": 8.643387663211461,
+    "RecessGuideFace001": 11.851994449034802,
+    "RecessGuideLowerFace": 11.141853257108266,
+    "RecessGuideLowerFace001": 11.258394220936513
+  },
   "removed_existing_base_mm3": 0.0,
   "assembly_intersection_mm3": 0.0,
   "thumb_volume_change_mm3": 0.0,
