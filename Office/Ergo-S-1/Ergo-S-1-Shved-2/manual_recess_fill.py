@@ -16,6 +16,17 @@ def build_fill(doc, root):
     thicknesses = {key: (top[key]-bottom[key]).Length for key in top}
     assert all(abs(t-doc.MainParameters.PlateDepth.Value) < 1e-6 for t in thicknesses.values())
     feature = doc.getObject('ManualRecessFill')
+    # These construction guides refer back to earlier features of Body.
+    # Keep their provenance links outside the dependency graph so Body can
+    # recompute when its wrist continuation changes.
+    if feature is not None:
+        for prop, kind in [('GuideFaces', 'App::PropertyLinkListHidden'),
+                           ('ProjectionDirection', 'App::PropertyLinkHidden')]:
+            if prop in feature.PropertiesList and feature.getTypeIdOfProperty(prop) != kind:
+                value = getattr(feature, prop)
+                feature.removeProperty(prop)
+                feature.addProperty(kind, prop, 'Construction')
+                setattr(feature, prop, value)
     projection_length = 0.
     projected_front = (feature is not None and 'ProjectFrontToUpperPlane' in feature.PropertiesList
                        and feature.ProjectFrontToUpperPlane)
@@ -103,7 +114,7 @@ def build_fill(doc, root):
 
     if feature is None:
         feature = doc.Body.newObject('PartDesign::Feature', 'ManualRecessFill')
-        feature.addProperty('App::PropertyLinkListGlobal', 'GuideFaces', 'Construction')
+        feature.addProperty('App::PropertyLinkListHidden', 'GuideFaces', 'Construction')
     feature.Label = 'Base — заполнение по четырём выбранным граням'
     feature.BaseFeature = baseline
     feature.GuideFaces = guides
