@@ -16,14 +16,6 @@ namespace={}
 script=root/'base_thumb_bridge.py'
 exec(compile(script.read_text(),str(script),'exec'),namespace)
 report=namespace['build_bridge'](doc,root)
-if doc.getObject('BaseThumbRecessParameters') is not None:
-    fill_namespace={}
-    fill_script=root/'base_thumb_recess_fill.py'
-    exec(compile(fill_script.read_text(),str(fill_script),'exec'),fill_namespace)
-    fill_report=fill_namespace['build_fill'](doc,root)
-    report['complete_base_tip']=doc.Body.Tip.Name
-    report['complete_base_volume_mm3']=doc.Body.Shape.Volume
-    report['recess_fill_report']='base-thumb-recess-fill.json'
 printed=doc.Body.Shape.copy()
 printed.Placement=App.Placement(App.Vector(),App.Rotation(App.Vector(0,1,0),-90)).multiply(printed.Placement)
 b=printed.optimalBoundingBox()
@@ -32,9 +24,6 @@ mesh=MeshPart.meshFromShape(Shape=printed,LinearDeflection=.07,AngularDeflection
 assert mesh.isSolid() and not mesh.hasNonManifolds()
 mesh.write(str(root/'MainBase-print-left.stl'))
 report['closed_mesh']=True
-if doc.getObject('BaseThumbRecessParameters') is not None:
-    fill_report['closed_mesh']=True
-    (root/'base-thumb-recess-fill.json').write_text(json.dumps(fill_report,indent=2)+'\n')
 (root/'original-bridge-report.json').write_text(json.dumps(report,indent=2)+'\n')
 App.setActiveDocument(doc.Name)
 Gui.Selection.clearSelection()
