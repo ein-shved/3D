@@ -1,0 +1,64 @@
+{
+  "holes": [
+    {
+      "column": 1,
+      "centre_world": [
+        18.707460186470353,
+        58.79545771408453,
+        16.129774750527087
+      ]
+    },
+    {
+      "column": 4,
+      "centre_world": [
+        80.68728339976182,
+        66.5412092234377,
+        25.258458739547606
+      ]
+    }
+  ],
+  "hole_diameter_mm": 4.5,
+  "front_margin_mm": 6.0,
+  "thickness_mm": 3.0,
+  "front_edge_material_mm": 3.75,
+  "continuous_shelf": true,
+  "ends_aligned_to_base": true,
+  "end_planes": [
+    {
+      "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "offset": -11.243212665030693
+    },
+    {
+      "normal": [
+        0.9485859731492979,
+        -0.02162326753107592,
+        0.31578012262597976
+      ],
+      "offset": 90.8491163101893
+    }
+  ],
+  "front_edge_world": [
+    [
+      11.243212665030702,
+      51.935796126304474,
+      13.72176360125097
+    ],
+    [
+      88.80714448396972,
+      61.62912713001532,
+      25.145749437486565
+    ]
+  ],
+  "solid_count": 1,
+  "shell_count": 1,
+  "valid": true,
+  "base_volume_mm3": 25457.172301583603,
+  "added_volume_mm3": 2547.8334984629655,
+  "left_print_plane_x": 11.243212665030697,
+  "sliced": false,
+  "closed_mesh": true
+}

@@ -1,0 +1,35 @@
+import FreeCAD as App
+import FreeCADGui as Gui
+import MeshPart
+import math
+import json
+from pathlib import Path
+
+root=Path(__file__).resolve().parent
+path=root/'Ergo-S-1-Shved-2.FCStd'
+doc=next((d for d in App.listDocuments().values() if d.FileName==str(path)),None)
+if doc is None:
+    doc=App.openDocument(str(path))
+namespace={}
+script=root/'wrist_mount_shelf.py'
+exec(compile(script.read_text(),str(script),'exec'),namespace)
+report=namespace['build_mounts'](doc)
+printed=doc.Body.Shape.copy()
+printed.Placement=App.Placement(App.Vector(),App.Rotation(App.Vector(0,1,0),-90)).multiply(printed.Placement)
+b=printed.optimalBoundingBox()
+printed.translate(App.Vector(-b.XMin,-b.YMin,-b.ZMin))
+mesh=MeshPart.meshFromShape(Shape=printed,LinearDeflection=.07,AngularDeflection=math.radians(12),Relative=False)
+assert mesh.isSolid() and not mesh.hasNonManifolds()
+mesh.write(str(root/'MainBase-print-left.stl'))
+report['closed_mesh']=True
+(root/'wrist-mount-report.json').write_text(json.dumps(report,indent=2)+'\n')
+App.setActiveDocument(doc.Name)
+Gui.activeDocument().activeView().setActiveObject('pdbody',doc.Body)
+Gui.activeDocument().activeView().fitAll()
+doc.save()
+print('Continuous M4 mounting shelf and complete base saved; no slicing performed.')
+
+if doc.getObject('OriginalBridgeParameters') is not None:
+    bridge_macro=root/'Rebuild-Original-Bridge.FCMacro'
+    exec(compile(bridge_macro.read_text(),str(bridge_macro),'exec'),{'__file__':str(bridge_macro)})
+

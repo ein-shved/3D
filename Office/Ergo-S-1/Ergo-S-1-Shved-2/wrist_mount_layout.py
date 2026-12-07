@@ -1,13 +1,21 @@
-"""Recalculate construction surfaces only; no solid wrist mounting part."""
+"""Recalculate C1-C4 continuation faces up to the Thumb upper plane."""
 import FreeCAD as App
 import Part
 import json
 
 def rebuild_wrist_layout(doc,root):
     group=doc.WristMountLayout
-    normal=App.Vector(group.PlaneNormal);normal.normalize()
+    reference=doc.Socket_T01
+    normal=reference.Placement.Rotation.multVec(App.Vector(0,0,1));normal.normalize()
+    plane_point=reference.Placement.Base
+    height=normal.dot(plane_point)
+    if 'PlaneReference' not in group.PropertiesList:
+        group.addProperty('App::PropertyLinkGlobal','PlaneReference','Plane')
+        group.addProperty('App::PropertyVector','PlanePoint','Plane')
+    group.PlaneReference=reference
+    group.PlanePoint=plane_point
+    group.PlaneNormal=normal
     support=max((v.Point for v in doc.MainPlate.Shape.Vertexes),key=lambda p:normal.dot(p))
-    height=normal.dot(support)
     group.HighestSupportPoint=support
     group.PlaneOffset=height
     half=float(doc.MainParameters.get('B5').Value)/2
@@ -76,8 +84,9 @@ def rebuild_wrist_layout(doc,root):
     face=Part.Face(Part.makePolygon(outline+[outline[0]]))
     assert face.isValid() and not face.Solids
     doc.WristShelfPlane.Shape=face
-    doc.WristShelfSupportPoint.Shape=Part.Vertex(support)
+    doc.WristShelfSupportPoint.Shape=Part.Vertex(plane_point)
+    doc.WristShelfSupportPoint.Label='Wrist shelf datum — Thumb upper plane'
     path=root/'wrist-mount-layout.json'
     data=json.loads(path.read_text()) if path.exists() else {}
-    data.update({'plane_normal':list(normal),'plane_point':list(support),'plane_offset':height,'end_extension_mm':extension,'c1_left_edge_plane_x_mm':left_edge_x,'columns':lower_records,'upper_columns':upper_records,'left_landing_extensions':landing_records,'status':'Construction surfaces only; not a solid mounting part.','shelf_boundary':{'type':'strip between upper and lower column-plane intersections','upper_points':[list(p) for p in upper_tips],'lower_points':[list(p) for p in lower_tips],'area_mm2':face.Area}})
+    data.update({'plane_definition':'Thumb upper seating plane','plane_reference':reference.Name,'plane_normal':list(normal),'plane_point':list(plane_point),'highest_main_plate_point':list(support),'plane_offset':height,'end_extension_mm':extension,'c1_left_edge_plane_x_mm':left_edge_x,'columns':lower_records,'upper_columns':upper_records,'left_landing_extensions':landing_records,'status':'Construction surfaces defining the filled continuation; shelf top coplanar with Thumb.','shelf_boundary':{'type':'strip between upper and lower column-plane intersections','upper_points':[list(p) for p in upper_tips],'lower_points':[list(p) for p in lower_tips],'area_mm2':face.Area}})
     path.write_text(json.dumps(data,indent=2)+'\n')

@@ -25,7 +25,6 @@ report['closed_mesh']=True
 (root/'wrist-mount-report.json').write_text(json.dumps(report,indent=2)+'\n')
 App.setActiveDocument(doc.Name)
 Gui.activeDocument().activeView().setActiveObject('pdbody',doc.Body)
-Gui.activeDocument().activeView().fitAll()
 doc.save()
 print('Continuous M4 mounting shelf and complete base saved; no slicing performed.')
 

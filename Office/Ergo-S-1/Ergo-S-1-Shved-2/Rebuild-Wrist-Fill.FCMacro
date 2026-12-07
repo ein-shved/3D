@@ -10,6 +10,10 @@ path=root/'Ergo-S-1-Shved-2.FCStd'
 doc=next((d for d in App.listDocuments().values() if d.FileName==str(path)),None)
 if doc is None:doc=App.openDocument(str(path))
 namespace={}
+layout=root/'wrist_mount_layout.py'
+exec(compile(layout.read_text(),str(layout),'exec'),namespace)
+namespace['rebuild_wrist_layout'](doc,root)
+namespace={}
 geometry=root/'wrist_fill_geometry.py'
 exec(compile(geometry.read_text(),str(geometry),'exec'),namespace)
 solid,result,report=namespace['build_fill'](doc,float(doc.WristContinuationBlank.RootJoinOverlap.Value))
@@ -40,7 +44,6 @@ if doc.getObject('WristFlangeProfile') is not None:
     mount_report=mounts['build_mounts'](doc)
     (root/'wrist-mount-report.json').write_text(json.dumps(mount_report,indent=2)+'\n')
 App.setActiveDocument(doc.Name)
-Gui.activeDocument().activeView().fitAll()
 doc.save()
 printed=(doc.Body.Shape if doc.getObject('Body') else doc.MainBase.Shape).copy()
 printed.Placement=App.Placement(App.Vector(),App.Rotation(App.Vector(0,1,0),-90)).multiply(printed.Placement)
