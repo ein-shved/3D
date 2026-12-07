@@ -29,7 +29,25 @@
     2.64063259581214,
     3.8606040648692828
   ],
-  "outside_planarity_error_mm": 5.329070518200751e-15,
+  "outside_planarity_error_mm": 1.9539925233402755e-14,
+  "outside_extended_to": "Intersection with Thumb underside plane, along existing C-L and D-Q side boundaries",
+  "outside_area_before_socket_trim_mm2": 256.0302087681665,
+  "outside_area_after_socket_trim_mm2": 239.00140508063026,
+  "socket_clearance": "All six 14 x 17 mm underside exit profiles projected along Thumb switch axes",
+  "socket_overlap_area_mm2": 0.0,
+  "underside_join_world": {
+    "L": [
+      117.3415541489603,
+      78.16244615079813,
+      28.364706359990464
+    ],
+    "Q": [
+      135.27744437789175,
+      93.83651143072046,
+      32.42010925074937
+    ]
+  },
+  "underside_join_remaining_length_mm": 17.905402193261416,
   "bore_mm": 3.4,
   "axis_world": [
     -0.4578171563096915,
