@@ -12,7 +12,8 @@
   "is_valid": true,
   "solid_count": 1,
   "shell_count": 1,
-  "minimum_new_material_gap_to_thumb_mm": 0.3494402417136745,
+  "minimum_new_material_gap_to_thumb_mm": 0.256781026082108,
+  "minimum_new_material_gap_to_original_thumb_mm": 0.3494402417136745,
   "corner_thicknesses_mm": {
     "S": 3.000000000000002,
     "A": 2.9999999999999956,
