@@ -15,6 +15,23 @@ def build_fill(doc, root):
               'E': guides[3].Shape.Vertexes[0].Point}
     thicknesses = {key: (top[key]-bottom[key]).Length for key in top}
     assert all(abs(t-doc.MainParameters.PlateDepth.Value) < 1e-6 for t in thicknesses.values())
+    feature = doc.getObject('ManualRecessFill')
+    projection_length = 0.
+    projected_front = (feature is not None and 'ProjectFrontToUpperPlane' in feature.PropertiesList
+                       and feature.ProjectFrontToUpperPlane)
+    if projected_front:
+        edge = feature.ProjectionDirection.Shape.Edges[0]
+        direction = edge.Vertexes[1].Point-edge.Vertexes[0].Point
+        direction.normalize()
+        # The upper front triangle is A/E/a. Extend the lower E corner
+        # along the selected guide direction until it reaches that plane.
+        front_normal = (top['A']-top['E']).cross(bottom['A']-top['E'])
+        front_normal.normalize()
+        denominator = front_normal.dot(direction)
+        assert abs(denominator) > 1e-8
+        projection_length = front_normal.dot(top['E']-bottom['E'])/denominator
+        assert projection_length >= 0
+        bottom['E'] = bottom['E']+direction*projection_length
     thumb_before = doc.ThumbBody.Shape.Volume
     baseline = doc.OriginalBridgeCountersink
 
@@ -24,6 +41,10 @@ def build_fill(doc, root):
         return result
 
     faces = [g.Shape.Faces[0].copy() for g in guides]
+    if projected_front:
+        # The lower surface and the side by Thumb continue in their original
+        # planes. The former two front triangles become one planar wall.
+        faces[3] = face([bottom['E'], bottom['A'], bottom['S']])
     for a, b in [('A', 'R'), ('R', 'S'), ('S', 'E'), ('E', 'A')]:
         try:
             side = face([top[a], top[b], bottom[b], bottom[a]])
@@ -55,7 +76,6 @@ def build_fill(doc, root):
     bore = Part.makeCylinder(bridge_report['bore_mm']/2, 40, centre+axis*5, -axis)
     assert result.common(bore).Volume < 1e-6
 
-    feature = doc.getObject('ManualRecessFill')
     if feature is None:
         feature = doc.Body.newObject('PartDesign::Feature', 'ManualRecessFill')
         feature.addProperty('App::PropertyLinkListGlobal', 'GuideFaces', 'Construction')
@@ -87,6 +107,9 @@ def build_fill(doc, root):
         'shell_count': len(result.Shells),
         'minimum_new_material_gap_to_thumb_mm': gap,
         'corner_thicknesses_mm': thicknesses, 'guide_area_errors_mm2': match_errors,
+        'front_projected_to_upper_plane': projected_front,
+        'front_projection_length_mm': projection_length,
+        'projected_bottom_front_corner_world': list(bottom['E']),
         'removed_existing_base_mm3': baseline.Shape.cut(result).Volume,
         'assembly_intersection_mm3': result.common(doc.ThumbBody.Shape).Volume,
         'thumb_volume_change_mm3': doc.ThumbBody.Shape.Volume-thumb_before,
