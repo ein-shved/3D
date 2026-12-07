@@ -166,7 +166,7 @@
   "solid_count": 1,
   "shell_count": 1,
   "valid": true,
-  "volume_mm3": 7575.816106748197,
+  "volume_mm3": 7575.547979382063,
   "clearance_probe_count": 96,
   "intersection_with_main_body_mm3": 0.0,
   "sliced": false,
