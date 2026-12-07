@@ -30,6 +30,7 @@ def build_guides(doc, root):
         App.setActiveDocument(doc.Name)
 
     volumes = [doc.Body.Shape.Volume, doc.ThumbBody.Shape.Volume]
+    tips = [doc.Body.Tip,doc.ThumbBody.Tip]
     params = doc.MainParameters
     hx = params.TileWidth.Value/2
     xmax = hx+params.BridgeSag.Value
@@ -151,6 +152,6 @@ def build_guides(doc, root):
     group.Visibility = True
     doc.recompute()
     assert all(abs(a-b) < 1e-6 for a,b in zip(volumes,[doc.Body.Shape.Volume,doc.ThumbBody.Shape.Volume]))
-    assert doc.Body.Tip.Name == 'WristBoltPocket' and doc.ThumbBody.Tip.Name == 'ThumbMountPocket'
+    assert doc.Body.Tip == tips[0] and doc.ThumbBody.Tip == tips[1]
     (root/'base-thumb-original-guides.json').write_text(json.dumps(report,indent=2)+'\n')
     return report
