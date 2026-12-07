@@ -1,0 +1,293 @@
+{
+  "source": "/home/shved/Projects/3D/Office/Ergo-S-1/Ergo-S-1/Ergo-S-1.FCStd",
+  "representation": "temporary planar faces, no solids",
+  "plate_depth_mm": 3.0,
+  "dihedral_at_central_diagonal_deg": 6.5712111557876485,
+  "original_thumb_bracket_point": [
+    -12.077699999999837,
+    11.569699999999685,
+    5.684341886080802e-14
+  ],
+  "original_thumb_fan_point": [
+    8.267699999999763,
+    11.569700000000296,
+    -2.842170943040401e-14
+  ],
+  "thumb_edge_fraction": 0.32339592166364156,
+  "layers": {
+    "Upper": {
+      "face_count": 8,
+      "area_mm2": 430.66870178188714,
+      "vertices_world": {
+        "A": [
+          108.4309448115827,
+          82.0721564168274,
+          32.00834650314318
+        ],
+        "B": [
+          111.63102607356821,
+          97.74292855583336,
+          25.15660362384274
+        ],
+        "B2": [
+          112.26880520402733,
+          101.92267969542424,
+          23.840268820669394
+        ],
+        "C": [
+          115.43365418555737,
+          100.4676211748221,
+          25.812176420235122
+        ],
+        "D": [
+          129.68517067303122,
+          99.98961790773672,
+          34.50445981896969
+        ],
+        "E": [
+          131.853916454557,
+          117.05437472050512,
+          31.88709154985118
+        ],
+        "L": [
+          115.60761404529303,
+          84.6649744113707,
+          32.49331780166371
+        ],
+        "J": [
+          124.49932292953761,
+          91.08208451391587,
+          34.25659106674585
+        ],
+        "U": [
+          143.10242238580355,
+          104.50786565605218,
+          37.945684844548346
+        ],
+        "R": [
+          111.9637679696716,
+          85.99122592114446,
+          32.493317801663714
+        ]
+      }
+    },
+    "Lower": {
+      "face_count": 8,
+      "area_mm2": 376.5405280034179,
+      "vertices_world": {
+        "A": [
+          109.46000475876127,
+          80.7694613460012,
+          29.509542553739
+        ],
+        "B": [
+          112.66008602074677,
+          96.44023348500714,
+          22.657799674438564
+        ],
+        "B2": [
+          113.39539426256243,
+          101.25915168866028,
+          21.140171104395247
+        ],
+        "C": [
+          116.95214057584506,
+          99.88788939706073,
+          23.290647092948856
+        ],
+        "D": [
+          131.20365706331893,
+          99.40988612997535,
+          31.982930491683426
+        ],
+        "E": [
+          133.37240284484471,
+          116.47464294274376,
+          29.365562222564918
+        ],
+        "L": [
+          115.80339560513254,
+          85.20287982617543,
+          29.548436251320716
+        ],
+        "J": [
+          124.69510448937712,
+          91.6199899287206,
+          31.311709516402857
+        ],
+        "U": [
+          143.29820394564308,
+          105.04577107085692,
+          35.000803294205355
+        ],
+        "R": [
+          112.15954952951111,
+          86.52913133594919,
+          29.548436251320723
+        ]
+      }
+    }
+  },
+  "patches": [
+    {
+      "object": "BaseThumbGuide_Upper_C5Edge",
+      "vertices": [
+        "A",
+        "B",
+        "R"
+      ],
+      "original_faces": "1191 / 1198",
+      "area_mm2": 30.348185053169807
+    },
+    {
+      "object": "BaseThumbGuide_Upper_Corner",
+      "vertices": [
+        "B",
+        "B2",
+        "C"
+      ],
+      "original_faces": "408 / 407",
+      "area_mm2": 8.213464336164394
+    },
+    {
+      "object": "BaseThumbGuide_Upper_CornerToBrace",
+      "vertices": [
+        "B",
+        "C",
+        "R"
+      ],
+      "original_faces": "1408 / 23",
+      "area_mm2": 30.049993628316017
+    },
+    {
+      "object": "BaseThumbGuide_Upper_BraceToThumb",
+      "vertices": [
+        "R",
+        "C",
+        "L"
+      ],
+      "original_faces": "1525 / 22",
+      "area_mm2": 31.465909458127342
+    },
+    {
+      "object": "BaseThumbGuide_Upper_Centre1",
+      "vertices": [
+        "L",
+        "J",
+        "C"
+      ],
+      "original_faces": "1699 / 20",
+      "area_mm2": 84.491731269595
+    },
+    {
+      "object": "BaseThumbGuide_Upper_Centre2",
+      "vertices": [
+        "J",
+        "D",
+        "C"
+      ],
+      "original_faces": "1699 / 20",
+      "area_mm2": 78.24634271719688
+    },
+    {
+      "object": "BaseThumbGuide_Upper_ThumbEdge",
+      "vertices": [
+        "J",
+        "U",
+        "D"
+      ],
+      "original_faces": "1523 / 1568",
+      "area_mm2": 50.78162321055303
+    },
+    {
+      "object": "BaseThumbGuide_Upper_C6Edge",
+      "vertices": [
+        "D",
+        "U",
+        "E"
+      ],
+      "original_faces": "1479 / 1570",
+      "area_mm2": 117.07145210876465
+    },
+    {
+      "object": "BaseThumbGuide_Lower_C5Edge",
+      "vertices": [
+        "A",
+        "B",
+        "R"
+      ],
+      "original_faces": "1191 / 1198",
+      "area_mm2": 25.112291537142724
+    },
+    {
+      "object": "BaseThumbGuide_Lower_Corner",
+      "vertices": [
+        "B",
+        "B2",
+        "C"
+      ],
+      "original_faces": "408 / 407",
+      "area_mm2": 10.567003998815967
+    },
+    {
+      "object": "BaseThumbGuide_Lower_CornerToBrace",
+      "vertices": [
+        "B",
+        "C",
+        "R"
+      ],
+      "original_faces": "1408 / 23",
+      "area_mm2": 29.41500359865197
+    },
+    {
+      "object": "BaseThumbGuide_Lower_BraceToThumb",
+      "vertices": [
+        "R",
+        "C",
+        "L"
+      ],
+      "original_faces": "1525 / 22",
+      "area_mm2": 30.072869389876637
+    },
+    {
+      "object": "BaseThumbGuide_Lower_Centre1",
+      "vertices": [
+        "L",
+        "J",
+        "C"
+      ],
+      "original_faces": "1699 / 20",
+      "area_mm2": 75.60970516112663
+    },
+    {
+      "object": "BaseThumbGuide_Lower_Centre2",
+      "vertices": [
+        "J",
+        "D",
+        "C"
+      ],
+      "original_faces": "1699 / 20",
+      "area_mm2": 70.46924687228059
+    },
+    {
+      "object": "BaseThumbGuide_Lower_ThumbEdge",
+      "vertices": [
+        "J",
+        "U",
+        "D"
+      ],
+      "original_faces": "1523 / 1568",
+      "area_mm2": 30.951792295157567
+    },
+    {
+      "object": "BaseThumbGuide_Lower_C6Edge",
+      "vertices": [
+        "D",
+        "U",
+        "E"
+      ],
+      "original_faces": "1479 / 1570",
+      "area_mm2": 104.34261515036579
+    }
+  ]
+}

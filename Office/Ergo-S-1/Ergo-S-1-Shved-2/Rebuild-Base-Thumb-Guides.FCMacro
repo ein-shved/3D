@@ -1,0 +1,21 @@
+import FreeCAD as App
+import FreeCADGui as Gui
+import json
+from pathlib import Path
+
+root=Path(__file__).resolve().parent
+path=root/'Ergo-S-1-Shved-2.FCStd'
+doc=next((d for d in App.listDocuments().values() if d.FileName==str(path)),None)
+if doc is None:
+    doc=App.openDocument(str(path))
+namespace={}
+script=root/'base_thumb_original_guides.py'
+exec(compile(script.read_text(),str(script),'exec'),namespace)
+report=namespace['build_guides'](doc,root)
+App.setActiveDocument(doc.Name)
+Gui.Selection.clearSelection()
+Gui.activeDocument().activeView().viewIsometric()
+Gui.activeDocument().activeView().fitAll()
+doc.save()
+print('Saved temporary upper and lower planar transition faces; no solid or STL was changed.')
+print(json.dumps({key:report[key] for key in ['representation','dihedral_at_central_diagonal_deg','thumb_edge_fraction']},indent=2))
