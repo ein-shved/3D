@@ -1,0 +1,49 @@
+{
+  "representation": "open temporary faces and wires only; solids unchanged",
+  "base_boundaries": "OriginalBridgeCountersink: Edge572 (C\u2013L trim), Edge722 (C\u2013D)",
+  "contact_source_faces": [
+    "Lower_Centre1",
+    "Lower_Centre2"
+  ],
+  "nominal_contact_gap_mm": 0.0,
+  "contact_area_mm2": 132.40248635700254,
+  "trial_thickness_mm": 4.2,
+  "bore_mm": 3.4,
+  "axis_world": [
+    -0.4578171563096915,
+    0.30811148218424633,
+    0.8339488988749456
+  ],
+  "axis_point_world": [
+    119.96648855754749,
+    95.77485284436898,
+    30.034383743490487
+  ],
+  "nut": "ordinary M3 DIN 934",
+  "nut_across_flats_mm": 5.5,
+  "nut_height_mm": 2.4,
+  "pocket_across_flats_mm": 5.8,
+  "nut_pocket_rotation_deg": 46,
+  "minimum_projected_side_wall_mm": 1.957389170273521,
+  "nut_bearing_axis_height_mm": -3.961187530887986,
+  "minimum_nut_roof_mm": 1.2,
+  "minimum_axial_nut_space_mm": 2.621810441417831,
+  "contact_axis_height_range_mm": [
+    -2.7611875308879856,
+    -2.3829979723058163
+  ],
+  "temporary_face_objects": [
+    "ThumbCounterContact1",
+    "ThumbCounterOutside1",
+    "ThumbCounterContact2",
+    "ThumbCounterOutside2",
+    "ThumbCounterNutBearing",
+    "ThumbCounterNutWall1",
+    "ThumbCounterNutWall2",
+    "ThumbCounterNutWall3",
+    "ThumbCounterNutWall4",
+    "ThumbCounterNutWall5",
+    "ThumbCounterNutWall6"
+  ],
+  "solid_count_in_guides": 0
+}

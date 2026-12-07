@@ -127,6 +127,8 @@ def build_guides(doc,root):
         outside=outside.cut(cavity)
         drawn.append(feature('ThumbCounterOutside%d'%i,'Outside face %d'%i,outside,lower_group,(.25,.84,.76),40))
     floor=hex_face.cut(bore)
+    assert len(floor.Faces)==1
+    floor=floor.Faces[0]
     if floor.normalAt(0,0).dot(axis)>0:floor.reverse()
     drawn.append(feature('ThumbCounterNutBearing','M3 nut — flat bearing face',floor,nut_group,(.8,.55,.95),25))
     walls=[]
