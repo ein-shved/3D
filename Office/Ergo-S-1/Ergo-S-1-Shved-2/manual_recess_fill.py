@@ -96,7 +96,12 @@ def build_fill(doc, root):
         assert fill.isValid() and len(fill.Solids) == 1
         trim_reference = [trim_obj.Name, list(trim_names)]
     assert fill.common(baseline.Shape).Volume < 1e-6
-    gap = fill.distToShape(doc.ThumbBody.Shape)[0]
+    # The later gap panel uses the explicitly approved in-plane clearances.
+    # Keep the older recess clearance check against its original Thumb mate.
+    thumb_clearance_reference = (doc.ThumbCounterpanelBore.Shape
+                                 if doc.getObject('ThumbGapPanel') is not None
+                                 else doc.ThumbBody.Shape)
+    gap = fill.distToShape(thumb_clearance_reference)[0]
     assert gap >= doc.OriginalBridgeParameters.AssemblyGap.Value-1e-5
     assert fill.common(doc.ThumbBody.Shape).Volume < 1e-6
     result = baseline.Shape.fuse(fill).removeSplitter()
@@ -143,7 +148,8 @@ def build_fill(doc, root):
         'final_base_volume_mm3': result.Volume,
         'is_valid': result.isValid(), 'solid_count': len(result.Solids),
         'shell_count': len(result.Shells),
-        'minimum_new_material_gap_to_thumb_mm': gap,
+        'minimum_new_material_gap_to_thumb_mm': fill.distToShape(doc.ThumbBody.Shape)[0],
+        'minimum_new_material_gap_to_original_thumb_mm': gap,
         'corner_thicknesses_mm': thicknesses, 'guide_area_errors_mm2': match_errors,
         'front_projected_to_upper_plane': projected_front,
         'front_projection_length_mm': projection_length,

@@ -1,0 +1,32 @@
+{
+  "body": "ThumbBody",
+  "tip": "ThumbGapPanel",
+  "guides": [
+    "ThumbUpperGapFace",
+    "ThumbLowerGapFace"
+  ],
+  "panel_volume_mm3": 1425.251722443575,
+  "final_thumb_volume_mm3": 9000.7997019827,
+  "plane_separation_mm": 3.0,
+  "panel_face_count": 8,
+  "contact_with_original_thumb_mm2": 109.9075957472855,
+  "guide_area_errors_mm2": {
+    "ThumbUpperGapFace": 0.0,
+    "ThumbLowerGapFace": 0.0
+  },
+  "minimum_panel_to_base_distance_mm": 0.256781026082108,
+  "clearance_definition": "Guide contours use in-plane offsets; no additional compensation for side-wall tilt.",
+  "assembly_intersection_mm3": 0.0,
+  "removed_original_thumb_mm3": 0.0,
+  "base_volume_change_mm3": 0.0,
+  "is_valid": true,
+  "solid_count": 1,
+  "shell_count": 1,
+  "closed_mesh": true,
+  "print_bounds_mm": [
+    76.63219370720563,
+    70.74416967820014,
+    13.945538957054593
+  ],
+  "sliced": false
+}
