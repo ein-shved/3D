@@ -65,8 +65,5 @@
   "removed_from_original_base_mm3": 0.0,
   "assembly_intersection_mm3": 0.0,
   "sliced": false,
-  "complete_base_tip": "OriginalBridgeRecessFill",
-  "complete_base_volume_mm3": 26541.696759549926,
-  "recess_fill_report": "base-thumb-recess-fill.json",
   "closed_mesh": true
 }
