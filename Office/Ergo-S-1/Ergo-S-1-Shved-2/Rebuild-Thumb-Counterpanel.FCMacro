@@ -21,3 +21,7 @@ Gui.updateGui()
 doc.save()
 print('Thumb counterpanel joined, through bore and STL updated; no slicing performed.')
 print(json.dumps(report,indent=2))
+
+if doc.getObject('ThumbGapPanel') is not None:
+    gap_macro=root/'Rebuild-Thumb-Gap.FCMacro'
+    exec(compile(gap_macro.read_text(),str(gap_macro),'exec'),{'__file__':str(gap_macro)})
