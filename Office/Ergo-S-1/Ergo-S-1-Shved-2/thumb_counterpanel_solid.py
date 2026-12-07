@@ -104,6 +104,8 @@ def build_counterpanel(doc, root):
     guide_faces = [doc.getObject('ThumbCounterContact%d'%i) for i in range(1, 4)]+[doc.ThumbCounterOutside1]
     match_errors = {obj.Name: abs(obj.Shape.Area-obj.Shape.common(result).Area) for obj in guide_faces}
     assert max(match_errors.values()) < 1e-5
+    contact_area = sum(f.common(doc.Body.Shape).Area for f in result.Faces)
+    assert contact_area > 100
     side_gap = doc.Body.Shape.distToShape(baseline.Shape)[0]
     assert side_gap >= doc.OriginalBridgeParameters.AssemblyGap.Value-1e-5
 
@@ -135,7 +137,7 @@ def build_counterpanel(doc, root):
         'solid_count': len(result.Solids), 'shell_count': len(result.Shells),
         'is_valid': result.isValid(), 'closed_mesh': mesh.isSolid(),
         'assembly_intersection_mm3': result.common(doc.Body.Shape).Volume,
-        'clamping_contact_area_mm2': result.common(doc.Body.Shape).Area,
+        'clamping_contact_area_mm2': contact_area,
         'side_gap_to_original_thumb_mm': side_gap,
         'material_removed_from_original_thumb_mm3': baseline.Shape.cut(result).Volume,
         'guide_face_area_errors_mm2': match_errors,
