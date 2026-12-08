@@ -1,0 +1,161 @@
+{
+  "group": "WristRestSurfaces",
+  "source_file": "/home/shved/Projects/3D/Office/Ergo-S-1/Ergo-S-1-Shved-1/Ergo-S-1.FCStd",
+  "source_object": "Part__Feature",
+  "source_faces": [
+    "Face2198",
+    "Face3940",
+    "Face3939",
+    "Face3930",
+    "Face3929",
+    "Face3928",
+    "Face3927",
+    "Face3926",
+    "Face3925",
+    "Face3923",
+    "Face3924",
+    "Face3931",
+    "Face3932",
+    "Face3933",
+    "Face3946",
+    "Face2208",
+    "Face3934"
+  ],
+  "face_count": 17,
+  "secondary_face_count": 16,
+  "surface_types": {
+    "BSplineSurface": 11,
+    "Plane": 3,
+    "Cylinder": 3
+  },
+  "main_surface": "WristRestUpperSurface",
+  "existing_contour": "WristRestContour",
+  "contour_missing_length_mm": 0.0,
+  "contour_extra_length_mm": 0.0,
+  "source_snapshot": "Reference/WristRest-Selected-Surfaces.brep",
+  "source_file_required_to_open_project": false,
+  "native_surfaces_only": true,
+  "solid_count": 0,
+  "base_and_thumb_unchanged": true,
+  "faces": [
+    {
+      "object": "WristRestUpperSurface",
+      "source_face": "Face2198",
+      "surface_type": "BSplineSurface",
+      "area_mm2": 10190.572091195087,
+      "valid": true
+    },
+    {
+      "object": "WristRestSurface_Face3940",
+      "source_face": "Face3940",
+      "surface_type": "BSplineSurface",
+      "area_mm2": 159.9390362819756,
+      "valid": true
+    },
+    {
+      "object": "WristRestSurface_Face3939",
+      "source_face": "Face3939",
+      "surface_type": "BSplineSurface",
+      "area_mm2": 382.84390225183387,
+      "valid": true
+    },
+    {
+      "object": "WristRestSurface_Face3930",
+      "source_face": "Face3930",
+      "surface_type": "BSplineSurface",
+      "area_mm2": 460.85675552437334,
+      "valid": true
+    },
+    {
+      "object": "WristRestSurface_Face3929",
+      "source_face": "Face3929",
+      "surface_type": "BSplineSurface",
+      "area_mm2": 50.30446000347696,
+      "valid": true
+    },
+    {
+      "object": "WristRestSurface_Face3928",
+      "source_face": "Face3928",
+      "surface_type": "BSplineSurface",
+      "area_mm2": 292.9643370955012,
+      "valid": true
+    },
+    {
+      "object": "WristRestSurface_Face3927",
+      "source_face": "Face3927",
+      "surface_type": "Plane",
+      "area_mm2": 92.42261845234161,
+      "valid": true
+    },
+    {
+      "object": "WristRestSurface_Face3926",
+      "source_face": "Face3926",
+      "surface_type": "BSplineSurface",
+      "area_mm2": 302.63853343338445,
+      "valid": true
+    },
+    {
+      "object": "WristRestSurface_Face3925",
+      "source_face": "Face3925",
+      "surface_type": "Plane",
+      "area_mm2": 120.39233443847958,
+      "valid": true
+    },
+    {
+      "object": "WristRestSurface_Face3923",
+      "source_face": "Face3923",
+      "surface_type": "BSplineSurface",
+      "area_mm2": 115.34302211925144,
+      "valid": true
+    },
+    {
+      "object": "WristRestSurface_Face3924",
+      "source_face": "Face3924",
+      "surface_type": "Cylinder",
+      "area_mm2": 85.18249856289748,
+      "valid": true
+    },
+    {
+      "object": "WristRestSurface_Face3931",
+      "source_face": "Face3931",
+      "surface_type": "Plane",
+      "area_mm2": 223.2224136738614,
+      "valid": true
+    },
+    {
+      "object": "WristRestSurface_Face3932",
+      "source_face": "Face3932",
+      "surface_type": "Cylinder",
+      "area_mm2": 79.1902394965504,
+      "valid": true
+    },
+    {
+      "object": "WristRestSurface_Face3933",
+      "source_face": "Face3933",
+      "surface_type": "BSplineSurface",
+      "area_mm2": 424.33347309390336,
+      "valid": true
+    },
+    {
+      "object": "WristRestSurface_Face3946",
+      "source_face": "Face3946",
+      "surface_type": "BSplineSurface",
+      "area_mm2": 411.4947382829844,
+      "valid": true
+    },
+    {
+      "object": "WristRestSurface_Face2208",
+      "source_face": "Face2208",
+      "surface_type": "BSplineSurface",
+      "area_mm2": 1155.6060040557124,
+      "valid": true
+    },
+    {
+      "object": "WristRestSurface_Face3934",
+      "source_face": "Face3934",
+      "surface_type": "Cylinder",
+      "area_mm2": 57.00951407280925,
+      "valid": true
+    }
+  ]
+}
