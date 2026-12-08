@@ -1,4 +1,4 @@
-"""Trim the left shelf through the selected edge, preserving the column continuations."""
+"""Trim the left shelf in the original side-face plane, preserving the whole Base."""
 import json
 import FreeCAD as App
 import Part
@@ -6,7 +6,7 @@ import Part
 
 def build_trim(doc, root):
     source = doc.BaseSurfaceCleanup
-    protected = doc.MainPlate
+    protected = doc.BaseFeature
     feature = doc.getObject('WristShelfLeftTrim')
     a = App.Vector(50.27585865403962, 64.81889797177016, 21.46874367125043)
     b = App.Vector(51.66673544177406, 62.491816935315335, 21.13615254783592)
@@ -17,36 +17,31 @@ def build_trim(doc, root):
     shelf_normal = App.Vector(doc.WristMountLayout.PlaneNormal)
     shelf_normal.normalize()
     assert abs(direction.dot(shelf_normal)) < 1e-7
-    cut_normal = direction.cross(shelf_normal)
-    cut_normal.normalize()
+    original = source.Shape
+    reference_faces = [(i, face) for i, face in enumerate(original.Faces, 1)
+                       if isinstance(face.Surface, Part.Plane)
+                       and abs(face.normalAt(0, 0).dot(shelf_normal)) < 1-1e-8
+                       and all(min((v.Point-p).Length for v in face.Vertexes) < 1e-6
+                               for p in [a, b])]
+    assert len(reference_faces) == 1
+    reference_index, reference_face = reference_faces[0]
+    cut_normal = reference_face.normalAt(0, 0)
     left_centre = doc.WristBoltHoles.Placement.multVec(doc.WristBoltHoles.Geometry[0].Center)
     right_centre = doc.WristBoltHoles.Placement.multVec(doc.WristBoltHoles.Geometry[1].Center)
     if cut_normal.dot(left_centre-a) < 0:
         cut_normal = -cut_normal
     assert cut_normal.dot(right_centre-a) < 0
-    points = [a-direction*500-shelf_normal*500,
-              a+direction*500-shelf_normal*500,
-              a+direction*500+shelf_normal*500,
-              a-direction*500+shelf_normal*500]
+    side_axis = cut_normal.cross(direction)
+    side_axis.normalize()
+    points = [a-direction*500-side_axis*500,
+              a+direction*500-side_axis*500,
+              a+direction*500+side_axis*500,
+              a-direction*500+side_axis*500]
     half_space = Part.Face(Part.makePolygon(points+[points[0]])).extrude(cut_normal*1000)
-    original = source.Shape
-    # Protect the actual switch plate and the C1/C2 continuations only.
-    # Protecting the whole pre-shelf Base also retained the C3 underside
-    # triangle beyond the cut, producing the unwanted stepped transition.
-    pose = doc.Socket_C2_R5.Placement
-    half_width = float(doc.MainParameters.get('B5').Value)/2
-    sag = float(doc.MainParameters.get('B4').Value)
-    limit_point = pose.multVec(App.Vector(half_width+sag, 0, 0))
-    axis_x = pose.Rotation.multVec(App.Vector(1, 0, 0))
-    axis_y = pose.Rotation.multVec(App.Vector(0, 1, 0))
-    axis_z = pose.Rotation.multVec(App.Vector(0, 0, 1))
-    limit_corners = [limit_point-axis_y*500-axis_z*500,
-                     limit_point+axis_y*500-axis_z*500,
-                     limit_point+axis_y*500+axis_z*500,
-                     limit_point-axis_y*500+axis_z*500]
-    c1_c2_side = Part.Face(Part.makePolygon(limit_corners+[limit_corners[0]])).extrude(-axis_x*1000)
-    continuations = doc.BaseFeature.Shape.common(c1_c2_side)
-    kept = continuations.fuse(protected.Shape).removeSplitter()
+    # The cut continues the existing side plane at the selected edge.
+    # Preserve the entire pre-shelf Base: all column continuations and
+    # their original endpoints remain intact. Only added shelf stock goes.
+    kept = protected.Shape
     assert kept.cut(original).Volume < 1e-6
     result = original.cut(half_space).fuse(kept).removeSplitter()
     assert result.isValid() and len(result.Solids) == len(result.Shells) == 1
@@ -82,13 +77,15 @@ def build_trim(doc, root):
         feature.addProperty('App::PropertyLinkHidden', 'PreservedBase', 'Construction')
         feature.addProperty('App::PropertyLinkSubHidden', 'DirectionReference', 'Construction')
     feature.Label = 'Base — левая полка усечена, продолжения C1–C2 сохранены'
-    if 'ContinuationsSource' not in feature.PropertiesList:
-        feature.addProperty('App::PropertyLinkHidden', 'ContinuationsSource', 'Construction')
-        feature.addProperty('App::PropertyLinkHidden', 'ContinuationLimit', 'Construction')
+    if 'CutPlaneReference' not in feature.PropertiesList:
+        feature.addProperty('App::PropertyLinkSubHidden', 'CutPlaneReference', 'Cut plane')
+    if 'ContinuationLimit' in feature.PropertiesList:
+        feature.removeProperty('ContinuationLimit')
     feature.BaseFeature = source
     feature.PreservedBase = protected
-    feature.ContinuationsSource = doc.BaseFeature
-    feature.ContinuationLimit = doc.Socket_C2_R5
+    if 'ContinuationsSource' in feature.PropertiesList:
+        feature.ContinuationsSource = doc.BaseFeature
+    feature.CutPlaneReference = (source, ['Face'+str(reference_index)])
     feature.DirectionStart, feature.DirectionEnd = a, b
     feature.CutPlaneNormal = cut_normal
     matching = [i for i, edge in enumerate(original.Edges, 1)
@@ -122,6 +119,8 @@ def build_trim(doc, root):
         'tip': feature.Name, 'source': source.Name,
         'cut_line_start': list(a), 'cut_line_end': list(b),
         'cut_plane_normal': list(cut_normal),
+        'cut_plane_mode': 'original_side_face',
+        'cut_plane_reference': source.Name+'.Face'+str(reference_index),
         'cut_plane_perpendicular_to_shelf': abs(cut_normal.dot(shelf_normal)) < 1e-8,
         'preserved_base': protected.Name, 'preserved_base_removed_mm3': preserved_loss,
         'preserved_continuation_columns': [1, 2],
