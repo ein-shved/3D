@@ -1,0 +1,37 @@
+{
+  "tip": "BaseRemainingGapFill",
+  "baseline": "ManualRecessFill",
+  "guide_faces": [
+    "BaseGapUpperGuideFace",
+    "BaseGapUpperGuideFace001",
+    "BaseGapUpperGuideFace002",
+    "BaseGapLowerGuideFace",
+    "BaseGapLowerGuideFace001",
+    "BaseGapLowerGuideFace002"
+  ],
+  "closing_face_count": 13,
+  "panel_volume_mm3": 347.46279859839063,
+  "added_volume_mm3": 347.46281983553126,
+  "final_base_volume_mm3": 28378.886434269964,
+  "guide_area_errors_mm2": {
+    "BaseGapUpperGuideFace": 0.0,
+    "BaseGapUpperGuideFace001": 0.0,
+    "BaseGapUpperGuideFace002": 0.0,
+    "BaseGapLowerGuideFace": 0.0,
+    "BaseGapLowerGuideFace001": 0.0,
+    "BaseGapLowerGuideFace002": 0.0
+  },
+  "minimum_panel_to_thumb_distance_mm": 0.2567810260821535,
+  "assembly_intersection_mm3": 0.0,
+  "removed_existing_base_mm3": 0.0,
+  "switch_cutout_intersection_mm3": 0.0,
+  "blocked_wrist_hole_volumes_mm3": [
+    0.0,
+    0.0
+  ],
+  "thumb_volume_change_mm3": 0.0,
+  "is_valid": true,
+  "solid_count": 1,
+  "shell_count": 1,
+  "sliced": false
+}
