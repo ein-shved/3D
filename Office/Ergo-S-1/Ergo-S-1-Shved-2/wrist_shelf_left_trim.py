@@ -4,6 +4,56 @@ import FreeCAD as App
 import Part
 
 
+def _extend_transition_edge(doc, shape, corner, shelf_normal, cut_normal):
+    """Continue the selected transition edge up to the shelf's upper plane."""
+    start = App.Vector(49.20510456146867, 74.9273798942803, 18.779565867125758)
+    patches = [face for face in shape.Faces
+               if isinstance(face.Surface, Part.Plane) and len(face.Vertexes) == 3
+               and face.normalAt(0, 0).dot(shelf_normal) < -1+1e-8
+               and face.Area < .2
+               and any((v.Point-corner).Length < 1e-6 for v in face.Vertexes)]
+    assert len(patches) == 1
+    patch = patches[0]
+    other_points = [v.Point for v in patch.Vertexes if (v.Point-corner).Length > 1e-6]
+    cut_points = [p for p in other_points if abs(cut_normal.dot(p-corner)) < 1e-6]
+    assert len(cut_points) == 1
+    on_cut = cut_points[0]
+    on_neighbour = next(p for p in other_points if (p-on_cut).Length > 1e-6)
+    height = doc.WristMountLayout.PlaneOffset.Value
+
+    def extend_to_top(point):
+        direction = point-start
+        parameter = (height-shelf_normal.dot(start))/shelf_normal.dot(direction)
+        assert parameter > 1
+        return start+direction*parameter
+
+    end = extend_to_top(corner)
+    vertices = [start, end, extend_to_top(on_neighbour), extend_to_top(on_cut)]
+    faces = []
+    for ids in [(0, 2, 1), (0, 1, 3), (0, 3, 2), (1, 2, 3)]:
+        points = [vertices[i] for i in ids]
+        faces.append(Part.Face(Part.makePolygon(points+[points[0]])))
+    tool = Part.makeSolid(Part.makeShell(faces))
+    if tool.Volume < 0:
+        tool.reverse()
+    assert tool.isValid()
+    trimmed = shape.cut(tool).removeSplitter()
+    assert trimmed.isValid() and len(trimmed.Solids) == 1
+    assert patch.common(trimmed).Area < 1e-6
+    extended_edges = [edge for edge in trimmed.Edges
+                      if len(edge.Vertexes) == 2
+                      and all(min((v.Point-p).Length for v in edge.Vertexes) < 1e-6
+                              for p in [start, end])]
+    assert len(extended_edges) == 1
+    return trimmed, {
+        'start': list(start), 'old_end': list(corner), 'new_end': list(end),
+        'extension_mm': (end-corner).Length,
+        'total_length_mm': extended_edges[0].Length,
+        'removed_shelf_material_mm3': shape.cut(trimmed).Volume,
+        'removed_small_face_area_mm2': patch.Area,
+    }
+
+
 def build_trim(doc, root):
     source = doc.BaseSurfaceCleanup
     protected = doc.BaseFeature
@@ -44,6 +94,7 @@ def build_trim(doc, root):
     kept = protected.Shape
     assert kept.cut(original).Volume < 1e-6
     result = original.cut(half_space).fuse(kept).removeSplitter()
+    result, edge_extension = _extend_transition_edge(doc, result, a, shelf_normal, cut_normal)
     assert result.isValid() and len(result.Solids) == len(result.Shells) == 1
     preserved_loss = kept.cut(result).Volume
     added = result.cut(original).Volume
@@ -79,6 +130,9 @@ def build_trim(doc, root):
     feature.Label = 'Base — левая полка усечена, продолжения C1–C2 сохранены'
     if 'CutPlaneReference' not in feature.PropertiesList:
         feature.addProperty('App::PropertyLinkSubHidden', 'CutPlaneReference', 'Cut plane')
+    if 'ExtendedEdgeStart' not in feature.PropertiesList:
+        feature.addProperty('App::PropertyVector', 'ExtendedEdgeStart', 'Transition edge')
+        feature.addProperty('App::PropertyVector', 'ExtendedEdgeEnd', 'Transition edge')
     if 'ContinuationLimit' in feature.PropertiesList:
         feature.removeProperty('ContinuationLimit')
     feature.BaseFeature = source
@@ -86,6 +140,8 @@ def build_trim(doc, root):
     if 'ContinuationsSource' in feature.PropertiesList:
         feature.ContinuationsSource = doc.BaseFeature
     feature.CutPlaneReference = (source, ['Face'+str(reference_index)])
+    feature.ExtendedEdgeStart = App.Vector(*edge_extension['start'])
+    feature.ExtendedEdgeEnd = App.Vector(*edge_extension['new_end'])
     feature.DirectionStart, feature.DirectionEnd = a, b
     feature.CutPlaneNormal = cut_normal
     matching = [i for i, edge in enumerate(original.Edges, 1)
@@ -121,6 +177,7 @@ def build_trim(doc, root):
         'cut_plane_normal': list(cut_normal),
         'cut_plane_mode': 'original_side_face',
         'cut_plane_reference': source.Name+'.Face'+str(reference_index),
+        'transition_edge_extension': edge_extension,
         'cut_plane_perpendicular_to_shelf': abs(cut_normal.dot(shelf_normal)) < 1e-8,
         'preserved_base': protected.Name, 'preserved_base_removed_mm3': preserved_loss,
         'preserved_continuation_columns': [1, 2],
