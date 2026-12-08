@@ -76,5 +76,12 @@ def build_cleanup(doc, root):
         'valid': result.isValid(), 'solids': len(result.Solids),
         'final_base_volume_mm3': result.Volume, 'sliced': False,
     }
+    if doc.getObject('WristShelfLeftTrim') is not None:
+        script = root/'wrist_shelf_left_trim.py'
+        namespace = {}
+        exec(compile(script.read_text(), str(script), 'exec'), namespace)
+        namespace['build_trim'](doc, root)
+        report['final_body_tip'] = doc.Body.Tip.Name
+        report['wrist_shelf_trim_report'] = 'wrist-shelf-left-trim-report.json'
     (root/'base-surface-cleanup-report.json').write_text(json.dumps(report, indent=2)+'\n')
     return report
