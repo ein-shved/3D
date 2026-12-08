@@ -33,5 +33,9 @@
   "is_valid": true,
   "solid_count": 1,
   "shell_count": 1,
-  "sliced": false
+  "sliced": false,
+  "closed_mesh": true,
+  "mesh_facets": 2764,
+  "saved_document_verified": true,
+  "backup": "/home/shved/Projects/3D/Office/Ergo-S-1/Ergo-S-1-Shved-2/Archive/Before-Remaining-Gap-Solid-20261208-125957"
 }
