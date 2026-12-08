@@ -6,7 +6,7 @@ import Part
 
 def build_trim(doc, root):
     source = doc.BaseSurfaceCleanup
-    protected = doc.BaseFeature
+    protected = doc.MainPlate
     feature = doc.getObject('WristShelfLeftTrim')
     a = App.Vector(50.27585865403962, 64.81889797177016, 21.46874367125043)
     b = App.Vector(51.66673544177406, 62.491816935315335, 21.13615254783592)
@@ -30,20 +30,38 @@ def build_trim(doc, root):
               a-direction*500+shelf_normal*500]
     half_space = Part.Face(Part.makePolygon(points+[points[0]])).extrude(cut_normal*1000)
     original = source.Shape
-    assert protected.Shape.cut(original).Volume < 1e-6
-    # Keep the pre-shelf Base intact. This includes the complete C1/C2
-    # continuations and their original endpoints at the old shelf plane.
-    # Cutting the actual source avoids retaining the former notch repair
-    # as a microscopic fragment along the new boundary.
-    result = original.cut(half_space).fuse(protected.Shape).removeSplitter()
+    # Protect the actual switch plate and the C1/C2 continuations only.
+    # Protecting the whole pre-shelf Base also retained the C3 underside
+    # triangle beyond the cut, producing the unwanted stepped transition.
+    pose = doc.Socket_C2_R5.Placement
+    half_width = float(doc.MainParameters.get('B5').Value)/2
+    sag = float(doc.MainParameters.get('B4').Value)
+    limit_point = pose.multVec(App.Vector(half_width+sag, 0, 0))
+    axis_x = pose.Rotation.multVec(App.Vector(1, 0, 0))
+    axis_y = pose.Rotation.multVec(App.Vector(0, 1, 0))
+    axis_z = pose.Rotation.multVec(App.Vector(0, 0, 1))
+    limit_corners = [limit_point-axis_y*500-axis_z*500,
+                     limit_point+axis_y*500-axis_z*500,
+                     limit_point+axis_y*500+axis_z*500,
+                     limit_point-axis_y*500+axis_z*500]
+    c1_c2_side = Part.Face(Part.makePolygon(limit_corners+[limit_corners[0]])).extrude(-axis_x*1000)
+    continuations = doc.BaseFeature.Shape.common(c1_c2_side)
+    kept = continuations.fuse(protected.Shape).removeSplitter()
+    assert kept.cut(original).Volume < 1e-6
+    result = original.cut(half_space).fuse(kept).removeSplitter()
     assert result.isValid() and len(result.Solids) == len(result.Shells) == 1
-    preserved_loss = protected.Shape.cut(result).Volume
+    preserved_loss = kept.cut(result).Volume
     added = result.cut(original).Volume
     assert preserved_loss < 1e-6 and added < 1e-6
     guides = ['WristUpperContinuation_C1', 'WristContinuation_C1',
               'WristUpperContinuation_C2', 'WristContinuation_C2']
     lost_areas = {name: doc.getObject(name).Shape.cut(result).Area for name in guides}
     assert max(lost_areas.values()) < 1e-6
+    end_faces = [face for face in result.Faces
+                 if isinstance(face.Surface, Part.Plane)
+                 and face.normalAt(0, 0).dot(cut_normal) > 1-1e-8
+                 and abs(cut_normal.dot(face.CenterOfMass-a)) < 1e-6]
+    assert len(end_faces) == 1
     assert abs(result.BoundBox.XMin-original.BoundBox.XMin) < 1e-6
     assert result.common(doc.ThumbBody.Shape).Volume < 1e-6
     holes = []
@@ -64,8 +82,13 @@ def build_trim(doc, root):
         feature.addProperty('App::PropertyLinkHidden', 'PreservedBase', 'Construction')
         feature.addProperty('App::PropertyLinkSubHidden', 'DirectionReference', 'Construction')
     feature.Label = 'Base — левая полка усечена, продолжения C1–C2 сохранены'
+    if 'ContinuationsSource' not in feature.PropertiesList:
+        feature.addProperty('App::PropertyLinkHidden', 'ContinuationsSource', 'Construction')
+        feature.addProperty('App::PropertyLinkHidden', 'ContinuationLimit', 'Construction')
     feature.BaseFeature = source
     feature.PreservedBase = protected
+    feature.ContinuationsSource = doc.BaseFeature
+    feature.ContinuationLimit = doc.Socket_C2_R5
     feature.DirectionStart, feature.DirectionEnd = a, b
     feature.CutPlaneNormal = cut_normal
     matching = [i for i, edge in enumerate(original.Edges, 1)
@@ -101,6 +124,9 @@ def build_trim(doc, root):
         'cut_plane_normal': list(cut_normal),
         'cut_plane_perpendicular_to_shelf': abs(cut_normal.dot(shelf_normal)) < 1e-8,
         'preserved_base': protected.Name, 'preserved_base_removed_mm3': preserved_loss,
+        'preserved_continuation_columns': [1, 2],
+        'cut_end_face_count': len(end_faces),
+        'cut_end_face_area_mm2': end_faces[0].Area,
         'lost_continuation_areas_mm2': lost_areas,
         'added_material_mm3': added,
         'initial_base_volume_mm3': original.Volume, 'final_base_volume_mm3': result.Volume,
