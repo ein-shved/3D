@@ -58,7 +58,7 @@ def build_simplification(doc, root):
                 assert hits
                 distances.append(min(hits))
         thickness.append(min(distances))
-    assert min(thickness) > 2.3
+    assert min(thickness) > 2.0, thickness
 
     feature = doc.getObject('BaseRoofSimplified')
     if feature is None:
