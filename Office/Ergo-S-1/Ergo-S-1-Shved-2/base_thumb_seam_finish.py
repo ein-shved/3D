@@ -173,4 +173,13 @@ def build_finish(doc, root):
         plate.update(volume_mm3=thumb.Volume, tip=chamfer.Name,
                      seam_finish_report='base-thumb-seam-finish-report.json', closed_mesh=True)
         plate_path.write_text(json.dumps(plate, indent=2)+'\n')
+    if doc.getObject('BaseRemainingSeamsChamfer') is not None:
+        script = root/'base_thumb_other_seams.py'
+        namespace = {}
+        exec(compile(script.read_text(), str(script), 'exec'), namespace)
+        namespace['build_remaining'](doc, root)
+        report['final_base_tip'] = doc.Body.Tip.Name
+        report['final_thumb_tip'] = doc.ThumbBody.Tip.Name
+        report['other_seams_report'] = 'base-thumb-other-seams-report.json'
+        (root/'base-thumb-seam-finish-report.json').write_text(json.dumps(report, indent=2)+'\n')
     return report
