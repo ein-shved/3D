@@ -33,8 +33,8 @@
       4
     ]
   ],
-  "initial_volume_mm3": 28378.88643426996,
-  "final_volume_mm3": 28389.079960506417,
+  "initial_volume_mm3": 28378.88643426995,
+  "final_volume_mm3": 28389.07996050643,
   "sampled_minimum_wall_thickness_per_facet_mm": [
     2.911796459092503,
     2.499415220227292,
@@ -47,5 +47,6 @@
   "valid": true,
   "solids": 1,
   "shells": 1,
-  "sliced": false
+  "sliced": false,
+  "closed_mesh": true
 }
