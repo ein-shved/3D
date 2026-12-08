@@ -1,0 +1,51 @@
+{
+  "tip": "BaseRoofSimplified",
+  "source": "BaseRemainingGapFill",
+  "replaced_upper_faces": [
+    7,
+    23,
+    24,
+    53
+  ],
+  "replaced_lower_faces": [
+    127,
+    192,
+    217,
+    218
+  ],
+  "upper_facet_count": 3,
+  "lower_facet_count": 3,
+  "boundary_points_preserved": true,
+  "triangles_zero_based": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      3
+    ],
+    [
+      0,
+      3,
+      4
+    ]
+  ],
+  "initial_volume_mm3": 28378.88643426996,
+  "final_volume_mm3": 28389.079960506417,
+  "sampled_minimum_wall_thickness_per_facet_mm": [
+    2.911796459092503,
+    2.499415220227292,
+    2.5794156351920003
+  ],
+  "sampled_minimum_ray_distance_to_free_side_mm": 1.5979725174468409,
+  "thickness_grid_step": 0.05,
+  "thumb_intersection_mm3": 0.0,
+  "switch_cutout_intersection_mm3": 0.0,
+  "valid": true,
+  "solids": 1,
+  "shells": 1,
+  "sliced": false
+}
