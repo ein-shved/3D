@@ -44,6 +44,8 @@ def build_simplification(doc, root):
 
     # Sample material thickness along each new upper facet's inward normal.
     thickness = []
+    edge_exit_distances = []
+    underside = Part.makeCompound(replacements[1])
     for triangle, face in zip(triangles, replacements[0]):
         points = [point_sets[0][i] for i in triangle]
         normal = face.normalAt(0, 0)
@@ -53,12 +55,20 @@ def build_simplification(doc, root):
                 weights = [i/20, j/20, 1-(i+j)/20]
                 point = sum((p*w for p, w in zip(points, weights)), App.Vector())
                 ray = Part.makeLine(point-normal*.0001, point-normal*10)
-                hits = [(v.Point-point).dot(-normal) for v in result.section(ray).Vertexes]
-                hits = [h for h in hits if h > .001]
+                hits = [((v.Point-point).dot(-normal), v.Point)
+                        for v in result.section(ray).Vertexes]
+                hits = [h for h in hits if h[0] > .001]
                 assert hits
-                distances.append(min(hits))
+                distance, exit_point = min(hits, key=lambda h: h[0])
+                if underside.distToShape(Part.Vertex(exit_point))[0] < 1e-6:
+                    distances.append(distance)
+                else:
+                    # Near an open perimeter this ray leaves through the side
+                    # wall; it does not measure upper-to-lower panel thickness.
+                    edge_exit_distances.append(distance)
+        assert distances
         thickness.append(min(distances))
-    assert min(thickness) > 2.0, thickness
+    assert min(thickness) > 2.3, thickness
 
     feature = doc.getObject('BaseRoofSimplified')
     if feature is None:
@@ -107,6 +117,7 @@ def build_simplification(doc, root):
         'initial_volume_mm3': original.Volume,
         'final_volume_mm3': result.Volume,
         'sampled_minimum_wall_thickness_per_facet_mm': thickness,
+        'sampled_minimum_ray_distance_to_free_side_mm': min(edge_exit_distances) if edge_exit_distances else None,
         'thickness_grid_step': .05,
         'thumb_intersection_mm3': thumb_collision,
         'switch_cutout_intersection_mm3': switch_collision,
