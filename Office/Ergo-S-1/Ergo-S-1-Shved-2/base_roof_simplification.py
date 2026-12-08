@@ -124,5 +124,12 @@ def build_simplification(doc, root):
         'valid': result.isValid(), 'solids': len(result.Solids),
         'shells': len(result.Shells), 'sliced': False,
     }
+    if doc.getObject('BaseSurfaceCleanup') is not None:
+        script = root/'base_surface_cleanup.py'
+        namespace = {}
+        exec(compile(script.read_text(), str(script), 'exec'), namespace)
+        namespace['build_cleanup'](doc, root)
+        report['final_body_tip'] = doc.Body.Tip.Name
+        report['surface_cleanup_report'] = 'base-surface-cleanup-report.json'
     (root/'base-roof-simplification-report.json').write_text(json.dumps(report, indent=2)+'\n')
     return report
