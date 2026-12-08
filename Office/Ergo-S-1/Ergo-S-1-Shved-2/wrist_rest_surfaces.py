@@ -101,4 +101,10 @@ def build_surfaces(doc, root):
         'base_and_thumb_unchanged': True, 'faces': face_reports,
     }
     (root/'wrist-rest-surfaces-report.json').write_text(json.dumps(report, indent=2)+'\n')
+    if doc.getObject('WristRestFittedSurfaces') is not None:
+        script = root/'wrist_rest_fit.py'
+        namespace = {}
+        exec(compile(script.read_text(), str(script), 'exec'), namespace)
+        namespace['build_fit'](doc, root)
+        report['fitted_surfaces_group'] = 'WristRestFittedSurfaces'
     return report
