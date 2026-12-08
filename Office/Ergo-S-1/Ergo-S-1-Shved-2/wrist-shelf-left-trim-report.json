@@ -17,8 +17,14 @@
     -0.14690470639509295
   ],
   "cut_plane_perpendicular_to_shelf": true,
-  "preserved_base": "BaseFeature",
+  "preserved_base": "MainPlate",
   "preserved_base_removed_mm3": 0.0,
+  "preserved_continuation_columns": [
+    1,
+    2
+  ],
+  "cut_end_face_count": 1,
+  "cut_end_face_area_mm2": 52.90965643568114,
   "lost_continuation_areas_mm2": {
     "WristUpperContinuation_C1": 0.0,
     "WristContinuation_C1": 0.0,
@@ -27,12 +33,12 @@
   },
   "added_material_mm3": 0.0,
   "initial_base_volume_mm3": 28389.07993031678,
-  "final_base_volume_mm3": 26631.65258615352,
+  "final_base_volume_mm3": 26603.422715476594,
   "left_hole_and_surrounding_shelf_removed": true,
   "right_hole_retained": true,
   "hole_surrounding_material_mm3": [
     0.0,
-    6.573782627636675
+    6.573782627636618
   ],
   "left_print_plane_unchanged": true,
   "valid": true,
