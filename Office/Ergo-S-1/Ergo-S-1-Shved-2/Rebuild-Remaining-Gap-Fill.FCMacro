@@ -12,6 +12,11 @@ namespace={}
 script=root/'remaining_gap_fill.py'
 exec(compile(script.read_text(),str(script),'exec'),namespace)
 report=namespace['build_fill'](doc,root)
+if doc.getObject('BaseRoofSimplified') is not None:
+    roof_namespace={}
+    roof_script=root/'base_roof_simplification.py'
+    exec(compile(roof_script.read_text(),str(roof_script),'exec'),roof_namespace)
+    roof_namespace['build_simplification'](doc,root)
 printed=doc.Body.Shape.copy()
 printed.Placement=App.Placement(App.Vector(),App.Rotation(App.Vector(0,1,0),-90)).multiply(printed.Placement)
 b=printed.optimalBoundingBox()

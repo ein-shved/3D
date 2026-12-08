@@ -32,6 +32,14 @@ if doc.getObject('BaseRemainingGapFill') is not None:
     report['complete_base_tip']=doc.Body.Tip.Name
     report['complete_base_volume_mm3']=doc.Body.Shape.Volume
     report['remaining_gap_report']='remaining-gap-fill-report.json'
+if doc.getObject('BaseRoofSimplified') is not None:
+    roof_namespace={}
+    roof_script=root/'base_roof_simplification.py'
+    exec(compile(roof_script.read_text(),str(roof_script),'exec'),roof_namespace)
+    roof_report=roof_namespace['build_simplification'](doc,root)
+    report['complete_base_tip']=doc.Body.Tip.Name
+    report['complete_base_volume_mm3']=doc.Body.Shape.Volume
+    report['roof_simplification_report']='base-roof-simplification-report.json'
 printed=doc.Body.Shape.copy()
 printed.Placement=App.Placement(App.Vector(),App.Rotation(App.Vector(0,1,0),-90)).multiply(printed.Placement)
 b=printed.optimalBoundingBox()
