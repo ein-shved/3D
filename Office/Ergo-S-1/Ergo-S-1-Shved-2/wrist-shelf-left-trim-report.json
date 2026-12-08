@@ -1,0 +1,43 @@
+{
+  "tip": "WristShelfLeftTrim",
+  "source": "BaseSurfaceCleanup",
+  "cut_line_start": [
+    50.27585865403962,
+    64.81889797177016,
+    21.46874367125043
+  ],
+  "cut_line_end": [
+    51.66673544177406,
+    62.491816935315335,
+    21.13615254783592
+  ],
+  "cut_plane_normal": [
+    -0.8581582706104376,
+    -0.4919180722659766,
+    -0.14690470639509295
+  ],
+  "cut_plane_perpendicular_to_shelf": true,
+  "preserved_base": "BaseFeature",
+  "preserved_base_removed_mm3": 0.0,
+  "lost_continuation_areas_mm2": {
+    "WristUpperContinuation_C1": 0.0,
+    "WristContinuation_C1": 0.0,
+    "WristUpperContinuation_C2": 0.0,
+    "WristContinuation_C2": 0.0
+  },
+  "added_material_mm3": 0.0,
+  "initial_base_volume_mm3": 28389.07993031678,
+  "final_base_volume_mm3": 26631.65258615352,
+  "left_hole_and_surrounding_shelf_removed": true,
+  "right_hole_retained": true,
+  "hole_surrounding_material_mm3": [
+    0.0,
+    6.573782627636675
+  ],
+  "left_print_plane_unchanged": true,
+  "valid": true,
+  "solids": 1,
+  "shells": 1,
+  "sliced": false,
+  "closed_mesh": true
+}
