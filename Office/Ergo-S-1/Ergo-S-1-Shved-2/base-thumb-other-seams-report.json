@@ -1,31 +1,95 @@
 {
   "base_tip": "BaseRemainingSeamsChamfer",
   "thumb_tip": "ThumbRemainingSeamsChamfer",
-  "base_source": "BaseThumbSeamLevel",
-  "thumb_source": "ThumbBaseSeamChamfer",
+  "base_source": "WristC1BoltHole",
+  "thumb_source": "ThumbGapPanel",
+  "seam_count": 4,
   "additional_seam_count": 3,
   "chamfer_height_mm": 0.25,
   "chamfer_angle_deg": 45,
+  "corner_mode": "plane_intersection",
+  "base_miters": [
+    {
+      "corner_local": [
+        -30.699532269638823,
+        -10.373535203799534,
+        0.0
+      ],
+      "convex": false,
+      "mode": "plane_intersection"
+    },
+    {
+      "corner_local": [
+        -8.560555127546365,
+        4.902290315916019,
+        -3.552713678800501e-15
+      ],
+      "convex": true,
+      "mode": "plane_intersection"
+    },
+    {
+      "corner_local": [
+        -8.560555127546351,
+        9.199999999999989,
+        0.0
+      ],
+      "convex": false,
+      "mode": "plane_intersection"
+    }
+  ],
+  "thumb_miters": [
+    {
+      "corner_local": [
+        -30.332193707205462,
+        -10.484556774564368,
+        -3.552713678800501e-15
+      ],
+      "convex": true,
+      "mode": "plane_intersection"
+    },
+    {
+      "corner_local": [
+        -8.200000000000003,
+        4.786588196131589,
+        -7.105427357601002e-15
+      ],
+      "convex": false,
+      "mode": "plane_intersection"
+    },
+    {
+      "corner_local": [
+        -8.199999999999974,
+        9.199999999999989,
+        0.0
+      ],
+      "convex": true,
+      "mode": "plane_intersection"
+    }
+  ],
+  "unexpected_tool_end_faces": [],
   "base_regions": [
     {
-      "reference_edge": 567,
-      "edge_length_mm": 4.297709684083973,
+      "reference_edge": 52,
+      "reference_side_face": 36,
+      "edge_length_mm": 13.936474206947068,
       "side_normal_local": [
-        1.0000000000000002,
-        9.539361909884537e-16,
-        9.694468394122826e-17
+        0.8987748322095747,
+        0.3587825007900054,
+        0.25195022943732515
       ],
-      "side_shift_at_lower_edge_mm": 2.4236170985307066e-17,
+      "side_shift_at_lower_edge_mm": 0.06508725977291976,
       "lower_edge_height_mm": -0.25,
       "chamfer_angle_deg": 45,
       "lower_edge_midpoint_local": [
-        -8.560555127546351,
-        7.05114515795799,
+        -28.055661174316704,
+        -16.821054906206825,
         -0.25
-      ]
+      ],
+      "bevel_area_mm2": 4.927235858898502
     },
     {
       "reference_edge": 255,
+      "reference_side_face": 82,
       "edge_length_mm": 26.897679346123624,
       "side_normal_local": [
         0.5258851833627088,
@@ -39,64 +103,53 @@
         -19.572149831882456,
         -2.8195269759821997,
         -0.2500000000000071
-      ]
+      ],
+      "bevel_area_mm2": 10.665569763779718
     },
     {
-      "reference_edge": 52,
-      "edge_length_mm": 13.936474206947059,
+      "reference_edge": 567,
+      "reference_side_face": 221,
+      "edge_length_mm": 4.297709684083978,
       "side_normal_local": [
-        0.8987748322095747,
-        0.3587825007900054,
-        0.25195022943732515
+        1.0000000000000002,
+        9.539361909884537e-16,
+        9.694468394122826e-17
       ],
-      "side_shift_at_lower_edge_mm": 0.06508725977291976,
+      "side_shift_at_lower_edge_mm": 2.4236170985307066e-17,
       "lower_edge_height_mm": -0.25,
       "chamfer_angle_deg": 45,
       "lower_edge_midpoint_local": [
-        -28.055661174316704,
-        -16.821054906206825,
+        -8.560555127546351,
+        7.05114515795799,
         -0.25
-      ]
+      ],
+      "bevel_area_mm2": 1.66726542607847
+    },
+    {
+      "reference_edge": null,
+      "reference_side_face": 298,
+      "edge_length_mm": 34.496307292348824,
+      "side_normal_local": [
+        0.8320502943378436,
+        -0.5547001962252293,
+        4.85722573273506e-16
+      ],
+      "side_shift_at_lower_edge_mm": 1.2143064331837647e-16,
+      "lower_edge_height_mm": -0.25,
+      "chamfer_angle_deg": 45,
+      "lower_edge_midpoint_local": [
+        1.006999084509502,
+        23.551331318083783,
+        -0.25
+      ],
+      "bevel_area_mm2": 2.9947080794699312
     }
   ],
   "thumb_regions": [
     {
-      "reference_edge": 20,
-      "edge_length_mm": 4.413411803868417,
-      "side_normal_local": [
-        -1.0,
-        8.360619363733872e-17,
-        -3.8650196954865807e-16
-      ],
-      "side_shift_at_lower_edge_mm": -9.662549238716452e-17,
-      "lower_edge_height_mm": -0.25,
-      "chamfer_angle_deg": 45,
-      "lower_edge_midpoint_local": [
-        -8.200000000000003,
-        6.993294098065803,
-        -0.25000000000000355
-      ]
-    },
-    {
-      "reference_edge": 26,
-      "edge_length_mm": 26.88943783364165,
-      "side_normal_local": [
-        -0.5256102774544291,
-        0.7617574515494443,
-        -0.37876037443636296
-      ],
-      "side_shift_at_lower_edge_mm": -0.1023129423910423,
-      "lower_edge_height_mm": -0.25,
-      "chamfer_angle_deg": 45,
-      "lower_edge_midpoint_local": [
-        -19.20799092423009,
-        -2.9331961598312404,
-        -0.25000000000000355
-      ]
-    },
-    {
       "reference_edge": 23,
-      "edge_length_mm": 13.697176466410927,
+      "reference_side_face": 8,
+      "edge_length_mm": 13.697176466410925,
       "side_normal_local": [
         -0.8987748322095772,
         -0.3587825007900084,
@@ -109,26 +162,84 @@
         -27.73268154332495,
         -16.820954303856723,
         -0.2500000000000071
-      ]
+      ],
+      "bevel_area_mm2": 4.847303148890068
+    },
+    {
+      "reference_edge": 26,
+      "reference_side_face": 9,
+      "edge_length_mm": 26.88943783364162,
+      "side_normal_local": [
+        -0.5256102774544291,
+        0.7617574515494443,
+        -0.37876037443636296
+      ],
+      "side_shift_at_lower_edge_mm": -0.1023129423910423,
+      "lower_edge_height_mm": -0.25,
+      "chamfer_angle_deg": 45,
+      "lower_edge_midpoint_local": [
+        -19.20799092423009,
+        -2.9331961598312404,
+        -0.25000000000000355
+      ],
+      "bevel_area_mm2": 9.406688672101296
+    },
+    {
+      "reference_edge": 20,
+      "reference_side_face": 7,
+      "edge_length_mm": 4.413411803868405,
+      "side_normal_local": [
+        -1.0,
+        8.360619363733872e-17,
+        -3.8650196954865807e-16
+      ],
+      "side_shift_at_lower_edge_mm": -9.662549238716452e-17,
+      "lower_edge_height_mm": -0.25,
+      "chamfer_angle_deg": 45,
+      "lower_edge_midpoint_local": [
+        -8.200000000000003,
+        6.993294098065803,
+        -0.25000000000000355
+      ],
+      "bevel_area_mm2": 1.6141438922717637
+    },
+    {
+      "reference_edge": 16,
+      "reference_side_face": 6,
+      "edge_length_mm": 34.34287589879448,
+      "side_normal_local": [
+        -0.8320502943378435,
+        0.5547001962252291,
+        -3.0531133177191805e-16
+      ],
+      "side_shift_at_lower_edge_mm": -7.632783294297951e-17,
+      "lower_edge_height_mm": -0.25,
+      "chamfer_angle_deg": 45,
+      "lower_edge_midpoint_local": [
+        1.3250000000000028,
+        23.487499999999983,
+        -0.25000000000000355
+      ],
+      "bevel_area_mm2": 12.158122080129523
     }
   ],
-  "base_removed_material_mm3": 1.6085488125537972,
-  "thumb_removed_material_mm3": 1.986470409255228,
+  "base_removed_material_mm3": 1.1543786239861984,
+  "thumb_removed_material_mm3": 2.930938188978946,
   "base_added_material_mm3": 0.0,
   "thumb_added_material_mm3": 0.0,
-  "final_base_volume_mm3": 26613.45462542139,
-  "final_thumb_volume_mm3": 8997.734374523156,
+  "final_base_volume_mm3": 26614.3280992429,
+  "final_thumb_volume_mm3": 8997.868763901452,
   "assembly_intersection_mm3": 0.0,
   "both_bodies_valid": true,
   "one_solid_per_body": true,
   "meshes": {
     "MainBase-print-left.stl": {
       "closed": true,
-      "facets": 2814
+      "facets": 2778
     },
     "ThumbPlate-print-flat.stl": {
       "closed": true,
-      "facets": 1008
+      "facets": 992
     }
   },
   "sliced": false
