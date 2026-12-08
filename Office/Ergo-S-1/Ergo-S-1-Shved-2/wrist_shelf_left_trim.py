@@ -193,5 +193,13 @@ def build_trim(doc, root):
         'valid': result.isValid(), 'solids': len(result.Solids),
         'shells': len(result.Shells), 'sliced': False,
     }
+    if doc.getObject('WristC1BoltHole') is not None:
+        script = root/'wrist_c1_bolt_hole.py'
+        namespace = {}
+        exec(compile(script.read_text(), str(script), 'exec'), namespace)
+        namespace['build_hole'](doc, root)
+        report['final_body_tip'] = doc.Body.Tip.Name
+        report['final_body_volume_mm3'] = doc.Body.Shape.Volume
+        report['c1_bolt_hole_report'] = 'wrist-c1-bolt-hole-report.json'
     (root/'wrist-shelf-left-trim-report.json').write_text(json.dumps(report, indent=2)+'\n')
     return report
