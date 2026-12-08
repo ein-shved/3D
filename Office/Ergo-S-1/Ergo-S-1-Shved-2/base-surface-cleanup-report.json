@@ -1,0 +1,14 @@
+{
+  "tip": "BaseSurfaceCleanup",
+  "source": "BaseRoofSimplified",
+  "repair_volume_mm3": 1.2776692724676614e-05,
+  "added_material_mm3": 1.2776692724650526e-05,
+  "removed_material_mm3": 0.0,
+  "faces_before": 601,
+  "faces_after": 599,
+  "valid": true,
+  "solids": 1,
+  "final_base_volume_mm3": 28389.07993031678,
+  "sliced": false,
+  "closed_mesh": true
+}
