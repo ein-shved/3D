@@ -1,0 +1,34 @@
+{
+  "base_tip": "BaseThumbSeamLevel",
+  "thumb_tip": "ThumbBaseSeamChamfer",
+  "base_source": "WristC1BoltHole",
+  "thumb_source": "ThumbGapPanel",
+  "base_source_side_face": 298,
+  "thumb_source_edge": 16,
+  "thumb_chamfer_face": 3,
+  "base_level_relative_to_thumb_top_mm": -0.25,
+  "thumb_chamfer_size_mm": 0.25,
+  "thumb_chamfer_angle_deg": 45,
+  "straight_base_edge_length_mm": 34.49630729234881,
+  "base_flat_cap_area_mm2": 6.924197680253201,
+  "maximum_inward_base_trim_width_mm": 0.38950878321676574,
+  "processed_seam_gap_mm": 0.29999999999992605,
+  "base_removed_material_mm3": 0.4194109215760967,
+  "thumb_removed_material_mm3": 1.0788572329486064,
+  "final_base_volume_mm3": 26615.063015746484,
+  "final_thumb_volume_mm3": 8999.720844757701,
+  "assembly_intersection_mm3": 0.0,
+  "both_bodies_valid": true,
+  "one_solid_per_body": true,
+  "meshes": {
+    "MainBase-print-left.stl": {
+      "closed": true,
+      "facets": 2758
+    },
+    "ThumbPlate-print-flat.stl": {
+      "closed": true,
+      "facets": 980
+    }
+  },
+  "sliced": false
+}
