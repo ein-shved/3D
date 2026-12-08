@@ -97,5 +97,13 @@ def build_hole(doc, root):
         'valid': result.isValid(), 'solids': len(result.Solids),
         'shells': len(result.Shells), 'sliced': False,
     }
+    if doc.getObject('BaseThumbSeamLevel') is not None:
+        script = root/'base_thumb_seam_finish.py'
+        namespace = {}
+        exec(compile(script.read_text(), str(script), 'exec'), namespace)
+        namespace['build_finish'](doc, root)
+        report['final_body_tip'] = doc.Body.Tip.Name
+        report['final_body_volume_mm3'] = doc.Body.Shape.Volume
+        report['seam_finish_report'] = 'base-thumb-seam-finish-report.json'
     (root/'wrist-c1-bolt-hole-report.json').write_text(json.dumps(report, indent=2)+'\n')
     return report

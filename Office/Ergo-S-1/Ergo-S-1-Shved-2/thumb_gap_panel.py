@@ -119,4 +119,13 @@ def build_panel(doc, root):
                       'gap_panel_report': 'thumb-gap-panel-report.json',
                       'print_bounds_mm': summary['print_bounds_mm'], 'closed_mesh': True})
         plate_path.write_text(json.dumps(plate, indent=2)+'\n')
+    if doc.getObject('ThumbBaseSeamChamfer') is not None:
+        script = root/'base_thumb_seam_finish.py'
+        namespace = {}
+        exec(compile(script.read_text(), str(script), 'exec'), namespace)
+        namespace['build_finish'](doc, root)
+        summary['final_thumb_tip'] = doc.ThumbBody.Tip.Name
+        summary['final_thumb_volume_with_chamfer_mm3'] = doc.ThumbBody.Shape.Volume
+        summary['seam_finish_report'] = 'base-thumb-seam-finish-report.json'
+        (root/'thumb-gap-panel-report.json').write_text(json.dumps(summary, indent=2)+'\n')
     return summary

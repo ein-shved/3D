@@ -1,0 +1,19 @@
+import FreeCAD as App
+import FreeCADGui as Gui
+import json
+from pathlib import Path
+
+root = Path(__file__).resolve().parent
+path = root/'Ergo-S-1-Shved-2.FCStd'
+doc = next((d for d in App.listDocuments().values() if d.FileName == str(path)), None)
+if doc is None:
+    doc = App.openDocument(str(path))
+script = root/'base_thumb_seam_finish.py'
+namespace = {}
+exec(compile(script.read_text(), str(script), 'exec'), namespace)
+report = namespace['build_finish'](doc, root)
+App.setActiveDocument(doc.Name)
+Gui.Selection.clearSelection()
+Gui.updateGui()
+doc.save()
+print(json.dumps(report, indent=2))
