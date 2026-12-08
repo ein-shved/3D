@@ -1,0 +1,170 @@
+{
+  "source_file": "/home/shved/Projects/3D/Office/Ergo-S-1/Ergo-S-1-Shved-1/Ergo-S-1.FCStd",
+  "source_document": "Ergo_S_1",
+  "source_object": "Part__Feature",
+  "source_faces": [
+    "Face2198",
+    "Face3940",
+    "Face3939",
+    "Face3930",
+    "Face3929",
+    "Face3928",
+    "Face3927",
+    "Face3926",
+    "Face3925",
+    "Face3923",
+    "Face3924",
+    "Face3931",
+    "Face3932",
+    "Face3933",
+    "Face3946",
+    "Face2208",
+    "Face3934"
+  ],
+  "source_object_global_placement_matrix": [
+    -1.0,
+    0.0,
+    -1.8085192923937832e-14,
+    -67.89687852666503,
+    0.0,
+    1.0,
+    0.0,
+    -15.097927473438434,
+    1.8085192923937832e-14,
+    0.0,
+    -1.0,
+    -165.97968570960117,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "source_parent_placement_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "source_to_project_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    277.447,
+    0.0,
+    2.220446049250313e-16,
+    -1.0,
+    145.17,
+    0.0,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "snapshot": "Reference/WristRest-Selected-Surfaces.brep",
+  "snapshot_coordinates": "Shved-2 world coordinates",
+  "snapshot_sha256": "c88f934e7d33a7c1d6177b8d8fda9ce8f7ee90f16c24981247c39f1d8284c135",
+  "main_face": "Face2198",
+  "existing_contour": "WristRestContour",
+  "faces": [
+    {
+      "name": "Face2198",
+      "area_mm2": 10190.572091195083,
+      "surface_type": "BSplineSurface"
+    },
+    {
+      "name": "Face3940",
+      "area_mm2": 159.9390362819756,
+      "surface_type": "BSplineSurface"
+    },
+    {
+      "name": "Face3939",
+      "area_mm2": 382.84390225183375,
+      "surface_type": "BSplineSurface"
+    },
+    {
+      "name": "Face3930",
+      "area_mm2": 460.85675552437334,
+      "surface_type": "BSplineSurface"
+    },
+    {
+      "name": "Face3929",
+      "area_mm2": 50.30446000347697,
+      "surface_type": "BSplineSurface"
+    },
+    {
+      "name": "Face3928",
+      "area_mm2": 292.9643370955012,
+      "surface_type": "BSplineSurface"
+    },
+    {
+      "name": "Face3927",
+      "area_mm2": 92.42261845234174,
+      "surface_type": "Plane"
+    },
+    {
+      "name": "Face3926",
+      "area_mm2": 302.63853343338445,
+      "surface_type": "BSplineSurface"
+    },
+    {
+      "name": "Face3925",
+      "area_mm2": 120.3923344384799,
+      "surface_type": "Plane"
+    },
+    {
+      "name": "Face3923",
+      "area_mm2": 115.34302211925144,
+      "surface_type": "BSplineSurface"
+    },
+    {
+      "name": "Face3924",
+      "area_mm2": 85.18249856289748,
+      "surface_type": "Cylinder"
+    },
+    {
+      "name": "Face3931",
+      "area_mm2": 223.22241367386135,
+      "surface_type": "Plane"
+    },
+    {
+      "name": "Face3932",
+      "area_mm2": 79.19023949655033,
+      "surface_type": "Cylinder"
+    },
+    {
+      "name": "Face3933",
+      "area_mm2": 424.33347309390336,
+      "surface_type": "BSplineSurface"
+    },
+    {
+      "name": "Face3946",
+      "area_mm2": 411.4947382829844,
+      "surface_type": "BSplineSurface"
+    },
+    {
+      "name": "Face2208",
+      "area_mm2": 1155.6060040557122,
+      "surface_type": "BSplineSurface"
+    },
+    {
+      "name": "Face3934",
+      "area_mm2": 57.00951407280935,
+      "surface_type": "Cylinder"
+    }
+  ]
+}
