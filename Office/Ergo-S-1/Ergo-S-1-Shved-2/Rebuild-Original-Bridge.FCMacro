@@ -24,6 +24,14 @@ if doc.getObject('ManualRecessFill') is not None:
     report['complete_base_tip']=doc.Body.Tip.Name
     report['complete_base_volume_mm3']=doc.Body.Shape.Volume
     report['manual_recess_report']='manual-recess-fill-report.json'
+if doc.getObject('BaseRemainingGapFill') is not None:
+    remaining_namespace={}
+    remaining_script=root/'remaining_gap_fill.py'
+    exec(compile(remaining_script.read_text(),str(remaining_script),'exec'),remaining_namespace)
+    remaining_report=remaining_namespace['build_fill'](doc,root)
+    report['complete_base_tip']=doc.Body.Tip.Name
+    report['complete_base_volume_mm3']=doc.Body.Shape.Volume
+    report['remaining_gap_report']='remaining-gap-fill-report.json'
 printed=doc.Body.Shape.copy()
 printed.Placement=App.Placement(App.Vector(),App.Rotation(App.Vector(0,1,0),-90)).multiply(printed.Placement)
 b=printed.optimalBoundingBox()
@@ -32,6 +40,9 @@ mesh=MeshPart.meshFromShape(Shape=printed,LinearDeflection=.07,AngularDeflection
 assert mesh.isSolid() and not mesh.hasNonManifolds()
 mesh.write(str(root/'MainBase-print-left.stl'))
 report['closed_mesh']=True
+if doc.getObject('BaseRemainingGapFill') is not None:
+    remaining_report['closed_mesh']=True
+    (root/'remaining-gap-fill-report.json').write_text(json.dumps(remaining_report,indent=2)+'\n')
 if doc.getObject('ManualRecessFill') is not None:
     fill_report['closed_mesh']=True
     (root/'manual-recess-fill-report.json').write_text(json.dumps(fill_report,indent=2)+'\n')
