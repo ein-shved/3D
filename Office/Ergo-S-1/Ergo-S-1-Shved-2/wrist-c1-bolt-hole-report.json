@@ -1,0 +1,27 @@
+{
+  "tip": "WristC1BoltHole",
+  "source": "WristShelfLeftTrim",
+  "centre_world": [
+    19.2732369463065,
+    79.14731101950822,
+    14.364164514606067
+  ],
+  "axis_normal": [
+    -0.07334771852173971,
+    0.3061266189167348,
+    0.949161000767659
+  ],
+  "diameter_mm": 4.5,
+  "through_all": true,
+  "material_thickness_mm": 2.9999999999999982,
+  "minimum_material_margin_to_continuation_boundary_mm": 5.780843885921167,
+  "clearance_to_switch_cutouts_mm": 12.6138578034156,
+  "removed_material_mm3": 47.71293842639497,
+  "final_base_volume_mm3": 26615.482414992828,
+  "profile_fully_constrained": true,
+  "valid": true,
+  "solids": 1,
+  "shells": 1,
+  "sliced": false,
+  "closed_mesh": true
+}
