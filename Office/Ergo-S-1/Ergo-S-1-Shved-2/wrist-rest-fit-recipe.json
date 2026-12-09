@@ -47,6 +47,14 @@
       "targets": [
         {"feature": "BaseRemainingSeamsChamfer", "face": "Face33"}
       ]
+    },
+    {
+      "source_face": "Face3925",
+      "method": "whole_surface_retrim",
+      "preserved_edge": 1,
+      "targets": [
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face33"}
+      ]
     }
   ]
 }
