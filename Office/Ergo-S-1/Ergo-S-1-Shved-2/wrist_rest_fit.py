@@ -109,6 +109,49 @@ def _retain_upper_component(shape, original, preserved):
     return candidates[0]
 
 
+def _primary_plane_profile(face, targets, gap, upper_edge, side_edges):
+    """Continue the main mating planes across their small chamfers and gaps."""
+    assert isinstance(face.Surface, Part.Plane)
+    normal = face.normalAt(0, 0)
+    source_plane = (normal, normal.dot(face.Vertexes[0].Point))
+    planes = [(target.normalAt(0, 0),
+               target.normalAt(0, 0).dot(target.Vertexes[0].Point)+gap)
+              for target in targets]
+
+    def intersect(a, b, c):
+        na, ha = a
+        nb, hb = b
+        nc, hc = c
+        determinant = na.dot(nb.cross(nc))
+        assert abs(determinant) > 1e-9
+        return (nb.cross(nc)*ha+nc.cross(na)*hb+na.cross(nb)*hc)/determinant
+
+    def intersect_side(edge, plane):
+        assert isinstance(edge.Curve, Part.Line)
+        start, end = [vertex.Point for vertex in edge.Vertexes]
+        n, h = plane
+        parameter = (h-n.dot(start))/n.dot(end-start)
+        assert 0 < parameter < 1
+        return start+(end-start)*parameter
+
+    upper = face.Edges[upper_edge-1]
+    sides = [face.Edges[number-1] for number in side_edges]
+    profile = [intersect_side(sides[0], planes[0])]
+    profile.extend(intersect(source_plane, a, b) for a, b in zip(planes, planes[1:]))
+    profile.append(intersect_side(sides[1], planes[-1]))
+    ends = []
+    for side in sides:
+        candidates = [vertex.Point for vertex in upper.Vertexes if vertex.distToShape(side)[0] < 1e-6]
+        assert len(candidates) == 1
+        ends.append(candidates[0])
+    edges = [upper.copy(), Part.makeLine(ends[0], profile[0]), Part.makeLine(profile[-1], ends[1])]
+    edges.extend(Part.makeLine(a, b) for a, b in zip(profile, profile[1:]))
+    result = Part.Face(face.Surface, Part.Wire(Part.__sortEdges__(edges)))
+    if result.normalAt(0, 0).dot(normal) < 0:
+        result.reverse()
+    return result
+
+
 def _fit_selected_region(doc, face, region, gap):
     """Retrim a complete face, preserving its surface and upper seam.
 
@@ -130,7 +173,11 @@ def _fit_selected_region(doc, face, region, gap):
         mating_faces.append(target)
         targets.append(dict(reference, normal=list(normal),
                             plane_offset_mm=normal.dot(target.Vertexes[0].Point)+gap))
-    if finite_clearance:
+    if region['method'] == 'whole_surface_primary_profile':
+        assert len(preserved) == 1
+        result = _primary_plane_profile(face, mating_faces, gap, preserved[0], region['side_edges'])
+        tools = []
+    elif finite_clearance:
         for body in [doc.Body, doc.ThumbBody]:
             result = _retain_upper_component(_safe_cut(result, body.Shape), face, preserved)
         tools = _face_clearance_tools(mating_faces, gap, face)
@@ -156,6 +203,7 @@ def _fit_selected_region(doc, face, region, gap):
         if finite_clearance:
             result = _retain_upper_component(result, face, preserved)
         assert result.isValid() and len(result.Faces) == 1, 'Keep a single complete wrist face'
+    assert result.isValid() and len(result.Faces) == 1
     result = result.Faces[0]
     assert result.common(doc.Body.Shape).Area < 1e-7
     assert result.distToShape(doc.Body.Shape)[0] >= gap-1e-6

@@ -72,14 +72,13 @@
     },
     {
       "source_face": "Face3927",
-      "method": "whole_surface_retrim_face_clearance",
+      "method": "whole_surface_primary_profile",
       "preserved_edge": 1,
+      "side_edges": [5, 2],
       "targets": [
-        {"feature": "BaseRemainingSeamsChamfer", "face": "Face78"},
         {"feature": "BaseRemainingSeamsChamfer", "face": "Face148"},
         {"feature": "BaseRemainingSeamsChamfer", "face": "Face154"},
-        {"feature": "ThumbRemainingSeamsChamfer", "face": "Face4"},
-        {"feature": "ThumbRemainingSeamsChamfer", "face": "Face11"}
+        {"feature": "ThumbRemainingSeamsChamfer", "face": "Face4"}
       ]
     },
     {
