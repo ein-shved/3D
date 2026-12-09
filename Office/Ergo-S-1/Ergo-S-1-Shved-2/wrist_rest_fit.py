@@ -225,6 +225,81 @@ def _extend_right_surface(face, upper_neighbor, smooth_lower=False):
     return extended, trimmed_upper.Faces[0], extension
 
 
+def _elliptic_front_contour(face, settings):
+    """Lift an ellipse onto the wrist skin, tangent to the adjoining edges."""
+    chain = [face.Edges[number-1] for number in settings['edge_chain']]
+    old_edge = face.Edges[settings['straight_edge']-1]
+    left, right = sorted([vertex.Point for vertex in old_edge.Vertexes], key=lambda point: point.x)
+    assert abs(left.y-right.y) < 1e-5
+    half_chord = (right.x-left.x)*.5
+    bulge = settings['bulge_mm']
+    slopes = []
+    for point in [left, right]:
+        neighbors = [edge for edge in chain if not edge.isSame(old_edge)
+                     and any((vertex.Point-point).Length < 1e-5 for vertex in edge.Vertexes)]
+        assert len(neighbors) == 1
+        edge = neighbors[0]
+        tangent = edge.tangentAt(edge.Curve.parameter(point))
+        slopes.append(abs(tangent.y/tangent.x))
+
+    # In coordinates x=(X-midX)/half_chord, y=(Y-frontY)/bulge,
+    # endpoint positions and tangents give x²+Bxy+Cy²+Ey-1=0.
+    # Requiring its lowest point at y=-1 fixes the remaining degree of freedom.
+    ml, mr = [slope*half_chord/bulge for slope in slopes]
+    b = 1/ml-1/mr
+    e = -1/ml-1/mr
+    c = 1+e+b*b/4
+    determinant = c-b*b/4
+    assert determinant > 0, 'This bulge cannot form an ellipse with the fixed endpoint tangents'
+    cx, cy = b*e/(4*determinant), -e/(2*determinant)
+    scale = 1-e*cy/2
+    qxx, qxy, qyy = 1/half_chord**2, b/(2*half_chord*bulge), c/bulge**2
+    discriminant = math.hypot(qxx-qyy, 2*qxy)
+    small, large = (qxx+qyy-discriminant)/2, (qxx+qyy+discriminant)/2
+    assert small > 0
+    major, minor = math.sqrt(scale/small), math.sqrt(scale/large)
+    axis = App.Vector(qyy-small, -qxy, 0)
+    axis.normalize()
+    other_axis = App.Vector(-axis.y, axis.x, 0)
+    front_y = (left.y+right.y)*.5
+    center = App.Vector((left.x+right.x)*.5+half_chord*cx, front_y+bulge*cy, 0)
+    ellipse = Part.Ellipse(center+axis*major, center+other_axis*minor, center)
+    first = ellipse.parameter(App.Vector(left.x, left.y, 0))
+    last = ellipse.parameter(App.Vector(right.x, right.y, 0))
+    while last < first:
+        last += 2*math.pi
+    arc = Part.ArcOfEllipse(ellipse, first, last).toShape()
+    assert arc.valueAt((first+last)*.5).y < front_y
+    actual_bulge = front_y-center.y+math.hypot(major*axis.y, minor*other_axis.y)
+    assert abs(actual_bulge-bulge) < 1e-8
+    lifted = face.Surface.toShape().makeParallelProjection(arc, App.Vector(0, 0, 1))
+    assert lifted.isValid() and len(lifted.Edges) == 1
+    edges = [edge for edge in face.Edges if not edge.isSame(old_edge)]+list(lifted.Edges)
+    result = Part.Face(face.Surface, Part.Wire(Part.__sortEdges__(edges)))
+    if not result.isValid():
+        result.fix(1e-7, 1e-7, .001)
+    assert result.isValid() and len(result.Faces) == len(result.Wires) == 1
+    assert face.cut(result).Area < 1e-5
+    angles = []
+    for a, neighbor in zip(chain, chain[1:]):
+        common = [vertex.Point for vertex in a.Vertexes
+                  if any((vertex.Point-other.Point).Length < 1e-5 for other in neighbor.Vertexes)]
+        assert len(common) == 1
+        point = common[0]
+        adjacent = [edge for edge in result.Edges
+                    if any((vertex.Point-point).Length < 1e-5 for vertex in edge.Vertexes)]
+        assert len(adjacent) == 2
+        tangents = [edge.tangentAt(edge.Curve.parameter(point)) for edge in adjacent]
+        angle = math.degrees(math.acos(min(1., abs(tangents[0].dot(tangents[1])))))
+        assert angle < .001
+        angles.append(angle)
+    report = {'bulge_mm': actual_bulge, 'plan_major_radius_mm': major,
+              'plan_minor_radius_mm': minor, 'plan_center': list(center),
+              'plan_major_axis': list(axis), 'join_angles_deg': angles,
+              'endpoints_preserved': True, 'lifted_onto_original_surface': True}
+    return result, report, arc, lifted
+
+
 def _face_clearance_tools(faces, gap, reference_surface):
     """Exact outward clearance bands, including the edges of finite planes."""
     edges = {}
@@ -432,6 +507,12 @@ def compute_fit(doc, root):
     else:
         faces[main_index], right_curve = _trim_tail(
             faces[main_index], doc.WristRestSurface_Face3930.Shape.getElement('Edge5'), True, 'largest')
+    front_contour = None
+    if fit_recipe.get('front_contour_ellipse'):
+        faces[main_index], front_contour, ellipse, lifted = _elliptic_front_contour(
+            faces[main_index], fit_recipe['front_contour_ellipse'])
+        ellipse.exportBrep(str(root/'Reference'/'WristRest-Front-Ellipse-Plan.brep'))
+        lifted.exportBrep(str(root/'Reference'/'WristRest-Front-Ellipse-On-Skin.brep'))
     removed = fit_recipe.get('removed_source_faces', [])
     kept = [(name, face) for name, face in zip(source_names, faces) if name not in removed]
     source_names = [name for name, face in kept]
@@ -478,6 +559,7 @@ def compute_fit(doc, root):
         'removed_source_faces': removed, 'left_surface_extended': bool(fit_recipe.get('extend_left_surface')),
         'right_surface_extended': bool(fit_recipe.get('extend_right_surface')),
         'right_lower_tangent_continued': bool(fit_recipe.get('continue_right_lower_tangent')),
+        'front_contour_ellipse': front_contour,
         'surfaces': reports, 'targets': targets, 'fitted_source_surface_count': len(fitted_regions),
         'final_face_count': len(source_names), 'native_surfaces_only': True,
         'minimum_base_gap_mm': combined.distToShape(doc.Body.Shape)[0],

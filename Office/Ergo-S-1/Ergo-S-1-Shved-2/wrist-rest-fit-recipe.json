@@ -3,6 +3,11 @@
   "extend_left_surface": true,
   "extend_right_surface": true,
   "continue_right_lower_tangent": true,
+  "front_contour_ellipse": {
+    "bulge_mm": 3.0,
+    "straight_edge": 4,
+    "edge_chain": [6, 5, 4, 3, 2, 1]
+  },
   "removed_source_faces": ["Face3934"],
   "regions": [
     {
