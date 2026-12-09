@@ -179,16 +179,25 @@ def _audit_seams(trimmed, fitted, source_names):
         for j in range(i+1, len(trimmed)):
             if original.distToShape(trimmed[j])[0] > 1e-5:
                 continue
-            shared = original.common(trimmed[j])
-            assert shared.Area < 1e-6, 'The reference skin has overlapping faces'
-            if shared.Length < .01:
+            shared = []
+            for edge in original.Edges:
+                for other in trimmed[j].Edges:
+                    if edge.distToShape(other)[0] > 1e-5:
+                        continue
+                    overlap = edge.common(other)
+                    if overlap.Length > .01:
+                        shared.extend(overlap.Edges)
+            if not shared:
                 continue
-            left = shared.common(fitted[i]).Length
-            right = shared.common(fitted[j]).Length
+            left = sum(segment.common(edge).Length for segment in shared for edge in fitted[i].Edges
+                       if segment.distToShape(edge)[0] < 1e-5)
+            right = sum(segment.common(edge).Length for segment in shared for edge in fitted[j].Edges
+                        if segment.distToShape(edge)[0] < 1e-5)
             assert abs(left-right) < 1e-4, (source_names[i], source_names[j], left, right)
             seams.append({'source_faces': [source_names[i], source_names[j]],
                           'retained_length_mm': (left+right)*.5,
                           'length_mismatch_mm': abs(left-right)})
+    assert seams, 'No reference seams were found'
     return seams
 
 
