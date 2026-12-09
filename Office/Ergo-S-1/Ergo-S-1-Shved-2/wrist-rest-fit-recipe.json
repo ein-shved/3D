@@ -1,5 +1,7 @@
 {
   "finalized": true,
+  "extend_left_surface": true,
+  "removed_source_faces": ["Face3934"],
   "regions": [
     {
       "source_face": "Face3933",
@@ -96,15 +98,6 @@
       "preserved_edge": 9,
       "targets": [
         {"feature": "ThumbRemainingSeamsChamfer", "face": "Face4"}
-      ]
-    },
-    {
-      "source_face": "Face3934",
-      "method": "whole_surface_retrim",
-      "preserved_edge": 4,
-      "targets": [
-        {"feature": "BaseRemainingSeamsChamfer", "face": "Face41"},
-        {"feature": "BaseRemainingSeamsChamfer", "face": "Face90"}
       ]
     }
   ]

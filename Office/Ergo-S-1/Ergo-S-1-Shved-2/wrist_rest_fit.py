@@ -74,6 +74,63 @@ def _trim_tail(face, selected_edge, extend_last, keep):
     return kept.Faces[0], extension
 
 
+def _extend_left_surface(face, upper_neighbor):
+    """Continue the original bicubic surface to the outer wrist edge.
+
+    The polynomial continuation preserves the original surface exactly.
+    Its intersection with the upper wrist surface supplies their common seam.
+    """
+    source = face.Surface
+    assert (source.UDegree, source.VDegree, source.NbUPoles, source.NbVPoles) == (3, 3, 4, 4)
+    assert source.getVKnots() == [0., 1.]
+    lo, hi = -.3, 1.
+    poles = []
+    for i in range(1, 5):
+        p = [source.getPole(i, j) for j in range(1, 5)]
+
+        def value(t):
+            return p[0]*(1-t)**3+p[1]*(3*t*(1-t)**2)+p[2]*(3*t*t*(1-t))+p[3]*t**3
+
+        def derivative(t):
+            return (p[1]-p[0])*(3*(1-t)**2)+(p[2]-p[1])*(6*t*(1-t))+(p[3]-p[2])*(3*t*t)
+
+        start, end = value(lo), value(hi)
+        poles.append([start, start+derivative(lo)*((hi-lo)/3),
+                      end-derivative(hi)*((hi-lo)/3), end])
+    surface = Part.BSplineSurface()
+    surface.buildFromPolesMultsKnots(poles, source.getUMultiplicities(), [4, 4],
+                                    source.getUKnots(), [lo, hi], False, False, 3, 3)
+    for u in source.getUKnots()+[sum(source.getUKnots())*.5]:
+        for v in [0., .5, 1.]:
+            assert (source.value(u, v)-surface.value(u, v)).Length < 1e-8
+    section = surface.toShape().section(upper_neighbor)
+    original_top = face.Edges[5]
+    existing = [edge for edge in section.Edges if edge.common(original_top).Length > original_top.Length-1e-5]
+    extensions = [edge for edge in section.Edges if edge.common(original_top).Length < 1e-5]
+    assert len(existing) == len(extensions) == 1
+    extension = extensions[0]
+    end = min((v.Point for v in extension.Vertexes), key=lambda point: point.x)
+    _, v_end = surface.parameter(end)
+    assert lo < v_end < 0
+    full = surface.toShape(source.getUKnots()[0], source.getUKnots()[-1], v_end, 1.)
+    top = Part.Wire(Part.__sortEdges__([extension, existing[0]]))
+    split = Part.makeSplitShape(full, [(top, full)])
+    assert len(split[0]) == 1
+    piece = split[0][0]
+    extended = max([piece, full.cut(piece)], key=lambda part: part.Area)
+    assert extended.isValid() and len(extended.Faces) == 1
+    split_upper = Part.makeSplitShape(upper_neighbor, [(extension, upper_neighbor)])
+    assert len(split_upper[0]) == 1
+    upper_piece = split_upper[0][0]
+    trimmed_upper = min([upper_piece, upper_neighbor.cut(upper_piece)],
+                        key=lambda part: part.CenterOfMass.y)
+    assert trimmed_upper.isValid() and len(trimmed_upper.Faces) == 1
+    preserved = [i+1 for i, edge in enumerate(extended.Edges)
+                 if any(edge.common(seam).Length > seam.Length-1e-5 for seam in [extension, existing[0]])]
+    assert len(preserved) == 2
+    return extended.Faces[0], trimmed_upper.Faces[0], extension, preserved
+
+
 def _face_clearance_tools(faces, gap, reference_surface):
     """Exact outward clearance bands, including the edges of finite planes."""
     edges = {}
@@ -255,34 +312,49 @@ def compute_fit(doc, root):
     before = _signature(doc)
     group = doc.getObject('WristRestFittedSurfaces')
     gap = group.AssemblyGap.Value if group is not None else .3
-    faces = list(Part.read(str(root/recipe['snapshot'])).Faces)
-    main_index = recipe['source_faces'].index(recipe['main_face'])
-    left_index = recipe['source_faces'].index('Face2208')
-    faces[left_index], left_curve = _trim_tail(
-        faces[left_index], doc.WristRestSurface_Face2208.Shape.getElement('Edge10'), False, 'front')
-    faces[main_index], right_curve = _trim_tail(
-        faces[main_index], doc.WristRestSurface_Face3930.Shape.getElement('Edge5'), True, 'largest')
-    trimmed = Part.makeCompound(faces)
-    trimmed.exportBrep(str(root/'Reference'/'WristRest-Trimmed-Surfaces.brep'))
     fit_recipe_path = root/'wrist-rest-fit-recipe.json'
     fit_recipe = json.loads(fit_recipe_path.read_text()) if fit_recipe_path.exists() else {'regions': []}
+    faces = list(Part.read(str(root/recipe['snapshot'])).Faces)
+    source_names = list(recipe['source_faces'])
+    main_index = source_names.index(recipe['main_face'])
+    left_index = source_names.index('Face2208')
+    preserved_overrides = {}
+    if fit_recipe.get('extend_left_surface'):
+        index = source_names.index('Face3933')
+        faces[index], faces[left_index], left_curve, preserved = _extend_left_surface(faces[index], faces[left_index])
+        preserved_overrides['Face3933'] = preserved
+    else:
+        faces[left_index], left_curve = _trim_tail(
+            faces[left_index], doc.WristRestSurface_Face2208.Shape.getElement('Edge10'), False, 'front')
+    faces[main_index], right_curve = _trim_tail(
+        faces[main_index], doc.WristRestSurface_Face3930.Shape.getElement('Edge5'), True, 'largest')
+    removed = fit_recipe.get('removed_source_faces', [])
+    kept = [(name, face) for name, face in zip(source_names, faces) if name not in removed]
+    source_names = [name for name, face in kept]
+    faces = [face for name, face in kept]
+    main_index = source_names.index(recipe['main_face'])
+    trimmed = Part.makeCompound(faces)
+    trimmed.exportBrep(str(root/'Reference'/'WristRest-Trimmed-Surfaces.brep'))
     fitted_regions = {}
     targets = []
     for region in fit_recipe['regions']:
-        index = recipe['source_faces'].index(region['source_face'])
+        region = dict(region)
+        if region['source_face'] in preserved_overrides:
+            region['preserved_edges'] = preserved_overrides[region['source_face']]
+        index = source_names.index(region['source_face'])
         faces[index], references = _fit_selected_region(doc, faces[index], region, gap)
         fitted_regions[region['source_face']] = region
         targets.extend(references)
     combined = Part.makeCompound(faces)
-    assert combined.isValid() and len(combined.Faces) == 17 and not combined.Solids
+    assert combined.isValid() and len(combined.Faces) == len(source_names) and not combined.Solids
     finalized = bool(fit_recipe.get('finalized'))
-    seams = _audit_seams(trimmed.Faces, faces, recipe['source_faces']) if finalized else []
+    seams = _audit_seams(trimmed.Faces, faces, source_names) if finalized else []
     reports = []
     for index, face in enumerate(faces):
-        reports.append({'source_face': recipe['source_faces'][index],
+        reports.append({'source_face': source_names[index],
                         'snapshot_first_face': index, 'face_count': 1,
                         'added_mating_faces': 0, 'area_mm2': face.Area,
-                        'fit_method': fitted_regions[recipe['source_faces'][index]]['method'] if recipe['source_faces'][index] in fitted_regions else None,
+                        'fit_method': fitted_regions[source_names[index]]['method'] if source_names[index] in fitted_regions else None,
                         'base_gap_mm': face.distToShape(doc.Body.Shape)[0],
                         'thumb_gap_mm': face.distToShape(doc.ThumbBody.Shape)[0]})
     if finalized:
@@ -298,9 +370,10 @@ def compute_fit(doc, root):
         'snapshot': 'Reference/WristRest-Fitted-Surfaces.brep',
         'source_signature': before, 'assembly_gap_mm': gap,
         'left_extension_mm': left_curve.Length, 'right_extension_mm': right_curve.Length,
-        'source_faces': recipe['source_faces'], 'main_index': main_index,
+        'source_faces': source_names, 'main_index': main_index,
+        'removed_source_faces': removed, 'left_surface_extended': bool(fit_recipe.get('extend_left_surface')),
         'surfaces': reports, 'targets': targets, 'fitted_source_surface_count': len(fitted_regions),
-        'final_face_count': 17, 'native_surfaces_only': True,
+        'final_face_count': len(source_names), 'native_surfaces_only': True,
         'minimum_base_gap_mm': combined.distToShape(doc.Body.Shape)[0],
         'minimum_thumb_gap_mm': combined.distToShape(doc.ThumbBody.Shape)[0],
         'base_and_thumb_unchanged': True,
@@ -339,6 +412,10 @@ def build_fit(doc, root, recompute=True):
         if target['face'] not in names:
             names.append(target['face'])
     group.MatingFaces = [(doc.getObject(name), faces) for name, faces in references.items()]
+    for source in report.get('removed_source_faces', []):
+        obsolete = doc.getObject('WristRestFitted_'+source)
+        if obsolete is not None:
+            doc.removeObject(obsolete.Name)
     objects = []
     for index, surface in enumerate(report['surfaces']):
         main = index == report['main_index']
