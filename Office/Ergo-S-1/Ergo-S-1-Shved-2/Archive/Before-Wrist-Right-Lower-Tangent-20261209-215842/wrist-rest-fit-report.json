@@ -1,0 +1,752 @@
+{
+  "status": "complete",
+  "all_surfaces_checked": true,
+  "seams": [
+    {
+      "source_faces": [
+        "Face2198",
+        "Face3940"
+      ],
+      "retained_length_mm": 102.0929041579705,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face2198",
+        "Face3930"
+      ],
+      "retained_length_mm": 59.097771971557826,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face2198",
+        "Face3929"
+      ],
+      "retained_length_mm": 5.692582707516665,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face2198",
+        "Face3928"
+      ],
+      "retained_length_mm": 27.486368006665643,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face2198",
+        "Face3946"
+      ],
+      "retained_length_mm": 56.768220534617,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3940",
+        "Face3939"
+      ],
+      "retained_length_mm": 56.593399348994254,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3940",
+        "Face3928"
+      ],
+      "retained_length_mm": 1.8271175909163413,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3940",
+        "Face3924"
+      ],
+      "retained_length_mm": 1.8174164421308625,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3940",
+        "Face3931"
+      ],
+      "retained_length_mm": 11.527651087165106,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3940",
+        "Face2208"
+      ],
+      "retained_length_mm": 30.265907268358966,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3939",
+        "Face3928"
+      ],
+      "retained_length_mm": 5.610010705337272,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3939",
+        "Face3927"
+      ],
+      "retained_length_mm": 6.124816259388142,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3939",
+        "Face3926"
+      ],
+      "retained_length_mm": 28.487886196071187,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3939",
+        "Face3925"
+      ],
+      "retained_length_mm": 10.884838464389686,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3939",
+        "Face3923"
+      ],
+      "retained_length_mm": 9.585817035400554,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3939",
+        "Face3924"
+      ],
+      "retained_length_mm": 3.681607242427821,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3930",
+        "Face3929"
+      ],
+      "retained_length_mm": 8.617129920332555,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3929",
+        "Face3928"
+      ],
+      "retained_length_mm": 8.777377660161637,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3928",
+        "Face3927"
+      ],
+      "retained_length_mm": 11.33122390592505,
+      "length_mismatch_mm": 4.227729277772596e-13
+    },
+    {
+      "source_faces": [
+        "Face3927",
+        "Face3926"
+      ],
+      "retained_length_mm": 9.267469790648548,
+      "length_mismatch_mm": 7.815970093361102e-14
+    },
+    {
+      "source_faces": [
+        "Face3926",
+        "Face3925"
+      ],
+      "retained_length_mm": 10.340428175121447,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3925",
+        "Face3923"
+      ],
+      "retained_length_mm": 11.324338944725978,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3923",
+        "Face3924"
+      ],
+      "retained_length_mm": 14.641299755859222,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3924",
+        "Face3931"
+      ],
+      "retained_length_mm": 15.683622426741996,
+      "length_mismatch_mm": 7.105427357601002e-15
+    },
+    {
+      "source_faces": [
+        "Face3931",
+        "Face3932"
+      ],
+      "retained_length_mm": 13.131274283706862,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3931",
+        "Face2208"
+      ],
+      "retained_length_mm": 2.2717276194176144,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3932",
+        "Face3933"
+      ],
+      "retained_length_mm": 13.477628004414079,
+      "length_mismatch_mm": 2.842170943040401e-14
+    },
+    {
+      "source_faces": [
+        "Face3932",
+        "Face2208"
+      ],
+      "retained_length_mm": 5.4224750834378685,
+      "length_mismatch_mm": 0.0
+    },
+    {
+      "source_faces": [
+        "Face3933",
+        "Face2208"
+      ],
+      "retained_length_mm": 47.56102020313997,
+      "length_mismatch_mm": 0.0
+    }
+  ],
+  "rejected_local_pocket_method_disabled": true,
+  "snapshot": "Reference/WristRest-Fitted-Surfaces.brep",
+  "source_signature": {
+    "Body": {
+      "tip": "BaseRemainingSeamsChamfer",
+      "volume": 26614.3280992429,
+      "faces": 603,
+      "bounds": [
+        11.243212665030697,
+        51.50539470104899,
+        -2.4254603773659493,
+        143.09164552882888,
+        181.41266723090223,
+        42.93807351105118
+      ]
+    },
+    "ThumbBody": {
+      "tip": "ThumbRemainingSeamsChamfer",
+      "volume": 8997.86876390149,
+      "faces": 74,
+      "bounds": [
+        88.28585051628657,
+        27.12686131529857,
+        21.088494447338032,
+        176.61030735250407,
+        105.04577107085704,
+        37.945684844548325
+      ]
+    }
+  },
+  "assembly_gap_mm": 0.3,
+  "left_extension_mm": 8.196212746885388,
+  "right_extension_mm": 5.4836739902967375,
+  "source_faces": [
+    "Face2198",
+    "Face3940",
+    "Face3939",
+    "Face3930",
+    "Face3929",
+    "Face3928",
+    "Face3927",
+    "Face3926",
+    "Face3925",
+    "Face3923",
+    "Face3924",
+    "Face3931",
+    "Face3932",
+    "Face3933",
+    "Face3946",
+    "Face2208"
+  ],
+  "main_index": 0,
+  "removed_source_faces": [
+    "Face3934"
+  ],
+  "left_surface_extended": true,
+  "right_surface_extended": true,
+  "surfaces": [
+    {
+      "source_face": "Face2198",
+      "snapshot_first_face": 0,
+      "face_count": 1,
+      "added_mating_faces": 0,
+      "area_mm2": 10061.0154787758,
+      "fit_method": null,
+      "base_gap_mm": 1.7486251176853622,
+      "thumb_gap_mm": 7.614923646452126
+    },
+    {
+      "source_face": "Face3940",
+      "snapshot_first_face": 1,
+      "face_count": 1,
+      "added_mating_faces": 0,
+      "area_mm2": 159.9390362819756,
+      "fit_method": null,
+      "base_gap_mm": 9.653662412543506,
+      "thumb_gap_mm": 10.948940385143054
+    },
+    {
+      "source_face": "Face3939",
+      "snapshot_first_face": 2,
+      "face_count": 1,
+      "added_mating_faces": 0,
+      "area_mm2": 382.84390225183387,
+      "fit_method": null,
+      "base_gap_mm": 8.087643096110046,
+      "thumb_gap_mm": 10.83445958614841
+    },
+    {
+      "source_face": "Face3930",
+      "snapshot_first_face": 3,
+      "face_count": 1,
+      "added_mating_faces": 0,
+      "area_mm2": 501.8249015151963,
+      "fit_method": null,
+      "base_gap_mm": 15.387005373363966,
+      "thumb_gap_mm": 0.39278314293746885
+    },
+    {
+      "source_face": "Face3929",
+      "snapshot_first_face": 4,
+      "face_count": 1,
+      "added_mating_faces": 0,
+      "area_mm2": 48.44204780935471,
+      "fit_method": "whole_surface_retrim_face_clearance",
+      "base_gap_mm": 12.227049002124705,
+      "thumb_gap_mm": 0.29999999999999144
+    },
+    {
+      "source_face": "Face3928",
+      "snapshot_first_face": 5,
+      "face_count": 1,
+      "added_mating_faces": 0,
+      "area_mm2": 272.5217930364257,
+      "fit_method": "whole_surface_retrim_face_clearance",
+      "base_gap_mm": 0.6558107163874686,
+      "thumb_gap_mm": 0.29999999999999016
+    },
+    {
+      "source_face": "Face3927",
+      "snapshot_first_face": 6,
+      "face_count": 1,
+      "added_mating_faces": 0,
+      "area_mm2": 59.32415766474867,
+      "fit_method": "whole_surface_primary_profile",
+      "base_gap_mm": 0.29999999999999755,
+      "thumb_gap_mm": 0.3000000000000006
+    },
+    {
+      "source_face": "Face3926",
+      "snapshot_first_face": 7,
+      "face_count": 1,
+      "added_mating_faces": 0,
+      "area_mm2": 283.0467658835935,
+      "fit_method": "whole_surface_retrim_face_clearance",
+      "base_gap_mm": 0.2999999442243597,
+      "thumb_gap_mm": 2.619620466990923
+    },
+    {
+      "source_face": "Face3925",
+      "snapshot_first_face": 8,
+      "face_count": 1,
+      "added_mating_faces": 0,
+      "area_mm2": 116.89490077885145,
+      "fit_method": "whole_surface_retrim",
+      "base_gap_mm": 0.2999999999999901,
+      "thumb_gap_mm": 23.939882587453937
+    },
+    {
+      "source_face": "Face3923",
+      "snapshot_first_face": 9,
+      "face_count": 1,
+      "added_mating_faces": 0,
+      "area_mm2": 112.64327577759471,
+      "fit_method": "whole_surface_retrim",
+      "base_gap_mm": 0.299999999999987,
+      "thumb_gap_mm": 34.408318890397545
+    },
+    {
+      "source_face": "Face3924",
+      "snapshot_first_face": 10,
+      "face_count": 1,
+      "added_mating_faces": 0,
+      "area_mm2": 83.21549121490278,
+      "fit_method": "whole_surface_retrim",
+      "base_gap_mm": 0.2999999999999885,
+      "thumb_gap_mm": 34.409137899008236
+    },
+    {
+      "source_face": "Face3931",
+      "snapshot_first_face": 11,
+      "face_count": 1,
+      "added_mating_faces": 0,
+      "area_mm2": 213.2729127085119,
+      "fit_method": "whole_surface_retrim_local_offset",
+      "base_gap_mm": 0.2999999999999953,
+      "thumb_gap_mm": 38.04506587500841
+    },
+    {
+      "source_face": "Face3932",
+      "snapshot_first_face": 12,
+      "face_count": 1,
+      "added_mating_faces": 0,
+      "area_mm2": 73.30599073921056,
+      "fit_method": "whole_surface_retrim",
+      "base_gap_mm": 0.29999999999999144,
+      "thumb_gap_mm": 56.81965616602998
+    },
+    {
+      "source_face": "Face3933",
+      "snapshot_first_face": 13,
+      "face_count": 1,
+      "added_mating_faces": 0,
+      "area_mm2": 487.0934758154891,
+      "fit_method": "whole_surface_retrim",
+      "base_gap_mm": 0.2999999999999763,
+      "thumb_gap_mm": 60.29751408817898
+    },
+    {
+      "source_face": "Face3946",
+      "snapshot_first_face": 14,
+      "face_count": 1,
+      "added_mating_faces": 0,
+      "area_mm2": 411.4947382829844,
+      "fit_method": null,
+      "base_gap_mm": 7.095916842806105,
+      "thumb_gap_mm": 84.20748851824685
+    },
+    {
+      "source_face": "Face2208",
+      "snapshot_first_face": 15,
+      "face_count": 1,
+      "added_mating_faces": 0,
+      "area_mm2": 646.0888366359267,
+      "fit_method": null,
+      "base_gap_mm": 8.377941929921205,
+      "thumb_gap_mm": 54.609494031571266
+    }
+  ],
+  "targets": [
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face41",
+      "normal": [
+        -0.07334771852174037,
+        0.3061266189167346,
+        0.949161000767659
+      ],
+      "plane_offset_mm": 36.749355526087555,
+      "actual_gap_mm": 0.2999999999999763
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face42",
+      "normal": [
+        -0.6542802458274758,
+        0.2640534203217366,
+        0.708655876385944
+      ],
+      "plane_offset_mm": 13.965353122934502,
+      "actual_gap_mm": 0.2999999999999828
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face90",
+      "normal": [
+        1.1999999999999998e-15,
+        0.3030014172777512,
+        0.9529901054720736
+      ],
+      "plane_offset_mm": 37.33377989222514,
+      "actual_gap_mm": 0.3000000000000004
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face41",
+      "normal": [
+        -0.07334771852174037,
+        0.3061266189167346,
+        0.949161000767659
+      ],
+      "plane_offset_mm": 36.749355526087555,
+      "actual_gap_mm": 0.29999999999999144
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face42",
+      "normal": [
+        -0.6542802458274758,
+        0.2640534203217366,
+        0.708655876385944
+      ],
+      "plane_offset_mm": 13.965353122934502,
+      "actual_gap_mm": 0.29999999999999377
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face32",
+      "normal": [
+        0.6605674940171621,
+        0.2505447399470081,
+        0.7077272914991851
+      ],
+      "plane_offset_mm": 66.81437403208571,
+      "actual_gap_mm": 0.2999999999999953
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face42",
+      "normal": [
+        -0.6542802458274758,
+        0.2640534203217366,
+        0.708655876385944
+      ],
+      "plane_offset_mm": 13.965353122934502,
+      "actual_gap_mm": 0.29999999999999605
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face43",
+      "normal": [
+        -0.13768597013365136,
+        0.4189976277980323,
+        0.8974873600937102
+      ],
+      "plane_offset_mm": 44.77396486954449,
+      "actual_gap_mm": 0.29999999999999616
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face65",
+      "normal": [
+        0.6417269738844205,
+        0.2510292961442479,
+        0.7246866795149942
+      ],
+      "plane_offset_mm": 66.29617455824722,
+      "actual_gap_mm": 0.30000000000000254
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face110",
+      "normal": [
+        0.007867087889490542,
+        0.41037565293642814,
+        0.9118826308276408
+      ],
+      "plane_offset_mm": 49.08777181348459,
+      "actual_gap_mm": 0.29999999999999605
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face33",
+      "normal": [
+        -0.20528936256234603,
+        0.44251879449671555,
+        0.8729452412012563
+      ],
+      "plane_offset_mm": 38.797876095543174,
+      "actual_gap_mm": 0.2999999999999885
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face65",
+      "normal": [
+        0.6417269738844205,
+        0.2510292961442479,
+        0.7246866795149942
+      ],
+      "plane_offset_mm": 66.29617455824722,
+      "actual_gap_mm": 0.29999999999999283
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face33",
+      "normal": [
+        -0.20528936256234603,
+        0.44251879449671555,
+        0.8729452412012563
+      ],
+      "plane_offset_mm": 38.797876095543174,
+      "actual_gap_mm": 0.299999999999987
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face33",
+      "normal": [
+        -0.20528936256234603,
+        0.44251879449671555,
+        0.8729452412012563
+      ],
+      "plane_offset_mm": 38.797876095543174,
+      "actual_gap_mm": 0.2999999999999901
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face33",
+      "normal": [
+        -0.20528936256234603,
+        0.44251879449671555,
+        0.8729452412012563
+      ],
+      "plane_offset_mm": 38.797876095543174,
+      "actual_gap_mm": 0.29999999999999466
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face34",
+      "normal": [
+        -0.48037712833353924,
+        0.43044544882027386,
+        0.7641691764026703
+      ],
+      "plane_offset_mm": 16.510195196373388,
+      "actual_gap_mm": 0.2999999442243597
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face35",
+      "normal": [
+        -0.2546782559842892,
+        0.5402595929353434,
+        0.8020340131005279
+      ],
+      "plane_offset_mm": 41.12480021628544,
+      "actual_gap_mm": 0.30000000000000127
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face73",
+      "normal": [
+        0.015443047565261478,
+        0.5135794142625976,
+        0.8579030816634152
+      ],
+      "plane_offset_mm": 59.907567187441195,
+      "actual_gap_mm": 0.2999999442243597
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face77",
+      "normal": [
+        -0.36663395783142,
+        0.538952041856963,
+        0.7583602294049174
+      ],
+      "plane_offset_mm": 29.931479551470375,
+      "actual_gap_mm": 0.299999999999991
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face148",
+      "normal": [
+        -0.3226567312005299,
+        0.5231068932214121,
+        0.7888293935162604
+      ],
+      "plane_offset_mm": 33.495661108830774,
+      "actual_gap_mm": 0.2999999999999937
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face148",
+      "normal": [
+        -0.3226567312005299,
+        0.5231068932214121,
+        0.7888293935162604
+      ],
+      "plane_offset_mm": 33.495661108830774,
+      "actual_gap_mm": 0.29999999999999755
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face154",
+      "normal": [
+        -0.020240982411715285,
+        -0.3398902993485944,
+        0.9402472478235349
+      ],
+      "plane_offset_mm": 0.3054810474454392,
+      "actual_gap_mm": 0.30000000000000393
+    },
+    {
+      "feature": "ThumbRemainingSeamsChamfer",
+      "face": "Face4",
+      "normal": [
+        -0.06526051994650364,
+        -0.17930180493491116,
+        0.9816271834476646
+      ],
+      "plane_offset_mm": 9.471128305419636,
+      "actual_gap_mm": 0.3000000000000006
+    },
+    {
+      "feature": "ThumbRemainingSeamsChamfer",
+      "face": "Face4",
+      "normal": [
+        -0.06526051994650364,
+        -0.17930180493491116,
+        0.9816271834476646
+      ],
+      "plane_offset_mm": 9.471128305419636,
+      "actual_gap_mm": 0.29999999999999016
+    },
+    {
+      "feature": "ThumbRemainingSeamsChamfer",
+      "face": "Face11",
+      "normal": [
+        -0.22810970571292993,
+        0.5474226863717983,
+        0.8051672898255643
+      ],
+      "plane_offset_mm": 43.621108869391946,
+      "actual_gap_mm": 0.30020621638678624
+    },
+    {
+      "feature": "ThumbRemainingSeamsChamfer",
+      "face": "Face4",
+      "normal": [
+        -0.06526051994650364,
+        -0.17930180493491116,
+        0.9816271834476646
+      ],
+      "plane_offset_mm": 9.471128305419636,
+      "actual_gap_mm": 0.29999999999999144
+    }
+  ],
+  "fitted_source_surface_count": 10,
+  "final_face_count": 16,
+  "native_surfaces_only": true,
+  "minimum_base_gap_mm": 0.2999999442243597,
+  "minimum_thumb_gap_mm": 0.29999999999999016,
+  "base_and_thumb_unchanged": true,
+  "both_tail_cuts_follow_surface_extensions": true
+}

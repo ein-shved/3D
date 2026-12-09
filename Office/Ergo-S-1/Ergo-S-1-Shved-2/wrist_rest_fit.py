@@ -131,7 +131,35 @@ def _extend_left_surface(face, upper_neighbor):
     return extended.Faces[0], trimmed_upper.Faces[0], extension, preserved
 
 
-def _extend_right_surface(face, upper_neighbor):
+def _continue_last_u_span(surface, new_end):
+    """Extrapolate the last Bezier span without changing the existing surface."""
+    original = surface
+    source = surface.copy()
+    knots = source.getUKnots()
+    assert len(knots) == 3 and source.getUMultiplicities() == [4, 2, 4]
+    source.insertUKnot(knots[1], 3, 1e-10)
+    assert source.NbUPoles == 7
+    scale = (new_end-knots[1])/(knots[2]-knots[1])
+    columns = []
+    for j in range(1, 5):
+        p = [source.getPole(i, j) for i in range(4, 8)]
+        end = p[0]*(1-scale)**3+p[1]*(3*scale*(1-scale)**2)+p[2]*(3*scale*scale*(1-scale))+p[3]*scale**3
+        derivative = ((p[1]-p[0])*(3*(1-scale)**2)+(p[2]-p[1])*(6*scale*(1-scale))+
+                      (p[3]-p[2])*(3*scale*scale))
+        columns.append([p[0], p[0]+(p[1]-p[0])*scale, end-derivative*(scale/3), end])
+    rows = [[source.getPole(i, j) for j in range(1, 5)] for i in range(1, 4)]
+    rows.extend([[columns[j][i] for j in range(4)] for i in range(4)])
+    result = Part.BSplineSurface()
+    result.buildFromPolesMultsKnots(rows, [4, 3, 4], source.getVMultiplicities(),
+                                   [knots[0], knots[1], new_end], source.getVKnots(),
+                                   False, False, 3, 3)
+    for u in knots:
+        for v in [0., .5, 1.]:
+            assert (result.value(u, v)-original.value(u, v)).Length < 1e-8
+    return result
+
+
+def _extend_right_surface(face, upper_neighbor, smooth_lower=False):
     """Continue the right wall, preserving its original lower and side edges."""
     source = face.Surface
     assert source.VDegree == 3 and source.NbVPoles == 4
@@ -166,8 +194,20 @@ def _extend_right_surface(face, upper_neighbor):
     u_end, v_end = surface.parameter(end)
     assert 1. < v_end < hi
     bottom_u = source.getUKnots()[-1]
+    if smooth_lower:
+        lower, first, last = face.curveOnSurface(face.Edges[2])
+        parameter = min([first, last], key=lambda value: abs(lower.value(value).y-1.))
+        start = lower.value(parameter)
+        tangent = lower.tangent(parameter)
+        assert abs(start.y-1.) < 1e-6 and abs(tangent.y) > 1e-9
+        finish = App.Base.Vector2d(start.x+(v_end-start.y)*tangent.x/tangent.y, v_end)
+        surface = _continue_last_u_span(surface, max(2.2, finish.x+.1))
+        lower_extension = Part.Geom2d.Line2dSegment(start, finish).toShape(surface)
+        bottom_u = finish.x
+    else:
+        lower_extension = surface.uIso(bottom_u).toShape(1., v_end)
     edges = list(face.Edges[:3])+[existing[0], extension]
-    edges.extend([surface.uIso(bottom_u).toShape(1., v_end),
+    edges.extend([lower_extension,
                   surface.vIso(v_end).toShape(u_end, bottom_u)])
     extended = Part.Face(surface, Part.Wire(Part.__sortEdges__(edges)))
     if not extended.isValid():
@@ -387,7 +427,8 @@ def compute_fit(doc, root):
             faces[left_index], doc.WristRestSurface_Face2208.Shape.getElement('Edge10'), False, 'front')
     if fit_recipe.get('extend_right_surface'):
         index = source_names.index('Face3930')
-        faces[index], faces[main_index], right_curve = _extend_right_surface(faces[index], faces[main_index])
+        faces[index], faces[main_index], right_curve = _extend_right_surface(
+            faces[index], faces[main_index], fit_recipe.get('continue_right_lower_tangent', False))
     else:
         faces[main_index], right_curve = _trim_tail(
             faces[main_index], doc.WristRestSurface_Face3930.Shape.getElement('Edge5'), True, 'largest')
@@ -436,6 +477,7 @@ def compute_fit(doc, root):
         'source_faces': source_names, 'main_index': main_index,
         'removed_source_faces': removed, 'left_surface_extended': bool(fit_recipe.get('extend_left_surface')),
         'right_surface_extended': bool(fit_recipe.get('extend_right_surface')),
+        'right_lower_tangent_continued': bool(fit_recipe.get('continue_right_lower_tangent')),
         'surfaces': reports, 'targets': targets, 'fitted_source_surface_count': len(fitted_regions),
         'final_face_count': len(source_names), 'native_surfaces_only': True,
         'minimum_base_gap_mm': combined.distToShape(doc.Body.Shape)[0],
