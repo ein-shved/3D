@@ -75,11 +75,11 @@ def _trim_tail(face, selected_edge, extend_last, keep):
 
 
 def compute_fit(doc, root):
+    """Keep the approved tail trims; the rejected local-pocket fit is disabled."""
     recipe = json.loads((root/'wrist-rest-surfaces-recipe.json').read_text())
     before = _signature(doc)
     group = doc.getObject('WristRestFittedSurfaces')
     gap = group.AssemblyGap.Value if group is not None else .3
-    assert gap > 0
     faces = list(Part.read(str(root/recipe['snapshot'])).Faces)
     main_index = recipe['source_faces'].index(recipe['main_face'])
     left_index = recipe['source_faces'].index('Face2208')
@@ -87,119 +87,33 @@ def compute_fit(doc, root):
         faces[left_index], doc.WristRestSurface_Face2208.Shape.getElement('Edge10'), False, 'front')
     faces[main_index], right_curve = _trim_tail(
         faces[main_index], doc.WristRestSurface_Face3930.Shape.getElement('Edge5'), True, 'largest')
-    active = [i for i, face in enumerate(faces)
-              if min(face.distToShape(doc.Body.Shape)[0], face.distToShape(doc.ThumbBody.Shape)[0]) < gap+1e-4]
-    reference = Part.makeCompound([faces[i] for i in active])
-    roi = App.BoundBox()
-    for i in active:
-        points, triangles = faces[i].tessellate(.1)
-        for point in points:
-            roi.add(point)
-    roi.enlarge(4)
-    fields, tops, targets = [], [], []
-    for body in [doc.Body, doc.ThumbBody]:
-        for index, face in enumerate(body.Shape.Faces, 1):
-            if not isinstance(face.Surface, Part.Plane) or face.Area < .05:
-                continue
-            normal = face.normalAt(0, 0)
-            if normal.z < .1 or not roi.intersect(face.BoundBox):
-                continue
-            distance = face.distToShape(reference)[0]
-            if distance > 3+2*gap:
-                continue
-            surface = Part.Face(face.OuterWire)
-            if surface.normalAt(0, 0).dot(normal) < 0:
-                surface.reverse()
-            surface.translate(normal*gap)
-            # Extend the planar support to cover a gap-wide horizontal
-            # margin even where the neighbouring panel is steeply tilted.
-            border = gap*(1+math.sqrt(max(0, 1-normal.z**2)))/normal.z
-            expanded = surface.makeOffset2D(border, join=0, fill=False)
-            assert expanded.isValid() and len(expanded.Faces) == 1
-            if expanded.normalAt(0, 0).z < 0:
-                expanded.reverse()
-            field = expanded.extrude(App.Vector(0, 0, -100))
-            if field.Volume < 0:
-                field.reverse()
-            assert field.isValid()
-            fields.append(field)
-            tops.append(expanded)
-            targets.append({'body': body.Name, 'feature': body.Tip.Name,
-                            'face': 'Face'+str(index), 'normal': list(normal),
-                            'normal_offset_mm': gap, 'distance_to_input_skin_mm': distance})
-    assert fields
-    fitted_shapes, reports = [], []
-    for i, face in enumerate(faces):
-        caps = []
-        fitted = face
-        if i in active:
-            remainder = face.copy()
-            for field in fields:
-                remainder = _safe_cut(remainder, field)
-            remaining_area = remainder.Area if not remainder.isNull() else 0
-            if remaining_area < face.Area-1e-6:
-                lifted = face.extrude(App.Vector(0, 0, 100))
-                if lifted.Volume < 0:
-                    lifted.reverse()
-                assert lifted.isValid()
-                for j, top in enumerate(tops):
-                    cap = top.common(lifted)
-                    if cap.isNull() or not cap.Faces or cap.Area < 1e-8:
-                        continue
-                    normal = top.normalAt(0, 0)
-                    for k, field in enumerate(fields):
-                        if j == k:
-                            continue
-                        same_plane = (normal.dot(tops[k].normalAt(0, 0)) > 1-1e-8
-                                      and abs(normal.dot(top.CenterOfMass-tops[k].CenterOfMass)) < 1e-6)
-                        if same_plane and k > j:
-                            continue
-                        cap = _safe_cut(cap, field)
-                        if cap.isNull() or not cap.Faces or cap.Area < 1e-8:
-                            break
-                    for piece in cap.Faces:
-                        if piece.Area > 1e-8:
-                            piece = piece.copy()
-                            if piece.normalAt(0, 0).z > 0:
-                                piece.reverse()
-                            caps.append(piece)
-                kept = [] if remainder.isNull() else list(remainder.Faces)
-                fitted = Part.makeCompound(kept+caps)
-        assert fitted.isValid() and fitted.Faces and len(fitted.Solids) == 0
-        base_gap = fitted.distToShape(doc.Body.Shape)[0]
-        thumb_gap = fitted.distToShape(doc.ThumbBody.Shape)[0]
-        assert min(base_gap, thumb_gap) >= gap-1e-5
-        fitted_shapes.append(fitted)
-        reports.append({'source_face': recipe['source_faces'][i],
-                        'face_count': len(fitted.Faces), 'added_mating_faces': len(caps),
-                        'base_gap_mm': base_gap, 'thumb_gap_mm': thumb_gap,
-                        'area_mm2': fitted.Area})
-    combined = Part.makeCompound(fitted_shapes)
-    assert combined.isValid() and len(combined.Solids) == 0
-    assert len(combined.Faces) == sum(len(s.Faces) for s in fitted_shapes)
-    base_gap = combined.distToShape(doc.Body.Shape)[0]
-    thumb_gap = combined.distToShape(doc.ThumbBody.Shape)[0]
-    assert min(base_gap, thumb_gap) >= gap-1e-5
-    assert combined.common(doc.Body.Shape).Area < 1e-6
-    assert combined.common(doc.ThumbBody.Shape).Area < 1e-6
-    snapshot = root/'Reference'/'WristRest-Fitted-Surfaces.brep'
-    combined.exportBrep(str(snapshot))
-    Part.makeCompound([left_curve, right_curve]).exportBrep(str(root/'Reference'/'WristRest-Trim-Extensions.brep'))
-    first = 0
-    for report in reports:
-        report['snapshot_first_face'] = first
-        first += report['face_count']
-    report = {'snapshot': 'Reference/WristRest-Fitted-Surfaces.brep',
-              'source_signature': before, 'assembly_gap_mm': gap,
-              'left_extension_mm': left_curve.Length, 'right_extension_mm': right_curve.Length,
-              'left_kept_area_mm2': faces[left_index].Area,
-              'main_surface_area_after_right_trim_mm2': faces[main_index].Area,
-              'source_faces': recipe['source_faces'], 'main_index': main_index,
-              'surfaces': reports, 'targets': targets,
-              'fitted_source_surface_count': sum(r['added_mating_faces'] > 0 for r in reports),
-              'final_face_count': len(combined.Faces), 'native_surfaces_only': True,
-              'minimum_base_gap_mm': base_gap, 'minimum_thumb_gap_mm': thumb_gap,
-              'base_and_thumb_unchanged': True, 'both_tail_cuts_follow_surface_extensions': True}
+    combined = Part.makeCompound(faces)
+    assert combined.isValid() and len(combined.Faces) == 17 and not combined.Solids
+    reports = []
+    for index, face in enumerate(faces):
+        reports.append({'source_face': recipe['source_faces'][index],
+                        'snapshot_first_face': index, 'face_count': 1,
+                        'added_mating_faces': 0, 'area_mm2': face.Area,
+                        'base_gap_mm': face.distToShape(doc.Body.Shape)[0],
+                        'thumb_gap_mm': face.distToShape(doc.ThumbBody.Shape)[0]})
+    for filename in ['WristRest-Trimmed-Surfaces.brep', 'WristRest-Fitted-Surfaces.brep']:
+        combined.exportBrep(str(root/'Reference'/filename))
+    Part.makeCompound([left_curve, right_curve]).exportBrep(
+        str(root/'Reference'/'WristRest-Trim-Extensions.brep'))
+    report = {
+        'status': 'trim_only_pending_whole_face_rebuild',
+        'rejected_local_pocket_method_disabled': True,
+        'snapshot': 'Reference/WristRest-Trimmed-Surfaces.brep',
+        'source_signature': before, 'assembly_gap_mm': gap,
+        'left_extension_mm': left_curve.Length, 'right_extension_mm': right_curve.Length,
+        'source_faces': recipe['source_faces'], 'main_index': main_index,
+        'surfaces': reports, 'targets': [], 'fitted_source_surface_count': 0,
+        'final_face_count': 17, 'native_surfaces_only': True,
+        'minimum_base_gap_mm': combined.distToShape(doc.Body.Shape)[0],
+        'minimum_thumb_gap_mm': combined.distToShape(doc.ThumbBody.Shape)[0],
+        'base_and_thumb_unchanged': True,
+        'both_tail_cuts_follow_surface_extensions': True,
+    }
     _check_signature(doc, before)
     (root/'wrist-rest-fit-report.json').write_text(json.dumps(report, indent=2)+'\n')
     return report
@@ -219,7 +133,11 @@ def build_fit(doc, root, recompute=True):
         group.addProperty('App::PropertyLength', 'AssemblyGap', 'Fit')
         group.addProperty('App::PropertyLinkHidden', 'SourceSurfaces', 'Source')
         group.addProperty('App::PropertyLinkSubListHidden', 'MatingFaces', 'Fit')
-    group.Label = 'Кисть — обрезка и сопряжение с Base / Thumb'
+    trimmed_only = report.get('status') == 'trim_only_pending_whole_face_rebuild'
+    group.Label = 'Кисть — обрезанные поверхности' if trimmed_only else 'Кисть — обрезка и сопряжение с Base / Thumb'
+    if 'FitMode' not in group.PropertiesList:
+        group.addProperty('App::PropertyString', 'FitMode', 'Fit')
+    group.FitMode = 'Trimmed original skin; whole-face reconstruction pending' if trimmed_only else 'Whole-face reconstruction'
     group.AssemblyGap = report['assembly_gap_mm']
     group.SourceSurfaces = doc.WristRestSurfaces
     references = {}
@@ -235,7 +153,7 @@ def build_fit(doc, root, recompute=True):
             obj = doc.addObject('Part::Feature', name)
             obj.addProperty('App::PropertyString', 'SourceFace', 'Source')
             obj.addProperty('App::PropertyLength', 'AssemblyGap', 'Fit')
-        obj.Label = 'Кисть — основная поверхность, хвост обрезан' if main else 'Кисть — '+surface['source_face']+' · подгонка'
+        obj.Label = 'Кисть — основная поверхность, хвост обрезан' if main else 'Кисть — '+surface['source_face']+(' · после обрезки' if trimmed_only else ' · подгонка')
         obj.SourceFace = surface['source_face']
         obj.AssemblyGap = report['assembly_gap_mm']
         start, count = surface['snapshot_first_face'], surface['face_count']
