@@ -530,18 +530,30 @@ def compute_fit(doc, root):
         faces[index], references = _fit_selected_region(doc, faces[index], region, gap)
         fitted_regions[region['source_face']] = region
         targets.extend(references)
+    front_round = None
+    if fit_recipe.get('front_round'):
+        settings = fit_recipe['front_round']
+        index = source_names.index(settings['source_face'])
+        script = root/'wrist_front_round.py'
+        namespace = {}
+        exec(compile(script.read_text(), str(script), 'exec'), namespace)
+        faces[index], front_round = namespace['build_round'](faces[main_index], faces[index], settings)
     combined = Part.makeCompound(faces)
-    assert combined.isValid() and len(combined.Faces) == len(source_names) and not combined.Solids
+    face_count = sum(len(shape.Faces) for shape in faces)
+    assert combined.isValid() and len(combined.Faces) == face_count and not combined.Solids
     finalized = bool(fit_recipe.get('finalized'))
     seams = _audit_seams(trimmed.Faces, faces, source_names) if finalized else []
     reports = []
+    snapshot_index = 0
     for index, face in enumerate(faces):
         reports.append({'source_face': source_names[index],
-                        'snapshot_first_face': index, 'face_count': 1,
+                        'snapshot_first_face': snapshot_index, 'face_count': len(face.Faces),
+                        'shell': face.ShapeType == 'Shell',
                         'added_mating_faces': 0, 'area_mm2': face.Area,
                         'fit_method': fitted_regions[source_names[index]]['method'] if source_names[index] in fitted_regions else None,
                         'base_gap_mm': face.distToShape(doc.Body.Shape)[0],
                         'thumb_gap_mm': face.distToShape(doc.ThumbBody.Shape)[0]})
+        snapshot_index += len(face.Faces)
     if finalized:
         assert all(surface['base_gap_mm'] >= gap-1e-6 and surface['thumb_gap_mm'] >= gap-1e-6
                    for surface in reports)
@@ -560,8 +572,9 @@ def compute_fit(doc, root):
         'right_surface_extended': bool(fit_recipe.get('extend_right_surface')),
         'right_lower_tangent_continued': bool(fit_recipe.get('continue_right_lower_tangent')),
         'front_contour_ellipse': front_contour,
+        'front_round': front_round,
         'surfaces': reports, 'targets': targets, 'fitted_source_surface_count': len(fitted_regions),
-        'final_face_count': len(source_names), 'native_surfaces_only': True,
+        'final_face_count': face_count, 'native_surfaces_only': True,
         'minimum_base_gap_mm': combined.distToShape(doc.Body.Shape)[0],
         'minimum_thumb_gap_mm': combined.distToShape(doc.ThumbBody.Shape)[0],
         'base_and_thumb_unchanged': True,
@@ -620,7 +633,10 @@ def build_fit(doc, root, recompute=True):
         obj.AssemblyGap = report['assembly_gap_mm']
         start, count = surface['snapshot_first_face'], surface['face_count']
         pieces = snapshot.Faces[start:start+count]
-        obj.Shape = pieces[0].copy() if count == 1 else Part.makeCompound(pieces)
+        if surface.get('shell'):
+            obj.Shape = Part.makeShell(pieces)
+        else:
+            obj.Shape = pieces[0].copy() if count == 1 else Part.makeCompound(pieces)
         obj.recompute()
         assert obj.Shape.isValid() and len(obj.Shape.Solids) == 0
         obj.Visibility = True

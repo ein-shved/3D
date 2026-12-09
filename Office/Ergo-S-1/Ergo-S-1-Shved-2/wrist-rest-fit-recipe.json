@@ -8,6 +8,12 @@
     "straight_edge": 4,
     "edge_chain": [6, 5, 4, 3, 2, 1]
   },
+  "front_round": {
+    "source_face": "Face3946",
+    "profile_edge": 3,
+    "spine_edges": [3, 2, 1, 12, 11, 10],
+    "end_point": [161.159156585084, 35.1671850541874, 34.493638681228]
+  },
   "removed_source_faces": ["Face3934"],
   "regions": [
     {
