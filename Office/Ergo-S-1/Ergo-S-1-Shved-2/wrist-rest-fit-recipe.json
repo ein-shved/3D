@@ -18,6 +18,18 @@
         {"feature": "BaseRemainingSeamsChamfer", "face": "Face41"},
         {"feature": "BaseRemainingSeamsChamfer", "face": "Face42"}
       ]
+    },
+    {
+      "source_face": "Face3931",
+      "method": "whole_surface_retrim_local_offset",
+      "preserved_edges": [1, 2],
+      "targets": [
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face32"},
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face42"},
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face43"},
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face65"},
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face110"}
+      ]
     }
   ]
 }

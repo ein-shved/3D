@@ -77,29 +77,50 @@ def _trim_tail(face, selected_edge, extend_last, keep):
 def _fit_selected_region(doc, face, region, gap):
     """Retrim a complete face, preserving its surface and upper seam.
 
-    The selected Base planes define its new lower boundary. No planar caps
-    are inserted into the removed areas: those were the rejected pockets.
+    The selected Base surfaces define its new lower boundary. A local offset
+    shell handles changes of slope without extending distant planes across
+    the entire wrist face. No caps are inserted into the removed areas.
     """
     result = face.copy()
     targets = []
+    mating_faces = []
     for reference in region['targets']:
         obj = doc.getObject(reference['feature'])
         target = obj.Shape.getElement(reference['face'])
         assert isinstance(target.Surface, Part.Plane)
         normal = target.normalAt(0, 0)
         assert normal.z > .5, 'The clearance half-space requires an upper Base face'
-        plane = Part.Plane(target.CenterOfMass + normal*gap, normal)
-        below = plane.toShape(-1000, 1000, -1000, 1000).extrude(normal*-1000)
-        result = _safe_cut(result, below)
-        assert result.isValid() and len(result.Faces) == 1, 'Keep a single complete wrist face'
+        mating_faces.append(target)
         targets.append(dict(reference, normal=list(normal),
                             plane_offset_mm=normal.dot(target.Vertexes[0].Point)+gap))
+    if region['method'] == 'whole_surface_retrim_local_offset':
+        shell = Part.makeShell(mating_faces)
+        assert shell.isValid() and len(shell.Shells) == 1
+        offset = shell.makeOffsetShape(gap, .0001, join=0)
+        assert not offset.isNull() and offset.isValid()
+        tools = []
+        for boundary in offset.Faces:
+            below = boundary.extrude(App.Vector(0, 0, -1000))
+            assert below.isValid() and len(below.Solids) == 1
+            tools.append(below)
+    else:
+        assert region['method'] == 'whole_surface_retrim'
+        tools = []
+        for target in mating_faces:
+            normal = target.normalAt(0, 0)
+            plane = Part.Plane(target.CenterOfMass + normal*gap, normal)
+            tools.append(plane.toShape(-1000, 1000, -1000, 1000).extrude(normal*-1000))
+    for below in tools:
+        result = _safe_cut(result, below)
+        assert result.isValid() and len(result.Faces) == 1, 'Keep a single complete wrist face'
     result = result.Faces[0]
     assert result.common(doc.Body.Shape).Area < 1e-7
     assert result.distToShape(doc.Body.Shape)[0] >= gap-1e-6
     assert result.cut(face).Area < 1e-6
-    upper = face.Edges[region['preserved_edge']-1]
-    assert max(edge.common(upper).Length for edge in result.Edges) >= upper.Length-1e-6
+    preserved = region.get('preserved_edges', [region.get('preserved_edge')])
+    for number in preserved:
+        upper = face.Edges[number-1]
+        assert max(edge.common(upper).Length for edge in result.Edges) >= upper.Length-1e-6
     for target in targets:
         mating = doc.getObject(target['feature']).Shape.getElement(target['face'])
         target['actual_gap_mm'] = result.distToShape(mating)[0]
@@ -138,7 +159,7 @@ def compute_fit(doc, root):
         reports.append({'source_face': recipe['source_faces'][index],
                         'snapshot_first_face': index, 'face_count': 1,
                         'added_mating_faces': 0, 'area_mm2': face.Area,
-                        'fit_method': 'whole_surface_retrim' if recipe['source_faces'][index] in fitted_regions else None,
+                        'fit_method': fitted_regions[recipe['source_faces'][index]]['method'] if recipe['source_faces'][index] in fitted_regions else None,
                         'base_gap_mm': face.distToShape(doc.Body.Shape)[0],
                         'thumb_gap_mm': face.distToShape(doc.ThumbBody.Shape)[0]})
     combined.exportBrep(str(root/'Reference'/'WristRest-Fitted-Surfaces.brep'))
