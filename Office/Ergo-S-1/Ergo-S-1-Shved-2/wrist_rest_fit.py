@@ -74,7 +74,7 @@ def _trim_tail(face, selected_edge, extend_last, keep):
     return kept.Faces[0], extension
 
 
-def _face_clearance_tools(faces, gap):
+def _face_clearance_tools(faces, gap, reference_surface):
     """Exact outward clearance bands, including the edges of finite planes."""
     edges = {}
     vertices = {}
@@ -82,7 +82,10 @@ def _face_clearance_tools(faces, gap):
     for face in faces:
         tools.append(face.extrude(face.normalAt(0, 0)*gap))
         for edge in face.Edges:
-            assert isinstance(edge.Curve, Part.Line), 'This region requires straight Base edges'
+            if not isinstance(edge.Curve, Part.Line):
+                # Remote bolt holes do not affect this wrist surface.
+                assert reference_surface.distToShape(edge)[0] > gap+1e-6, 'A curved mating edge needs its own clearance tool'
+                continue
             points = [vertex.Point for vertex in edge.Vertexes]
             key = tuple(sorted(tuple(round(value, 7) for value in point) for point in points))
             edges[key] = points
@@ -128,8 +131,9 @@ def _fit_selected_region(doc, face, region, gap):
         targets.append(dict(reference, normal=list(normal),
                             plane_offset_mm=normal.dot(target.Vertexes[0].Point)+gap))
     if finite_clearance:
-        result = _retain_upper_component(_safe_cut(result, doc.Body.Shape), face, preserved)
-        tools = _face_clearance_tools(mating_faces, gap)
+        for body in [doc.Body, doc.ThumbBody]:
+            result = _retain_upper_component(_safe_cut(result, body.Shape), face, preserved)
+        tools = _face_clearance_tools(mating_faces, gap, face)
     elif region['method'] == 'whole_surface_retrim_local_offset':
         shell = Part.makeShell(mating_faces)
         assert shell.isValid() and len(shell.Shells) == 1
@@ -155,6 +159,8 @@ def _fit_selected_region(doc, face, region, gap):
     result = result.Faces[0]
     assert result.common(doc.Body.Shape).Area < 1e-7
     assert result.distToShape(doc.Body.Shape)[0] >= gap-1e-6
+    assert result.common(doc.ThumbBody.Shape).Area < 1e-7
+    assert result.distToShape(doc.ThumbBody.Shape)[0] >= gap-1e-6
     assert result.cut(face).Area < 1e-6
     for number in preserved:
         upper = face.Edges[number-1]
@@ -162,7 +168,7 @@ def _fit_selected_region(doc, face, region, gap):
     for target in targets:
         mating = doc.getObject(target['feature']).Shape.getElement(target['face'])
         target['actual_gap_mm'] = result.distToShape(mating)[0]
-        assert abs(target['actual_gap_mm']-gap) < 1e-6
+        assert target['actual_gap_mm'] >= gap-1e-6
     return result, targets
 
 

@@ -1,0 +1,284 @@
+"""Trim the wrist tails and fit explicitly selected regions of the wrist skin."""
+import json
+import math
+from pathlib import Path
+import FreeCAD as App
+import Part
+
+
+def _signature(doc):
+    result = {}
+    for body in [doc.Body, doc.ThumbBody]:
+        box = body.Shape.BoundBox
+        result[body.Name] = {'tip': body.Tip.Name, 'volume': body.Shape.Volume,
+                             'faces': len(body.Shape.Faces),
+                             'bounds': [box.XMin, box.YMin, box.ZMin, box.XMax, box.YMax, box.ZMax]}
+    return result
+
+
+def _check_signature(doc, expected):
+    actual = _signature(doc)
+    for name in expected:
+        a, b = actual[name], expected[name]
+        assert a['tip'] == b['tip'] and a['faces'] == b['faces']
+        assert abs(a['volume']-b['volume']) < 1e-5
+        assert max(abs(x-y) for x, y in zip(a['bounds'], b['bounds'])) < 1e-6
+
+
+def _safe_cut(surface, tool):
+    if surface.isNull() or not surface.Faces:
+        return surface
+    if surface.distToShape(tool)[0] > 1e-6:
+        return surface
+    overlap = surface.common(tool).Area
+    if overlap < 1e-9:
+        return surface
+    if overlap >= surface.Area-1e-7:
+        return Part.Shape()
+    return surface.cut(tool)
+
+
+def _trim_tail(face, selected_edge, extend_last, keep):
+    edge = max(face.Edges, key=lambda e: e.common(selected_edge).Length)
+    assert edge.common(selected_edge).Length > selected_edge.Length-1e-4
+    curve, first, last = face.curveOnSurface(edge)
+    parameter = last if extend_last else first
+    uv = curve.value(parameter)
+    tangent = curve.tangent(parameter)*(1 if extend_last else -1)
+    line = Part.Geom2d.Line2dSegment(uv, uv+tangent*2)
+    crossings = []
+    origin = face.Surface.value(uv.x, uv.y)
+    for boundary in face.OuterWire.Edges:
+        if boundary.isSame(edge):
+            continue
+        other, low, high = face.curveOnSurface(boundary)
+        for point in line.intersectCC(other):
+            delta = point-uv
+            along = delta.x*tangent.x+delta.y*tangent.y
+            parameter = other.parameter(point)
+            distance = (face.Surface.value(point.x, point.y)-origin).Length
+            if along > 1e-7 and distance > .05 and low-1e-7 <= parameter <= high+1e-7:
+                crossings.append((along, point))
+    assert crossings
+    _, endpoint = min(crossings, key=lambda item: item[0])
+    extension = Part.Geom2d.Line2dSegment(uv, endpoint).toShape(face.Surface)
+    extension.fixTolerance(.001)
+    split = Part.makeSplitShape(face, [(extension, face)])
+    assert len(split[0]) == 1
+    piece = split[0][0]
+    complement = face.cut(piece)
+    candidates = [piece, complement]
+    kept = min(candidates, key=lambda p: p.CenterOfMass.y) if keep == 'front' else max(candidates, key=lambda p: p.Area)
+    assert kept.isValid() and len(kept.Faces) == 1
+    assert kept.cut(face).Area < 1e-5
+    return kept.Faces[0], extension
+
+
+def _face_clearance_tools(faces, gap):
+    """Exact outward clearance bands, including the edges of finite planes."""
+    edges = {}
+    vertices = {}
+    tools = []
+    for face in faces:
+        tools.append(face.extrude(face.normalAt(0, 0)*gap))
+        for edge in face.Edges:
+            assert isinstance(edge.Curve, Part.Line), 'This region requires straight Base edges'
+            points = [vertex.Point for vertex in edge.Vertexes]
+            key = tuple(sorted(tuple(round(value, 7) for value in point) for point in points))
+            edges[key] = points
+        for vertex in face.Vertexes:
+            vertices[tuple(round(value, 7) for value in vertex.Point)] = vertex.Point
+    for start, end in edges.values():
+        tools.append(Part.makeCylinder(gap, (end-start).Length, start, end-start))
+    for point in vertices.values():
+        tools.append(Part.makeSphere(gap, point))
+    assert all(tool.isValid() and len(tool.Solids) == 1 for tool in tools)
+    return tools
+
+
+def _retain_upper_component(shape, original, preserved):
+    """Discard separated lower remnants while retaining the entire upper seam."""
+    upper = [original.Edges[number-1] for number in preserved]
+    candidates = [face for face in shape.Faces
+                  if all(max(edge.common(seam).Length for edge in face.Edges) >= seam.Length-1e-6
+                         for seam in upper)]
+    assert len(candidates) == 1, 'Exactly one component must retain the full upper seam'
+    return candidates[0]
+
+
+def _fit_selected_region(doc, face, region, gap):
+    """Retrim a complete face, preserving its surface and upper seam.
+
+    The selected Base surfaces define its new lower boundary. A local offset
+    shell handles changes of slope without extending distant planes across
+    the entire wrist face. No caps are inserted into the removed areas.
+    """
+    result = face.copy()
+    targets = []
+    mating_faces = []
+    preserved = region.get('preserved_edges', [region.get('preserved_edge')])
+    finite_clearance = region['method'] == 'whole_surface_retrim_face_clearance'
+    for reference in region['targets']:
+        obj = doc.getObject(reference['feature'])
+        target = obj.Shape.getElement(reference['face'])
+        assert isinstance(target.Surface, Part.Plane)
+        normal = target.normalAt(0, 0)
+        assert normal.z > .5, 'The clearance half-space requires an upper Base face'
+        mating_faces.append(target)
+        targets.append(dict(reference, normal=list(normal),
+                            plane_offset_mm=normal.dot(target.Vertexes[0].Point)+gap))
+    if finite_clearance:
+        result = _retain_upper_component(_safe_cut(result, doc.Body.Shape), face, preserved)
+        tools = _face_clearance_tools(mating_faces, gap)
+    elif region['method'] == 'whole_surface_retrim_local_offset':
+        shell = Part.makeShell(mating_faces)
+        assert shell.isValid() and len(shell.Shells) == 1
+        offset = shell.makeOffsetShape(gap, .0001, join=0)
+        assert not offset.isNull() and offset.isValid()
+        tools = []
+        for boundary in offset.Faces:
+            below = boundary.extrude(App.Vector(0, 0, -1000))
+            assert below.isValid() and len(below.Solids) == 1
+            tools.append(below)
+    else:
+        assert region['method'] == 'whole_surface_retrim'
+        tools = []
+        for target in mating_faces:
+            normal = target.normalAt(0, 0)
+            plane = Part.Plane(target.CenterOfMass + normal*gap, normal)
+            tools.append(plane.toShape(-1000, 1000, -1000, 1000).extrude(normal*-1000))
+    for below in tools:
+        result = _safe_cut(result, below)
+        if finite_clearance:
+            result = _retain_upper_component(result, face, preserved)
+        assert result.isValid() and len(result.Faces) == 1, 'Keep a single complete wrist face'
+    result = result.Faces[0]
+    assert result.common(doc.Body.Shape).Area < 1e-7
+    assert result.distToShape(doc.Body.Shape)[0] >= gap-1e-6
+    assert result.cut(face).Area < 1e-6
+    for number in preserved:
+        upper = face.Edges[number-1]
+        assert max(edge.common(upper).Length for edge in result.Edges) >= upper.Length-1e-6
+    for target in targets:
+        mating = doc.getObject(target['feature']).Shape.getElement(target['face'])
+        target['actual_gap_mm'] = result.distToShape(mating)[0]
+        assert abs(target['actual_gap_mm']-gap) < 1e-6
+    return result, targets
+
+
+def compute_fit(doc, root):
+    """Keep the approved tail trims and rebuild only explicitly recorded regions."""
+    recipe = json.loads((root/'wrist-rest-surfaces-recipe.json').read_text())
+    before = _signature(doc)
+    group = doc.getObject('WristRestFittedSurfaces')
+    gap = group.AssemblyGap.Value if group is not None else .3
+    faces = list(Part.read(str(root/recipe['snapshot'])).Faces)
+    main_index = recipe['source_faces'].index(recipe['main_face'])
+    left_index = recipe['source_faces'].index('Face2208')
+    faces[left_index], left_curve = _trim_tail(
+        faces[left_index], doc.WristRestSurface_Face2208.Shape.getElement('Edge10'), False, 'front')
+    faces[main_index], right_curve = _trim_tail(
+        faces[main_index], doc.WristRestSurface_Face3930.Shape.getElement('Edge5'), True, 'largest')
+    trimmed = Part.makeCompound(faces)
+    trimmed.exportBrep(str(root/'Reference'/'WristRest-Trimmed-Surfaces.brep'))
+    fit_recipe_path = root/'wrist-rest-fit-recipe.json'
+    fit_recipe = json.loads(fit_recipe_path.read_text()) if fit_recipe_path.exists() else {'regions': []}
+    fitted_regions = {}
+    targets = []
+    for region in fit_recipe['regions']:
+        index = recipe['source_faces'].index(region['source_face'])
+        faces[index], references = _fit_selected_region(doc, faces[index], region, gap)
+        fitted_regions[region['source_face']] = region
+        targets.extend(references)
+    combined = Part.makeCompound(faces)
+    assert combined.isValid() and len(combined.Faces) == 17 and not combined.Solids
+    reports = []
+    for index, face in enumerate(faces):
+        reports.append({'source_face': recipe['source_faces'][index],
+                        'snapshot_first_face': index, 'face_count': 1,
+                        'added_mating_faces': 0, 'area_mm2': face.Area,
+                        'fit_method': fitted_regions[recipe['source_faces'][index]]['method'] if recipe['source_faces'][index] in fitted_regions else None,
+                        'base_gap_mm': face.distToShape(doc.Body.Shape)[0],
+                        'thumb_gap_mm': face.distToShape(doc.ThumbBody.Shape)[0]})
+    combined.exportBrep(str(root/'Reference'/'WristRest-Fitted-Surfaces.brep'))
+    Part.makeCompound([left_curve, right_curve]).exportBrep(
+        str(root/'Reference'/'WristRest-Trim-Extensions.brep'))
+    report = {
+        'status': 'selected_regions_fitted' if fitted_regions else 'trim_only_pending_whole_face_rebuild',
+        'rejected_local_pocket_method_disabled': True,
+        'snapshot': 'Reference/WristRest-Fitted-Surfaces.brep',
+        'source_signature': before, 'assembly_gap_mm': gap,
+        'left_extension_mm': left_curve.Length, 'right_extension_mm': right_curve.Length,
+        'source_faces': recipe['source_faces'], 'main_index': main_index,
+        'surfaces': reports, 'targets': targets, 'fitted_source_surface_count': len(fitted_regions),
+        'final_face_count': 17, 'native_surfaces_only': True,
+        'minimum_base_gap_mm': combined.distToShape(doc.Body.Shape)[0],
+        'minimum_thumb_gap_mm': combined.distToShape(doc.ThumbBody.Shape)[0],
+        'base_and_thumb_unchanged': True,
+        'both_tail_cuts_follow_surface_extensions': True,
+    }
+    _check_signature(doc, before)
+    (root/'wrist-rest-fit-report.json').write_text(json.dumps(report, indent=2)+'\n')
+    return report
+
+
+def build_fit(doc, root, recompute=True):
+    if recompute:
+        report = compute_fit(doc, root)
+    else:
+        report = json.loads((root/'wrist-rest-fit-report.json').read_text())
+    _check_signature(doc, report['source_signature'])
+    snapshot = Part.read(str(root/report['snapshot']))
+    assert len(snapshot.Faces) == report['final_face_count']
+    group = doc.getObject('WristRestFittedSurfaces')
+    if group is None:
+        group = doc.addObject('App::DocumentObjectGroup', 'WristRestFittedSurfaces')
+        group.addProperty('App::PropertyLength', 'AssemblyGap', 'Fit')
+        group.addProperty('App::PropertyLinkHidden', 'SourceSurfaces', 'Source')
+        group.addProperty('App::PropertyLinkSubListHidden', 'MatingFaces', 'Fit')
+    trimmed_only = report.get('status') == 'trim_only_pending_whole_face_rebuild'
+    group.Label = 'Кисть — обрезанные поверхности' if trimmed_only else 'Кисть — обрезка и подгонка выбранных участков'
+    if 'FitMode' not in group.PropertiesList:
+        group.addProperty('App::PropertyString', 'FitMode', 'Fit')
+    group.FitMode = 'Trimmed original skin; whole-face reconstruction pending' if trimmed_only else 'Selected whole surfaces retrimmed to clearance planes'
+    group.AssemblyGap = report['assembly_gap_mm']
+    group.SourceSurfaces = doc.WristRestSurfaces
+    references = {}
+    for target in report['targets']:
+        references.setdefault(target['feature'], []).append(target['face'])
+    group.MatingFaces = [(doc.getObject(name), faces) for name, faces in references.items()]
+    objects = []
+    for index, surface in enumerate(report['surfaces']):
+        main = index == report['main_index']
+        name = 'WristRestFittedUpperSurface' if main else 'WristRestFitted_'+surface['source_face']
+        obj = doc.getObject(name)
+        if obj is None:
+            obj = doc.addObject('Part::Feature', name)
+            obj.addProperty('App::PropertyString', 'SourceFace', 'Source')
+            obj.addProperty('App::PropertyLength', 'AssemblyGap', 'Fit')
+        fitted = bool(surface.get('fit_method'))
+        obj.Label = 'Кисть — основная поверхность, хвост обрезан' if main else 'Кисть — '+surface['source_face']+(' · зазор 0,3 мм' if fitted else ' · исходная обрезанная поверхность')
+        obj.SourceFace = surface['source_face']
+        obj.AssemblyGap = report['assembly_gap_mm']
+        start, count = surface['snapshot_first_face'], surface['face_count']
+        pieces = snapshot.Faces[start:start+count]
+        obj.Shape = pieces[0].copy() if count == 1 else Part.makeCompound(pieces)
+        obj.recompute()
+        assert obj.Shape.isValid() and len(obj.Shape.Solids) == 0
+        obj.Visibility = True
+        if App.GuiUp:
+            material = App.Material()
+            material.DiffuseColor = (.86, .73, .49) if main else (.94, .72, .42)
+            obj.ViewObject.ShapeAppearance = [material]
+            obj.ViewObject.Transparency = 30 if main else 20
+            obj.ViewObject.LineColor = (.35, .26, .13)
+            obj.ViewObject.LineWidth = 1.5
+            obj.ViewObject.DisplayMode = 'Flat Lines'
+            obj.ViewObject.Deviation = .1
+        objects.append(obj)
+    group.Group = objects
+    doc.WristRestSurfaces.Visibility = False
+    doc.WristRestContour.Visibility = False
+    group.Visibility = True
+    _check_signature(doc, report['source_signature'])
+    return report
