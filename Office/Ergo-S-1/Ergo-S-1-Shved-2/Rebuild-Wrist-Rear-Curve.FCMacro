@@ -1,0 +1,16 @@
+import json
+from pathlib import Path
+import FreeCAD as App
+
+root = Path(__file__).resolve().parent
+path = root/'Ergo-S-1-Shved-2.FCStd'
+doc = next((d for d in App.listDocuments().values() if d.FileName == str(path)), None)
+if doc is None:
+    doc = App.openDocument(str(path))
+settings = json.loads((root/'wrist-rest-fit-recipe.json').read_text())['rear_curve_extension']
+script = root/'wrist_rear_curve.py'
+namespace = {}
+exec(compile(script.read_text(), str(script), 'exec'), namespace)
+obj, report = namespace['build_extension'](doc, root, settings)
+doc.save()
+print('Rear wrist curve rebuilt: tangent at the source, perpendicular at the midpoint.')

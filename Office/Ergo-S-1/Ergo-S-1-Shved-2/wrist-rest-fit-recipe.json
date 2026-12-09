@@ -14,6 +14,13 @@
     "spine_edges": [3, 2, 1, 12, 11, 10],
     "end_point": [161.159156585084, 35.1671850541874, 34.493638681228]
   },
+  "rear_curve_extension": {
+    "source_feature": "WristRestFitted_Face3946",
+    "source_edge": "Edge1",
+    "target_feature": "WristRestFitted_Face3933",
+    "target_edge": "Edge8",
+    "target_fraction": 0.5
+  },
   "removed_source_faces": ["Face3934"],
   "regions": [
     {

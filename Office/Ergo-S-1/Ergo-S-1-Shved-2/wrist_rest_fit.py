@@ -657,5 +657,11 @@ def build_fit(doc, root, recompute=True):
     doc.WristRestSurfaces.Visibility = False
     doc.WristRestContour.Visibility = False
     group.Visibility = True
+    fit_settings = json.loads((root/'wrist-rest-fit-recipe.json').read_text())
+    if fit_settings.get('rear_curve_extension'):
+        script = root/'wrist_rear_curve.py'
+        namespace = {}
+        exec(compile(script.read_text(), str(script), 'exec'), namespace)
+        namespace['build_extension'](doc, root, fit_settings['rear_curve_extension'])
     _check_signature(doc, report['source_signature'])
     return report
