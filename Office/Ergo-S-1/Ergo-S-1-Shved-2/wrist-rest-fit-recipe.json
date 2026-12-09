@@ -39,6 +39,14 @@
         {"feature": "BaseRemainingSeamsChamfer", "face": "Face33"},
         {"feature": "BaseRemainingSeamsChamfer", "face": "Face65"}
       ]
+    },
+    {
+      "source_face": "Face3923",
+      "method": "whole_surface_retrim",
+      "preserved_edge": 4,
+      "targets": [
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face33"}
+      ]
     }
   ]
 }
