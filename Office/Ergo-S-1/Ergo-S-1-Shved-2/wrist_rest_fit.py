@@ -629,6 +629,9 @@ def build_fit(doc, root, recompute=True):
         fitted = bool(surface.get('fit_method'))
         suffix = (' · согласовано' if fitted else ' · проверено') if complete else (' · зазор 0,3 мм' if fitted else ' · исходная обрезанная поверхность')
         obj.Label = 'Кисть — основная поверхность, хвост обрезан' if main else 'Кисть — '+surface['source_face']+suffix
+        if report.get('front_round') and surface['source_face'] == 'Face3946':
+            radius = ('%.2f' % report['front_round']['profile_radius_mm']).replace('.', ',')
+            obj.Label = 'Кисть — скруглённая боковина R'+radius
         obj.SourceFace = surface['source_face']
         obj.AssemblyGap = report['assembly_gap_mm']
         start, count = surface['snapshot_first_face'], surface['face_count']
