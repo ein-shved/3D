@@ -1,0 +1,23 @@
+{
+  "regions": [
+    {
+      "source_face": "Face3933",
+      "method": "whole_surface_retrim",
+      "preserved_edge": 6,
+      "targets": [
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face41"},
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face42"},
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face90"}
+      ]
+    },
+    {
+      "source_face": "Face3932",
+      "method": "whole_surface_retrim",
+      "preserved_edge": 6,
+      "targets": [
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face41"},
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face42"}
+      ]
+    }
+  ]
+}
