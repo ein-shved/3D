@@ -1,0 +1,27 @@
+{
+  "snapshot": "Reference/WristRest-Trimmed-Surfaces.brep",
+  "source_faces": [
+    "Face2198",
+    "Face3940",
+    "Face3939",
+    "Face3930",
+    "Face3929",
+    "Face3928",
+    "Face3927",
+    "Face3926",
+    "Face3925",
+    "Face3923",
+    "Face3924",
+    "Face3931",
+    "Face3932",
+    "Face3933",
+    "Face3946",
+    "Face2208",
+    "Face3934"
+  ],
+  "main_index": 0,
+  "face_count": 17,
+  "left_extension_mm": 8.183472965597915,
+  "right_extension_mm": 5.483846902947128,
+  "active_stage": "trimmed_only"
+}
