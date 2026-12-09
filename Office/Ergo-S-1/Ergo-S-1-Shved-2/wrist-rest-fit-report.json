@@ -15,7 +15,7 @@
         "Face2198",
         "Face3930"
       ],
-      "retained_length_mm": 53.614097981261104,
+      "retained_length_mm": 59.097771971557826,
       "length_mismatch_mm": 0.0
     },
     {
@@ -267,7 +267,7 @@
   },
   "assembly_gap_mm": 0.3,
   "left_extension_mm": 8.196212746885388,
-  "right_extension_mm": 5.483846902947128,
+  "right_extension_mm": 5.4836739902967375,
   "source_faces": [
     "Face2198",
     "Face3940",
@@ -291,13 +291,14 @@
     "Face3934"
   ],
   "left_surface_extended": true,
+  "right_surface_extended": true,
   "surfaces": [
     {
       "source_face": "Face2198",
       "snapshot_first_face": 0,
       "face_count": 1,
       "added_mating_faces": 0,
-      "area_mm2": 10062.643265943268,
+      "area_mm2": 10061.0154787758,
       "fit_method": null,
       "base_gap_mm": 1.7486251176853622,
       "thumb_gap_mm": 7.614923646452126
@@ -327,10 +328,10 @@
       "snapshot_first_face": 3,
       "face_count": 1,
       "added_mating_faces": 0,
-      "area_mm2": 460.85675552437334,
+      "area_mm2": 501.8249015151963,
       "fit_method": null,
-      "base_gap_mm": 15.387005373363964,
-      "thumb_gap_mm": 0.39278314293746536
+      "base_gap_mm": 15.387005373363966,
+      "thumb_gap_mm": 0.39278314293746885
     },
     {
       "source_face": "Face3929",
