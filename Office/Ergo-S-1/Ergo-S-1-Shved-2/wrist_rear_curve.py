@@ -21,27 +21,33 @@ def make_extension(source, target, fraction):
         tangent = -tangent
     end = a+(b-a)*fraction
     delta = end-start
-    along_tangent = tangent.dot(axis)
-    along_line = delta.dot(axis)
-    # Minimum integral squared second derivative of a cubic with fixed ends,
-    # an initial tangent and a final derivative perpendicular to the target.
-    speed = 3*(delta.dot(tangent)+along_tangent*along_line)/(3+along_tangent**2)
-    assert speed > 1e-6
-    final_derivative = ((delta-axis*along_line)*1.5-
-                        (tangent-axis*along_tangent)*(speed*.5))
-    assert final_derivative.Length > 1e-6
-    poles = [start, start+tangent*(speed/3), end-final_derivative/3, end]
+    _, first, second = source.Curve.getD2(parameter)
+    curvature = (second-first*(second.dot(first)/first.dot(first)))/first.dot(first)
+    # Match the source's geometric curvature as well as its tangent.  The
+    # endpoint direction is free: minimise squared third derivative with a
+    # straightening (zero-curvature) end, rather than imposing a right angle.
+    velocity = tangent*delta.Length
+    acceleration = curvature*(delta.Length**2)
+    c5 = (delta-velocity-acceleration/3)*(3/8)
+    c4 = c5*(-5)
+    c3 = -acceleration/6+c5*(20/3)
+    coefficients = [start, velocity, acceleration/2, c3, c4, c5]
+    poles = [sum((coefficients[k]*(math.comb(i,k)/math.comb(5,k))
+                  for k in range(i+1)), App.Vector()) for i in range(6)]
     curve = Part.BSplineCurve()
-    curve.buildFromPolesMultsKnots(poles, [4, 4], [0., 1.], False, 3)
+    curve.buildFromPolesMultsKnots(poles, [6, 6], [0., 1.], False, 5)
     edge = curve.toShape()
     assert edge.isValid() and len(edge.Edges) == 1
     assert min(edge.tangentAt(i/100).dot(delta) for i in range(101)) > 0
     initial_angle = math.degrees(math.acos(min(1., edge.tangentAt(0).dot(tangent))))
     final_angle = math.degrees(math.acos(max(-1., min(1., edge.tangentAt(1).dot(axis)))))
-    assert initial_angle < 1e-5 and abs(final_angle-90) < 1e-8
+    _, new_first, new_second = curve.getD2(0)
+    new_curvature = (new_second-new_first*(new_second.dot(new_first)/new_first.dot(new_first)))/new_first.dot(new_first)
+    curvature_error = (new_curvature-curvature).Length
+    assert initial_angle < 1e-5 and curvature_error < 1e-9
     assert Part.Vertex(edge.valueAt(1)).distToShape(target)[0] < 1e-7
     report = {
-        'method': 'minimum-bending cubic; tangent at source, normal to target',
+        'method': 'minimum-jerk quintic; G2 at source, free endpoint direction, straightening end',
         'source_start_parameter': parameter,
         'source_connection_point': list(start),
         'target_point': list(end),
@@ -49,6 +55,7 @@ def make_extension(source, target, fraction):
         'control_points': [list(point) for point in poles],
         'length_mm': edge.Length,
         'source_tangent_angle_deg': initial_angle,
+        'source_curvature_error_per_mm': curvature_error,
         'target_angle_deg': final_angle,
         'valid': True,
     }
