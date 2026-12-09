@@ -1,4 +1,5 @@
 {
+  "finalized": true,
   "regions": [
     {
       "source_face": "Face3933",
@@ -67,6 +68,44 @@
         {"feature": "BaseRemainingSeamsChamfer", "face": "Face73"},
         {"feature": "BaseRemainingSeamsChamfer", "face": "Face77"},
         {"feature": "BaseRemainingSeamsChamfer", "face": "Face148"}
+      ]
+    },
+    {
+      "source_face": "Face3927",
+      "method": "whole_surface_retrim_face_clearance",
+      "preserved_edge": 1,
+      "targets": [
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face78"},
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face148"},
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face154"},
+        {"feature": "ThumbRemainingSeamsChamfer", "face": "Face4"},
+        {"feature": "ThumbRemainingSeamsChamfer", "face": "Face11"}
+      ]
+    },
+    {
+      "source_face": "Face3928",
+      "method": "whole_surface_retrim_face_clearance",
+      "preserved_edges": [1, 2, 7],
+      "targets": [
+        {"feature": "ThumbRemainingSeamsChamfer", "face": "Face4"},
+        {"feature": "ThumbRemainingSeamsChamfer", "face": "Face11"}
+      ]
+    },
+    {
+      "source_face": "Face3929",
+      "method": "whole_surface_retrim_face_clearance",
+      "preserved_edge": 9,
+      "targets": [
+        {"feature": "ThumbRemainingSeamsChamfer", "face": "Face4"}
+      ]
+    },
+    {
+      "source_face": "Face3934",
+      "method": "whole_surface_retrim",
+      "preserved_edge": 4,
+      "targets": [
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face41"},
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face90"}
       ]
     }
   ]

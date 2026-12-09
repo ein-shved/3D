@@ -172,6 +172,26 @@ def _fit_selected_region(doc, face, region, gap):
     return result, targets
 
 
+def _audit_seams(trimmed, fitted, source_names):
+    """Every retained part of an original shared seam must agree on both sides."""
+    seams = []
+    for i, original in enumerate(trimmed):
+        for j in range(i+1, len(trimmed)):
+            if original.distToShape(trimmed[j])[0] > 1e-5:
+                continue
+            shared = original.common(trimmed[j])
+            assert shared.Area < 1e-6, 'The reference skin has overlapping faces'
+            if shared.Length < .01:
+                continue
+            left = shared.common(fitted[i]).Length
+            right = shared.common(fitted[j]).Length
+            assert abs(left-right) < 1e-4, (source_names[i], source_names[j], left, right)
+            seams.append({'source_faces': [source_names[i], source_names[j]],
+                          'retained_length_mm': (left+right)*.5,
+                          'length_mismatch_mm': abs(left-right)})
+    return seams
+
+
 def compute_fit(doc, root):
     """Keep the approved tail trims and rebuild only explicitly recorded regions."""
     recipe = json.loads((root/'wrist-rest-surfaces-recipe.json').read_text())
@@ -198,6 +218,8 @@ def compute_fit(doc, root):
         targets.extend(references)
     combined = Part.makeCompound(faces)
     assert combined.isValid() and len(combined.Faces) == 17 and not combined.Solids
+    finalized = bool(fit_recipe.get('finalized'))
+    seams = _audit_seams(trimmed.Faces, faces, recipe['source_faces']) if finalized else []
     reports = []
     for index, face in enumerate(faces):
         reports.append({'source_face': recipe['source_faces'][index],
@@ -206,11 +228,15 @@ def compute_fit(doc, root):
                         'fit_method': fitted_regions[recipe['source_faces'][index]]['method'] if recipe['source_faces'][index] in fitted_regions else None,
                         'base_gap_mm': face.distToShape(doc.Body.Shape)[0],
                         'thumb_gap_mm': face.distToShape(doc.ThumbBody.Shape)[0]})
+    if finalized:
+        assert all(surface['base_gap_mm'] >= gap-1e-6 and surface['thumb_gap_mm'] >= gap-1e-6
+                   for surface in reports)
     combined.exportBrep(str(root/'Reference'/'WristRest-Fitted-Surfaces.brep'))
     Part.makeCompound([left_curve, right_curve]).exportBrep(
         str(root/'Reference'/'WristRest-Trim-Extensions.brep'))
     report = {
-        'status': 'selected_regions_fitted' if fitted_regions else 'trim_only_pending_whole_face_rebuild',
+        'status': 'complete' if finalized else ('selected_regions_fitted' if fitted_regions else 'trim_only_pending_whole_face_rebuild'),
+        'all_surfaces_checked': finalized, 'seams': seams,
         'rejected_local_pocket_method_disabled': True,
         'snapshot': 'Reference/WristRest-Fitted-Surfaces.brep',
         'source_signature': before, 'assembly_gap_mm': gap,
@@ -243,15 +269,18 @@ def build_fit(doc, root, recompute=True):
         group.addProperty('App::PropertyLinkHidden', 'SourceSurfaces', 'Source')
         group.addProperty('App::PropertyLinkSubListHidden', 'MatingFaces', 'Fit')
     trimmed_only = report.get('status') == 'trim_only_pending_whole_face_rebuild'
-    group.Label = 'Кисть — обрезанные поверхности' if trimmed_only else 'Кисть — обрезка и подгонка выбранных участков'
+    complete = report.get('status') == 'complete'
+    group.Label = 'Кисть — поверхности с зазором 0,3 мм' if complete else ('Кисть — обрезанные поверхности' if trimmed_only else 'Кисть — обрезка и подгонка выбранных участков')
     if 'FitMode' not in group.PropertiesList:
         group.addProperty('App::PropertyString', 'FitMode', 'Fit')
-    group.FitMode = 'Trimmed original skin; whole-face reconstruction pending' if trimmed_only else 'Selected whole surfaces retrimmed to clearance planes'
+    group.FitMode = 'Complete skin checked against Base and Thumb; shared seams verified' if complete else ('Trimmed original skin; whole-face reconstruction pending' if trimmed_only else 'Selected whole surfaces retrimmed to clearance planes')
     group.AssemblyGap = report['assembly_gap_mm']
     group.SourceSurfaces = doc.WristRestSurfaces
     references = {}
     for target in report['targets']:
-        references.setdefault(target['feature'], []).append(target['face'])
+        names = references.setdefault(target['feature'], [])
+        if target['face'] not in names:
+            names.append(target['face'])
     group.MatingFaces = [(doc.getObject(name), faces) for name, faces in references.items()]
     objects = []
     for index, surface in enumerate(report['surfaces']):
@@ -263,7 +292,8 @@ def build_fit(doc, root, recompute=True):
             obj.addProperty('App::PropertyString', 'SourceFace', 'Source')
             obj.addProperty('App::PropertyLength', 'AssemblyGap', 'Fit')
         fitted = bool(surface.get('fit_method'))
-        obj.Label = 'Кисть — основная поверхность, хвост обрезан' if main else 'Кисть — '+surface['source_face']+(' · зазор 0,3 мм' if fitted else ' · исходная обрезанная поверхность')
+        suffix = (' · согласовано' if fitted else ' · проверено') if complete else (' · зазор 0,3 мм' if fitted else ' · исходная обрезанная поверхность')
+        obj.Label = 'Кисть — основная поверхность, хвост обрезан' if main else 'Кисть — '+surface['source_face']+suffix
         obj.SourceFace = surface['source_face']
         obj.AssemblyGap = report['assembly_gap_mm']
         start, count = surface['snapshot_first_face'], surface['face_count']
