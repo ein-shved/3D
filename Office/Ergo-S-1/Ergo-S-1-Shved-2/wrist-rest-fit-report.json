@@ -1,17 +1,17 @@
 {
-  "status": "trim_only_pending_whole_face_rebuild",
+  "status": "selected_regions_fitted",
   "rejected_local_pocket_method_disabled": true,
-  "snapshot": "Reference/WristRest-Trimmed-Surfaces.brep",
+  "snapshot": "Reference/WristRest-Fitted-Surfaces.brep",
   "source_signature": {
     "Body": {
       "tip": "BaseRemainingSeamsChamfer",
-      "volume": 26614.328099242903,
+      "volume": 26614.3280992429,
       "faces": 603,
       "bounds": [
         11.243212665030697,
         51.50539470104899,
-        -2.425460377365949,
-        143.09164552882885,
+        -2.4254603773659493,
+        143.09164552882888,
         181.41266723090223,
         42.93807351105118
       ]
@@ -22,11 +22,11 @@
       "faces": 74,
       "bounds": [
         88.28585051628657,
-        27.12686131529862,
+        27.12686131529857,
         21.088494447338032,
-        176.61030735250404,
-        105.04577107085692,
-        37.94568484454826
+        176.61030735250407,
+        105.04577107085704,
+        37.945684844548325
       ]
     }
   },
@@ -60,6 +60,7 @@
       "face_count": 1,
       "added_mating_faces": 0,
       "area_mm2": 10062.643265943268,
+      "fit_method": null,
       "base_gap_mm": 1.7486251176853622,
       "thumb_gap_mm": 7.614923646452126
     },
@@ -69,6 +70,7 @@
       "face_count": 1,
       "added_mating_faces": 0,
       "area_mm2": 159.9390362819756,
+      "fit_method": null,
       "base_gap_mm": 9.653662412543506,
       "thumb_gap_mm": 10.948940385143054
     },
@@ -78,6 +80,7 @@
       "face_count": 1,
       "added_mating_faces": 0,
       "area_mm2": 382.84390225183387,
+      "fit_method": null,
       "base_gap_mm": 8.087643096110046,
       "thumb_gap_mm": 10.83445958614841
     },
@@ -87,6 +90,7 @@
       "face_count": 1,
       "added_mating_faces": 0,
       "area_mm2": 460.85675552437334,
+      "fit_method": null,
       "base_gap_mm": 15.387005373363964,
       "thumb_gap_mm": 0.39278314293746536
     },
@@ -96,6 +100,7 @@
       "face_count": 1,
       "added_mating_faces": 0,
       "area_mm2": 50.30446000347696,
+      "fit_method": null,
       "base_gap_mm": 11.763155494897964,
       "thumb_gap_mm": 7.105427357601002e-15
     },
@@ -105,6 +110,7 @@
       "face_count": 1,
       "added_mating_faces": 0,
       "area_mm2": 292.9643370955012,
+      "fit_method": null,
       "base_gap_mm": 0.6558107163874686,
       "thumb_gap_mm": 3.552713678800501e-15
     },
@@ -114,6 +120,7 @@
       "face_count": 1,
       "added_mating_faces": 0,
       "area_mm2": 92.42261845234161,
+      "fit_method": null,
       "base_gap_mm": 0.0,
       "thumb_gap_mm": 0.0
     },
@@ -123,7 +130,8 @@
       "face_count": 1,
       "added_mating_faces": 0,
       "area_mm2": 302.63853343338445,
-      "base_gap_mm": 3.552713678800501e-15,
+      "fit_method": null,
+      "base_gap_mm": 0.0,
       "thumb_gap_mm": 0.0
     },
     {
@@ -132,6 +140,7 @@
       "face_count": 1,
       "added_mating_faces": 0,
       "area_mm2": 120.39233443847958,
+      "fit_method": null,
       "base_gap_mm": 1.0658141036401503e-14,
       "thumb_gap_mm": 23.92052872791366
     },
@@ -141,6 +150,7 @@
       "face_count": 1,
       "added_mating_faces": 0,
       "area_mm2": 115.34302211925144,
+      "fit_method": null,
       "base_gap_mm": 0.0,
       "thumb_gap_mm": 34.344476069307625
     },
@@ -150,6 +160,7 @@
       "face_count": 1,
       "added_mating_faces": 0,
       "area_mm2": 85.18249856289748,
+      "fit_method": null,
       "base_gap_mm": 0.0,
       "thumb_gap_mm": 34.34486949608706
     },
@@ -159,6 +170,7 @@
       "face_count": 1,
       "added_mating_faces": 0,
       "area_mm2": 223.2224136738614,
+      "fit_method": null,
       "base_gap_mm": 7.105427357601002e-15,
       "thumb_gap_mm": 37.839084562062496
     },
@@ -168,6 +180,7 @@
       "face_count": 1,
       "added_mating_faces": 0,
       "area_mm2": 79.1902394965504,
+      "fit_method": null,
       "base_gap_mm": 1.1234667099445444e-14,
       "thumb_gap_mm": 56.81965616602998
     },
@@ -176,8 +189,9 @@
       "snapshot_first_face": 13,
       "face_count": 1,
       "added_mating_faces": 0,
-      "area_mm2": 424.33347309390336,
-      "base_gap_mm": 0.0,
+      "area_mm2": 403.9496796908867,
+      "fit_method": "whole_surface_retrim",
+      "base_gap_mm": 0.29999999999998767,
       "thumb_gap_mm": 60.29751408817898
     },
     {
@@ -186,6 +200,7 @@
       "face_count": 1,
       "added_mating_faces": 0,
       "area_mm2": 411.4947382829844,
+      "fit_method": null,
       "base_gap_mm": 7.095916842806105,
       "thumb_gap_mm": 84.20748851824685
     },
@@ -195,6 +210,7 @@
       "face_count": 1,
       "added_mating_faces": 0,
       "area_mm2": 646.3731096311543,
+      "fit_method": null,
       "base_gap_mm": 8.377941929921205,
       "thumb_gap_mm": 54.609494031571266
     },
@@ -204,12 +220,47 @@
       "face_count": 1,
       "added_mating_faces": 0,
       "area_mm2": 57.00951407280925,
+      "fit_method": null,
       "base_gap_mm": 3.8913255714910853,
       "thumb_gap_mm": 84.36698253947621
     }
   ],
-  "targets": [],
-  "fitted_source_surface_count": 0,
+  "targets": [
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face41",
+      "normal": [
+        -0.07334771852174037,
+        0.3061266189167346,
+        0.949161000767659
+      ],
+      "plane_offset_mm": 36.749355526087555,
+      "actual_gap_mm": 0.29999999999999144
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face42",
+      "normal": [
+        -0.6542802458274758,
+        0.2640534203217366,
+        0.708655876385944
+      ],
+      "plane_offset_mm": 13.965353122934502,
+      "actual_gap_mm": 0.29999999999998767
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face90",
+      "normal": [
+        1.1999999999999998e-15,
+        0.3030014172777512,
+        0.9529901054720736
+      ],
+      "plane_offset_mm": 37.33377989222514,
+      "actual_gap_mm": 0.299999999999991
+    }
+  ],
+  "fitted_source_surface_count": 1,
   "final_face_count": 17,
   "native_surfaces_only": true,
   "minimum_base_gap_mm": 0.0,
