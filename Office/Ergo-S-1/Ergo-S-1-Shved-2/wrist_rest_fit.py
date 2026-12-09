@@ -294,17 +294,15 @@ def _audit_seams(trimmed, fitted, source_names):
                 for other in trimmed[j].Edges:
                     if disjoint(edge.BoundBox, other.BoundBox):
                         continue
-                    if edge.distToShape(other)[0] > 1e-5:
-                        continue
                     overlap = edge.common(other)
                     if overlap.Length > .01:
                         shared.extend(overlap.Edges)
             if not shared:
                 continue
             left = sum(segment.common(edge).Length for segment in shared for edge in fitted[i].Edges
-                       if segment.distToShape(edge)[0] < 1e-5)
+                       if not disjoint(segment.BoundBox, edge.BoundBox))
             right = sum(segment.common(edge).Length for segment in shared for edge in fitted[j].Edges
-                        if segment.distToShape(edge)[0] < 1e-5)
+                        if not disjoint(segment.BoundBox, edge.BoundBox))
             assert abs(left-right) < 1e-4, (source_names[i], source_names[j], left, right)
             seams.append({'source_faces': [source_names[i], source_names[j]],
                           'retained_length_mm': (left+right)*.5,
