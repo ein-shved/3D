@@ -55,6 +55,19 @@
       "targets": [
         {"feature": "BaseRemainingSeamsChamfer", "face": "Face33"}
       ]
+    },
+    {
+      "source_face": "Face3926",
+      "method": "whole_surface_retrim_face_clearance",
+      "preserved_edge": 8,
+      "targets": [
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face33"},
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face34"},
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face35"},
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face73"},
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face77"},
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face148"}
+      ]
     }
   ]
 }

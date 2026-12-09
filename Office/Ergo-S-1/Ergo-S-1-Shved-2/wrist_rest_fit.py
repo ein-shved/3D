@@ -74,6 +74,38 @@ def _trim_tail(face, selected_edge, extend_last, keep):
     return kept.Faces[0], extension
 
 
+def _face_clearance_tools(faces, gap):
+    """Exact outward clearance bands, including the edges of finite planes."""
+    edges = {}
+    vertices = {}
+    tools = []
+    for face in faces:
+        tools.append(face.extrude(face.normalAt(0, 0)*gap))
+        for edge in face.Edges:
+            assert isinstance(edge.Curve, Part.Line), 'This region requires straight Base edges'
+            points = [vertex.Point for vertex in edge.Vertexes]
+            key = tuple(sorted(tuple(round(value, 7) for value in point) for point in points))
+            edges[key] = points
+        for vertex in face.Vertexes:
+            vertices[tuple(round(value, 7) for value in vertex.Point)] = vertex.Point
+    for start, end in edges.values():
+        tools.append(Part.makeCylinder(gap, (end-start).Length, start, end-start))
+    for point in vertices.values():
+        tools.append(Part.makeSphere(gap, point))
+    assert all(tool.isValid() and len(tool.Solids) == 1 for tool in tools)
+    return tools
+
+
+def _retain_upper_component(shape, original, preserved):
+    """Discard separated lower remnants while retaining the entire upper seam."""
+    upper = [original.Edges[number-1] for number in preserved]
+    candidates = [face for face in shape.Faces
+                  if all(max(edge.common(seam).Length for edge in face.Edges) >= seam.Length-1e-6
+                         for seam in upper)]
+    assert len(candidates) == 1, 'Exactly one component must retain the full upper seam'
+    return candidates[0]
+
+
 def _fit_selected_region(doc, face, region, gap):
     """Retrim a complete face, preserving its surface and upper seam.
 
@@ -84,6 +116,8 @@ def _fit_selected_region(doc, face, region, gap):
     result = face.copy()
     targets = []
     mating_faces = []
+    preserved = region.get('preserved_edges', [region.get('preserved_edge')])
+    finite_clearance = region['method'] == 'whole_surface_retrim_face_clearance'
     for reference in region['targets']:
         obj = doc.getObject(reference['feature'])
         target = obj.Shape.getElement(reference['face'])
@@ -93,7 +127,10 @@ def _fit_selected_region(doc, face, region, gap):
         mating_faces.append(target)
         targets.append(dict(reference, normal=list(normal),
                             plane_offset_mm=normal.dot(target.Vertexes[0].Point)+gap))
-    if region['method'] == 'whole_surface_retrim_local_offset':
+    if finite_clearance:
+        result = _retain_upper_component(_safe_cut(result, doc.Body.Shape), face, preserved)
+        tools = _face_clearance_tools(mating_faces, gap)
+    elif region['method'] == 'whole_surface_retrim_local_offset':
         shell = Part.makeShell(mating_faces)
         assert shell.isValid() and len(shell.Shells) == 1
         offset = shell.makeOffsetShape(gap, .0001, join=0)
@@ -112,12 +149,13 @@ def _fit_selected_region(doc, face, region, gap):
             tools.append(plane.toShape(-1000, 1000, -1000, 1000).extrude(normal*-1000))
     for below in tools:
         result = _safe_cut(result, below)
+        if finite_clearance:
+            result = _retain_upper_component(result, face, preserved)
         assert result.isValid() and len(result.Faces) == 1, 'Keep a single complete wrist face'
     result = result.Faces[0]
     assert result.common(doc.Body.Shape).Area < 1e-7
     assert result.distToShape(doc.Body.Shape)[0] >= gap-1e-6
     assert result.cut(face).Area < 1e-6
-    preserved = region.get('preserved_edges', [region.get('preserved_edge')])
     for number in preserved:
         upper = face.Edges[number-1]
         assert max(edge.common(upper).Length for edge in result.Edges) >= upper.Length-1e-6
