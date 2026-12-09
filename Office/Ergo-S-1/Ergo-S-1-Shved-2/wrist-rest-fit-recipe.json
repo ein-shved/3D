@@ -1,6 +1,7 @@
 {
   "finalized": true,
   "extend_left_surface": true,
+  "extend_right_surface": true,
   "removed_source_faces": ["Face3934"],
   "regions": [
     {

@@ -131,6 +131,60 @@ def _extend_left_surface(face, upper_neighbor):
     return extended.Faces[0], trimmed_upper.Faces[0], extension, preserved
 
 
+def _extend_right_surface(face, upper_neighbor):
+    """Continue the right wall, preserving its original lower and side edges."""
+    source = face.Surface
+    assert source.VDegree == 3 and source.NbVPoles == 4
+    assert source.getVKnots() == [0., 1.]
+    lo, hi = 0., 1.3
+    poles = []
+    for i in range(1, source.NbUPoles+1):
+        p = [source.getPole(i, j) for j in range(1, 5)]
+
+        def value(t):
+            return p[0]*(1-t)**3+p[1]*(3*t*(1-t)**2)+p[2]*(3*t*t*(1-t))+p[3]*t**3
+
+        def derivative(t):
+            return (p[1]-p[0])*(3*(1-t)**2)+(p[2]-p[1])*(6*t*(1-t))+(p[3]-p[2])*(3*t*t)
+
+        start, end = value(lo), value(hi)
+        poles.append([start, start+derivative(lo)*((hi-lo)/3),
+                      end-derivative(hi)*((hi-lo)/3), end])
+    surface = Part.BSplineSurface()
+    surface.buildFromPolesMultsKnots(poles, source.getUMultiplicities(), [4, 4],
+                                    source.getUKnots(), [lo, hi], False, False, source.UDegree, 3)
+    for u in source.getUKnots():
+        for v in [0., .5, 1.]:
+            assert (source.value(u, v)-surface.value(u, v)).Length < 1e-8
+    section = surface.toShape().section(upper_neighbor)
+    old_top = face.Edges[4]
+    existing = [edge for edge in section.Edges if edge.common(old_top).Length > old_top.Length-1e-5]
+    extensions = [edge for edge in section.Edges if edge.common(old_top).Length < 1e-5]
+    assert len(existing) == len(extensions) == 1
+    extension = extensions[0]
+    end = max((vertex.Point for vertex in extension.Vertexes), key=lambda point: point.x)
+    u_end, v_end = surface.parameter(end)
+    assert 1. < v_end < hi
+    bottom_u = source.getUKnots()[-1]
+    edges = list(face.Edges[:3])+[existing[0], extension]
+    edges.extend([surface.uIso(bottom_u).toShape(1., v_end),
+                  surface.vIso(v_end).toShape(u_end, bottom_u)])
+    extended = Part.Face(surface, Part.Wire(Part.__sortEdges__(edges)))
+    if not extended.isValid():
+        extended.fix(1e-7, 1e-7, .001)
+    assert extended.isValid() and len(extended.Faces) == 1
+    u_mid = sum([source.getUKnots()[0], bottom_u])*.5
+    if extended.normalAt(u_mid, .5).dot(face.normalAt(u_mid, .5)) < 0:
+        extended.reverse()
+    assert face.cut(extended).Area < 1e-6
+    split = Part.makeSplitShape(upper_neighbor, [(extension, upper_neighbor)])
+    assert len(split[0]) == 1
+    piece = split[0][0]
+    trimmed_upper = max([piece, upper_neighbor.cut(piece)], key=lambda part: part.Area)
+    assert trimmed_upper.isValid() and len(trimmed_upper.Faces) == 1
+    return extended, trimmed_upper.Faces[0], extension
+
+
 def _face_clearance_tools(faces, gap, reference_surface):
     """Exact outward clearance bands, including the edges of finite planes."""
     edges = {}
@@ -331,8 +385,12 @@ def compute_fit(doc, root):
     else:
         faces[left_index], left_curve = _trim_tail(
             faces[left_index], doc.WristRestSurface_Face2208.Shape.getElement('Edge10'), False, 'front')
-    faces[main_index], right_curve = _trim_tail(
-        faces[main_index], doc.WristRestSurface_Face3930.Shape.getElement('Edge5'), True, 'largest')
+    if fit_recipe.get('extend_right_surface'):
+        index = source_names.index('Face3930')
+        faces[index], faces[main_index], right_curve = _extend_right_surface(faces[index], faces[main_index])
+    else:
+        faces[main_index], right_curve = _trim_tail(
+            faces[main_index], doc.WristRestSurface_Face3930.Shape.getElement('Edge5'), True, 'largest')
     removed = fit_recipe.get('removed_source_faces', [])
     kept = [(name, face) for name, face in zip(source_names, faces) if name not in removed]
     source_names = [name for name, face in kept]
@@ -377,6 +435,7 @@ def compute_fit(doc, root):
         'left_extension_mm': left_curve.Length, 'right_extension_mm': right_curve.Length,
         'source_faces': source_names, 'main_index': main_index,
         'removed_source_faces': removed, 'left_surface_extended': bool(fit_recipe.get('extend_left_surface')),
+        'right_surface_extended': bool(fit_recipe.get('extend_right_surface')),
         'surfaces': reports, 'targets': targets, 'fitted_source_surface_count': len(fitted_regions),
         'final_face_count': len(source_names), 'native_surfaces_only': True,
         'minimum_base_gap_mm': combined.distToShape(doc.Body.Shape)[0],
