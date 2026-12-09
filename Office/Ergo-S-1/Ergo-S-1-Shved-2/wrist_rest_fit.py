@@ -1,4 +1,4 @@
-"""Trim the wrist skin and replace colliding portions by clearance surfaces."""
+"""Trim the wrist tails and fit explicitly selected regions of the wrist skin."""
 import json
 import math
 from pathlib import Path
@@ -74,8 +74,41 @@ def _trim_tail(face, selected_edge, extend_last, keep):
     return kept.Faces[0], extension
 
 
+def _fit_selected_region(doc, face, region, gap):
+    """Retrim a complete face, preserving its surface and upper seam.
+
+    The selected Base planes define its new lower boundary. No planar caps
+    are inserted into the removed areas: those were the rejected pockets.
+    """
+    result = face.copy()
+    targets = []
+    for reference in region['targets']:
+        obj = doc.getObject(reference['feature'])
+        target = obj.Shape.getElement(reference['face'])
+        assert isinstance(target.Surface, Part.Plane)
+        normal = target.normalAt(0, 0)
+        assert normal.z > .5, 'The clearance half-space requires an upper Base face'
+        plane = Part.Plane(target.CenterOfMass + normal*gap, normal)
+        below = plane.toShape(-1000, 1000, -1000, 1000).extrude(normal*-1000)
+        result = _safe_cut(result, below)
+        assert result.isValid() and len(result.Faces) == 1, 'Keep a single complete wrist face'
+        targets.append(dict(reference, normal=list(normal),
+                            plane_offset_mm=normal.dot(target.Vertexes[0].Point)+gap))
+    result = result.Faces[0]
+    assert result.common(doc.Body.Shape).Area < 1e-7
+    assert result.distToShape(doc.Body.Shape)[0] >= gap-1e-6
+    assert result.cut(face).Area < 1e-6
+    upper = face.Edges[region['preserved_edge']-1]
+    assert max(edge.common(upper).Length for edge in result.Edges) >= upper.Length-1e-6
+    for target in targets:
+        mating = doc.getObject(target['feature']).Shape.getElement(target['face'])
+        target['actual_gap_mm'] = result.distToShape(mating)[0]
+        assert abs(target['actual_gap_mm']-gap) < 1e-6
+    return result, targets
+
+
 def compute_fit(doc, root):
-    """Keep the approved tail trims; the rejected local-pocket fit is disabled."""
+    """Keep the approved tail trims and rebuild only explicitly recorded regions."""
     recipe = json.loads((root/'wrist-rest-surfaces-recipe.json').read_text())
     before = _signature(doc)
     group = doc.getObject('WristRestFittedSurfaces')
@@ -87,6 +120,17 @@ def compute_fit(doc, root):
         faces[left_index], doc.WristRestSurface_Face2208.Shape.getElement('Edge10'), False, 'front')
     faces[main_index], right_curve = _trim_tail(
         faces[main_index], doc.WristRestSurface_Face3930.Shape.getElement('Edge5'), True, 'largest')
+    trimmed = Part.makeCompound(faces)
+    trimmed.exportBrep(str(root/'Reference'/'WristRest-Trimmed-Surfaces.brep'))
+    fit_recipe_path = root/'wrist-rest-fit-recipe.json'
+    fit_recipe = json.loads(fit_recipe_path.read_text()) if fit_recipe_path.exists() else {'regions': []}
+    fitted_regions = {}
+    targets = []
+    for region in fit_recipe['regions']:
+        index = recipe['source_faces'].index(region['source_face'])
+        faces[index], references = _fit_selected_region(doc, faces[index], region, gap)
+        fitted_regions[region['source_face']] = region
+        targets.extend(references)
     combined = Part.makeCompound(faces)
     assert combined.isValid() and len(combined.Faces) == 17 and not combined.Solids
     reports = []
@@ -94,20 +138,20 @@ def compute_fit(doc, root):
         reports.append({'source_face': recipe['source_faces'][index],
                         'snapshot_first_face': index, 'face_count': 1,
                         'added_mating_faces': 0, 'area_mm2': face.Area,
+                        'fit_method': 'whole_surface_retrim' if recipe['source_faces'][index] in fitted_regions else None,
                         'base_gap_mm': face.distToShape(doc.Body.Shape)[0],
                         'thumb_gap_mm': face.distToShape(doc.ThumbBody.Shape)[0]})
-    for filename in ['WristRest-Trimmed-Surfaces.brep', 'WristRest-Fitted-Surfaces.brep']:
-        combined.exportBrep(str(root/'Reference'/filename))
+    combined.exportBrep(str(root/'Reference'/'WristRest-Fitted-Surfaces.brep'))
     Part.makeCompound([left_curve, right_curve]).exportBrep(
         str(root/'Reference'/'WristRest-Trim-Extensions.brep'))
     report = {
-        'status': 'trim_only_pending_whole_face_rebuild',
+        'status': 'selected_regions_fitted' if fitted_regions else 'trim_only_pending_whole_face_rebuild',
         'rejected_local_pocket_method_disabled': True,
-        'snapshot': 'Reference/WristRest-Trimmed-Surfaces.brep',
+        'snapshot': 'Reference/WristRest-Fitted-Surfaces.brep',
         'source_signature': before, 'assembly_gap_mm': gap,
         'left_extension_mm': left_curve.Length, 'right_extension_mm': right_curve.Length,
         'source_faces': recipe['source_faces'], 'main_index': main_index,
-        'surfaces': reports, 'targets': [], 'fitted_source_surface_count': 0,
+        'surfaces': reports, 'targets': targets, 'fitted_source_surface_count': len(fitted_regions),
         'final_face_count': 17, 'native_surfaces_only': True,
         'minimum_base_gap_mm': combined.distToShape(doc.Body.Shape)[0],
         'minimum_thumb_gap_mm': combined.distToShape(doc.ThumbBody.Shape)[0],
@@ -134,10 +178,10 @@ def build_fit(doc, root, recompute=True):
         group.addProperty('App::PropertyLinkHidden', 'SourceSurfaces', 'Source')
         group.addProperty('App::PropertyLinkSubListHidden', 'MatingFaces', 'Fit')
     trimmed_only = report.get('status') == 'trim_only_pending_whole_face_rebuild'
-    group.Label = 'Кисть — обрезанные поверхности' if trimmed_only else 'Кисть — обрезка и сопряжение с Base / Thumb'
+    group.Label = 'Кисть — обрезанные поверхности' if trimmed_only else 'Кисть — обрезка и подгонка выбранных участков'
     if 'FitMode' not in group.PropertiesList:
         group.addProperty('App::PropertyString', 'FitMode', 'Fit')
-    group.FitMode = 'Trimmed original skin; whole-face reconstruction pending' if trimmed_only else 'Whole-face reconstruction'
+    group.FitMode = 'Trimmed original skin; whole-face reconstruction pending' if trimmed_only else 'Selected whole surfaces retrimmed to clearance planes'
     group.AssemblyGap = report['assembly_gap_mm']
     group.SourceSurfaces = doc.WristRestSurfaces
     references = {}
@@ -153,7 +197,8 @@ def build_fit(doc, root, recompute=True):
             obj = doc.addObject('Part::Feature', name)
             obj.addProperty('App::PropertyString', 'SourceFace', 'Source')
             obj.addProperty('App::PropertyLength', 'AssemblyGap', 'Fit')
-        obj.Label = 'Кисть — основная поверхность, хвост обрезан' if main else 'Кисть — '+surface['source_face']+(' · после обрезки' if trimmed_only else ' · подгонка')
+        fitted = bool(surface.get('fit_method'))
+        obj.Label = 'Кисть — основная поверхность, хвост обрезан' if main else 'Кисть — '+surface['source_face']+(' · зазор 0,3 мм' if fitted else ' · исходная обрезанная поверхность')
         obj.SourceFace = surface['source_face']
         obj.AssemblyGap = report['assembly_gap_mm']
         start, count = surface['snapshot_first_face'], surface['face_count']
