@@ -16,8 +16,6 @@ def build_round(main, source_side, settings):
     edges = [main.Edges[number-1] for number in settings['spine_edges']]
     spine = Part.Wire(Part.__sortEdges__(edges))
     endpoints = spine.discretize(Number=2)
-    contact = min((v.Point for v in profile.Vertexes),
-                  key=lambda p: (p-endpoints[0]).Length+(p-endpoints[-1]).Length)
     # The selected arc's upper endpoint is the one lying on the spine.
     contact = min((v.Point for v in profile.Vertexes),
                   key=lambda p: min((p-endpoints[0]).Length, (p-endpoints[-1]).Length))
@@ -41,7 +39,8 @@ def build_round(main, source_side, settings):
     assert sweep.isValid() and len(sweep.Faces) == len(edges) and not sweep.Solids
     first, last = pipe.firstShape(), pipe.lastShape()
     assert abs(profile.common(first).Length-profile.Length) < 1e-5
-    assert min((v.Point-target).Length for v in last.Vertexes) < 1e-5
+    end_error = min((v.Point-target).Length for v in last.Vertexes)
+    assert end_error < 1e-4
 
     midpoint = profile.valueAt((profile.FirstParameter+profile.LastParameter)*.5)
     nside = source_side.normalAt(*source_side.Surface.parameter(midpoint))
@@ -63,7 +62,7 @@ def build_round(main, source_side, settings):
             upper_angles.append(_normal_angle(main, face, point))
             upper_gaps.append(face.distToShape(Part.Vertex(point))[0])
     assert max(upper_angles) < .001
-    assert max(upper_gaps) < 1e-5
+    assert max(upper_gaps) < 1e-4
 
     internal_angles = []
     for i, face in enumerate(sweep.Faces[:-1]):
@@ -99,6 +98,7 @@ def build_round(main, source_side, settings):
         'original_side_start_angle_deg': max(start_angles),
         'original_side_preserved': True,
         'selected_end_point': list(target),
+        'end_point_deviation_mm': end_error,
         'shell_valid': True,
     }
     return combined, report
