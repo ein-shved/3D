@@ -279,14 +279,21 @@ def _fit_selected_region(doc, face, region, gap):
 
 def _audit_seams(trimmed, fitted, source_names):
     """Every retained part of an original shared seam must agree on both sides."""
+    def disjoint(a, b):
+        return (a.XMax < b.XMin-1e-5 or b.XMax < a.XMin-1e-5 or
+                a.YMax < b.YMin-1e-5 or b.YMax < a.YMin-1e-5 or
+                a.ZMax < b.ZMin-1e-5 or b.ZMax < a.ZMin-1e-5)
+
     seams = []
     for i, original in enumerate(trimmed):
         for j in range(i+1, len(trimmed)):
-            if original.distToShape(trimmed[j])[0] > 1e-5:
+            if disjoint(original.BoundBox, trimmed[j].BoundBox):
                 continue
             shared = []
             for edge in original.Edges:
                 for other in trimmed[j].Edges:
+                    if disjoint(edge.BoundBox, other.BoundBox):
+                        continue
                     if edge.distToShape(other)[0] > 1e-5:
                         continue
                     overlap = edge.common(other)
