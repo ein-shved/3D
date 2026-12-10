@@ -221,8 +221,8 @@
         "Face3932",
         "Face3933"
       ],
-      "retained_length_mm": 13.477628004414079,
-      "length_mismatch_mm": 2.842170943040401e-14
+      "retained_length_mm": 13.448838153408754,
+      "length_mismatch_mm": 3.552713678800501e-15
     },
     {
       "source_faces": [
@@ -534,9 +534,9 @@
       "face_count": 1,
       "shell": false,
       "added_mating_faces": 0,
-      "area_mm2": 73.30599073921056,
+      "area_mm2": 73.26095513683877,
       "fit_method": "whole_surface_retrim",
-      "base_gap_mm": 0.29999999999999144,
+      "base_gap_mm": 0.2999999999999864,
       "thumb_gap_mm": 56.81965616602998
     },
     {
@@ -545,9 +545,9 @@
       "face_count": 1,
       "shell": false,
       "added_mating_faces": 0,
-      "area_mm2": 487.0934758154891,
+      "area_mm2": 492.68752680494117,
       "fit_method": "whole_surface_retrim",
-      "base_gap_mm": 0.2999999999999763,
+      "base_gap_mm": 0.2999999999999875,
       "thumb_gap_mm": 60.29751408817898
     },
     {
@@ -577,13 +577,14 @@
     {
       "feature": "BaseRemainingSeamsChamfer",
       "face": "Face41",
+      "gap_mm": 0.325,
       "normal": [
         -0.07334771852174037,
         0.3061266189167346,
         0.949161000767659
       ],
-      "plane_offset_mm": 36.749355526087555,
-      "actual_gap_mm": 0.2999999999999763
+      "plane_offset_mm": 36.77435552608756,
+      "actual_gap_mm": 0.32499999999997836
     },
     {
       "feature": "BaseRemainingSeamsChamfer",
@@ -594,29 +595,19 @@
         0.708655876385944
       ],
       "plane_offset_mm": 13.965353122934502,
-      "actual_gap_mm": 0.2999999999999828
-    },
-    {
-      "feature": "BaseRemainingSeamsChamfer",
-      "face": "Face90",
-      "normal": [
-        1.1999999999999998e-15,
-        0.3030014172777512,
-        0.9529901054720736
-      ],
-      "plane_offset_mm": 37.33377989222514,
-      "actual_gap_mm": 0.3000000000000004
+      "actual_gap_mm": 0.2999999999999875
     },
     {
       "feature": "BaseRemainingSeamsChamfer",
       "face": "Face41",
+      "gap_mm": 0.325,
       "normal": [
         -0.07334771852174037,
         0.3061266189167346,
         0.949161000767659
       ],
-      "plane_offset_mm": 36.749355526087555,
-      "actual_gap_mm": 0.29999999999999144
+      "plane_offset_mm": 36.77435552608756,
+      "actual_gap_mm": 0.3250000000000029
     },
     {
       "feature": "BaseRemainingSeamsChamfer",
@@ -627,7 +618,7 @@
         0.708655876385944
       ],
       "plane_offset_mm": 13.965353122934502,
-      "actual_gap_mm": 0.29999999999999377
+      "actual_gap_mm": 0.2999999999999864
     },
     {
       "feature": "BaseRemainingSeamsChamfer",
