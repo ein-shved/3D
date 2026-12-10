@@ -1,11 +1,11 @@
 {
-  "method": "same supporting surface; physical circular arcs projected onto the skin",
+  "method": "native curved skin; tangent elliptic side contour",
   "radius_mm": 2.0,
   "corner_setback_mm": 2.0856674307353598,
   "max_tangent_error_deg": 2.109063086531674e-08,
-  "max_plane_deviation_mm": 6.1100755566201315e-09,
+  "max_plane_deviation_mm": 1.1383787246188604e-09,
   "original_area_mm2": 628.2539668326594,
-  "area_mm2": 626.0299257482367,
+  "area_mm2": 581.3493197952646,
   "face_count": 1,
   "support_surface_preserved": true,
   "corner_original_point": [
@@ -13,25 +13,7 @@
     102.06449207867553,
     16.381377856788212
   ],
-  "connector_circle": {
-    "radius_mm": 2.8567012435050665,
-    "angle_deg": 91.67103275485958,
-    "max_projected_radius_error_mm": 5.009690440260783e-10,
-    "reference_plane_normal": [
-      -0.19317039111972592,
-      0.31199209682556317,
-      0.930239824729645
-    ],
-    "reference_plane_origin": [
-      4.264837755094844,
-      80.93007973619045,
-      25.31630703453618
-    ],
-    "circle_center_xy": [
-      2.0492333915479555,
-      -1.9903227129308092
-    ]
-  },
+  "connector_circle": null,
   "corner_circle": {
     "radius_mm": 2.0,
     "angle_deg": 91.79236683696062,
@@ -63,9 +45,44 @@
       16.501550907207335
     ]
   ],
+  "connector_ellipse": {
+    "method": "quarter ellipse on the native supporting surface",
+    "straight_length_fraction": 0.3333333333333333,
+    "original_straight_length_mm": 17.87271641629903,
+    "retained_straight_length_mm": 5.957572148211696,
+    "ellipse_length_mm": 18.987557227043364,
+    "fixed_end": [
+      2.751677735217076,
+      100.14407479398372,
+      17.15438287470555
+    ],
+    "new_junction": [
+      2.3496855571195043,
+      94.62827791003976,
+      19.369568654908743
+    ],
+    "uv_poles": [
+      [
+        0.01286565119301224,
+        0.37588350834968937
+      ],
+      [
+        -0.01548065811968959,
+        0.9739554183785901
+      ],
+      [
+        0.1963889608451301,
+        0.9826575382854417
+      ]
+    ],
+    "weights": [
+      1.0,
+      0.7071067811865476,
+      1.0
+    ]
+  },
   "source_feature": "WristRestFitted_Face2208",
-  "neighbor_joint_rebuilt": true,
-  "base_gap_mm": 8.377941929921212,
-  "thumb_gap_mm": 54.60945589649073,
-  "lower_contour_report": "wrist-lower-contour-report.json"
+  "neighbor_joint_rebuilt": false,
+  "base_gap_mm": 8.377941929921208,
+  "thumb_gap_mm": 54.60945589649073
 }
