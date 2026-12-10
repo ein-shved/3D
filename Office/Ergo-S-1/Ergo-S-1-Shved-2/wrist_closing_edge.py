@@ -32,9 +32,9 @@ def build_edge(doc,settings):
         if initial.dot(delta)<0: initial=-initial
         if final.dot(delta)<0: final=-final
         dot=initial.dot(final)
-        a,b=3*delta.dot(initial),3*delta.dot(final)
-        speed0=(2*a-dot*b)/(4-dot*dot)
-        speed1=(2*b-dot*a)/(4-dot*dot)
+        rhs0,rhs1=3*delta.dot(initial),3*delta.dot(final)
+        speed0=(2*rhs0-dot*rhs1)/(4-dot*dot)
+        speed1=(2*rhs1-dot*rhs0)/(4-dot*dot)
         assert speed0>0 and speed1>0
         curve=Part.BSplineCurve()
         curve.buildFromPolesMultsKnots([start,start+initial*(speed0/3),
