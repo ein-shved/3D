@@ -70,6 +70,8 @@ def smooth_bottom(doc,face,settings):
             pc.buildFromPolesMultsKnots([start,end],[2,2],[0.,1.],False,1)
         retained.append(pc.toShape(surface))
     result=Part.Face(surface,Part.Wire(Part.__sortEdges__(retained+[replacement])))
+    # Attach/reconcile pcurves copied from imported edges to the common support.
+    result.fix(.0001,.00001,.001)
     p=result.CenterOfMass
     if result.normalAt(*surface.parameter(p)).dot(face.normalAt(*surface.parameter(p)))<0:
         result.reverse()

@@ -64,6 +64,10 @@ def apply_lower(doc,root,settings,fit_function):
         shortened,transition=namespace['smooth_bottom'](doc,shortened,settings['bottom_transition'])
         report['bottom_transition']=transition
         report['retained_original_area_mm2']=shortened.Area
+    seam_gaps=[Part.Vertex(p).distToShape(shortened)[0]
+               for number in [1,2] for p in upper.Shape.Edges[number-1].discretize(Number=31)]
+    assert max(seam_gaps)<.001,max(seam_gaps)
+    report['maximum_remaining_upper_seam_gap_mm']=max(seam_gaps)
     obj=doc.getObject('WristRestRoundedLowerPatch')
     if obj is None:
         obj=doc.addObject('Part::Feature','WristRestRoundedLowerPatch')
