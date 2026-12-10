@@ -8,7 +8,7 @@ import Part
 V2 = App.Base.Vector2d
 
 
-def blend_face(face, profile, settings):
+def blend_face(face, profile, settings, circular_join):
     surface = face.Surface
     normal = App.Vector(*profile['terminal_side_plane_normal'])
     plane_offset = profile['terminal_side_plane_offset']
@@ -61,38 +61,15 @@ def blend_face(face, profile, settings):
         return V2(1.,-fu/fv)
 
     samples=[]
-    parameters=np.linspace(junction.x,corner.x,301)
+    green_start=max(surface.getUKnots()[0]+1e-6,junction.x-.02)
+    parameters=np.linspace(green_start,corner.x,501)
     for i,u in enumerate(parameters):
         f=i/(len(parameters)-1)
         samples.append(V2(float(u),solve_v(float(u),junction.y*(1-f)+corner.y*f)))
-    samples[0],samples[-1]=junction,corner
+    samples[-1]=corner
     straight = Part.Geom2d.BSplineCurve2d()
     straight.interpolate(Points=samples,Parameters=list(parameters),Tolerance=1e-10,
-                         InitialTangent=plane_tangent(junction),FinalTangent=plane_tangent(corner))
-
-    # Keep the original connector, changing its first derivative smoothly over
-    # a short stretch of its existing C2 spline instead of adding a small arc.
-    tangent = -straight.tangent(straight.FirstParameter)
-    tangent.normalize()
-    poles=c6.getPoles()
-    handle=math.hypot(poles[1].x-poles[0].x,poles[1].y-poles[0].y)
-    desired=junction+tangent*handle
-    delta=desired-poles[1]
-    knots=c6.getKnots()
-    mults=c6.getMultiplicities()
-    expanded=[k for k,m in zip(knots,mults) for _ in range(m)]
-    greville=[sum(expanded[i+1:i+1+c6.Degree])/c6.Degree for i in range(len(poles))]
-    span=min((b6-a6)*.5,settings.get('tangent_blend_parameter',.12))
-    first_distance=greville[1]-a6
-    for i in range(1,len(poles)-1):
-        distance=greville[i]-a6
-        f=distance/span
-        if f>=1:
-            break
-        weight=(distance/first_distance)*(1-f)**3/(1-first_distance/span)**3
-        c6.setPole(i+1,poles[i]+delta*weight)
-    c6.setPole(1,junction)
-    c6.setPole(2,desired)
+                         InitialTangent=plane_tangent(samples[0]),FinalTangent=plane_tangent(corner))
 
     # Remove small imported pcurve endpoint discrepancies before making edges.
     ordered=[curves[i][0] for i in [0,1,2,3]]
@@ -101,8 +78,12 @@ def blend_face(face, profile, settings):
     c5,a5,b5=curves[4]
     c5.segment(a5,b5)
     c5.reverse()
-    c6.reverse()
-    ordered.extend([c5,c6,straight])
+    connector,_,green_parameter,connector_report=circular_join(
+        surface,c5,straight,[c5.LastParameter,junction.x,3.],
+        locked_incoming=c5.LastParameter)
+    assert straight.FirstParameter<green_parameter<straight.LastParameter
+    straight.segment(green_parameter,straight.LastParameter)
+    ordered.extend([c5,connector,straight])
     for i in range(len(ordered)-1):
         end=ordered[i].value(ordered[i].LastParameter)
         ordered[i+1].setPole(1,end)
@@ -133,16 +114,10 @@ def blend_face(face, profile, settings):
 
     incoming_end=at_distance(incoming,setback,True)
     outgoing_start=at_distance(outgoing,setback)
+    arc,incoming_end,outgoing_start,corner_report=circular_join(
+        surface,incoming,outgoing,[incoming_end,outgoing_start],radius=radius)
     s=incoming.value(incoming_end)
     t=outgoing.value(outgoing_start)
-    di=incoming.tangent(incoming_end)
-    do=outgoing.tangent(outgoing_start)
-    matrix=np.array([[di.x,-do.x],[di.y,-do.y]])
-    coeff=np.linalg.solve(matrix,np.array([t.x-s.x,t.y-s.y]))
-    assert coeff[0]>0 and coeff[1]<0
-    control=s+di*float(coeff[0])
-    arc=Part.Geom2d.BSplineCurve2d()
-    arc.buildFromPolesMultsKnots([s,control,t],[3,3],[0.,1.],False,2,[1.,math.cos(turn/2),1.])
     incoming.segment(incoming.FirstParameter,incoming_end)
     outgoing.segment(outgoing_start,outgoing.LastParameter)
     ordered.append(arc)
@@ -153,20 +128,21 @@ def blend_face(face, profile, settings):
         result.reverse()
     assert result.isValid() and len(result.Faces)==1
     tangent_angles=[]
-    for i,j in [(5,6),(6,7),(7,0)]:
+    for i,j in [(4,5),(5,6),(6,7),(7,0)]:
         a,b=ordered[i],ordered[j]
         n1,n2=tangent3(a,a.LastParameter),tangent3(b,b.FirstParameter)
         tangent_angles.append(math.degrees(math.asin(min(1.,n1.cross(n2).Length))))
     plane_errors=[abs(residual(incoming.value(float(t)))) for t in np.linspace(incoming.FirstParameter,incoming.LastParameter,501)]
     assert max(tangent_angles)<.001,tangent_angles
     assert max(plane_errors)<1e-5,max(plane_errors)
-    report=dict(method='same supporting surface; C2 spline connector and tangent conic corner',
+    report=dict(method='same supporting surface; physical circular arcs projected onto the skin',
                 radius_mm=radius,corner_setback_mm=setback,
                 max_tangent_error_deg=max(tangent_angles),
                 max_plane_deviation_mm=max(plane_errors),
                 original_area_mm2=face.Area,area_mm2=result.Area,
                 face_count=1,support_surface_preserved=True,
                 corner_original_point=list(value(corner)),
+                connector_circle=connector_report,corner_circle=corner_report,
                 rounded_edge_points=[list(value(s)),list(value(t))])
     return result,report
 
@@ -174,7 +150,10 @@ def blend_face(face, profile, settings):
 def build_contour(doc,root,settings):
     source=doc.getObject(settings['source_feature'])
     baseline=json.loads((root/'wrist-rest-fit-report.json').read_text())
-    shape,report=blend_face(source.Shape.Faces[0],baseline['front_round'],settings)
+    namespace={}
+    script=root/'wrist_circular_contour.py'
+    exec(compile(script.read_text(),str(script),'exec'),namespace)
+    shape,report=blend_face(source.Shape.Faces[0],baseline['front_round'],settings,namespace['circular_join'])
     obj=doc.getObject('WristRestContourBlend')
     if obj is None:
         obj=doc.addObject('Part::Feature','WristRestContourBlend')
