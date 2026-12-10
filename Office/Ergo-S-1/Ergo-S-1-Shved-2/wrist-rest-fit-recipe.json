@@ -30,6 +30,11 @@
   "side_plane_trim": {
     "source_faces": ["Face2208", "Face3933"]
   },
+  "contour_blend": {
+    "source_feature": "WristRestFitted_Face2208",
+    "radius_mm": 2.0,
+    "tangent_blend_parameter": 0.12
+  },
   "removed_source_faces": ["Face3934"],
   "regions": [
     {

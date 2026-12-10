@@ -1,5 +1,6 @@
 """Edit the connecting face's contour in its own surface coordinates."""
 import math
+import json
 import numpy as np
 import FreeCAD as App
 import Part
@@ -168,3 +169,41 @@ def blend_face(face, profile, settings):
                 corner_original_point=list(value(corner)),
                 rounded_edge_points=[list(value(s)),list(value(t))])
     return result,report
+
+
+def build_contour(doc,root,settings):
+    source=doc.getObject(settings['source_feature'])
+    baseline=json.loads((root/'wrist-rest-fit-report.json').read_text())
+    shape,report=blend_face(source.Shape.Faces[0],baseline['front_round'],settings)
+    obj=doc.getObject('WristRestContourBlend')
+    if obj is None:
+        obj=doc.addObject('Part::Feature','WristRestContourBlend')
+        obj.addProperty('App::PropertyLinkSubHidden','SourceFace','Source')
+        obj.addProperty('App::PropertyLength','NominalRadius','Contour')
+        obj.addProperty('App::PropertyAngle','MaxTangentError','Measurements')
+        obj.addProperty('App::PropertyLength','MaxPlaneDeviation','Measurements')
+        for name in ['NominalRadius','MaxTangentError','MaxPlaneDeviation']:
+            obj.setEditorMode(name,1)
+    obj.Label='Кисть — касательный контур и скругление 2 мм'
+    obj.SourceFace=(source,['Face1'])
+    obj.Shape=shape
+    obj.NominalRadius=report['radius_mm']
+    obj.MaxTangentError=report['max_tangent_error_deg']
+    obj.MaxPlaneDeviation=report['max_plane_deviation_mm']
+    obj.recompute()
+    doc.WristRestFittedSurfaces.addObject(obj)
+    source.Visibility=False
+    obj.Visibility=True
+    if App.GuiUp:
+        obj.ViewObject.ShapeAppearance=source.ViewObject.ShapeAppearance
+        obj.ViewObject.Transparency=source.ViewObject.Transparency
+        obj.ViewObject.LineColor=source.ViewObject.LineColor
+        obj.ViewObject.LineWidth=source.ViewObject.LineWidth
+        obj.ViewObject.Deviation=.1
+    report.update(source_feature=source.Name,
+                  neighbor_joint_rebuilt=False,
+                  base_gap_mm=shape.distToShape(doc.Body.Shape)[0],
+                  thumb_gap_mm=shape.distToShape(doc.ThumbBody.Shape)[0])
+    assert report['base_gap_mm']>=.3-1e-6 and report['thumb_gap_mm']>=.3-1e-6
+    (root/'wrist-contour-blend-report.json').write_text(json.dumps(report,indent=2)+'\n')
+    return obj,report

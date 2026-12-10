@@ -692,5 +692,10 @@ def build_fit(doc, root, recompute=True):
         namespace = {}
         exec(compile(script.read_text(), str(script), 'exec'), namespace)
         namespace['build_plane'](doc,root)
+    if fit_settings.get('contour_blend'):
+        script=root/'wrist_contour_blend.py'
+        namespace={}
+        exec(compile(script.read_text(),str(script),'exec'),namespace)
+        namespace['build_contour'](doc,root,fit_settings['contour_blend'])
     _check_signature(doc, report['source_signature'])
     return report
