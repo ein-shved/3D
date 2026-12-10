@@ -57,6 +57,13 @@ def apply_lower(doc,root,settings,fit_function):
     source=doc.getObject(settings['source_feature'])
     upper=doc.getObject(settings['upper_feature'])
     shortened,patch,report=make_lower(source.Shape.Faces[0],upper.Shape.Faces[0],region,fit_function,doc)
+    if settings.get('bottom_transition'):
+        namespace={}
+        script=root/'wrist_lower_bottom.py'
+        exec(compile(script.read_text(),str(script),'exec'),namespace)
+        shortened,transition=namespace['smooth_bottom'](doc,shortened,settings['bottom_transition'])
+        report['bottom_transition']=transition
+        report['retained_original_area_mm2']=shortened.Area
     obj=doc.getObject('WristRestRoundedLowerPatch')
     if obj is None:
         obj=doc.addObject('Part::Feature','WristRestRoundedLowerPatch')
