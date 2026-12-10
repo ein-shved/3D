@@ -7,12 +7,13 @@ import Part
 V2=App.Base.Vector2d
 
 
-def circular_join(surface,incoming,outgoing,guess,radius=None,locked_incoming=None):
+def circular_join(surface,incoming,outgoing,guess,radius=None,locked_incoming=None,
+                  reference_normal=None,refinements=4):
     # Project onto a physical local tangent plane, rather than treating the
     # highly anisotropic surface UV coordinates as Euclidean millimetres.
     uv=incoming.value(locked_incoming if locked_incoming is not None else guess[0])
     origin=surface.value(uv.x,uv.y)
-    normal=surface.normal(uv.x,uv.y)
+    normal=reference_normal if reference_normal is not None else surface.normal(uv.x,uv.y)
     normal.normalize()
 
     def point(c,t):
@@ -114,6 +115,14 @@ def circular_join(surface,incoming,outgoing,guess,radius=None,locked_incoming=No
         target=center+r*np.array([math.cos(a),math.sin(a)])
         points.append(lift(target,start*(1-t)+end*t))
     points[0],points[-1]=start,end
+    spatial=np.array([tuple(surface.value(p.x,p.y)) for p in points])
+    _,vectors=np.linalg.eigh(np.cov(spatial.T))
+    fitted_normal=App.Vector(*vectors[:,0])
+    if fitted_normal.dot(normal)<0:
+        fitted_normal=-fitted_normal
+    if refinements and fitted_normal.cross(normal).Length>1e-6:
+        return circular_join(surface,incoming,outgoing,[ti,to,r],radius,locked_incoming,
+                             fitted_normal,refinements-1)
     def endpoint_derivative(uv,a):
         z=np.array([uv.x,uv.y])
         jacobian=np.zeros((2,2))
