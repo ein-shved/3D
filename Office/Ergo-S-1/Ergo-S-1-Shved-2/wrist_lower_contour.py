@@ -124,6 +124,15 @@ def build_lower(doc,root,settings,fit_region):
     region=dict(fit_region)
     region['preserved_edges']=[report['upper_edge_index']]
     shape,targets=fit_region['fit_function'](doc,face,region,.3)
+    n=App.Vector(*baseline['front_round']['terminal_side_plane_normal'])
+    origin=n*baseline['front_round']['terminal_side_plane_offset']
+    up=App.Vector(*baseline['front_round']['average_upper_plane_normal'])
+    across=n.cross(up)
+    points=[origin+up*a+across*b for a,b in [(-300,-300),(300,-300),(300,300),(-300,300)]]
+    tool=Part.Face(Part.makePolygon(points+[points[0]])).extrude(n*600)
+    shape=shape.cut(tool)
+    assert shape.isValid() and len(shape.Faces)==1
+    shape=shape.Faces[0]
     candidate_pairs=[(a,b) for a in shape.Edges for b in trimmed.Edges
                      if (a.CenterOfMass-b.CenterOfMass).Length<.01 and abs(a.Length-b.Length)<.01]
     assert len(candidate_pairs)==1,len(candidate_pairs)
