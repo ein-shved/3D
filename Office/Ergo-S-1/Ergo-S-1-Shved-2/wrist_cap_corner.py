@@ -18,7 +18,7 @@ def bump(knots,mults,degree,position):
     poles=[]
     for i in range(count):
         distance=min(abs(i-j) for j in active)
-        weight=[1.,.6,.2][distance] if distance<3 else 0.
+        weight=1. if distance==0 else 0.
         poles.append(App.Vector(weight,0,0))
     curve=Part.BSplineCurve()
     curve.buildFromPolesMultsKnots(poles,mults,knots,False,degree)
