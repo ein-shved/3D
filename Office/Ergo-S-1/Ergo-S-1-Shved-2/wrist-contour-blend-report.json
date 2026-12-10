@@ -82,7 +82,8 @@
     ]
   },
   "source_feature": "WristRestFitted_Face2208",
-  "neighbor_joint_rebuilt": false,
+  "neighbor_joint_rebuilt": true,
   "base_gap_mm": 8.377941929921208,
-  "thumb_gap_mm": 54.60945589649073
+  "thumb_gap_mm": 54.60945589649073,
+  "lower_contour_report": "wrist-lower-contour-report.json"
 }
