@@ -697,7 +697,7 @@ def build_fit(doc, root, recompute=True):
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
         namespace['build_contour'](doc,root,fit_settings['contour_blend'])
-    if fit_settings.get('lower_contour_match'):
+    if fit_settings.get('lower_contour_match',{}).get('enabled',True) and fit_settings.get('lower_contour_match'):
         script=root/'wrist_lower_contour.py'
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)

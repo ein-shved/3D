@@ -35,6 +35,7 @@
     "radius_mm": 2.0
   },
   "lower_contour_match": {
+    "enabled": false,
     "source_feature": "WristRestFitted_Face3933",
     "upper_feature": "WristRestContourBlend",
     "upper_edges": [8],
