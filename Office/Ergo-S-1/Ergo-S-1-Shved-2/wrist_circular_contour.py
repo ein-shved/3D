@@ -124,7 +124,7 @@ def circular_join(surface,incoming,outgoing,guess,radius=None,locked_incoming=No
     arc=Part.Geom2d.BSplineCurve2d()
     arc.interpolate(Points=points,Parameters=list(ts),Tolerance=1e-10,
                     InitialTangent=endpoint_derivative(start,a0),
-                    FinalTangent=endpoint_derivative(end,a0+angle),Scale=False)
+                    FinalTangent=endpoint_derivative(end,a0+angle))
     errors=[]
     for t in np.linspace(0,1,501):
         p=point(arc,float(t))
