@@ -759,5 +759,10 @@ def build_fit(doc, root, recompute=True):
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
         namespace['build_plane'](doc,root,fit_settings['parallel_red_plane'])
+    if fit_settings.get('red_plane_trim'):
+        script=root/'wrist_red_plane_trim.py'
+        namespace={}
+        exec(compile(script.read_text(),str(script),'exec'),namespace)
+        namespace['build_trim'](doc,root,fit_settings['red_plane_trim'])
     _check_signature(doc, report['source_signature'])
     return report

@@ -81,6 +81,18 @@
     "source_edge": "Edge15",
     "point_fraction": 0.5
   },
+  "red_plane_trim": {
+    "plane_feature": "WristParallelRedPlane",
+    "keep_sign": -1,
+    "targets": [
+      {"source_feature": "WristSideUpperJoined", "faces": ["Face1"],
+       "output_feature": "WristSideUpperRedTrim", "label": "Кисть — боковая грань, срез со стороны C1"},
+      {"source_feature": "WristRestRoundedLowerPatch", "faces": ["Face1"],
+       "output_feature": "WristLowerRoundRedTrim", "label": "Кисть — нижнее скругление, срез со стороны C1"},
+      {"source_feature": "WristRestFitted_Face3933", "faces": ["Face1"],
+       "output_feature": "WristLowerSideRedTrim", "label": "Кисть — нижняя боковая грань, срез со стороны C1"}
+    ]
+  },
   "side_transition": {
     "enabled": false,
     "left": {"feature": "WristRestFitted_Face3946", "edge": "Edge2", "face": "Face1"},
