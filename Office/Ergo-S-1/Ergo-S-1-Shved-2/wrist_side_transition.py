@@ -68,6 +68,11 @@ def make_surface(left,top,right,bottom,support_left,support_top,support_right,pl
     R,Rp,Rn=boundary(right,support_right,v)
     T,Tp,Tn=boundary(top,support_top,u)
     B,Bp,_=boundary(bottom,None,u,True)
+    n=np.array(tuple(plane_normal))
+    flat=np.abs(Rn@n)>1-1e-9
+    R[flat]-=(R[flat]@n-plane_offset)[:,None]*n
+    Rp[flat]-=(Rp[flat]@n)[:,None]*n
+    Rn[flat]=np.sign(Rn[flat]@n)[:,None]*n
     # Reconcile the micrometre-sized endpoint discrepancies of imported edges.
     d0,d1=L[0]-T[0],R[0]-T[-1]
     T+=(1-u)[:,None]*d0+u[:,None]*d1;Tp+=d1-d0
@@ -94,7 +99,6 @@ def make_surface(left,top,right,bottom,support_left,support_top,support_right,pl
     DR+=(positive-alpha)[:,None]*transverse
     DR[0],DR[-1]=Tp[-1],Bp[-1]
     DT=field(B-T,Tn,u,Lp[0],Rp[0])
-    n=np.array(tuple(plane_normal))
     DB=(1-u)[:,None]*Lp[-1]+u[:,None]*Rp[-1]+(6*u*(1-u))[:,None]*n
     DLp=np.gradient(DL,v,axis=0,edge_order=2);DRp=np.gradient(DR,v,axis=0,edge_order=2)
     DTp=np.gradient(DT,u,axis=0,edge_order=2);DBp=np.gradient(DB,u,axis=0,edge_order=2)
@@ -120,6 +124,13 @@ def make_surface(left,top,right,bottom,support_left,support_top,support_right,pl
     signed=poles@n-plane_offset
     excess=np.where(signed>1e-8,signed,0.)
     poles-=excess[:,:,None]*n
+    tail=len(v)-1
+    while tail>0 and flat[tail-1]:tail-=1
+    vk=[0.]*4+list(v[1:-1])+[1.]*4
+    for j in range(len(v)+2):
+        if vk[j]>=v[tail] and flat[-1]:
+            for i in [-2,-1]:
+                poles[i,j]-=n*(np.dot(poles[i,j],n)-plane_offset)
     surface=Part.BSplineSurface()
     surface.buildFromPolesMultsKnots([[App.Vector(*p) for p in row] for row in poles],
                                     [4]+[1]*(nu-2)+[4],[4]+[1]*(nv-2)+[4],
