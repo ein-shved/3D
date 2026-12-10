@@ -1,0 +1,30 @@
+{
+  "method": "bounded Hermite/Gregory transition",
+  "area_mm2": 8.505371302747319,
+  "continuity": [
+    {
+      "side": "left",
+      "max_gap_mm": 3.3306582636418073e-08,
+      "max_tangent_error_deg": 0.005893843143464077
+    },
+    {
+      "side": "right",
+      "max_gap_mm": 6.191886811393408e-08,
+      "max_tangent_error_deg": 0.03820357875769416
+    },
+    {
+      "side": "top",
+      "max_gap_mm": 1.170469200162096e-06,
+      "max_tangent_error_deg": 0.004075426498856669
+    }
+  ],
+  "maximum_control_correction_mm": 0.00015264397491154824,
+  "maximum_green_control_excess_mm": 9.97183269291213e-09,
+  "bounded_by_control_polygon": true,
+  "control_grid": [
+    45,
+    244
+  ],
+  "base_gap_mm": 12.954499994901163,
+  "thumb_gap_mm": 84.36283139782655
+}
