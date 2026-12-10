@@ -122,9 +122,10 @@ def circular_join(surface,incoming,outgoing,guess,radius=None,locked_incoming=No
             jacobian[:,j]=(xy(surface.value(*(z+d)))-xy(surface.value(*(z-d))))/2e-6
         return V2(*np.linalg.solve(jacobian,r*angle*np.array([-math.sin(a),math.cos(a)])))
     arc=Part.Geom2d.BSplineCurve2d()
-    arc.interpolate(Points=points,Parameters=list(ts),Tolerance=1e-10,
-                    InitialTangent=endpoint_derivative(start,a0),
-                    FinalTangent=endpoint_derivative(end,a0+angle))
+    arc.interpolate(Points=points,Parameters=list(ts),Tolerance=1e-10)
+    knots=arc.getKnots()
+    arc.setPole(2,start+endpoint_derivative(start,a0)*((knots[1]-knots[0])/arc.Degree))
+    arc.setPole(arc.NbPoles-1,end-endpoint_derivative(end,a0+angle)*((knots[-1]-knots[-2])/arc.Degree))
     errors=[]
     for t in np.linspace(0,1,501):
         p=point(arc,float(t))
