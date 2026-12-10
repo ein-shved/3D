@@ -742,5 +742,10 @@ def build_fit(doc, root, recompute=True):
         namespace['build_transition'](doc,root,fit_settings['relaxed_side_transition'])
     elif doc.getObject('WristSideRelaxedTransition'):
         doc.removeObject('WristSideRelaxedTransition')
+    if fit_settings.get('fair_side_transition'):
+        script=root/'wrist_fair_transition.py'
+        namespace={'__file__':str(script)}
+        exec(compile(script.read_text(),str(script),'exec'),namespace)
+        namespace['build_transition'](doc,root,fit_settings['fair_side_transition'])
     _check_signature(doc, report['source_signature'])
     return report

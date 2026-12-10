@@ -61,6 +61,7 @@ def make_transition(doc, root, settings):
                   shared_seam_length_mm=seam.Length,shared_seam_tangent_error_deg=max(seam_error),
                   wall_plane_error_mm=wall_error,wall_cap_angle_range_deg=[min(joint_angles),max(joint_angles)],
                   lower_boundary_fit_error_mm=fit_error,
+                  cap_transition_mm=cap.Edges[5].Length*.4,terminal_blend_mm=0.,
                   original_cap_restored=True,bop_check='passed')
     return shell,report
 
