@@ -61,7 +61,9 @@ def hermite(t):
 
 
 def make_surface(left,top,right,bottom,support_left,support_top,support_right,plane_normal,plane_offset,nu=33,nv=151):
-    u=np.linspace(0,1,nu);v=np.linspace(0,1,nv)
+    u=np.unique(np.r_[np.linspace(0,.95,31),1-np.array([.05,.02,.01,.005,.002,.001,.0005,.0002,.0001,.00005,.00002,.00001,0.])])
+    v=np.unique(np.r_[np.linspace(0,.94,142),np.linspace(.94,.99,51),np.linspace(.99,1,11)])
+    nu,nv=len(u),len(v)
     L,Lp,Ln=boundary(left,support_left,v)
     R,Rp,Rn=boundary(right,support_right,v)
     T,Tp,Tn=boundary(top,support_top,u)
