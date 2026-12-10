@@ -88,7 +88,7 @@ def build_edge(doc,settings):
     group.addObject(obj)
     obj.recompute()
     group.Visibility=True
-    obj.Visibility=True
+    obj.Visibility=settings.get('visible',True)
     if App.GuiUp:
         obj.ViewObject.LineColor=(.95,.45,.15)
         obj.ViewObject.LineWidth=3.

@@ -110,12 +110,13 @@ def build_extension(doc,root,settings,cached=None):
     report.update(base_gap_mm=shape.distToShape(doc.Body.Shape)[0],thumb_gap_mm=shape.distToShape(doc.ThumbBody.Shape)[0])
     assert report['base_gap_mm']>=.3-1e-6 and report['thumb_gap_mm']>=.3-1e-6
     source.Shape=shape
-    if 'ExtendedBoundary' not in source.PropertiesList:
-        source.addProperty('App::PropertyLinkHidden','ExtendedBoundary','Extension')
+    if 'BoundarySnapshot' not in source.PropertiesList:
+        source.addProperty('App::PropertyString','BoundarySnapshot','Extension')
         source.addProperty('App::PropertyLength','SideExtension','Extension')
+        source.setEditorMode('SideExtension',1)
+    source.BoundarySnapshot=settings['boundary_snapshot']
     preview=doc.getObject('WristSideSofterEdgePreview')
     if preview:
-        source.ExtendedBoundary=preview
         preview.Visibility=False
     source.SideExtension=report['extension_mm']
     source.recompute()

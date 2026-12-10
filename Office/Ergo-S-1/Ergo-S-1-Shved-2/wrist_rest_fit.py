@@ -684,6 +684,11 @@ def build_fit(doc, root, recompute=True):
     doc.WristRestContour.Visibility = False
     group.Visibility = True
     fit_settings = json.loads((root/'wrist-rest-fit-recipe.json').read_text())
+    if fit_settings.get('side_extension'):
+        script=root/'wrist_side_extension.py'
+        namespace={}
+        exec(compile(script.read_text(),str(script),'exec'),namespace)
+        namespace['build_extension'](doc,root,fit_settings['side_extension'])
     if fit_settings.get('rear_curve_extension',{}).get('enabled',True) and fit_settings.get('rear_curve_extension'):
         script = root/'wrist_rear_curve.py'
         namespace = {}
@@ -718,10 +723,12 @@ def build_fit(doc, root, recompute=True):
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
         namespace['build_edge'](doc,fit_settings['side_closing_edge'])
-    if fit_settings.get('side_transition'):
+    if fit_settings.get('side_transition',{}).get('enabled',True) and fit_settings.get('side_transition'):
         script=root/'wrist_side_transition.py'
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
         namespace['build_transition'](doc,root,fit_settings['side_transition'])
+    elif doc.getObject('WristSideTransition'):
+        doc.removeObject('WristSideTransition')
     _check_signature(doc, report['source_signature'])
     return report

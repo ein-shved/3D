@@ -28,6 +28,7 @@
   },
   "side_tangent_plane": true,
   "side_closing_edge": {
+    "visible": false,
     "tangent_curve": true,
     "start_tangent": {"feature": "WristRestCornerAdjusted", "edge": "Edge6"},
     "start_curvature": {"feature": "WristRestCornerAdjusted", "edge": "Edge7"},
@@ -48,10 +49,16 @@
     "corner": "Vertex7"
   },
   "side_transition": {
+    "enabled": false,
     "left": {"feature": "WristRestFitted_Face3946", "edge": "Edge2", "face": "Face1"},
     "top": {"feature": "WristRestFitted_Face3940", "edge": "Edge8", "face": "Face1"},
     "right": {"feature": "WristRestCornerAdjusted", "edge": "Edge6", "face": "Face1"},
     "bottom": {"feature": "WristSideClosingEdge", "edge": "Edge1"}
+  },
+  "side_extension": {
+    "source_feature": "WristRestFitted_Face3946",
+    "boundary_snapshot": "Reference/Wrist-Approved-Side-Boundary.brep",
+    "blend_length_mm": 12.0
   },
   "lower_contour_match": {
     "enabled": true,
