@@ -1,0 +1,38 @@
+{
+  "area_mm2": 72.04718244875522,
+  "valid": true,
+  "maximum_green_control_excess_mm": 8.881784197001252e-16,
+  "maximum_bound_correction_mm": 0.010087203012612456,
+  "control_grid": [
+    53,
+    487
+  ],
+  "cap_transition_mm": 3.0,
+  "terminal_blend_mm": 0.8,
+  "boundary_control_correction_mm": {
+    "left": 2.796211706623808e-09,
+    "right": 4.921039749916645e-06,
+    "top": 0.0
+  },
+  "continuity": {
+    "left": {
+      "maximum_gap_mm": 2.7325567253351643e-07,
+      "maximum_tangent_error_deg": 0.004040073115662506
+    },
+    "top": {
+      "maximum_gap_mm": 4.4947444624483503e-14,
+      "maximum_tangent_error_deg": 0.09898141928552064
+    },
+    "right": {
+      "maximum_gap_mm": 5.865096906092522e-07,
+      "maximum_tangent_error_deg": 90.0,
+      "rounded_tangent_error_deg": 0.018925611377359042,
+      "square_angle_range_deg": [
+        89.98331596410684,
+        90.0
+      ]
+    }
+  },
+  "base_gap_mm": 9.368726342814425,
+  "thumb_gap_mm": 84.36283139782655
+}
