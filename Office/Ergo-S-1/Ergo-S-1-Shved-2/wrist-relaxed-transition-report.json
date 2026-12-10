@@ -1,8 +1,10 @@
 {
-  "area_mm2": 72.04718244875522,
+  "area_mm2": 63.681410020273795,
   "valid": true,
-  "maximum_green_control_excess_mm": 8.881784197001252e-16,
-  "maximum_bound_correction_mm": 0.010087203012612456,
+  "bop_check": "passed",
+  "cross_tangent_scale": 0.5,
+  "maximum_green_control_excess_mm": 1.3322676295501878e-15,
+  "maximum_bound_correction_mm": 0.004029809513172999,
   "control_grid": [
     53,
     487
@@ -10,29 +12,29 @@
   "cap_transition_mm": 3.0,
   "terminal_blend_mm": 0.8,
   "boundary_control_correction_mm": {
-    "left": 2.796211706623808e-09,
-    "right": 4.921039749916645e-06,
+    "left": 2.598272708098648e-09,
+    "right": 2.4606209416688785e-06,
     "top": 0.0
   },
   "continuity": {
     "left": {
       "maximum_gap_mm": 2.7325567253351643e-07,
-      "maximum_tangent_error_deg": 0.004040073115662506
+      "maximum_tangent_error_deg": 0.004294312688852876
     },
     "top": {
-      "maximum_gap_mm": 4.4947444624483503e-14,
-      "maximum_tangent_error_deg": 0.09898141928552064
+      "maximum_gap_mm": 4.264181500047145e-14,
+      "maximum_tangent_error_deg": 0.09898141928881034
     },
     "right": {
-      "maximum_gap_mm": 5.865096906092522e-07,
+      "maximum_gap_mm": 5.865096904253056e-07,
       "maximum_tangent_error_deg": 90.0,
-      "rounded_tangent_error_deg": 0.018925611377359042,
+      "rounded_tangent_error_deg": 0.018925617578633116,
       "square_angle_range_deg": [
-        89.98331596410684,
+        89.98263053410149,
         90.0
       ]
     }
   },
-  "base_gap_mm": 9.368726342814425,
+  "base_gap_mm": 9.368726342814456,
   "thumb_gap_mm": 84.36283139782655
 }
