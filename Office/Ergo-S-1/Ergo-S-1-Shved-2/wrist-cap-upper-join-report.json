@@ -1,0 +1,14 @@
+{
+  "method": "two native surfaces, one shared BRep edge",
+  "original_side_feature": "WristRestCornerAdjusted",
+  "original_upper_feature": "WristRestFitted_Face3940",
+  "join_tolerance_mm": 0.001,
+  "curve_tolerance_mm": 0.002,
+  "face_count": 2,
+  "edge_count": 16,
+  "shared_edge_count": 1,
+  "shared_edge_length_mm": 30.265904297346538,
+  "area_mm2": 778.3393678817631,
+  "bop_check": "passed",
+  "supports_preserved": true
+}
