@@ -75,6 +75,12 @@
     "join_tolerance_mm": 0.001,
     "curve_tolerance_mm": 0.002
   },
+  "parallel_red_plane": {
+    "reference_plane": "WristSideTangentPlane",
+    "source_feature": "WristSideUpperJoined",
+    "source_edge": "Edge15",
+    "point_fraction": 0.5
+  },
   "side_transition": {
     "enabled": false,
     "left": {"feature": "WristRestFitted_Face3946", "edge": "Edge2", "face": "Face1"},

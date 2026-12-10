@@ -754,5 +754,10 @@ def build_fit(doc, root, recompute=True):
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
         namespace['build_join'](doc,root,fit_settings['cap_upper_join'])
+    if fit_settings.get('parallel_red_plane'):
+        script=root/'wrist_parallel_red_plane.py'
+        namespace={}
+        exec(compile(script.read_text(),str(script),'exec'),namespace)
+        namespace['build_plane'](doc,root,fit_settings['parallel_red_plane'])
     _check_signature(doc, report['source_signature'])
     return report

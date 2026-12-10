@@ -1,0 +1,18 @@
+{
+  "reference_plane": "WristSideTangentPlane",
+  "source_edge": "WristSideUpperJoined.Edge15",
+  "point_fraction": 0.5,
+  "through_point": [
+    4.190703562510805,
+    80.40246753334938,
+    25.639617632434973
+  ],
+  "normal": [
+    -0.9929521785979152,
+    0.025922183581464232,
+    -0.11564606096198468
+  ],
+  "signed_offset_mm": -2.9219133737595433,
+  "parallel_error_deg": 0.0,
+  "point_deviation_mm": 1.1102230246251565e-15
+}
