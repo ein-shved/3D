@@ -1,0 +1,32 @@
+{
+  "method": "same supporting surface; C2 spline connector and tangent conic corner",
+  "radius_mm": 2.0,
+  "corner_setback_mm": 2.0856674307353598,
+  "max_tangent_error_deg": 5.272683443838961e-10,
+  "max_plane_deviation_mm": 6.351911441271341e-08,
+  "original_area_mm2": 628.2539668326594,
+  "area_mm2": 626.0072866711356,
+  "face_count": 1,
+  "support_surface_preserved": true,
+  "corner_original_point": [
+    2.891841982815915,
+    102.06449207867553,
+    16.381377856788212
+  ],
+  "rounded_edge_points": [
+    [
+      2.78503933395608,
+      100.60207726854675,
+      16.970597561463755
+    ],
+    [
+      4.965723915488455,
+      101.87948264362853,
+      16.502812410627
+    ]
+  ],
+  "source_feature": "WristRestFitted_Face2208",
+  "neighbor_joint_rebuilt": false,
+  "base_gap_mm": 8.377941929921212,
+  "thumb_gap_mm": 54.60945589649073
+}
