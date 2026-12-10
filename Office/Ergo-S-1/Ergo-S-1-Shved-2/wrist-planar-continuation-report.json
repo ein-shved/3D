@@ -1,0 +1,18 @@
+{
+  "length_mm": 17.446613213462967,
+  "start": [
+    1.6243907943507827,
+    82.44195456656361,
+    22.86546726625979
+  ],
+  "end": [
+    3.1403703073908837,
+    96.70896706610117,
+    13.04703476844209
+  ],
+  "maximum_plane_error_mm": 1.828395629344115e-10,
+  "tangent_join_error_deg": 0.0,
+  "target_angle_deg": 90.0,
+  "target_fraction_by_length": 0.5,
+  "no_inflections": true
+}

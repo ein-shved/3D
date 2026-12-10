@@ -86,7 +86,7 @@ def build_continuation(doc, root, settings):
         'length_mm': shape.Length,
         'start': list(start), 'end': list(end),
         'maximum_plane_error_mm': maximum_plane_error,
-        'tangent_join_error_deg': math.degrees(initial.getAngle(curve.tangent(0)[0])),
+        'tangent_join_error_deg': math.degrees(initial.getAngle(shape.tangentAt(0))),
         'target_angle_deg': math.degrees(final.getAngle(destination.tangentAt(target_parameter))),
         'target_fraction_by_length': fraction,
         'no_inflections': True,
