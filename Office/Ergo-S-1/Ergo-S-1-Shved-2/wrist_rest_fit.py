@@ -735,10 +735,12 @@ def build_fit(doc, root, recompute=True):
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
         namespace['build_continuation'](doc,root,fit_settings['side_planar_continuation'])
-    if fit_settings.get('relaxed_side_transition'):
+    if fit_settings.get('relaxed_side_transition',{}).get('enabled',True) and fit_settings.get('relaxed_side_transition'):
         script=root/'wrist_relaxed_transition.py'
         namespace={'__file__':str(script)}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
         namespace['build_transition'](doc,root,fit_settings['relaxed_side_transition'])
+    elif doc.getObject('WristSideRelaxedTransition'):
+        doc.removeObject('WristSideRelaxedTransition')
     _check_signature(doc, report['source_signature'])
     return report
