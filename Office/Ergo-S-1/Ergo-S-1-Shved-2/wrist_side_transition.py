@@ -42,7 +42,14 @@ def boundary(edge,support,parameters,reverse=False):
         pc,_,_=support.curveOnSurface(edge)
     for f in parameters:
         t=high+scale*f if reverse else low+scale*f
-        p,d=edge.Curve.getD1(float(t))
+        if support:
+            uv=pc.value(float(t));p=support.Surface.value(uv.x,uv.y)
+            step=(high-low)*1e-5
+            ta=max(low,float(t)-step);tb=min(high,float(t)+step)
+            a,b=pc.value(ta),pc.value(tb)
+            d=(support.Surface.value(b.x,b.y)-support.Surface.value(a.x,a.y))/(tb-ta)
+        else:
+            p,d=edge.Curve.getD1(float(t))
         points.append(tuple(p));derivatives.append(tuple(d*scale))
         if support:
             uv=pc.value(float(t));normals.append(tuple(support.normalAt(uv.x,uv.y)))
@@ -65,12 +72,16 @@ def make_surface(left,top,right,bottom,support_left,support_top,support_right,pl
     d0,d1=L[-1]-B[0],R[-1]-B[-1]
     B+=(1-u)[:,None]*d0+u[:,None]*d1;Bp+=d1-d0
     chord=R-L
-    DL=chord-Ln*np.sum(chord*Ln,axis=1)[:,None]
-    DR=chord-Rn*np.sum(chord*Rn,axis=1)[:,None]
-    DL[0],DL[-1]=Tp[0],Bp[0]
-    DR[0],DR[-1]=Tp[-1],Bp[-1]
-    DT=B-T;DT-=Tn*np.sum(DT*Tn,axis=1)[:,None]
-    DT[0],DT[-1]=Lp[0],Rp[0]
+    def field(values,normals,parameters,start,end):
+        projected=values-normals*np.sum(values*normals,axis=1)[:,None]
+        h0=2*parameters**3-3*parameters**2+1;h1=1-h0
+        values=values+h0[:,None]*(start-projected[0])+h1[:,None]*(end-projected[-1])
+        projected=values-normals*np.sum(values*normals,axis=1)[:,None]
+        projected[0],projected[-1]=start,end
+        return projected
+    DL=field(chord,Ln,v,Tp[0],Bp[0])
+    DR=field(chord,Rn,v,Tp[-1],Bp[-1])
+    DT=field(B-T,Tn,u,Lp[0],Rp[0])
     n=np.array(tuple(plane_normal))
     DB=(1-u)[:,None]*Lp[-1]+u[:,None]*Rp[-1]+(6*u*(1-u))[:,None]*n
     DLp=np.gradient(DL,v,axis=0,edge_order=2);DRp=np.gradient(DR,v,axis=0,edge_order=2)
