@@ -52,6 +52,9 @@ def compute_trim(doc,settings):
     normal=plane.Shape.Faces[0].normalAt(0,0)
     normal.normalize()
     keep_normal=normal*settings['keep_sign']
+    # Anatomical left is the C1 side; retain the main keyboard and thumb side.
+    assert keep_normal.dot(doc.Body.Shape.Solids[0].CenterOfMass-anchor)>0
+    assert keep_normal.dot(doc.ThumbBody.Shape.Solids[0].CenterOfMass-anchor)>0
     u=plane.Shape.Vertexes[1].Point-plane.Shape.Vertexes[0].Point
     u-=normal*u.dot(normal)
     u.normalize()
