@@ -708,5 +708,10 @@ def build_fit(doc, root, recompute=True):
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
         namespace['apply_lower'](doc,root,fit_settings['lower_contour_match'],_fit_selected_region)
+    if fit_settings.get('side_closing_edge'):
+        script=root/'wrist_closing_edge.py'
+        namespace={}
+        exec(compile(script.read_text(),str(script),'exec'),namespace)
+        namespace['build_edge'](doc,fit_settings['side_closing_edge'])
     _check_signature(doc, report['source_signature'])
     return report

@@ -27,6 +27,10 @@
     "target_fraction": 0.5
   },
   "side_tangent_plane": true,
+  "side_closing_edge": {
+    "start": {"feature": "WristRestContourBlend", "vertex": "Vertex7"},
+    "end": {"feature": "WristRestFitted_Face3946", "vertex": "Vertex3"}
+  },
   "side_plane_trim": {
     "source_faces": ["Face2208"]
   },
