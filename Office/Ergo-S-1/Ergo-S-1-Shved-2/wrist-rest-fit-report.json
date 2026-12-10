@@ -1,5 +1,11 @@
 {
   "status": "complete",
+  "deferred_contour_seams": [
+    [
+      "Face2208",
+      "Face3933"
+    ]
+  ],
   "all_surfaces_checked": true,
   "seams": [
     {
@@ -225,14 +231,6 @@
       ],
       "retained_length_mm": 5.4224750834378685,
       "length_mismatch_mm": 0.0
-    },
-    {
-      "source_faces": [
-        "Face3933",
-        "Face2208"
-      ],
-      "retained_length_mm": 45.90711703211084,
-      "length_mismatch_mm": 0.0
     }
   ],
   "rejected_local_pocket_method_disabled": true,
@@ -394,18 +392,6 @@
         "max_plane_deviation_mm": 3.1086244689504383e-15,
         "support_surface_preserved": true,
         "face_count": 1
-      },
-      {
-        "source_face": "Face3933",
-        "original_area_mm2": 487.0934758154891,
-        "area_mm2": 455.17322455166595,
-        "removed_area_mm2": 31.92025126382316,
-        "plane_edge_indices": [
-          8
-        ],
-        "max_plane_deviation_mm": 2.6645352591003757e-15,
-        "support_surface_preserved": true,
-        "face_count": 1
       }
     ]
   },
@@ -559,7 +545,7 @@
       "face_count": 1,
       "shell": false,
       "added_mating_faces": 0,
-      "area_mm2": 455.17322455166595,
+      "area_mm2": 487.0934758154891,
       "fit_method": "whole_surface_retrim",
       "base_gap_mm": 0.2999999999999763,
       "thumb_gap_mm": 60.29751408817898
