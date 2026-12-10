@@ -56,6 +56,7 @@ def adjust_cap(face,normal,height,corner):
         for i in range(4):
             if 0<=k-i<=3:elevated[k,i]=math.comb(3,i)*math.comb(3,k-i)/math.comb(6,k)
     result=np.zeros((6*(len(ku)-1)+1,6*(len(kv)-1)+1,3))
+    shift_bound=0.
     for a in range(len(ku)-1):
         for b in range(len(kv)-1):
             p=original[3*a:3*a+4,3*b:3*b+4]
@@ -70,6 +71,7 @@ def adjust_cap(face,normal,height,corner):
                                    math.comb(3,j)*math.comb(3,y)/math.comb(6,l))
                             product[k,l]+=scale*g[i,j]*bu[3*a+x]*bv[3*b+y]
             patch=np.einsum('ki,ijc,lj->klc',elevated,p,elevated)-product[:,:,None]*n
+            shift_bound=max(shift_bound,float(np.abs(product).max()))
             result[6*a:6*a+7,6*b:6*b+7]=patch
     modified=Part.BSplineSurface()
     modified.buildFromPolesMultsKnots(
@@ -91,6 +93,7 @@ def adjust_cap(face,normal,height,corner):
                 green_plane_normal=list(normal),green_plane_offset_mm=height,
                 corner=list(corner),corner_displacement_mm=(modified.value(*uv)-corner).Length,
                 original_area_mm2=face.Area,area_mm2=output.Area,
+                maximum_displacement_bound_mm=shift_bound,
                 bounds_preserved_by_nonnegative_spline_product=True)
     return output,report
 
