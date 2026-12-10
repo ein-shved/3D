@@ -7,7 +7,7 @@ import Part
 from pathlib import Path
 
 
-def make_transition(shapes, cross_tangent_scale=.5):
+def make_transition(shapes, cross_tangent_scale=.5, corner_only=False):
     namespace = {}
     helper = Path(__file__).with_name('wrist_side_transition.py')
     exec(compile(helper.read_text(), str(helper), 'exec'), namespace)
@@ -16,8 +16,13 @@ def make_transition(shapes, cross_tangent_scale=.5):
     side, upper, cap, lower, continuation, plane = shapes
     left = [side.Edges[1], continuation.Edges[0]]
     right = [cap.Edges[5], cap.Edges[6]]
+    if corner_only:
+        left, right = left[:1], right[:1]
     top = upper.Edges[7]
     bottom = lower.Edges[3]
+    if corner_only:
+        bottom = Part.makeLine(left[0].valueAt(left[0].LastParameter),
+                               right[0].valueAt(right[0].LastParameter))
     n = np.array(tuple(plane.Faces[0].normalAt(0, 0)))
     h = float(n @ np.array(tuple(plane.Vertexes[0].Point)))
     llen = sum(e.Length for e in left)
@@ -31,6 +36,10 @@ def make_transition(shapes, cross_tangent_scale=.5):
                          for d in [.0005, .001, .002, .005, .01, .02, .05, .1, .2, .4, .8]
                          if 0 < s + sign * d / rlen < 1]])
     nu, nv = len(u), len(v)
+    if corner_only:
+        u = np.unique(np.r_[np.linspace(0, 1, 33), .001, .005, .01, .02, .98, .99, .995, .999])
+        v = np.unique(np.r_[np.linspace(0, 1, 81), .001, .005, .995, .999])
+        nu, nv = len(u), len(v)
 
     def chain(edges, support, values, total, split):
         points, tangents, normals = [], [], []
@@ -59,6 +68,9 @@ def make_transition(shapes, cross_tangent_scale=.5):
     target_parameter = bottom.getParameterByLength(bottom.Length * .5)
     end_parameter = bottom.FirstParameter
     span = end_parameter - target_parameter
+    if corner_only:
+        target_parameter, end_parameter = bottom.FirstParameter, bottom.LastParameter
+        span = end_parameter-target_parameter
     for value in u:
         parameter = top.FirstParameter + value * (top.LastParameter - top.FirstParameter)
         p, tangent = top.Curve.getD1(float(parameter))
@@ -82,6 +94,13 @@ def make_transition(shapes, cross_tangent_scale=.5):
         return projected
 
     chord = R-L
+    if corner_only:
+        # Follow the round initially; let its last portion blend into the flat
+        # wall instead of enforcing tangency to the cap at the square joint.
+        weight = np.clip((v-.60)/.40, 0., 1.)
+        weight = weight**3*(10+weight*(-15+6*weight))
+        Rn = (1-weight)[:, None]*Rn+weight[:, None]*n
+        Rn /= np.linalg.norm(Rn, axis=1)[:, None]
     DL = field(chord, Ln, v, Tp[0], Bp[0])
     DR = field(chord, Rn, v, Tp[-1], Bp[-1])
     tangent = Rp / np.linalg.norm(Rp, axis=1)[:, None]
@@ -99,9 +118,13 @@ def make_transition(shapes, cross_tangent_scale=.5):
         x = np.clip(x, 0., 1.)
         return x*x*x*(10+x*(-15+6*x))
     weight = smoothstep((v-split_r)*rlen/3.)
+    if corner_only:
+        weight = np.zeros_like(v)
     DR = (1-weight)[:, None]*DR + weight[:, None]*square
     # At the last corner the two boundary curves themselves fix the plane.
     terminal = smoothstep((v-(1-.8/rlen))*rlen/.8)
+    if corner_only:
+        terminal = np.zeros_like(v)
     DR = (1-terminal)[:, None]*DR + terminal[:, None]*Bp[-1]
     DR[0], DR[-1] = Tp[-1], Bp[-1]
     # Boundary directions set G1 and the square joint. Their magnitudes are
@@ -166,9 +189,12 @@ def make_transition(shapes, cross_tangent_scale=.5):
             gaps.append((p-App.Vector(*points[i])).Length); angles.append(angle)
         checks[key] = dict(maximum_gap_mm=max(gaps), maximum_tangent_error_deg=max(angles))
         if key=='right':
-            checks[key]['rounded_tangent_error_deg'] = max(a for a, t in zip(angles, parameters) if t<split_r-1e-5)
-            checks[key]['square_angle_range_deg'] = [min(a for a,t in zip(angles, parameters) if split_r+3./rlen<t<1-.8/rlen),
-                                                     max(a for a,t in zip(angles, parameters) if split_r+3./rlen<t<1-.8/rlen)]
+            if corner_only:
+                checks[key]['rounded_tangent_error_deg'] = max(a for a, t in zip(angles, parameters) if t<=.6)
+            else:
+                checks[key]['rounded_tangent_error_deg'] = max(a for a, t in zip(angles, parameters) if t<split_r-1e-5)
+                checks[key]['square_angle_range_deg'] = [min(a for a,t in zip(angles, parameters) if split_r+3./rlen<t<1-.8/rlen),
+                                                         max(a for a,t in zip(angles, parameters) if split_r+3./rlen<t<1-.8/rlen)]
     report['continuity'] = checks
     return face, report
 

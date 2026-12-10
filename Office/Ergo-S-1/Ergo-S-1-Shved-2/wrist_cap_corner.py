@@ -103,7 +103,11 @@ def build_corner(doc,root,settings,cached=None):
     corner=source.Shape.getElement(settings['corner']).Point
     profile=json.loads((root/'wrist-rest-fit-report.json').read_text())['front_round']
     normal=App.Vector(*profile['terminal_side_plane_normal'])
-    if cached is None:
+    if settings.get('native_corner'):
+        shape=source.Shape.copy()
+        report=dict(method='original rounded cap; obsolete local flattening removed',
+                    native_corner=True,area_mm2=shape.Area)
+    elif cached is None:
         shape,report=adjust_cap(source.Shape.Faces[0],normal,profile['terminal_side_plane_offset'],corner)
     else:
         shape,report=cached
@@ -112,6 +116,8 @@ def build_corner(doc,root,settings,cached=None):
         obj=doc.addObject('Part::Feature','WristRestCornerAdjusted')
         obj.addProperty('App::PropertyLinkSubHidden','SourceFace','Source')
     obj.Label='Кисть — локальный переход у бокового угла'
+    if settings.get('native_corner'):
+        obj.Label='Кисть — боковая грань с исходным скруглением'
     obj.SourceFace=(source,['Face1'])
     obj.Shape=shape
     obj.recompute()
