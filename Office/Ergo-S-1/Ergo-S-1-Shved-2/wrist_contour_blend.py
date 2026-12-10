@@ -180,7 +180,7 @@ def build_contour(doc,root,settings):
         obj.ViewObject.Transparency=source.ViewObject.Transparency
         obj.ViewObject.LineColor=source.ViewObject.LineColor
         obj.ViewObject.LineWidth=source.ViewObject.LineWidth
-        obj.ViewObject.Deviation=.1
+        obj.ViewObject.Deviation=.02
     report.update(source_feature=source.Name,
                   neighbor_joint_rebuilt=False,
                   base_gap_mm=shape.distToShape(doc.Body.Shape)[0],

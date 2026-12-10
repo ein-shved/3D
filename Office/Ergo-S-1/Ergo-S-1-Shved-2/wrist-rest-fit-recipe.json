@@ -32,8 +32,7 @@
   },
   "contour_blend": {
     "source_feature": "WristRestFitted_Face2208",
-    "radius_mm": 2.0,
-    "tangent_blend_parameter": 0.12
+    "radius_mm": 2.0
   },
   "removed_source_faces": ["Face3934"],
   "regions": [
