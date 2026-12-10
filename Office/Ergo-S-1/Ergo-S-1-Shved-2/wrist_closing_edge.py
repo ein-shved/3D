@@ -52,8 +52,23 @@ def build_edge(doc,settings):
             speed0=max(minimum,(rhs0-dot*speed1)/2)
         assert speed0>0 and speed1>0
         curve=Part.BSplineCurve()
-        curve.buildFromPolesMultsKnots([start,start+initial*(speed0/3),
-                                       end-final*(speed1/3),end],[4,4],[0.,1.],False,3)
+        if settings.get('start_curvature'):
+            reference=settings['start_curvature']
+            first_edge=doc.getObject(reference['feature']).Shape.getElement(reference['edge'])
+            def curvature(source,point):
+                t=min([source.FirstParameter,source.LastParameter],key=lambda t:(source.valueAt(t)-point).Length)
+                _,first,second=source.Curve.getD2(t)
+                value=(second-first*(second.dot(first)/first.dot(first)))/first.dot(first)
+                return value-normal*value.dot(normal)
+            a0=curvature(first_edge,start)*(speed0*speed0)
+            a1=curvature(edge,end)*(speed1*speed1)
+            p1=start+initial*(speed0/5)
+            p4=end-final*(speed1/5)
+            poles=[start,p1,p1*2-start+a0/20,p4*2-end+a1/20,p4,end]
+            curve.buildFromPolesMultsKnots(poles,[6,6],[0.,1.],False,5)
+        else:
+            curve.buildFromPolesMultsKnots([start,start+initial*(speed0/3),
+                                           end-final*(speed1/3),end],[4,4],[0.,1.],False,3)
         obj.Shape=curve.toShape()
     else:
         obj.Shape=Part.makeLine(start,end)
