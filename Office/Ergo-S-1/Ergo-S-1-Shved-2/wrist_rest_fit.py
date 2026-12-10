@@ -703,6 +703,11 @@ def build_fit(doc, root, recompute=True):
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
         namespace['build_contour'](doc,root,fit_settings['contour_blend'])
+    if fit_settings.get('cap_corner_adjustment'):
+        script=root/'wrist_cap_corner.py'
+        namespace={}
+        exec(compile(script.read_text(),str(script),'exec'),namespace)
+        namespace['build_corner'](doc,root,fit_settings['cap_corner_adjustment'])
     if fit_settings.get('lower_contour_match',{}).get('enabled',True) and fit_settings.get('lower_contour_match'):
         script=root/'wrist_lower_extrusion.py'
         namespace={}
@@ -713,5 +718,10 @@ def build_fit(doc, root, recompute=True):
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
         namespace['build_edge'](doc,fit_settings['side_closing_edge'])
+    if fit_settings.get('side_transition'):
+        script=root/'wrist_side_transition.py'
+        namespace={}
+        exec(compile(script.read_text(),str(script),'exec'),namespace)
+        namespace['build_transition'](doc,root,fit_settings['side_transition'])
     _check_signature(doc, report['source_signature'])
     return report

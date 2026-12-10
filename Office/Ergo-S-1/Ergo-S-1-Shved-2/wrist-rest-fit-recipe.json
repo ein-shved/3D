@@ -29,11 +29,11 @@
   "side_tangent_plane": true,
   "side_closing_edge": {
     "tangent_curve": true,
-    "start_tangent": {"feature": "WristRestContourBlend", "edge": "Edge6"},
-    "start_curvature": {"feature": "WristRestContourBlend", "edge": "Edge7"},
-    "start_support": {"feature": "WristRestContourBlend", "face": "Face1"},
+    "start_tangent": {"feature": "WristRestCornerAdjusted", "edge": "Edge6"},
+    "start_curvature": {"feature": "WristRestCornerAdjusted", "edge": "Edge7"},
+    "start_support": {"feature": "WristRestCornerAdjusted", "face": "Face1"},
     "end_tangent": {"feature": "WristRestFitted_Face3946", "edge": "Edge3"},
-    "start": {"feature": "WristRestContourBlend", "vertex": "Vertex7"},
+    "start": {"feature": "WristRestCornerAdjusted", "vertex": "Vertex7"},
     "end": {"feature": "WristRestFitted_Face3946", "vertex": "Vertex3"}
   },
   "side_plane_trim": {
@@ -43,11 +43,21 @@
     "source_feature": "WristRestFitted_Face2208",
     "radius_mm": 2.0
   },
+  "cap_corner_adjustment": {
+    "source_feature": "WristRestContourBlend",
+    "corner": "Vertex7"
+  },
+  "side_transition": {
+    "left": {"feature": "WristRestFitted_Face3946", "edge": "Edge2", "face": "Face1"},
+    "top": {"feature": "WristRestFitted_Face3940", "edge": "Edge8", "face": "Face1"},
+    "right": {"feature": "WristRestCornerAdjusted", "edge": "Edge6", "face": "Face1"},
+    "bottom": {"feature": "WristSideClosingEdge", "edge": "Edge1"}
+  },
   "lower_contour_match": {
     "enabled": true,
     "side_edges_parallel_to_green": true,
     "source_feature": "WristRestFitted_Face3933",
-    "upper_feature": "WristRestContourBlend",
+    "upper_feature": "WristRestCornerAdjusted",
     "upper_edges": [8],
     "generator_extent": 1.6
   },

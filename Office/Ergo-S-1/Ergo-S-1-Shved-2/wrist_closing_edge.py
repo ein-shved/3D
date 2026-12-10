@@ -22,6 +22,12 @@ def build_edge(doc,settings):
         support=doc.getObject(settings['start_support']['feature']).Shape.getElement(settings['start_support']['face'])
         support_normal=support.normalAt(*support.Surface.parameter(start))
         initial=support_normal.cross(normal)
+        if initial.Length<1e-6:
+            tangent_ref=settings['start_tangent']
+            incoming=doc.getObject(tangent_ref['feature']).Shape.getElement(tangent_ref['edge'])
+            parameter=min([incoming.FirstParameter,incoming.LastParameter],key=lambda t:(incoming.valueAt(t)-start).Length)
+            initial=incoming.tangentAt(parameter)
+            initial-=normal*initial.dot(normal)
         initial.normalize()
         reference=settings.get('start_tangent')
         if reference:

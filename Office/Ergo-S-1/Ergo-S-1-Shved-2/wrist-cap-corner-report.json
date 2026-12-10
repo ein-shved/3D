@@ -7,12 +7,13 @@
   ],
   "green_plane_offset_mm": -2.120168118453959,
   "corner": [
-    1.54321610221592,
+    1.5432161022159203,
     83.60633537444367,
     23.823440926544123
   ],
-  "corner_displacement_mm": 1.457100046754447e-10,
+  "corner_displacement_mm": 1.4571443554400845e-10,
   "original_area_mm2": 626.0299257482367,
-  "area_mm2": 626.0765755745713,
+  "area_mm2": 626.0765755745718,
+  "maximum_displacement_bound_mm": 0.2558814764095203,
   "bounds_preserved_by_nonnegative_spline_product": true
 }

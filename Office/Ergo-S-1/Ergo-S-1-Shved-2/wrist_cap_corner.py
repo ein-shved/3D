@@ -98,12 +98,15 @@ def adjust_cap(face,normal,height,corner):
     return output,report
 
 
-def build_corner(doc,root,settings):
+def build_corner(doc,root,settings,cached=None):
     source=doc.getObject(settings['source_feature'])
     corner=source.Shape.getElement(settings['corner']).Point
     profile=json.loads((root/'wrist-rest-fit-report.json').read_text())['front_round']
     normal=App.Vector(*profile['terminal_side_plane_normal'])
-    shape,report=adjust_cap(source.Shape.Faces[0],normal,profile['terminal_side_plane_offset'],corner)
+    if cached is None:
+        shape,report=adjust_cap(source.Shape.Faces[0],normal,profile['terminal_side_plane_offset'],corner)
+    else:
+        shape,report=cached
     obj=doc.getObject('WristRestCornerAdjusted')
     if obj is None:
         obj=doc.addObject('Part::Feature','WristRestCornerAdjusted')

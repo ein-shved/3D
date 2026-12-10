@@ -1,5 +1,6 @@
 """Bounded four-sided transition with boundary tangent-plane constraints."""
 import math
+import json
 import numpy as np
 import FreeCAD as App
 import Part
@@ -157,3 +158,55 @@ def make_surface(left,top,right,bottom,support_left,support_top,support_right,pl
                 maximum_green_control_excess_mm=float(np.max(poles@n-plane_offset)),
                 bounded_by_control_polygon=True,control_grid=[nu+2,nv+2])
     return face,report
+
+
+def build_transition(doc,root,settings,cached=None):
+    def edge(key):
+        ref=settings[key]
+        return doc.getObject(ref['feature']).Shape.getElement(ref['edge'])
+    def support(key):
+        ref=settings[key]
+        return doc.getObject(ref['feature']).Shape.getElement(ref['face'])
+    profile=json.loads((root/'wrist-rest-fit-report.json').read_text())['front_round']
+    if cached is None:
+        shape,report=make_surface(edge('left'),edge('top'),edge('right'),edge('bottom'),
+                                  support('left'),support('top'),support('right'),
+                                  App.Vector(*profile['terminal_side_plane_normal']),
+                                  profile['terminal_side_plane_offset'])
+    else:
+        shape,report=cached
+    assert shape.isValid() and len(shape.Faces)==1
+    assert report['maximum_green_control_excess_mm']<1e-7
+    assert all(c['max_gap_mm']<1e-4 and c['max_tangent_error_deg']<.1 for c in report['continuity'])
+    obj=doc.getObject('WristSideTransition')
+    if obj is None:
+        obj=doc.addObject('Part::Feature','WristSideTransition')
+        obj.addProperty('App::PropertyLinkSubList','BoundaryEdges','Source')
+        obj.addProperty('App::PropertyLinkSubList','AdjacentFaces','Source')
+        obj.addProperty('App::PropertyLinkSubHidden','LimitPlane','Source')
+        obj.addProperty('App::PropertyLength','MaximumBoundaryGap','Measurements')
+        obj.addProperty('App::PropertyAngle','MaximumTangentError','Measurements')
+        for name in ['MaximumBoundaryGap','MaximumTangentError']:
+            obj.setEditorMode(name,1)
+    obj.Label='Кисть — плавная боковая переходная грань'
+    obj.Shape=shape
+    obj.BoundaryEdges=[(doc.getObject(settings[k]['feature']),[settings[k]['edge']]) for k in ['left','top','right','bottom']]
+    obj.AdjacentFaces=[(doc.getObject(settings[k]['feature']),[settings[k]['face']]) for k in ['left','top','right']]
+    obj.LimitPlane=(doc.WristSideTangentPlane,['Face1'])
+    obj.MaximumBoundaryGap=max(c['max_gap_mm'] for c in report['continuity'])
+    obj.MaximumTangentError=max(c['max_tangent_error_deg'] for c in report['continuity'])
+    obj.recompute()
+    doc.WristRestFittedSurfaces.addObject(obj)
+    obj.Visibility=True
+    doc.WristSideClosingEdge.Visibility=False
+    if App.GuiUp:
+        source=doc.getObject(settings['right']['feature'])
+        obj.ViewObject.ShapeAppearance=source.ViewObject.ShapeAppearance
+        obj.ViewObject.Transparency=source.ViewObject.Transparency
+        obj.ViewObject.LineColor=source.ViewObject.LineColor
+        obj.ViewObject.LineWidth=1.5
+        obj.ViewObject.Deviation=.02
+    report.update(base_gap_mm=shape.distToShape(doc.Body.Shape)[0],thumb_gap_mm=shape.distToShape(doc.ThumbBody.Shape)[0])
+    assert report['base_gap_mm']>=.3-1e-6 and report['thumb_gap_mm']>=.3-1e-6
+    (root/'wrist-side-transition-report.json').write_text(json.dumps(report,indent=2)+'\n')
+    return obj,report
