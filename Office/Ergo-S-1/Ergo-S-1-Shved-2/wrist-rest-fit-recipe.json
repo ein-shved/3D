@@ -69,6 +69,12 @@
     "source_feature": "WristRestContourBlend",
     "corner": "Vertex7"
   },
+  "cap_upper_join": {
+    "side_feature": "WristRestCornerAdjusted",
+    "upper_feature": "WristRestFitted_Face3940",
+    "join_tolerance_mm": 0.001,
+    "curve_tolerance_mm": 0.002
+  },
   "side_transition": {
     "enabled": false,
     "left": {"feature": "WristRestFitted_Face3946", "edge": "Edge2", "face": "Face1"},

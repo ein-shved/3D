@@ -749,5 +749,10 @@ def build_fit(doc, root, recompute=True):
         namespace['build_transition'](doc,root,fit_settings['fair_side_transition'])
     elif doc.getObject('WristSideFairTransition'):
         doc.removeObject('WristSideFairTransition')
+    if fit_settings.get('cap_upper_join'):
+        script=root/'wrist_cap_upper_join.py'
+        namespace={}
+        exec(compile(script.read_text(),str(script),'exec'),namespace)
+        namespace['build_join'](doc,root,fit_settings['cap_upper_join'])
     _check_signature(doc, report['source_signature'])
     return report
