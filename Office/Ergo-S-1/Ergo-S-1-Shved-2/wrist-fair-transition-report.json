@@ -1,0 +1,50 @@
+{
+  "area_mm2": 57.68068681960455,
+  "valid": true,
+  "bop_check": "passed",
+  "cross_tangent_scale": 0.5,
+  "maximum_green_control_excess_mm": 8.881784197001252e-16,
+  "maximum_bound_correction_mm": 8.899591552591346e-08,
+  "control_grid": [
+    43,
+    87
+  ],
+  "cap_transition_mm": 3.0,
+  "terminal_blend_mm": 0.8,
+  "boundary_control_correction_mm": {
+    "left": 4.75175454539567e-14,
+    "right": 1.4570389339496614e-10,
+    "top": 0.0
+  },
+  "continuity": {
+    "left": {
+      "maximum_gap_mm": 9.574309137586274e-09,
+      "maximum_tangent_error_deg": 0.005009283855931789
+    },
+    "top": {
+      "maximum_gap_mm": 2.865666069755988e-14,
+      "maximum_tangent_error_deg": 0.09804802178092352
+    },
+    "right": {
+      "maximum_gap_mm": 1.4586272118489639e-08,
+      "maximum_tangent_error_deg": 89.88750137319448,
+      "rounded_tangent_error_deg": 0.0001723207625250697
+    }
+  },
+  "method": "short rounded patch and planar green-plane wall",
+  "rounded_area_mm2": 6.22314965044212,
+  "wall_area_mm2": 51.457537169162435,
+  "face_count": 2,
+  "edge_count": 7,
+  "shared_seam_length_mm": 1.509995208668266,
+  "shared_seam_tangent_error_deg": 0.0002608130014649652,
+  "wall_plane_error_mm": 1.8286383518528737e-10,
+  "wall_cap_angle_range_deg": [
+    84.82000039699531,
+    85.4173102816386
+  ],
+  "lower_boundary_fit_error_mm": 1.8793766154329632e-07,
+  "original_cap_restored": true,
+  "base_gap_mm": 9.368726342962084,
+  "thumb_gap_mm": 84.36283139782655
+}
