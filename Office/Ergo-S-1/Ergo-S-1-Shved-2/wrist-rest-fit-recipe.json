@@ -28,7 +28,8 @@
   },
   "side_tangent_plane": true,
   "relaxed_side_transition": {
-    "enabled": false,
+    "enabled": true,
+    "cross_tangent_scale": 0.5,
     "source_features": [
       "WristRestFitted_Face3946",
       "WristRestFitted_Face3940",

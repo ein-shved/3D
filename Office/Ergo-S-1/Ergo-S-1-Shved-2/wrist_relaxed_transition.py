@@ -7,7 +7,7 @@ import Part
 from pathlib import Path
 
 
-def make_transition(shapes):
+def make_transition(shapes, cross_tangent_scale=.5):
     namespace = {}
     helper = Path(__file__).with_name('wrist_side_transition.py')
     exec(compile(helper.read_text(), str(helper), 'exec'), namespace)
@@ -104,6 +104,14 @@ def make_transition(shapes):
     terminal = smoothstep((v-(1-.8/rlen))*rlen/.8)
     DR = (1-terminal)[:, None]*DR + terminal[:, None]*Bp[-1]
     DR[0], DR[-1] = Tp[-1], Bp[-1]
+    # Boundary directions set G1 and the square joint. Their magnitudes are
+    # independent shape controls: full chord speeds fold this narrow strip.
+    # Shorter handles retain all boundary tangent planes and prevent that fold.
+    assert 0 < cross_tangent_scale <= .75
+    envelope = 1-np.exp(-(v/.05)**2)-np.exp(-((1-v)/.05)**2)
+    scale = 1+(cross_tangent_scale-1)*envelope
+    DL *= scale[:, None]
+    DR *= scale[:, None]
     DT = field(B-T, Tn, u, Lp[0], Rp[0])
     DB = (1-u)[:, None]*Lp[-1] + u[:, None]*Rp[-1]
     DB -= (DB@n)[:, None]*n
@@ -137,7 +145,9 @@ def make_transition(shapes):
                                    [4]+[1]*(nu-2)+[4], [4]+[1]*(nv-2)+[4],
                                    list(u), list(v), False, False, 3, 3)
     face = surface.toShape()
-    report = dict(area_mm2=face.Area, valid=face.isValid(),
+    face.check(True)
+    report = dict(area_mm2=face.Area, valid=face.isValid(), bop_check='passed',
+                  cross_tangent_scale=cross_tangent_scale,
                   maximum_green_control_excess_mm=float(np.max(poles@n-h)),
                   maximum_bound_correction_mm=float(excess.max()),
                   control_grid=[nu+2, nv+2], cap_transition_mm=3., terminal_blend_mm=.8)
@@ -166,11 +176,14 @@ def make_transition(shapes):
 def build_transition(doc, root, settings, cached=None):
     names = settings['source_features']
     if cached is None:
-        shape, report = make_transition([doc.getObject(name).Shape for name in names])
+        shape, report = make_transition([doc.getObject(name).Shape for name in names],
+                                        settings.get('cross_tangent_scale', .5))
     else:
         shape, report = cached
     checks = report['continuity']
     assert shape.isValid() and len(shape.Faces) == 1
+    shape.check(True)
+    report['bop_check'] = 'passed'
     assert report['maximum_green_control_excess_mm'] < 1e-7
     assert max(c['maximum_gap_mm'] for c in checks.values()) < 1e-4
     assert checks['left']['maximum_tangent_error_deg'] < .1
