@@ -59,7 +59,7 @@ def build_round(main, old_side, settings):
 
     def frame(curve, t):
         p = curve.value(t)
-        tangent = curve.derivative1(t)
+        tangent = curve.getD1(t)[1]
         tangent.normalize()
         normal = main.normalAt(*main.Surface.parameter(p))
         if normal.dot(up) < 0:
