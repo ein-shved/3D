@@ -114,9 +114,17 @@ def circular_join(surface,incoming,outgoing,guess,radius=None,locked_incoming=No
         target=center+r*np.array([math.cos(a),math.sin(a)])
         points.append(lift(target,start*(1-t)+end*t))
     points[0],points[-1]=start,end
+    def endpoint_derivative(uv,a):
+        z=np.array([uv.x,uv.y])
+        jacobian=np.zeros((2,2))
+        for j in range(2):
+            d=np.zeros(2);d[j]=1e-6
+            jacobian[:,j]=(xy(surface.value(*(z+d)))-xy(surface.value(*(z-d))))/2e-6
+        return V2(*np.linalg.solve(jacobian,r*angle*np.array([-math.sin(a),math.cos(a)])))
     arc=Part.Geom2d.BSplineCurve2d()
     arc.interpolate(Points=points,Parameters=list(ts),Tolerance=1e-10,
-                    InitialTangent=incoming.tangent(ti),FinalTangent=outgoing.tangent(to))
+                    InitialTangent=endpoint_derivative(start,a0),
+                    FinalTangent=endpoint_derivative(end,a0+angle),Scale=False)
     errors=[]
     for t in np.linspace(0,1,501):
         p=point(arc,float(t))
