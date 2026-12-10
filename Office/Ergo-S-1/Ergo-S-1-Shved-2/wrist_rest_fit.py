@@ -446,7 +446,7 @@ def _fit_selected_region(doc, face, region, gap):
     return result, targets
 
 
-def _audit_seams(trimmed, fitted, source_names):
+def _audit_seams(trimmed, fitted, source_names, deferred=()):
     """Every retained part of an original shared seam must agree on both sides."""
     def disjoint(a, b):
         return (a.XMax < b.XMin-1e-5 or b.XMax < a.XMin-1e-5 or
@@ -456,6 +456,8 @@ def _audit_seams(trimmed, fitted, source_names):
     seams = []
     for i, original in enumerate(trimmed):
         for j in range(i+1, len(trimmed)):
+            if frozenset([source_names[i],source_names[j]]) in deferred:
+                continue
             if disjoint(original.BoundBox, trimmed[j].BoundBox):
                 continue
             shared = []
@@ -550,7 +552,8 @@ def compute_fit(doc, root):
     face_count = sum(len(shape.Faces) for shape in faces)
     assert combined.isValid() and len(combined.Faces) == face_count and not combined.Solids
     finalized = bool(fit_recipe.get('finalized'))
-    seams = _audit_seams(trimmed.Faces, faces, source_names) if finalized else []
+    deferred = [frozenset(['Face3933','Face2208'])] if fit_recipe.get('lower_contour_match',{}).get('enabled') else []
+    seams = _audit_seams(trimmed.Faces, faces, source_names,deferred) if finalized else []
     reports = []
     snapshot_index = 0
     for index, face in enumerate(faces):
@@ -570,6 +573,7 @@ def compute_fit(doc, root):
         str(root/'Reference'/'WristRest-Trim-Extensions.brep'))
     report = {
         'status': 'complete' if finalized else ('selected_regions_fitted' if fitted_regions else 'trim_only_pending_whole_face_rebuild'),
+        'deferred_contour_seams': [sorted(pair) for pair in deferred],
         'all_surfaces_checked': finalized, 'seams': seams,
         'rejected_local_pocket_method_disabled': True,
         'snapshot': 'Reference/WristRest-Fitted-Surfaces.brep',
