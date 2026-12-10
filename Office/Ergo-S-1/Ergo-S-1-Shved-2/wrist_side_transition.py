@@ -81,6 +81,16 @@ def make_surface(left,top,right,bottom,support_left,support_top,support_right,pl
         return projected
     DL=field(chord,Ln,v,Tp[0],Bp[0])
     DR=field(chord,Rn,v,Tp[-1],Bp[-1])
+    transverse=np.cross(Rp,Rn)
+    transverse/=np.linalg.norm(transverse,axis=1)[:,None]
+    if np.dot(transverse[0],DR[0])<0:transverse=-transverse
+    alpha=np.sum(DR*transverse,axis=1)
+    # Keep one orientation as the cap turns into the side plane. Without
+    # this, projection of the chord reverses the boundary cross derivative.
+    floor=.15*(1-v)
+    positive=np.maximum(alpha,floor)
+    DR+=(positive-alpha)[:,None]*transverse
+    DR[0],DR[-1]=Tp[-1],Bp[-1]
     DT=field(B-T,Tn,u,Lp[0],Rp[0])
     n=np.array(tuple(plane_normal))
     DB=(1-u)[:,None]*Lp[-1]+u[:,None]*Rp[-1]+(6*u*(1-u))[:,None]*n
