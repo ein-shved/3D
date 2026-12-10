@@ -22,7 +22,18 @@ def make_transition(doc, root, settings):
     assert seam_score(seam)<1e-6
     low=lower.Edges[3]
     end=low.getParameterByLength(low.Length*.5)
-    trim=low.Curve.toShape(low.FirstParameter,end)
+    # The guide is a sampled polyline. Smooth it below 0.00001 mm error so
+    # its many artificial C0 knots do not enter the planar face boundary.
+    for count in [17,33,65,129]:
+        curve=Part.BSplineCurve()
+        parameters=[i/(count-1) for i in range(count)]
+        points=[low.valueAt(low.FirstParameter+(end-low.FirstParameter)*u) for u in parameters]
+        curve.interpolate(Points=points,Parameters=parameters)
+        fit_error=max((curve.value(i/1000)-low.valueAt(low.FirstParameter+(end-low.FirstParameter)*i/1000)).Length for i in range(1001))
+        if fit_error<1e-5:
+            break
+    assert fit_error<1e-5
+    trim=curve.toShape()
     wire=Part.Wire(Part.__sortEdges__([seam,continuation.Edges[0],cap.Edges[6],trim]))
     wall=Part.Face(wire)
     assert isinstance(wall.Surface,Part.Plane)
@@ -49,6 +60,7 @@ def make_transition(doc, root, settings):
                   face_count=len(shell.Faces),edge_count=len(shell.Edges),
                   shared_seam_length_mm=seam.Length,shared_seam_tangent_error_deg=max(seam_error),
                   wall_plane_error_mm=wall_error,wall_cap_angle_range_deg=[min(joint_angles),max(joint_angles)],
+                  lower_boundary_fit_error_mm=fit_error,
                   original_cap_restored=True,bop_check='passed')
     return shell,report
 
