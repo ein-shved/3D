@@ -28,14 +28,14 @@
   },
   "side_tangent_plane": true,
   "side_plane_trim": {
-    "source_faces": ["Face2208", "Face3933"]
+    "source_faces": ["Face2208"]
   },
   "contour_blend": {
     "source_feature": "WristRestFitted_Face2208",
     "radius_mm": 2.0
   },
   "lower_contour_match": {
-    "enabled": false,
+    "enabled": true,
     "source_feature": "WristRestFitted_Face3933",
     "upper_feature": "WristRestContourBlend",
     "upper_edges": [8],
