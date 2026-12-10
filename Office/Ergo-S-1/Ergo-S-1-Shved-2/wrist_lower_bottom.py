@@ -49,7 +49,26 @@ def smooth_bottom(doc,face,settings):
     curve.setPole(2,points[0]+derivative(va)*((knots[1]-knots[0])/curve.Degree))
     curve.setPole(curve.NbPoles-1,points[-1]-derivative(vb)*((knots[-1]-knots[-2])/curve.Degree))
     replacement=curve.toShape(surface)
-    retained=[edge.copy() for edge in face.Edges if not any(edge.isSame(old) for old in edges)]
+    retained=[]
+    for edge in face.Edges:
+        if any(edge.isSame(old) for old in edges):
+            continue
+        pc,a,b=face.curveOnSurface(edge)
+        start,end=pc.value(a),pc.value(b)
+        ps=surface.value(start.x,start.y)
+        pe=surface.value(end.x,end.y)
+        vs=min(edge.Vertexes,key=lambda vertex:(vertex.Point-ps).Length).Point
+        ve=min(edge.Vertexes,key=lambda vertex:(vertex.Point-pe).Length).Point
+        start,end=V2(*surface.parameter(vs)),V2(*surface.parameter(ve))
+        if isinstance(pc,Part.Geom2d.BSplineCurve2d):
+            pc=pc.copy()
+            pc.segment(a,b)
+            pc.setPole(1,start)
+            pc.setPole(pc.NbPoles,end)
+        else:
+            pc=Part.Geom2d.BSplineCurve2d()
+            pc.buildFromPolesMultsKnots([start,end],[2,2],[0.,1.],False,1)
+        retained.append(pc.toShape(surface))
     result=Part.Face(surface,Part.Wire(Part.__sortEdges__(retained+[replacement])))
     p=result.CenterOfMass
     if result.normalAt(*surface.parameter(p)).dot(face.normalAt(*surface.parameter(p)))<0:
