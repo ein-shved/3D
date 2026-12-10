@@ -74,7 +74,7 @@ def blend_face(face, profile, settings):
     tangent = -straight.tangent(straight.FirstParameter)
     tangent.normalize()
     poles=c6.getPoles()
-    handle=(poles[1]-poles[0]).Length
+    handle=math.hypot(poles[1].x-poles[0].x,poles[1].y-poles[0].y)
     desired=junction+tangent*handle
     delta=desired-poles[1]
     knots=c6.getKnots()
