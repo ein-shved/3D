@@ -48,7 +48,7 @@
       "method": "whole_surface_retrim",
       "preserved_edge": 6,
       "targets": [
-        {"feature": "BaseRemainingSeamsChamfer", "face": "Face41"},
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face41", "gap_mm": 0.325},
         {"feature": "BaseRemainingSeamsChamfer", "face": "Face42"}
       ]
     },

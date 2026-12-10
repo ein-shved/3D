@@ -398,7 +398,7 @@ def _fit_selected_region(doc, face, region, gap):
         assert normal.z > .5, 'The clearance half-space requires an upper Base face'
         mating_faces.append(target)
         targets.append(dict(reference, normal=list(normal),
-                            plane_offset_mm=normal.dot(target.Vertexes[0].Point)+gap))
+                            plane_offset_mm=normal.dot(target.Vertexes[0].Point)+reference.get('gap_mm',gap)))
     if region['method'] == 'whole_surface_primary_profile':
         assert len(preserved) == 1
         result = _primary_plane_profile(face, mating_faces, gap, preserved[0], region['side_edges'])
@@ -420,9 +420,9 @@ def _fit_selected_region(doc, face, region, gap):
     else:
         assert region['method'] == 'whole_surface_retrim'
         tools = []
-        for target in mating_faces:
+        for target,reference in zip(mating_faces,region['targets']):
             normal = target.normalAt(0, 0)
-            plane = Part.Plane(target.CenterOfMass + normal*gap, normal)
+            plane = Part.Plane(target.CenterOfMass + normal*reference.get('gap_mm',gap), normal)
             tools.append(plane.toShape(-1000, 1000, -1000, 1000).extrude(normal*-1000))
     for below in tools:
         result = _safe_cut(result, below)
