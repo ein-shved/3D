@@ -1,0 +1,56 @@
+{
+  "plane_feature": "WristParallelRedPlane",
+  "keep_sign": -1,
+  "removed_side": "C1 / little-finger side, along the hand toward the keys",
+  "targets": [
+    {
+      "source_feature": "WristSideUpperJoined",
+      "output_feature": "WristSideUpperRedTrim",
+      "result_empty": false,
+      "faces": [
+        {
+          "source_face": "Face1",
+          "original_area_mm2": 618.4003315997874,
+          "kept_area_mm2": 562.7991239013983,
+          "removed_area_mm2": 55.60120769838909,
+          "minimum_kept_side_offset_mm": -6.5503158452884236e-15,
+          "native_boundary_representation_rebuilt": false,
+          "support_surface_preserved": true
+        }
+      ]
+    },
+    {
+      "source_feature": "WristRestRoundedLowerPatch",
+      "output_feature": "WristLowerRoundRedTrim",
+      "result_empty": true,
+      "faces": [
+        {
+          "source_face": "Face1",
+          "original_area_mm2": 33.33411067976083,
+          "kept_area_mm2": 0,
+          "removed_area_mm2": 33.33411067976083,
+          "minimum_kept_side_offset_mm": 0.0,
+          "native_boundary_representation_rebuilt": false,
+          "support_surface_preserved": true
+        }
+      ]
+    },
+    {
+      "source_feature": "WristRestFitted_Face3933",
+      "output_feature": "WristLowerSideRedTrim",
+      "result_empty": false,
+      "faces": [
+        {
+          "source_face": "Face1",
+          "original_area_mm2": 435.5035262007188,
+          "kept_area_mm2": 426.2983816969658,
+          "removed_area_mm2": 9.20514450375299,
+          "minimum_kept_side_offset_mm": -2.357099990746292e-07,
+          "native_boundary_representation_rebuilt": true,
+          "support_surface_preserved": true
+        }
+      ]
+    }
+  ],
+  "bop_check": "passed"
+}
