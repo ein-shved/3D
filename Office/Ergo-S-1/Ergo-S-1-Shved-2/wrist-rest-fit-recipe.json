@@ -36,6 +36,7 @@
   },
   "lower_contour_match": {
     "enabled": true,
+    "side_edges_parallel_to_green": true,
     "source_feature": "WristRestFitted_Face3933",
     "upper_feature": "WristRestContourBlend",
     "upper_edges": [8],

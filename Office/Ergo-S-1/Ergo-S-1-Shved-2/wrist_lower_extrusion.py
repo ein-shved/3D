@@ -51,12 +51,22 @@ def make_lower(original,upper,region,fit_function,doc):
     return shortened,patch,report
 
 
-def apply_lower(doc,root,settings,fit_function):
+def apply_lower(doc,root,settings,fit_function,cached=None):
     recipe=json.loads((root/'wrist-rest-fit-recipe.json').read_text())
     region=next(r for r in recipe['regions'] if r['source_face']=='Face3933')
     source=doc.getObject(settings['source_feature'])
     upper=doc.getObject(settings['upper_feature'])
-    shortened,patch,report=make_lower(source.Shape.Faces[0],upper.Shape.Faces[0],region,fit_function,doc)
+    if cached is not None:
+        shortened,patch,report=cached
+    elif settings.get('side_edges_parallel_to_green'):
+        namespace={}
+        script=root/'wrist_lower_parallel.py'
+        exec(compile(script.read_text(),str(script),'exec'),namespace)
+        baseline=json.loads((root/'wrist-rest-fit-report.json').read_text())
+        shortened,patch,report=namespace['make_lower'](
+            source.Shape.Faces[0],upper.Shape.Faces[0],region,fit_function,doc,baseline['front_round'])
+    else:
+        shortened,patch,report=make_lower(source.Shape.Faces[0],upper.Shape.Faces[0],region,fit_function,doc)
     if settings.get('bottom_transition'):
         namespace={}
         script=root/'wrist_lower_bottom.py'
@@ -81,7 +91,7 @@ def apply_lower(doc,root,settings,fit_function):
             obj.addProperty(kind,name,group)
     obj.setEditorMode('JoinGap',1)
     obj.setEditorMode('JoinTangentError',1)
-    obj.Label='Кисть — вытяжка под скруглением'
+    obj.Label='Кисть — нижняя грань под скруглением'
     obj.UpperContour=(upper,['Edge8'])
     obj.OriginalSide=source
     obj.Shape=patch
