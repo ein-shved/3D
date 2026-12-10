@@ -68,8 +68,10 @@ def blend_face(face, profile, settings, circular_join):
         samples.append(V2(float(u),solve_v(float(u),junction.y*(1-f)+corner.y*f)))
     samples[-1]=corner
     straight = Part.Geom2d.BSplineCurve2d()
-    straight.interpolate(Points=samples,Parameters=list(parameters),Tolerance=1e-10,
-                         InitialTangent=plane_tangent(samples[0]),FinalTangent=plane_tangent(corner))
+    straight.interpolate(Points=samples,Parameters=list(parameters),Tolerance=1e-10)
+    knots=straight.getKnots()
+    straight.setPole(2,samples[0]+plane_tangent(samples[0])*((knots[1]-knots[0])/straight.Degree))
+    straight.setPole(straight.NbPoles-1,corner-plane_tangent(corner)*((knots[-1]-knots[-2])/straight.Degree))
 
     # Remove small imported pcurve endpoint discrepancies before making edges.
     ordered=[curves[i][0] for i in [0,1,2,3]]
