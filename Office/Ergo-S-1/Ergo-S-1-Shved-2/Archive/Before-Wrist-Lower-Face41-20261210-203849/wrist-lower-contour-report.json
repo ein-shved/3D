@@ -1,0 +1,71 @@
+{
+  "method": "native face shortened; one constant-direction extrusion of the upper arc",
+  "original_support_preserved": true,
+  "trim_v_parameter": -0.05665740964122382,
+  "retained_original_area_mm2": 449.5789341176806,
+  "new_patch_area_mm2": 30.804036523265125,
+  "extrusion_direction": [
+    -2.1971475709346433,
+    -6.049078653580282,
+    -7.666362411956667
+  ],
+  "upper_contact_length_mm": 3.2041591659883184,
+  "max_join_gap_mm": 7.358950120966797e-07,
+  "max_join_tangent_error_deg": 0.241521153141868,
+  "base_gap_mm": 8.359976965533246,
+  "thumb_gap_mm": 88.68366977930935,
+  "targets": [
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face41",
+      "normal": [
+        -0.07334771852174037,
+        0.3061266189167346,
+        0.949161000767659
+      ],
+      "plane_offset_mm": 36.749355526087555,
+      "actual_gap_mm": 8.730628180870324
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face42",
+      "normal": [
+        -0.6542802458274758,
+        0.2640534203217366,
+        0.708655876385944
+      ],
+      "plane_offset_mm": 13.965353122934502,
+      "actual_gap_mm": 24.738278125521155
+    },
+    {
+      "feature": "BaseRemainingSeamsChamfer",
+      "face": "Face90",
+      "normal": [
+        1.1999999999999998e-15,
+        0.3030014172777512,
+        0.9529901054720736
+      ],
+      "plane_offset_mm": 37.33377989222514,
+      "actual_gap_mm": 8.359976965533246
+    }
+  ],
+  "bottom_transition": {
+    "method": "C2 transition between clearance boundaries on unchanged surface",
+    "original_point": [
+      11.5485833276526,
+      95.0212055475229,
+      8.96359772345559
+    ],
+    "maximum_relief_mm": 0.05,
+    "area_removed_mm2": 0.09075538894211377,
+    "old_bottom_edge_count": 2,
+    "new_bottom_edge_count": 1,
+    "minimum_clearance_excess_mm": -1.0237165781745716e-08,
+    "base_gap_mm": 0.29999997452448784,
+    "support_surface_preserved": true
+  },
+  "maximum_remaining_upper_seam_gap_mm": 0.00925610589581193,
+  "source_feature": "WristRestFitted_Face3933",
+  "upper_feature": "WristRestContourBlend",
+  "new_feature": "WristRestRoundedLowerPatch"
+}
