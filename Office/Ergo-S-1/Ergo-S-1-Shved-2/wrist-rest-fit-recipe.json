@@ -27,6 +27,13 @@
     "target_fraction": 0.5
   },
   "side_tangent_plane": true,
+  "side_planar_continuation": {
+    "source_feature": "WristRestFitted_Face3946",
+    "source_edge": "Edge2",
+    "target_feature": "WristRestRoundedLowerPatch",
+    "target_edge": "Edge4",
+    "target_fraction": 0.5
+  },
   "side_closing_edge": {
     "visible": false,
     "tangent_curve": true,

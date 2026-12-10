@@ -730,5 +730,10 @@ def build_fit(doc, root, recompute=True):
         namespace['build_transition'](doc,root,fit_settings['side_transition'])
     elif doc.getObject('WristSideTransition'):
         doc.removeObject('WristSideTransition')
+    if fit_settings.get('side_planar_continuation'):
+        script=root/'wrist_planar_continuation.py'
+        namespace={}
+        exec(compile(script.read_text(),str(script),'exec'),namespace)
+        namespace['build_continuation'](doc,root,fit_settings['side_planar_continuation'])
     _check_signature(doc, report['source_signature'])
     return report
