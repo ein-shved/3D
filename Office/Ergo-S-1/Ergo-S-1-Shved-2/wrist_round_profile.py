@@ -80,14 +80,17 @@ def build_round(main, old_side, settings):
     param = np.linspace(front_curve.FirstParameter, front_curve.LastParameter, 1001)
     samples = np.array([tuple(front_curve.value(float(t))) for t in param])
     distances = np.concatenate(([0.], np.cumsum(np.linalg.norm(np.diff(samples, axis=0), axis=1))))
+    blend_start = front_curve.FirstParameter
+    blend_end = float(np.interp(settings.get('width_blend_length_mm',8.),distances,param))
+    for f in [.25,.5,.75,1.]:
+        front_curve.insertKnot(blend_start+f*(blend_end-blend_start),1,1e-12)
 
     def lateral_offset(curve, t, is_side):
         p, lateral = frame(curve, t)
         if is_side:
             extent = plane_width(p, lateral)
         else:
-            distance = np.interp(t, param, distances)
-            f = min(1., max(0., distance/settings.get('width_blend_length_mm', 8.)))
+            f = min(1., max(0., (t-blend_start)/(blend_end-blend_start)))
             blend = f**3*(10-15*f+6*f*f)
             extent = width if f == 1 else (1-blend)*plane_width(p, lateral)+blend*width
         assert extent > .1
