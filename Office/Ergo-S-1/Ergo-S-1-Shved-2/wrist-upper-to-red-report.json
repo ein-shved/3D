@@ -1,13 +1,13 @@
 {
   "method": "exact cubic span continuation, terminated on the red plane",
   "original_face_area_mm2": 159.9390362819756,
-  "extended_face_area_mm2": 159.94285447279444,
-  "original_surface_max_error_mm": 3.040633126371917e-14,
-  "red_boundary_error_mm": 6.338679581219253e-15,
-  "red_boundary_length_mm": 1.258134456652684,
+  "extended_face_area_mm2": 159.94285447279427,
+  "original_surface_max_error_mm": 2.865666069755988e-14,
+  "red_boundary_error_mm": 1.7390602846667491e-15,
+  "red_boundary_length_mm": 1.2581344566526922,
   "shared_edge_lengths_mm": [
-    30.26590429734636,
-    0.02256579089810186
+    30.265904297346538,
+    0.022565790898097536
   ],
   "face_count": 2,
   "bop_check": "passed"
