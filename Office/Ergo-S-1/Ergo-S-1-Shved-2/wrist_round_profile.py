@@ -178,26 +178,39 @@ def build_round(main, old_side, settings):
         mid = (knots[0]+knots[-1])/2
         if result.normalAt(.5,mid).dot(outward if is_side else frame(curve,mid)[1]) < 0:
             result.reverse()
+        middle_curve = Part.BSplineCurve()
+        middle_curve.buildFromPolesMultsKnots(
+            [App.Vector(*point) for point in rows[1]],
+            [degree+1]+[degree]*(len(knots)-2)+[degree+1],knots,False,degree,outweights)
         upper_angles, terminal_angles, depths = [], [], []
-        for t in np.linspace(knots[0],knots[-1],201):
+        support_distances, final_fit_errors = [], []
+        audit_parameters = sorted(set(list(np.linspace(knots[0],knots[-1],201))+
+                                      [a+(b-a)*f for a,b in zip(knots,knots[1:]) for f in [0.,.25,.5,.75,1.]]))
+        for t in audit_parameters:
             t = float(t)
             p = surface.value(0,t)
             upper_normal = main.normalAt(*main.Surface.parameter(p))
             upper_angles.append(math.degrees(math.asin(min(1.,upper_normal.cross(result.normalAt(0,t)).Length))))
             terminal_angles.append(math.degrees(math.asin(min(1.,abs(up.dot(result.normalAt(1,t)))))))
             depths.append((p-surface.value(1,t)).dot(up))
+            final_fit_errors.append((middle_curve.value(t)-p-App.Vector(*offset(t))).Length)
+            bottom = surface.value(1,t)
+            nearest = main.Surface.value(*main.Surface.parameter(bottom))
+            support_distances.append((bottom-nearest).Length)
         joint_angles = []
         for i,knot in enumerate(knots[1:-1],1):
             h = min(knot-knots[i-1],knots[i+1]-knot)*1e-7
             for u in [.1,.3,.5,.7,.9]:
                 n1,n2 = result.normalAt(u,knot-h),result.normalAt(u,knot+h)
                 joint_angles.append(math.degrees(math.asin(min(1.,n1.cross(n2).Length))))
-        info = dict(max_frame_fit_error_mm=max(fit_errors),
+        info = dict(max_frame_fit_error_mm=max(final_fit_errors),
                     max_upper_tangent_error_deg=max(upper_angles),
                     max_terminal_perpendicular_error_deg=max(terminal_angles),
                     min_normal_depth_mm=min(depths),max_normal_depth_mm=max(depths),
+                    min_normal_distance_to_upper_support_mm=min(support_distances),
+                    max_normal_distance_to_upper_support_mm=max(support_distances),
                     max_internal_tangent_error_deg=max(joint_angles,default=0.))
-        assert max(fit_errors) < 1e-4, info
+        assert max(final_fit_errors) < 1e-4, info
         assert max(upper_angles) < .02, info
         assert max(terminal_angles) < 1e-5, info
         assert max(joint_angles,default=0.) < .02, info
