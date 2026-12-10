@@ -39,11 +39,7 @@
     "source_feature": "WristRestFitted_Face3933",
     "upper_feature": "WristRestContourBlend",
     "upper_edges": [8],
-    "generator_extent": 1.6,
-    "bottom_transition": {
-      "point": [11.5485833276526, 95.0212055475229, 8.96359772345559],
-      "relief_mm": 0.05
-    }
+    "generator_extent": 1.6
   },
   "removed_source_faces": ["Face3934"],
   "regions": [
@@ -53,8 +49,7 @@
       "preserved_edge": 6,
       "targets": [
         {"feature": "BaseRemainingSeamsChamfer", "face": "Face41"},
-        {"feature": "BaseRemainingSeamsChamfer", "face": "Face42"},
-        {"feature": "BaseRemainingSeamsChamfer", "face": "Face90"}
+        {"feature": "BaseRemainingSeamsChamfer", "face": "Face42"}
       ]
     },
     {
