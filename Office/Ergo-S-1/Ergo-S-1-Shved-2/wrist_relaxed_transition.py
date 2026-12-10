@@ -84,6 +84,12 @@ def make_transition(shapes):
     DL = field(chord, Ln, v, Tp[0], Bp[0])
     DR = field(chord, Rn, v, Tp[-1], Bp[-1])
     tangent = Rp / np.linalg.norm(Rp, axis=1)[:, None]
+    transverse = np.cross(tangent, Rn)
+    transverse /= np.linalg.norm(transverse, axis=1)[:, None]
+    if np.dot(transverse[0], DR[0]) < 0:
+        transverse = -transverse
+    alpha = np.sum(DR*transverse, axis=1)
+    DR += (np.maximum(alpha, .15)-alpha)[:, None]*transverse
     square = Rn - tangent * np.sum(Rn*tangent, axis=1)[:, None]
     square /= np.linalg.norm(square, axis=1)[:, None]
     square *= np.where(square@n < 0, -1., 1.)[:, None]
