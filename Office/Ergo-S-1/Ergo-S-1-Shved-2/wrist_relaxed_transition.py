@@ -140,6 +140,7 @@ def make_transition(shapes):
                   maximum_green_control_excess_mm=float(np.max(poles@n-h)),
                   maximum_bound_correction_mm=float(excess.max()),
                   control_grid=[nu+2, nv+2], cap_transition_mm=3., terminal_blend_mm=.8)
+    report['boundary_control_correction_mm'] = dict(left=float(excess[:2].max()), right=float(excess[-2:].max()), top=float(excess[:, :2].max()))
     checks = {}
     for key, points, normals, parameters in [('left', L, Ln, v), ('top', T, Tn, u), ('right', R, Rn, v)]:
         gaps, angles = [], []
