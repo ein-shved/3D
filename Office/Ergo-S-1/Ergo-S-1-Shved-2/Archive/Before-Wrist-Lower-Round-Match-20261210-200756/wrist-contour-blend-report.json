@@ -1,0 +1,70 @@
+{
+  "method": "same supporting surface; physical circular arcs projected onto the skin",
+  "radius_mm": 2.0,
+  "corner_setback_mm": 2.0856674307353598,
+  "max_tangent_error_deg": 2.109063086531674e-08,
+  "max_plane_deviation_mm": 6.1100755566201315e-09,
+  "original_area_mm2": 628.2539668326594,
+  "area_mm2": 626.0299257482367,
+  "face_count": 1,
+  "support_surface_preserved": true,
+  "corner_original_point": [
+    2.891841982815915,
+    102.06449207867553,
+    16.381377856788212
+  ],
+  "connector_circle": {
+    "radius_mm": 2.8567012435050665,
+    "angle_deg": 91.67103275485958,
+    "max_projected_radius_error_mm": 5.009690440260783e-10,
+    "reference_plane_normal": [
+      -0.19317039111972592,
+      0.31199209682556317,
+      0.930239824729645
+    ],
+    "reference_plane_origin": [
+      4.264837755094844,
+      80.93007973619045,
+      25.31630703453618
+    ],
+    "circle_center_xy": [
+      2.0492333915479555,
+      -1.9903227129308092
+    ]
+  },
+  "corner_circle": {
+    "radius_mm": 2.0,
+    "angle_deg": 91.79236683696062,
+    "max_projected_radius_error_mm": 7.104310098871025e-06,
+    "reference_plane_normal": [
+      -0.020307314322897098,
+      0.3745405766101245,
+      0.9269881172148575
+    ],
+    "reference_plane_origin": [
+      2.7516777233816034,
+      100.14407463149492,
+      17.15438293990426
+    ],
+    "circle_center_xy": [
+      1.4361600576567934,
+      -1.3919210785067393
+    ]
+  },
+  "rounded_edge_points": [
+    [
+      2.751677735217076,
+      100.14407479398372,
+      17.15438287470555
+    ],
+    [
+      4.9439546051975345,
+      101.88130083102737,
+      16.501550907207335
+    ]
+  ],
+  "source_feature": "WristRestFitted_Face2208",
+  "neighbor_joint_rebuilt": false,
+  "base_gap_mm": 8.377941929921212,
+  "thumb_gap_mm": 54.60945589649073
+}
