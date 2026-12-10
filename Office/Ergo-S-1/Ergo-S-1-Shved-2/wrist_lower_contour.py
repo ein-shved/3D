@@ -133,6 +133,8 @@ def build_lower(doc,root,settings,fit_region):
     shape=shape.cut(tool)
     assert shape.isValid() and len(shape.Faces)==1
     shape=shape.Faces[0]
+    actual_contact=sum(e.common(arc).Length for e in shape.Edges)
+    assert abs(actual_contact-arc.Length)<1e-5
     candidate_pairs=[(a,b) for a in shape.Edges for b in trimmed.Edges
                      if (a.CenterOfMass-b.CenterOfMass).Length<.01 and abs(a.Length-b.Length)<.01]
     assert len(candidate_pairs)==1,len(candidate_pairs)
@@ -155,3 +157,46 @@ def build_lower(doc,root,settings,fit_region):
                   base_gap_mm=shape.distToShape(doc.Body.Shape)[0],
                   thumb_gap_mm=shape.distToShape(doc.ThumbBody.Shape)[0])
     return trimmed,shape,report
+
+
+def apply_lower(doc,root,settings,fit_function):
+    recipe=json.loads((root/'wrist-rest-fit-recipe.json').read_text())
+    region=dict(next(r for r in recipe['regions'] if r['source_face']=='Face3933'))
+    region['fit_function']=fit_function
+    trimmed,patch,report=build_lower(doc,root,settings,region)
+    source=doc.getObject(settings['source_feature'])
+    upper=doc.getObject(settings['upper_feature'])
+    source.Shape=trimmed
+    source.recompute()
+    obj=doc.getObject('WristRestRoundedLowerPatch')
+    if obj is None:
+        obj=doc.addObject('Part::Feature','WristRestRoundedLowerPatch')
+        obj.addProperty('App::PropertyLinkSubHidden','UpperContour','Source')
+        obj.addProperty('App::PropertyLinkHidden','OriginalSide','Source')
+        obj.addProperty('App::PropertyLength','JoinGap','Measurements')
+        obj.addProperty('App::PropertyAngle','JoinTangentError','Measurements')
+        for name in ['JoinGap','JoinTangentError']:
+            obj.setEditorMode(name,1)
+    obj.Label='Кисть — нижняя грань под скруглением'
+    obj.UpperContour=(upper,['Edge'+str(settings['upper_edges'][0])])
+    obj.OriginalSide=source
+    obj.Shape=patch
+    obj.JoinGap=report['max_join_gap_mm']
+    obj.JoinTangentError=report['max_join_tangent_error_deg']
+    obj.recompute()
+    doc.WristRestFittedSurfaces.addObject(obj)
+    source.Visibility=True
+    obj.Visibility=True
+    if App.GuiUp:
+        obj.ViewObject.ShapeAppearance=source.ViewObject.ShapeAppearance
+        obj.ViewObject.Transparency=source.ViewObject.Transparency
+        obj.ViewObject.LineColor=source.ViewObject.LineColor
+        obj.ViewObject.LineWidth=source.ViewObject.LineWidth
+        obj.ViewObject.Deviation=.02
+    report.update(source_feature=source.Name,upper_feature=upper.Name,new_feature=obj.Name)
+    (root/'wrist-lower-contour-report.json').write_text(json.dumps(report,indent=2)+'\n')
+    path=root/'wrist-contour-blend-report.json'
+    contour=json.loads(path.read_text())
+    contour.update(neighbor_joint_rebuilt=True,lower_contour_report='wrist-lower-contour-report.json')
+    path.write_text(json.dumps(contour,indent=2)+'\n')
+    return obj,report
