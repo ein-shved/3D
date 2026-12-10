@@ -691,6 +691,8 @@ def build_fit(doc, root, recompute=True):
         namespace['build_extension'](doc, root, fit_settings['rear_curve_extension'])
     elif doc.getObject('WristRearCurveExtension'):
         doc.WristRearCurveExtension.Visibility = False
+        doc.WristRearCurveExtension.SourceEdge = None
+        doc.WristRearCurveExtension.TargetEdge = None
     if fit_settings.get('side_tangent_plane'):
         script = root/'wrist_tangent_plane.py'
         namespace = {}

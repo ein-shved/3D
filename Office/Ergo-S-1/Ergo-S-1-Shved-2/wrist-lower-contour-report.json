@@ -2,7 +2,7 @@
   "method": "native face shortened; one constant-direction extrusion of the upper arc",
   "original_support_preserved": true,
   "trim_v_parameter": -0.05665740964122382,
-  "retained_original_area_mm2": 449.6696895066227,
+  "retained_original_area_mm2": 449.5789341176806,
   "new_patch_area_mm2": 30.804036523265125,
   "extrusion_direction": [
     -2.1971475709346433,
@@ -49,6 +49,22 @@
       "actual_gap_mm": 8.359976965533246
     }
   ],
+  "bottom_transition": {
+    "method": "C2 transition between clearance boundaries on unchanged surface",
+    "original_point": [
+      11.5485833276526,
+      95.0212055475229,
+      8.96359772345559
+    ],
+    "maximum_relief_mm": 0.05,
+    "area_removed_mm2": 0.09075538894211377,
+    "old_bottom_edge_count": 2,
+    "new_bottom_edge_count": 1,
+    "minimum_clearance_excess_mm": -1.0237165781745716e-08,
+    "base_gap_mm": 0.29999997452448784,
+    "support_surface_preserved": true
+  },
+  "maximum_remaining_upper_seam_gap_mm": 0.00925610589581193,
   "source_feature": "WristRestFitted_Face3933",
   "upper_feature": "WristRestContourBlend",
   "new_feature": "WristRestRoundedLowerPatch"
