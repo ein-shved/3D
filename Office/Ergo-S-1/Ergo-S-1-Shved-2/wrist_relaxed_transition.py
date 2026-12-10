@@ -23,8 +23,9 @@ def make_transition(shapes):
     llen = sum(e.Length for e in left)
     rlen = sum(e.Length for e in right)
     split_l, split_r = left[0].Length / llen, right[0].Length / rlen
-    u = np.unique(np.r_[np.linspace(0, 1, 37), .002, .005, .01, .02, .98, .99, .995, .998])
+    u = np.unique(np.r_[np.linspace(0, 1, 37), .0001, .0005, .001, .002, .005, .01, .02, .98, .99, .995, .998, .999, .9995, .9999])
     v = np.unique(np.r_[np.linspace(0, 1, 151), split_l, split_r,
+                        split_r + np.linspace(-.25, .35, 301)/rlen,
                         [s + sign * d / rlen for s in [split_l, split_r]
                          for sign in [-1, 1]
                          for d in [.0005, .001, .002, .005, .01, .02, .05, .1, .2, .4, .8]
