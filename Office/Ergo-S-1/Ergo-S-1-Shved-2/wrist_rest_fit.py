@@ -538,6 +538,14 @@ def compute_fit(doc, root):
         namespace = {}
         exec(compile(script.read_text(), str(script), 'exec'), namespace)
         faces[index], front_round = namespace['build_round'](faces[main_index], faces[index], settings)
+    side_plane_trim = None
+    if fit_recipe.get('side_plane_trim'):
+        assert front_round and front_round.get('terminal_side_plane_normal')
+        script = root/'wrist_plane_trim.py'
+        namespace = {}
+        exec(compile(script.read_text(),str(script),'exec'),namespace)
+        faces,side_plane_trim = namespace['trim_to_side_plane'](
+            faces,source_names,front_round,fit_recipe['side_plane_trim'])
     combined = Part.makeCompound(faces)
     face_count = sum(len(shape.Faces) for shape in faces)
     assert combined.isValid() and len(combined.Faces) == face_count and not combined.Solids
@@ -573,6 +581,7 @@ def compute_fit(doc, root):
         'right_lower_tangent_continued': bool(fit_recipe.get('continue_right_lower_tangent')),
         'front_contour_ellipse': front_contour,
         'front_round': front_round,
+        'side_plane_trim': side_plane_trim,
         'surfaces': reports, 'targets': targets, 'fitted_source_surface_count': len(fitted_regions),
         'final_face_count': face_count, 'native_surfaces_only': True,
         'minimum_base_gap_mm': combined.distToShape(doc.Body.Shape)[0],

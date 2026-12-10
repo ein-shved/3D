@@ -27,6 +27,9 @@
     "target_fraction": 0.5
   },
   "side_tangent_plane": true,
+  "side_plane_trim": {
+    "source_faces": ["Face2208", "Face3933"]
+  },
   "removed_source_faces": ["Face3934"],
   "regions": [
     {
