@@ -8,7 +8,7 @@ import Part
 V2 = App.Base.Vector2d
 
 
-def blend_face(face, profile, settings, circular_join):
+def blend_face(face, profile, settings, circular_join, elliptic_join=None):
     surface = face.Surface
     normal = App.Vector(*profile['terminal_side_plane_normal'])
     plane_offset = profile['terminal_side_plane_offset']
@@ -133,30 +133,23 @@ def blend_face(face, profile, settings, circular_join):
         cut=original_green.getParameterByLength(original_length*(1-fraction))
         start=ordered[4].value(ordered[4].LastParameter)
         finish=green.value(cut)
-        t0=ordered[4].tangent(ordered[4].LastParameter)
-        t1=green.tangent(cut)
-        d0,d1=np.linalg.solve([[t0.x,t1.x],[t0.y,t1.y]],
-                             [finish.x-start.x,finish.y-start.y])
-        assert d0>0 and d1>0
-        control=start+t0*float(d0)
-        ellipse=Part.Geom2d.BSplineCurve2d()
-        # Affine quarter ellipse in the native UV coordinates. Mapping it
-        # onto the unchanged curved skin preserves both endpoint tangencies.
-        ellipse.buildFromPolesMultsKnots([start,control,finish],[3,3],[0.,1.],
-                                         False,2,[1.,math.sqrt(.5),1.])
+        assert elliptic_join is not None
+        ellipse,geometry=elliptic_join(surface,ordered[4],green,ordered[4].LastParameter,cut)
         ordered[5]=ellipse
         green.segment(cut,green.LastParameter)
         retained_length=green.toShape(surface).Length
         assert abs(retained_length-original_length*fraction)<1e-6
-        ellipse_report=dict(method='quarter ellipse on the native supporting surface',
+        ellipse_report=dict(method='physical quarter ellipse projected onto the native curved skin',
                             straight_length_fraction=fraction,
                             original_straight_length_mm=original_length,
                             retained_straight_length_mm=retained_length,
                             ellipse_length_mm=ellipse.toShape(surface).Length,
                             fixed_end=list(value(green.value(green.LastParameter))),
                             new_junction=list(value(finish)),
-                            uv_poles=[[p.x,p.y] for p in [start,control,finish]],
-                            weights=[1.,math.sqrt(.5),1.])
+                            **geometry)
+        ellipse_plane_max=max(residual(ellipse.value(float(t))) for t in np.linspace(0,1,1001))
+        assert ellipse_plane_max<1e-5,ellipse_plane_max
+        ellipse_report['maximum_green_plane_excess_mm']=ellipse_plane_max
     edges=[c.toShape(surface) for c in ordered]
     wire=Part.Wire(edges)
     result=Part.Face(surface,wire)
@@ -194,7 +187,8 @@ def build_contour(doc,root,settings):
     namespace={}
     script=root/'wrist_circular_contour.py'
     exec(compile(script.read_text(),str(script),'exec'),namespace)
-    shape,report=blend_face(source.Shape.Faces[0],baseline['front_round'],settings,namespace['circular_join'])
+    shape,report=blend_face(source.Shape.Faces[0],baseline['front_round'],settings,
+                            namespace['circular_join'],namespace['elliptic_join'])
     obj=doc.getObject('WristRestContourBlend')
     if obj is None:
         obj=doc.addObject('Part::Feature','WristRestContourBlend')

@@ -144,3 +144,73 @@ def circular_join(surface,incoming,outgoing,guess,radius=None,locked_incoming=No
                          max_projected_radius_error_mm=max(errors),
                          reference_plane_normal=list(normal),reference_plane_origin=list(origin),
                          circle_center_xy=center.tolist())
+
+
+def elliptic_join(surface,incoming,outgoing,ti,to,reference_normal=None,refinements=4):
+    """Quarter ellipse measured in millimetres and lifted onto the native skin."""
+    start=incoming.value(ti);end=outgoing.value(to)
+    origin=surface.value(start.x,start.y)
+    normal=reference_normal if reference_normal is not None else surface.normal(start.x,start.y)
+    normal.normalize()
+    xaxis=surface.value(end.x,end.y)-origin
+    xaxis-=normal*xaxis.dot(normal);xaxis.normalize()
+    yaxis=normal.cross(xaxis);yaxis.normalize()
+    def xy(p):
+        p=p-origin
+        return np.array([p.dot(xaxis),p.dot(yaxis)])
+    def evaluate(c,t):
+        uv=c.value(t);d=c.tangent(t);step=1e-6
+        dp=surface.value(uv.x+d.x*step,uv.y+d.y*step)-surface.value(uv.x-d.x*step,uv.y-d.y*step)
+        tangent=np.array([dp.dot(xaxis),dp.dot(yaxis)])
+        tangent/=np.linalg.norm(tangent)
+        return xy(surface.value(uv.x,uv.y)),tangent
+    p0,d0=evaluate(incoming,ti);p2,d1=evaluate(outgoing,to)
+    a,b=np.linalg.solve(np.column_stack([d0,d1]),p2-p0)
+    assert a>0 and b>0
+    p1=p0+d0*a
+    weight=math.sqrt(.5)
+    def target(t):
+        b0,b1,b2=(1-t)**2,2*weight*t*(1-t),t*t
+        return (b0*p0+b1*p1+b2*p2)/(b0+b1+b2)
+    def jacobian(z):
+        result=np.zeros((2,2))
+        for j in range(2):
+            d=np.zeros(2);d[j]=1e-6
+            result[:,j]=(xy(surface.value(*(z+d)))-xy(surface.value(*(z-d))))/2e-6
+        return result
+    def lift(point,guess):
+        uv=np.array([guess.x,guess.y])
+        for _ in range(25):
+            residual=xy(surface.value(*uv))-point
+            if np.linalg.norm(residual)<1e-11:
+                return V2(*uv)
+            uv-=np.linalg.solve(jacobian(uv),residual)
+        assert np.linalg.norm(residual)<1e-8
+        return V2(*uv)
+    ts=np.linspace(0,1,301)
+    points=[lift(target(float(t)),start*(1-t)+end*t) for t in ts]
+    points[0],points[-1]=start,end
+    spatial=np.array([tuple(surface.value(p.x,p.y)) for p in points])
+    _,vectors=np.linalg.eigh(np.cov(spatial.T))
+    fitted=App.Vector(*vectors[:,0])
+    if fitted.dot(normal)<0:fitted=-fitted
+    if refinements and fitted.cross(normal).Length>1e-6:
+        return elliptic_join(surface,incoming,outgoing,ti,to,fitted,refinements-1)
+    arc=Part.Geom2d.BSplineCurve2d()
+    arc.interpolate(Points=points,Parameters=list(ts),Tolerance=1e-10)
+    knots=arc.getKnots()
+    start_d=V2(*np.linalg.solve(jacobian(np.array([start.x,start.y])),2*weight*(p1-p0)))
+    end_d=V2(*np.linalg.solve(jacobian(np.array([end.x,end.y])),2*weight*(p2-p1)))
+    arc.setPole(2,start+start_d*((knots[1]-knots[0])/arc.Degree))
+    arc.setPole(arc.NbPoles-1,end-end_d*((knots[-1]-knots[-2])/arc.Degree))
+    errors=[]
+    for t in np.linspace(0,1,1001):
+        uv=arc.value(float(t))
+        errors.append(float(np.linalg.norm(xy(surface.value(uv.x,uv.y))-target(t))))
+    assert max(errors)<1e-5,max(errors)
+    center=p0+p2-p1
+    axes=np.linalg.svd(np.column_stack([p0-center,p2-center]),compute_uv=False)
+    return arc,dict(reference_plane_normal=list(normal),reference_plane_origin=list(origin),
+                    projected_control_xy=[p0.tolist(),p1.tolist(),p2.tolist()],
+                    weights=[1.,weight,1.],semi_axes_mm=axes.tolist(),
+                    max_projected_ellipse_error_mm=max(errors))
