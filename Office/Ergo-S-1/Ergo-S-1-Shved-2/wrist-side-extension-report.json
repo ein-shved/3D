@@ -1,0 +1,20 @@
+{
+  "method": "same side section; C2 longitudinal extension to the approved boundary",
+  "extension_mm": 2.0000000000000036,
+  "extension_direction": [
+    0.0,
+    1.9515736985456442,
+    0.4374472529858764
+  ],
+  "blend_length_mm": 12.0,
+  "old_side_area_mm2": 263.68213881377017,
+  "new_side_area_mm2": 265.55893625027915,
+  "maximum_boundary_error_mm": 1.3322676295501878e-15,
+  "maximum_depth_change_mm": 2.531308496145357e-14,
+  "maximum_front_seam_error_mm": 1.1243440757244517e-14,
+  "maximum_front_tangent_change_deg": 7.787489252016215e-14,
+  "one_extended_side_face": true,
+  "front_round_preserved": true,
+  "base_gap_mm": 7.0959168428061155,
+  "thumb_gap_mm": 9.105030629815724
+}
