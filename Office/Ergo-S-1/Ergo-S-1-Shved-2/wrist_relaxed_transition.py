@@ -143,7 +143,10 @@ def make_transition(shapes):
                   control_grid=[nu+2, nv+2], cap_transition_mm=3., terminal_blend_mm=.8)
     report['boundary_control_correction_mm'] = dict(left=float(excess[:2].max()), right=float(excess[-2:].max()), top=float(excess[:, :2].max()))
     checks = {}
-    for key, points, normals, parameters in [('left', L, Ln, v), ('top', T, Tn, u), ('right', R, Rn, v)]:
+    audit_v = np.unique(np.r_[v, (v[:-1]+v[1:])*.5])
+    audit_l, _, audit_ln = chain(left, [side.Faces[0], None], audit_v, llen, split_l)
+    audit_r, _, audit_rn = chain(right, [cap.Faces[0], cap.Faces[0]], audit_v, rlen, split_r)
+    for key, points, normals, parameters in [('left', audit_l, audit_ln, audit_v), ('top', T, Tn, u), ('right', audit_r, audit_rn, audit_v)]:
         gaps, angles = [], []
         for i, t in enumerate(parameters):
             uv = (0., float(t)) if key=='left' else ((1., float(t)) if key=='right' else (float(t), 0.))
@@ -158,3 +161,54 @@ def make_transition(shapes):
                                                      max(a for a,t in zip(angles, parameters) if split_r+3./rlen<t<1-.8/rlen)]
     report['continuity'] = checks
     return face, report
+
+
+def build_transition(doc, root, settings, cached=None):
+    names = settings['source_features']
+    if cached is None:
+        shape, report = make_transition([doc.getObject(name).Shape for name in names])
+    else:
+        shape, report = cached
+    checks = report['continuity']
+    assert shape.isValid() and len(shape.Faces) == 1
+    assert report['maximum_green_control_excess_mm'] < 1e-7
+    assert max(c['maximum_gap_mm'] for c in checks.values()) < 1e-4
+    assert checks['left']['maximum_tangent_error_deg'] < .1
+    assert checks['top']['maximum_tangent_error_deg'] < .15
+    assert checks['right']['rounded_tangent_error_deg'] < .1
+    obj = doc.getObject('WristSideRelaxedTransition')
+    if obj is None:
+        obj = doc.addObject('Part::Feature', 'WristSideRelaxedTransition')
+    for kind, prop in [('App::PropertyLinkList', 'SourceFeatures'),
+                       ('App::PropertyLink', 'LimitPlane'),
+                       ('App::PropertyLength', 'MaximumBoundaryGap'),
+                       ('App::PropertyLength', 'CornerTransitionLength'),
+                       ('App::PropertyLength', 'TerminalTransitionLength'),
+                       ('App::PropertyAngle', 'RoundedTangentError')]:
+        if prop not in obj.PropertiesList:
+            obj.addProperty(kind, prop, 'Transition')
+            obj.setEditorMode(prop, 1)
+    obj.Label = 'Кисть — переход: плавное скругление и прямой угол'
+    obj.Shape = shape
+    obj.SourceFeatures = [doc.getObject(name) for name in names[:-1]]
+    obj.LimitPlane = doc.getObject(names[-1])
+    obj.MaximumBoundaryGap = max(c['maximum_gap_mm'] for c in checks.values())
+    obj.CornerTransitionLength = report['cap_transition_mm']
+    obj.TerminalTransitionLength = report['terminal_blend_mm']
+    obj.RoundedTangentError = checks['right']['rounded_tangent_error_deg']
+    obj.recompute()
+    doc.WristRestFittedSurfaces.addObject(obj)
+    obj.Visibility = True
+    doc.WristSidePlanarContinuation.Visibility = False
+    if App.GuiUp:
+        source = doc.WristRestCornerAdjusted.ViewObject
+        obj.ViewObject.ShapeAppearance = source.ShapeAppearance
+        obj.ViewObject.Transparency = source.Transparency
+        obj.ViewObject.LineColor = source.LineColor
+        obj.ViewObject.LineWidth = 1.5
+        obj.ViewObject.Deviation = .025
+    report.update(base_gap_mm=shape.distToShape(doc.Body.Shape)[0],
+                  thumb_gap_mm=shape.distToShape(doc.ThumbBody.Shape)[0])
+    assert min(report['base_gap_mm'], report['thumb_gap_mm']) >= .3-1e-6
+    (root/'wrist-relaxed-transition-report.json').write_text(json.dumps(report, indent=2)+'\n')
+    return obj, report
