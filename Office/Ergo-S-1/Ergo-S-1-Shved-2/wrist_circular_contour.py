@@ -107,7 +107,7 @@ def circular_join(surface,incoming,outgoing,guess,radius=None,locked_incoming=No
         assert np.linalg.norm(residual)<1e-8
         return V2(*uv)
 
-    ts=np.linspace(0,1,151)
+    ts=np.linspace(0,1,301)
     points=[]
     for t in ts:
         a=a0+angle*t
