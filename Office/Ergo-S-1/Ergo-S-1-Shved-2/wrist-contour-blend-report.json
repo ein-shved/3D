@@ -1,11 +1,11 @@
 {
-  "method": "same supporting surface; C2 spline connector and tangent conic corner",
+  "method": "same supporting surface; physical circular arcs projected onto the skin",
   "radius_mm": 2.0,
   "corner_setback_mm": 2.0856674307353598,
-  "max_tangent_error_deg": 5.272683443838961e-10,
-  "max_plane_deviation_mm": 6.351911441271341e-08,
+  "max_tangent_error_deg": 1.5524425635068836e-08,
+  "max_plane_deviation_mm": 1.3205054383291781e-08,
   "original_area_mm2": 628.2539668326594,
-  "area_mm2": 626.0072866711356,
+  "area_mm2": 625.9252053526922,
   "face_count": 1,
   "support_surface_preserved": true,
   "corner_original_point": [
@@ -13,20 +13,58 @@
     102.06449207867553,
     16.381377856788212
   ],
+  "connector_circle": {
+    "radius_mm": 2.840275932626795,
+    "angle_deg": 92.12349230396735,
+    "max_projected_radius_error_mm": 5.708171713081356e-10,
+    "reference_plane_normal": [
+      -0.1018694322682278,
+      0.7229071752347696,
+      0.6833943479159272
+    ],
+    "reference_plane_origin": [
+      4.264837755094844,
+      80.93007973619045,
+      25.31630703453618
+    ],
+    "circle_center_xy": [
+      1.9297732600386697,
+      -2.084020762444255
+    ]
+  },
+  "corner_circle": {
+    "radius_mm": 2.0,
+    "angle_deg": 91.79225805441895,
+    "max_projected_radius_error_mm": 7.100080722466373e-06,
+    "reference_plane_normal": [
+      -0.017794323662955105,
+      0.3734470290329005,
+      0.9274808238189499
+    ],
+    "reference_plane_origin": [
+      2.7509512144055845,
+      100.13410038377722,
+      17.158385104662067
+    ],
+    "circle_center_xy": [
+      1.4474637974026456,
+      -1.3802045443508082
+    ]
+  },
   "rounded_edge_points": [
     [
-      2.78503933395608,
-      100.60207726854675,
-      16.970597561463755
+      2.7516777233801184,
+      100.1440746314748,
+      17.15438293991234
     ],
     [
-      4.965723915488455,
-      101.87948264362853,
-      16.502812410627
+      4.943954937863973,
+      101.88130080323619,
+      16.501550926481602
     ]
   ],
   "source_feature": "WristRestFitted_Face2208",
   "neighbor_joint_rebuilt": false,
-  "base_gap_mm": 8.377941929921212,
+  "base_gap_mm": 8.377941929921208,
   "thumb_gap_mm": 54.60945589649073
 }
