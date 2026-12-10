@@ -28,6 +28,9 @@
   },
   "side_tangent_plane": true,
   "side_closing_edge": {
+    "tangent_curve": true,
+    "start_support": {"feature": "WristRestContourBlend", "face": "Face1"},
+    "end_tangent": {"feature": "WristRestFitted_Face3946", "edge": "Edge3"},
     "start": {"feature": "WristRestContourBlend", "vertex": "Vertex7"},
     "end": {"feature": "WristRestFitted_Face3946", "vertex": "Vertex3"}
   },
