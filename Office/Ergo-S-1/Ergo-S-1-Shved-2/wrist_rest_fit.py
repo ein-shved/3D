@@ -534,7 +534,7 @@ def compute_fit(doc, root):
     if fit_recipe.get('front_round'):
         settings = fit_recipe['front_round']
         index = source_names.index(settings['source_face'])
-        script = root/'wrist_front_round.py'
+        script = root/('wrist_round_profile.py' if settings.get('normal_depth_mm') else 'wrist_front_round.py')
         namespace = {}
         exec(compile(script.read_text(), str(script), 'exec'), namespace)
         faces[index], front_round = namespace['build_round'](faces[main_index], faces[index], settings)
@@ -630,8 +630,21 @@ def build_fit(doc, root, recompute=True):
         suffix = (' · согласовано' if fitted else ' · проверено') if complete else (' · зазор 0,3 мм' if fitted else ' · исходная обрезанная поверхность')
         obj.Label = 'Кисть — основная поверхность, хвост обрезан' if main else 'Кисть — '+surface['source_face']+suffix
         if report.get('front_round') and surface['source_face'] == 'Face3946':
-            radius = ('%.2f' % report['front_round']['profile_radius_mm']).replace('.', ',')
-            obj.Label = 'Кисть — скруглённая боковина R'+radius
+            profile = report['front_round']
+            if profile.get('normal_depth_mm'):
+                obj.Label = 'Кисть — эллиптическая боковина, глубина 3 мм'
+                for prop,kind in [('NormalDepth','App::PropertyLength'),
+                                  ('ProfileWidth','App::PropertyLength'),
+                                  ('AverageUpperNormal','App::PropertyVector')]:
+                    if prop not in obj.PropertiesList:
+                        obj.addProperty(kind,prop,'Profile')
+                    obj.setEditorMode(prop,1)
+                obj.NormalDepth = profile['normal_depth_mm']
+                obj.ProfileWidth = profile['profile_width_mm']
+                obj.AverageUpperNormal = App.Vector(*profile['average_upper_plane_normal'])
+            else:
+                radius = ('%.2f' % profile['profile_radius_mm']).replace('.', ',')
+                obj.Label = 'Кисть — скруглённая боковина R'+radius
         obj.SourceFace = surface['source_face']
         obj.AssemblyGap = report['assembly_gap_mm']
         start, count = surface['snapshot_first_face'], surface['face_count']
@@ -658,10 +671,17 @@ def build_fit(doc, root, recompute=True):
     doc.WristRestContour.Visibility = False
     group.Visibility = True
     fit_settings = json.loads((root/'wrist-rest-fit-recipe.json').read_text())
-    if fit_settings.get('rear_curve_extension'):
+    if fit_settings.get('rear_curve_extension',{}).get('enabled',True) and fit_settings.get('rear_curve_extension'):
         script = root/'wrist_rear_curve.py'
         namespace = {}
         exec(compile(script.read_text(), str(script), 'exec'), namespace)
         namespace['build_extension'](doc, root, fit_settings['rear_curve_extension'])
+    elif doc.getObject('WristRearCurveExtension'):
+        doc.WristRearCurveExtension.Visibility = False
+    if fit_settings.get('side_tangent_plane'):
+        script = root/'wrist_tangent_plane.py'
+        namespace = {}
+        exec(compile(script.read_text(), str(script), 'exec'), namespace)
+        namespace['build_plane'](doc,root)
     _check_signature(doc, report['source_signature'])
     return report

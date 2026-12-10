@@ -8,7 +8,13 @@ import Part
 def build_plane(doc, root):
     source = doc.getObject('WristRestFitted_Face3946')
     face = source.Shape.getElement('Face1')
-    edge = source.Shape.getElement('Edge2')
+    edge_name = 'Edge2'
+    fit_report = root/'wrist-rest-fit-report.json'
+    if fit_report.exists():
+        profile = json.loads(fit_report.read_text()).get('front_round',{})
+        if profile and profile.get('normal_depth_mm'):
+            edge_name = 'Edge'+str(profile['side_terminal_edge_index'])
+    edge = source.Shape.getElement(edge_name)
     points = edge.discretize(Number=41)
     origin = points[0]
     along = points[-1]-origin
@@ -47,7 +53,7 @@ def build_plane(doc, root):
     obj.Label = 'Кисть — касательная плоскость вдоль бокового ребра'
     obj.Shape = shape
     obj.SourceFace = (source, ['Face1'])
-    obj.ContainingEdge = (source, ['Edge2'])
+    obj.ContainingEdge = (source, [edge_name])
     obj.MaxEdgeDeviation = max(deviations)
     obj.MaxTangentDeviation = max(angles)
     if obj not in group.Group:
@@ -61,7 +67,7 @@ def build_plane(doc, root):
         obj.ViewObject.Transparency = 70
         obj.ViewObject.LineWidth = 2.
     report = dict(source_face='WristRestFitted_Face3946.Face1',
-                  containing_edge='WristRestFitted_Face3946.Edge2',
+                  containing_edge='WristRestFitted_Face3946.'+edge_name,
                   origin=list(origin), normal=list(normal),
                   max_edge_deviation_mm=max(deviations),
                   max_tangent_deviation_deg=max(angles),

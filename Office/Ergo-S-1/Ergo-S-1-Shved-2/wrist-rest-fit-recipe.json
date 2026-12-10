@@ -9,18 +9,24 @@
     "edge_chain": [6, 5, 4, 3, 2, 1]
   },
   "front_round": {
+    "normal_depth_mm": 3.0,
+    "profile_width_mm": 3.0,
+    "side_upper_edge": 4,
+    "width_blend_length_mm": 8.0,
     "source_face": "Face3946",
     "profile_edge": 3,
     "spine_edges": [3, 2, 1, 12, 11, 10],
     "end_point": [161.159156585084, 35.1671850541874, 34.493638681228]
   },
   "rear_curve_extension": {
+    "enabled": false,
     "source_feature": "WristRestFitted_Face3946",
     "source_edge": "Edge1",
     "target_feature": "WristRestFitted_Face3933",
     "target_edge": "Edge8",
     "target_fraction": 0.5
   },
+  "side_tangent_plane": true,
   "removed_source_faces": ["Face3934"],
   "regions": [
     {
