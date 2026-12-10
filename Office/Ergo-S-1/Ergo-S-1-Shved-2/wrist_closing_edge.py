@@ -23,18 +23,33 @@ def build_edge(doc,settings):
         support_normal=support.normalAt(*support.Surface.parameter(start))
         initial=support_normal.cross(normal)
         initial.normalize()
+        reference=settings.get('start_tangent')
+        if reference:
+            incoming=doc.getObject(reference['feature']).Shape.getElement(reference['edge'])
+            parameter=min([incoming.FirstParameter,incoming.LastParameter],
+                          key=lambda t:(incoming.valueAt(t)-start).Length)
+            direction=incoming.tangentAt(parameter)
+            if parameter==incoming.FirstParameter: direction=-direction
+            if initial.dot(direction)<0: initial=-initial
         edge=doc.getObject(settings['end_tangent']['feature']).Shape.getElement(settings['end_tangent']['edge'])
         t=min([edge.FirstParameter,edge.LastParameter],key=lambda t:(edge.valueAt(t)-end).Length)
         final=edge.tangentAt(t)
         final-=normal*final.dot(normal)
         final.normalize()
         delta=end-start
-        if initial.dot(delta)<0: initial=-initial
+        if not reference and initial.dot(delta)<0: initial=-initial
         if final.dot(delta)<0: final=-final
         dot=initial.dot(final)
         rhs0,rhs1=3*delta.dot(initial),3*delta.dot(final)
         speed0=(2*rhs0-dot*rhs1)/(4-dot*dot)
         speed1=(2*rhs1-dot*rhs0)/(4-dot*dot)
+        minimum=.25*delta.Length
+        if speed0<minimum:
+            speed0=minimum
+            speed1=max(minimum,(rhs1-dot*speed0)/2)
+        elif speed1<minimum:
+            speed1=minimum
+            speed0=max(minimum,(rhs0-dot*speed1)/2)
         assert speed0>0 and speed1>0
         curve=Part.BSplineCurve()
         curve.buildFromPolesMultsKnots([start,start+initial*(speed0/3),
