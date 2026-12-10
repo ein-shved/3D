@@ -117,7 +117,7 @@ def build_corner(doc,root,settings,cached=None):
         obj.addProperty('App::PropertyLinkSubHidden','SourceFace','Source')
     obj.Label='Кисть — локальный переход у бокового угла'
     if settings.get('native_corner'):
-        obj.Label='Кисть — боковая грань с исходным скруглением'
+        obj.Label='Кисть — боковая грань без локальной деформации'
     obj.SourceFace=(source,['Face1'])
     obj.Shape=shape
     obj.recompute()

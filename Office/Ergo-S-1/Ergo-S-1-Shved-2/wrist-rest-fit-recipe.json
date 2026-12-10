@@ -61,7 +61,8 @@
   },
   "contour_blend": {
     "source_feature": "WristRestFitted_Face2208",
-    "radius_mm": 2.0
+    "radius_mm": 2.0,
+    "elliptic_side": {"straight_length_fraction": 0.3333333333333333}
   },
   "cap_corner_adjustment": {
     "native_corner": true,
@@ -81,6 +82,7 @@
     "blend_length_mm": 12.0
   },
   "fair_side_transition": {
+    "enabled": false,
     "source_features": [
       "WristRestFitted_Face3946",
       "WristRestFitted_Face3940",

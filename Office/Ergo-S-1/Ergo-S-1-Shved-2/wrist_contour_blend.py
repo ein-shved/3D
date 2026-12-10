@@ -123,6 +123,40 @@ def blend_face(face, profile, settings, circular_join):
     incoming.segment(incoming.FirstParameter,incoming_end)
     outgoing.segment(outgoing_start,outgoing.LastParameter)
     ordered.append(arc)
+    ellipse_report=None
+    if settings.get('elliptic_side'):
+        fraction=settings['elliptic_side'].get('straight_length_fraction',1/3)
+        assert 0 < fraction < 1
+        green=ordered[6]
+        original_green=green.toShape(surface)
+        original_length=original_green.Length
+        cut=original_green.getParameterByLength(original_length*(1-fraction))
+        start=ordered[4].value(ordered[4].LastParameter)
+        finish=green.value(cut)
+        t0=ordered[4].tangent(ordered[4].LastParameter)
+        t1=green.tangent(cut)
+        d0,d1=np.linalg.solve([[t0.x,t1.x],[t0.y,t1.y]],
+                             [finish.x-start.x,finish.y-start.y])
+        assert d0>0 and d1>0
+        control=start+t0*float(d0)
+        ellipse=Part.Geom2d.BSplineCurve2d()
+        # Affine quarter ellipse in the native UV coordinates. Mapping it
+        # onto the unchanged curved skin preserves both endpoint tangencies.
+        ellipse.buildFromPolesMultsKnots([start,control,finish],[3,3],[0.,1.],
+                                         False,2,[1.,math.sqrt(.5),1.])
+        ordered[5]=ellipse
+        green.segment(cut,green.LastParameter)
+        retained_length=green.toShape(surface).Length
+        assert abs(retained_length-original_length*fraction)<1e-6
+        ellipse_report=dict(method='quarter ellipse on the native supporting surface',
+                            straight_length_fraction=fraction,
+                            original_straight_length_mm=original_length,
+                            retained_straight_length_mm=retained_length,
+                            ellipse_length_mm=ellipse.toShape(surface).Length,
+                            fixed_end=list(value(green.value(green.LastParameter))),
+                            new_junction=list(value(finish)),
+                            uv_poles=[[p.x,p.y] for p in [start,control,finish]],
+                            weights=[1.,math.sqrt(.5),1.])
     edges=[c.toShape(surface) for c in ordered]
     wire=Part.Wire(edges)
     result=Part.Face(surface,wire)
@@ -146,6 +180,11 @@ def blend_face(face, profile, settings, circular_join):
                 corner_original_point=list(value(corner)),
                 connector_circle=connector_report,corner_circle=corner_report,
                 rounded_edge_points=[list(value(s)),list(value(t))])
+    if ellipse_report:
+        result.check(True)
+        report['method']='native curved skin; tangent elliptic side contour'
+        report['connector_circle']=None
+        report['connector_ellipse']=ellipse_report
     return result,report
 
 
@@ -166,6 +205,18 @@ def build_contour(doc,root,settings):
         for name in ['NominalRadius','MaxTangentError','MaxPlaneDeviation']:
             obj.setEditorMode(name,1)
     obj.Label='Кисть — касательный контур и скругление 2 мм'
+    if settings.get('elliptic_side'):
+        obj.Label='Кисть — эллиптический переход и укороченная прямая'
+        for prop,kind in [('SideStraightFraction','App::PropertyFloat'),
+                          ('SideStraightLength','App::PropertyLength'),
+                          ('OriginalSideStraightLength','App::PropertyLength')]:
+            if prop not in obj.PropertiesList:
+                obj.addProperty(kind,prop,'Contour')
+                obj.setEditorMode(prop,1)
+        ellipse=report['connector_ellipse']
+        obj.SideStraightFraction=ellipse['straight_length_fraction']
+        obj.SideStraightLength=ellipse['retained_straight_length_mm']
+        obj.OriginalSideStraightLength=ellipse['original_straight_length_mm']
     obj.SourceFace=(source,['Face1'])
     obj.Shape=shape
     obj.NominalRadius=report['radius_mm']
