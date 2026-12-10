@@ -100,6 +100,13 @@ def build_round(main, old_side, settings):
 
     def sweep(curve, is_side):
         degree = curve.Degree
+        original_knots = curve.getKnots()
+        # Local support for derivative matching at the old perimeter joins.
+        # The source outline is G1 there, with jumps in its curvature.
+        for i,knot in enumerate(original_knots[1:-1],1):
+            h = min(knot-original_knots[i-1],original_knots[i+1]-knot)*.04
+            curve.insertKnot(knot-h,1,1e-12)
+            curve.insertKnot(knot+h,1,1e-12)
         for knot in curve.getKnots()[1:-1]:
             curve.insertKnot(knot, degree, 1e-12)
         knots = curve.getKnots()
@@ -142,6 +149,21 @@ def build_round(main, old_side, settings):
             rows[1].extend((p+controls)[first:])
             rows[2].extend((p+bottom)[first:])
             outweights.extend(w[first:])
+        # Match the longitudinal derivatives of the conic control curve.
+        # The upper row remains the exact original perimeter; the bottom row
+        # follows algebraically, preserving depth and the terminal tangent.
+        row0 = np.array(rows[0])
+        offsets = np.array(rows[1])-row0
+        for i,knot in enumerate(knots[1:-1],1):
+            j = i*degree
+            left = degree/(knot-knots[i-1])*(outweights[j-1]/outweights[j])
+            right = degree/(knots[i+1]-knot)*(outweights[j+1]/outweights[j])
+            derivative = ((offsets[j]-offsets[j-1])*left+
+                          (offsets[j+1]-offsets[j])*right)/2
+            offsets[j-1] = offsets[j]-derivative/left
+            offsets[j+1] = offsets[j]+derivative/right
+        rows[1] = row0+offsets
+        rows[2] = rows[1]-(depth+offsets@normal)[:,None]*normal
         surface = Part.BSplineSurface()
         # A rational quadratic conic, with a circular-quarter weight; variable
         # horizontal and vertical extents make the general section elliptical.
