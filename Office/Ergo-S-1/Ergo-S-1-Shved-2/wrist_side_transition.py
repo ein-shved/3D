@@ -117,7 +117,8 @@ def make_surface(left,top,right,bottom,support_left,support_top,support_right,pl
     au,av=interpolation_matrix(u),interpolation_matrix(v)
     first=np.linalg.solve(au,data.reshape(nu+2,-1)).reshape(nu+2,nv+2,3)
     poles=np.linalg.solve(av,first.transpose(1,0,2).reshape(nv+2,-1)).reshape(nv+2,nu+2,3).transpose(1,0,2)
-    excess=np.maximum(poles@n-plane_offset,0.)
+    signed=poles@n-plane_offset
+    excess=np.where(signed>1e-8,signed,0.)
     poles-=excess[:,:,None]*n
     surface=Part.BSplineSurface()
     surface.buildFromPolesMultsKnots([[App.Vector(*p) for p in row] for row in poles],
