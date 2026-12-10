@@ -1,0 +1,12 @@
+import FreeCAD as App
+from pathlib import Path
+
+root = Path(__file__).resolve().parent
+doc = App.activeDocument()
+if doc is None or Path(doc.FileName).resolve() != root/'Ergo-S-1-Shved-2.FCStd':
+    doc = App.openDocument(str(root/'Ergo-S-1-Shved-2.FCStd'))
+namespace = {}
+script = root/'wrist_tangent_plane.py'
+exec(compile(script.read_text(), str(script), 'exec'), namespace)
+namespace['build_plane'](doc, root)
+doc.save()
