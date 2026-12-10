@@ -93,6 +93,12 @@
        "output_feature": "WristLowerSideRedTrim", "label": "Кисть — нижняя боковая грань, срез со стороны C1"}
     ]
   },
+  "upper_to_red": {
+    "source_feature": "WristSideUpperRedTrim",
+    "face_index": 2,
+    "plane_feature": "WristParallelRedPlane",
+    "extra_v_parameter": 0.02
+  },
   "side_transition": {
     "enabled": false,
     "left": {"feature": "WristRestFitted_Face3946", "edge": "Edge2", "face": "Face1"},

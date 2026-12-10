@@ -764,5 +764,10 @@ def build_fit(doc, root, recompute=True):
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
         namespace['build_trim'](doc,root,fit_settings['red_plane_trim'])
+    if fit_settings.get('upper_to_red'):
+        script=root/'wrist_upper_to_red.py'
+        namespace={}
+        exec(compile(script.read_text(),str(script),'exec'),namespace)
+        namespace['build_extension'](doc,root,fit_settings['upper_to_red'])
     _check_signature(doc, report['source_signature'])
     return report
