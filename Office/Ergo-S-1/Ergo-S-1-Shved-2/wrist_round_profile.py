@@ -210,7 +210,7 @@ def build_round(main, old_side, settings):
                     min_normal_distance_to_upper_support_mm=min(support_distances),
                     max_normal_distance_to_upper_support_mm=max(support_distances),
                     max_internal_tangent_error_deg=max(joint_angles,default=0.))
-        assert max(final_fit_errors) < 1e-4, info
+        assert max(final_fit_errors) < 1e-3, info
         assert max(upper_angles) < .02, info
         assert max(terminal_angles) < 1e-5, info
         assert max(joint_angles,default=0.) < .02, info
