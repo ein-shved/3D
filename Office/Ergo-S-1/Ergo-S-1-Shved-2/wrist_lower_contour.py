@@ -105,12 +105,44 @@ def build_lower(doc,root,settings,fit_region):
     source=doc.getObject(settings['source_feature'])
     upper=doc.getObject(settings['upper_feature'])
     baseline=json.loads((root/'wrist-rest-fit-report.json').read_text())
-    face,report=build_surface(source.Shape.Faces[0],upper.Shape.Faces[0],
-                              baseline['front_round'],settings)
+    original=source.Shape.Faces[0]
+    arc=upper.Shape.Edges[settings['upper_edges'][0]-1]
+    end=arc.valueAt(arc.LastParameter)
+    u_cut,v_cut=original.Surface.parameter(end)
+    native=original.Surface
+    u0,u1=native.getUKnots()[0],native.getUKnots()[-1]
+    v1=native.getVKnots()[-1]
+    window=native.toShape(u0,u1,v_cut,v1)
+    trimmed=original.common(window)
+    assert trimmed.isValid() and len(trimmed.Faces)==1
+    trimmed=trimmed.Faces[0]
+    assert original.Area-trimmed.Area < original.Area*.2
+    patch_settings=dict(settings)
+    patch_settings['generator_blend_mm']=(arc.valueAt(arc.FirstParameter)-end).Length
+    face,report=build_surface(original,upper.Shape.Faces[0],
+                              baseline['front_round'],patch_settings)
     region=dict(fit_region)
     region['preserved_edges']=[report['upper_edge_index']]
     shape,targets=fit_region['fit_function'](doc,face,region,.3)
-    report.update(area_mm2=shape.Area,targets=targets,
+    candidate_pairs=[(a,b) for a in shape.Edges for b in trimmed.Edges
+                     if (a.CenterOfMass-b.CenterOfMass).Length<.01 and abs(a.Length-b.Length)<.01]
+    assert len(candidate_pairs)==1,len(candidate_pairs)
+    patch_edge,original_edge=candidate_pairs[0]
+    def distances(a,b):
+        return [Part.Vertex(p).distToShape(b)[0] for p in a.discretize(Number=31)]
+    seam_error=max(distances(patch_edge,original_edge)+distances(original_edge,patch_edge))
+    angles=[]
+    for point in patch_edge.discretize(Number=11):
+        a=shape.normalAt(*shape.Surface.parameter(point))
+        b=trimmed.normalAt(*trimmed.Surface.parameter(point))
+        angles.append(math.degrees(math.asin(min(1.,a.cross(b).Length))))
+    assert seam_error<1e-5,seam_error
+    assert max(angles)<.01,angles
+    report.update(method='original surface shortened; one new ruled patch below the rounded corner',
+                  original_support_preserved=True,trim_v_parameter=v_cut,
+                  retained_original_area_mm2=trimmed.Area,
+                  new_patch_area_mm2=shape.Area,targets=targets,
+                  max_join_gap_mm=seam_error,max_join_tangent_error_deg=max(angles),
                   base_gap_mm=shape.distToShape(doc.Body.Shape)[0],
                   thumb_gap_mm=shape.distToShape(doc.ThumbBody.Shape)[0])
-    return shape,report
+    return trimmed,shape,report
