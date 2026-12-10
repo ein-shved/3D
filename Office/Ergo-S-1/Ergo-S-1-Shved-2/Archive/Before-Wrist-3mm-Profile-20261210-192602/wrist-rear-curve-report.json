@@ -1,0 +1,56 @@
+{
+  "method": "minimum-jerk quintic; G2 at source, free endpoint direction, straightening end",
+  "source_start_parameter": 0.760470268870748,
+  "source_connection_point": [
+    0.00012147333907819302,
+    85.5403428404303,
+    21.665823184135174
+  ],
+  "target_point": [
+    0.07309166332447492,
+    99.1938819035595,
+    12.442632820486182
+  ],
+  "target_fraction": 0.5,
+  "control_points": [
+    [
+      0.00012147333907819302,
+      85.5403428404303,
+      21.665823184135174
+    ],
+    [
+      0.00012147333271569794,
+      88.39726253758359,
+      20.023362345252643
+    ],
+    [
+      1.1183064390793915,
+      91.26307412478211,
+      18.396368186126892
+    ],
+    [
+      1.1365489865773308,
+      93.96222896627609,
+      16.501185804935275
+    ],
+    [
+      0.6048203249509019,
+      96.57805543491777,
+      14.471909312710729
+    ],
+    [
+      0.07309166332447425,
+      99.19388190355951,
+      12.442632820486182
+    ]
+  ],
+  "length_mm": 16.58785088506302,
+  "source_tangent_angle_deg": 0.0,
+  "source_curvature_error_per_mm": 1.4221354258421028e-15,
+  "target_angle_deg": 88.35836154095581,
+  "valid": true,
+  "source_feature": "WristRestFitted_Face3946",
+  "source_edge": "Edge1",
+  "target_feature": "WristRestFitted_Face3933",
+  "target_edge": "Edge8"
+}
