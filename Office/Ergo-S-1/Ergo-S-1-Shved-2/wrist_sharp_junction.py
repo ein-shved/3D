@@ -87,7 +87,8 @@ def compute_junction(D,r,settings):
     uv0=App.Base.Vector2d(*support['M'].Surface.parameter(leftOld))
     uv1=App.Base.Vector2d(*support['M'].Surface.parameter(PL))
     pc,pa,pb=M.curveOnSurface(M.Edges[3])
-    t=pa if (pc.value(pa)-uv0).Length<(pc.value(pb)-uv0).Length else pb
+    da,db=pc.value(pa)-uv0,pc.value(pb)-uv0
+    t=pa if math.hypot(da.x,da.y)<math.hypot(db.x,db.y) else pb
     tangent=pc.tangent(t)
     delta=uv1-uv0
     if tangent.x*delta.x+tangent.y*delta.y<0:tangent=-tangent
