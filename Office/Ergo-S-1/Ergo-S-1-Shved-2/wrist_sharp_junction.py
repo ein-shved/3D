@@ -329,5 +329,10 @@ def build_junction(doc,root,settings):
         from wrist_tangent_plane import build_opposite_plane
         _,plane_report=build_opposite_plane(doc,root,settings['opposite_tangent_plane'])
         report['opposite_tangent_plane']=plane_report
+    if settings.get('right_wall_to_plane',{}).get('enabled',False):
+        from wrist_right_wall import apply_right_wall
+        _,right_report=apply_right_wall(doc,root,settings['right_wall_to_plane'],
+                                        upper,side,fit,snapshot)
+        report['right_wall_to_plane']=right_report
     (root/'wrist-sharp-junction-report.json').write_text(json.dumps(report,indent=2)+'\n')
     return obj,report
