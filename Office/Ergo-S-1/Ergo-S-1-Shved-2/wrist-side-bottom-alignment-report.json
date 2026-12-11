@@ -1,0 +1,14 @@
+{
+  "floor_edge": 11,
+  "side_shared_edge": 2,
+  "shared_length_mm": 31.650407033211156,
+  "floor_to_side_edge_max_gap_mm": 3.072475576458534e-13,
+  "side_to_floor_edge_max_gap_mm": 4.107295250480846e-13,
+  "tail_tangent_error": 1.6506355396892033e-14,
+  "side_support_surfaces_unchanged": true,
+  "face_count": 2,
+  "modelling_tolerance_mm": 0.008,
+  "bottom_surface_modified": false,
+  "panels_modified": false,
+  "bop_check_passed": true
+}

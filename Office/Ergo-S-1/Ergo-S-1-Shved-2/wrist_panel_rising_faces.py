@@ -160,4 +160,7 @@ def build_faces(doc, root, settings=None):
     if settings.get('fit_bottom_to_left_edge', False):
         from wrist_bottom_left_edge_fit import build_fit
         build_fit(doc, root)
+    if settings.get('align_side_to_bottom', False):
+        from wrist_side_bottom_alignment import build_alignment
+        build_alignment(doc, root)
     return obj, report
