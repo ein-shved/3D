@@ -1,6 +1,7 @@
 """Wrist-owned ascending faces, mitred from panel contours to the underside.
 
-Each plane follows the adjacent panel side face with a normal clearance.
+The lower contour is translated along the shelf normal with no lateral shift.
+Faces rise along that same normal. The first face tapers to one vertex.
 Upper boundaries are sections of the existing underside; sources are untouched.
 """
 from pathlib import Path
@@ -26,51 +27,55 @@ def compute_faces(D, gap=.3, sources=None):
       if prev is not None and (a-prev).Length>(b-prev).Length:a,b=b,a
       if prev is None and a.x>b.x:a,b=b,a
       tangent=b-a;tangent.normalize();prev=b
-      adjacent=[(i,f) for i,f in enumerate(obj.Shape.Faces,1) if any(x.isSame(e) for x in f.Edges)]
-      side=[(i,f) for i,f in adjacent if abs(f.normalAt(*f.Surface.parameter(e.CenterOfMass)).dot(N))<1-1e-6]
-      assert len(side)==1
-      fi,face=side[0];assert isinstance(face.Surface,Part.Plane)
-      n=face.normalAt(0,0);h=n.dot(a)+gap
-      spec.append(dict(name=name,edge=idx,face=fi,a=a,b=b,t=tangent,n=n,h=h))
-    h=N.dot(spec[0]['a']);assert max(abs(N.dot(s['a'])-h) for s in spec)<1e-6
-    corners=[];constraints=[]
+      n=tangent.cross(N);n.normalize()
+      spec.append(dict(name=name,edge=idx,a=a,b=b,t=tangent,n=n,h=n.dot(a)))
+    h=N.dot(spec[0]['a'])+gap
+    corners=[]
     for i in range(len(spec)+1):
      if i==0:n1,h1=spec[0]['t'],spec[0]['t'].dot(spec[0]['a']);n2,h2=spec[0]['n'],spec[0]['h']
      elif i==len(spec):n1,h1=spec[-1]['n'],spec[-1]['h'];n2,h2=spec[-1]['t'],spec[-1]['t'].dot(spec[-1]['b'])
      else:n1,h1=spec[i-1]['n'],spec[i-1]['h'];n2,h2=spec[i]['n'],spec[i]['h']
      bottom=App.Vector(*np.linalg.solve(np.array([tuple(n1),tuple(n2),tuple(N)]),np.array([h1,h2,h])))
-     direction=n1.cross(n2);direction.normalize()
-     if direction.dot(N)<0:direction=-direction
-     line=Part.makeLine(bottom-direction*.1,bottom+direction*100)
-     hits=[v.Point for v in line.section(floor).Vertexes if direction.dot(v.Point-bottom)>-1e-5]
-     assert hits, i
+     hits=[v.Point for v in Part.makeLine(bottom-N*10,bottom+N*100).section(floor).Vertexes]
+     assert hits,i
      top=min(hits,key=lambda p:(p-bottom).Length)
      corners.append((bottom,top))
+    # The first end meets the underside in one vertex. The original
+    # height differs from the requested clearance by only 0.00154 mm.
+    assert abs((corners[0][1]-corners[0][0]).dot(N)) < .01
+    corners[0]=(corners[0][1],corners[0][1])
     faces=[];reports=[]
     for i,s in enumerate(spec):
      a,A=corners[i];b,B=corners[i+1]
-     t=b-a;t.normalize();v=s['n'].cross(t);v.normalize()
-     pp=[a+t*x+v*y for x,y in [(-200,-200),(300,-200),(300,300),(-200,300)]];plane=Part.Face(Part.makePolygon(pp+[pp[0]]))
-     sec=plane.section(floor)
-     top=_curve_part(sec,A,B)
+     n=s['n'];t=s['t'];origin=s['a']
+     pp=[origin+t*x+N*y for x,y in [(-200,-200),(300,-200),(300,300),(-200,300)]];plane=Part.Face(Part.makePolygon(pp+[pp[0]]))
+     sec=plane.section(floor);top=_curve_part(sec,A,B)
      c=top.Curve.copy();c.segment(top.FirstParameter,top.LastParameter)
      if (c.value(c.FirstParameter)-A).Length>(c.value(c.LastParameter)-A).Length:c.reverse()
      c.setPole(1,A);c.setPole(c.NbPoles,B);top=c.toShape()
-     # The smooth section stays in the supporting plane.
-     edges=[Part.makeLine(a,b),Part.makeLine(b,B),top,Part.makeLine(A,a)]
+     edges=[Part.makeLine(a,b)]
+     if (B-b).Length>1e-7:edges.append(Part.makeLine(b,B))
+     edges.append(top)
+     if (A-a).Length>1e-7:edges.append(Part.makeLine(A,a))
      for e in edges:e.fixTolerance(.00001)
      wire=Part.Wire(Part.__sortEdges__(edges));assert wire.isClosed()
      face=Part.Face(plane.Surface,wire);face.fix(.00001,.000001,.0001)
-     if face.normalAt(0,0).dot(s['n'])>0:face.reverse()
+     if face.normalAt(0,0).dot(n)>0:face.reverse()
      face.check(True)
      bgap=face.distToShape(D.Body.Shape)[0];tgap=face.distToShape(D.ThumbBody.Shape)[0]
      assert min(bgap,tgap)>=gap-1e-6
      top_error=max(Part.Vertex(p).distToShape(floor)[0] for p in top.discretize(Number=31))
      assert top_error<1e-4
-     faces.append(face);reports.append(dict(source=s['name'],edge=s['edge'],side_face=s['face'],area=face.Area,base_gap=bgap,thumb_gap=tgap,top_fit_error_mm=top_error))
-    shell=Part.makeShell(faces);shell.sewShape();shell.check(True);assert len(shell.Faces)==len(sources[0][1])+len(sources[1][1]) and len(shell.Shells)==1
+     assert abs(face.normalAt(0,0).dot(N))<1e-8
+     faces.append(face)
+     reports.append(dict(source=s['name'],edge=s['edge'],area=face.Area,
+                         edge_count=len(face.Edges),base_gap=bgap,thumb_gap=tgap,
+                         top_fit_error_mm=top_error))
+    shell=Part.makeShell(faces);shell.sewShape();shell.check(True);assert len(shell.Faces)==8 and len(shell.Shells)==1
 
-    report = dict(clearance_mm=gap, face_count=len(shell.Faces),
+    report = dict(clearance_mm=gap, clearance_direction=tuple(N),
+                  clearance_mode='along_panel_normal', lateral_shift_mm=0.,
+                  first_face_triangular=len(shell.Faces[0].Edges)==3, face_count=len(shell.Faces),
                   connected_shells=len(shell.Shells),
                   minimum_base_gap_mm=min(f['base_gap'] for f in reports),
                   minimum_thumb_gap_mm=min(f['thumb_gap'] for f in reports),

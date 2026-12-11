@@ -473,7 +473,9 @@
     },
     "panel_rising_faces": {
       "enabled": true,
-      "clearance_mm": 0.3
+      "clearance_mm": 0.3,
+      "clearance_direction": "panel_normal",
+      "first_end": "point_on_underside"
     }
   }
 }
