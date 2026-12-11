@@ -99,6 +99,13 @@
     "plane_feature": "WristParallelRedPlane",
     "extra_v_parameter": 0.02
   },
+  "cad_continuity": {
+    "rounded_feature": "WristUpperClosedToRed",
+    "main_feature": "WristRestFittedUpperSurface",
+    "fusion_tolerance_mm": 0.005,
+    "maximum_vertex_tolerance_mm": 0.006,
+    "angular_tolerance_deg": 0.3
+  },
   "side_transition": {
     "enabled": false,
     "left": {"feature": "WristRestFitted_Face3946", "edge": "Edge2", "face": "Face1"},

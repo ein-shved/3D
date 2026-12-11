@@ -769,5 +769,10 @@ def build_fit(doc, root, recompute=True):
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
         namespace['build_extension'](doc,root,fit_settings['upper_to_red'])
+    if fit_settings.get('cad_continuity'):
+        script=root/'wrist_cad_continuity.py'
+        namespace={}
+        exec(compile(script.read_text(),str(script),'exec'),namespace)
+        namespace['build_heal'](doc,root,fit_settings['cad_continuity'])
     _check_signature(doc, report['source_signature'])
     return report
