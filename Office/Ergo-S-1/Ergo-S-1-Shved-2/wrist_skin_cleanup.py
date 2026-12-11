@@ -300,3 +300,25 @@ def continue_side_to_front(side, target, green, extent=8.):
                         side_front_contact_max_gap_mm=error,
                         side_front_contact_edge_length_mm=boundary.Length,
                         side_added_area_mm2=trimmed.Area-original.Area)
+
+
+def trim_front_at_side(upper, side):
+    """Discard the small outer front-skin flap beyond the side contact."""
+    cap, main = upper.Faces
+    _, mapping = cap.generalFuse([side.Faces[0]], .00001)
+    pieces = [f for shape in mapping[0] for f in shape.Faces]
+    assert len(pieces) == 2
+    kept = max(pieces, key=lambda f:f.Area)
+    removed = cap.Area-kept.Area
+    assert 0 < removed < cap.Area*.05
+    kept.check(True)
+    result = Part.makeShell(kept.fuse(main, .005).Faces)
+    assert len(result.Faces) == 2 and len(result.Shells) == 1
+    result.check(True)
+    joint = Part.makeShell(result.fuse(side, .005).Faces)
+    assert len(joint.Faces) == 4 and len(joint.Shells) == 1
+    joint.check(True)
+    return result, dict(front_trimmed_at_side=True,
+                        front_trimmed_area_mm2=kept.Area,
+                        front_removed_flap_area_mm2=removed,
+                        front_side_joint_checked=True)

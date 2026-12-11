@@ -10,7 +10,7 @@ import json
 import math
 import numpy as np
 from wrist_surface_extrapolation import extend_uv
-from wrist_skin_cleanup import merge_side_surfaces, extend_front_to_green, clean_main_border, continue_side_to_front
+from wrist_skin_cleanup import merge_side_surfaces, extend_front_to_green, clean_main_border, continue_side_to_front, trim_front_at_side
 
 
 def compute_junction(D,r,settings):
@@ -221,6 +221,17 @@ def build_junction(doc,root,settings):
     elif settings.get('refine_side_seam',False):
         upper=Part.makeShell(new[2208].fuse(clean_main_border(new['M']),tolerance).Faces)
         upper.check(True)
+    side,stop,original_side=side_to_sharp(snapshot,fit,edges['mainL'],
+                                        settings.get('refine_side_seam',False))
+    if settings.get('continue_side_to_front',False):
+        assert settings.get('refine_side_seam',False) and settings.get('extend_front_to_green',False)
+        side,side_report=continue_side_to_front(side,upper.Faces[0],
+            doc.WristSideTangentPlane.Shape.Faces[0],settings.get('side_extension_extent_mm',8.))
+        cleanup_report.update(side_report)
+    if settings.get('trim_front_at_side',False):
+        assert settings.get('continue_side_to_front',False)
+        upper,trim_report=trim_front_at_side(upper,side)
+        cleanup_report.update(trim_report)
     critical=upper
     for key in [3939,3931,3924,3928]:
         critical=critical.fuse(new[key],tolerance)
@@ -230,13 +241,6 @@ def build_junction(doc,root,settings):
     base_gap=critical.distToShape(doc.Body.Shape)[0]
     thumb_gap=critical.distToShape(doc.ThumbBody.Shape)[0]
     assert min(base_gap,thumb_gap)>=.3-1e-6
-    side,stop,original_side=side_to_sharp(snapshot,fit,edges['mainL'],
-                                        settings.get('refine_side_seam',False))
-    if settings.get('continue_side_to_front',False):
-        assert settings.get('refine_side_seam',False) and settings.get('extend_front_to_green',False)
-        side,side_report=continue_side_to_front(side,upper.Faces[0],
-            doc.WristSideTangentPlane.Shape.Faces[0],settings.get('side_extension_extent_mm',8.))
-        cleanup_report.update(side_report)
     sharp_refs=[edges['sharpL'],edges['sharpR']]
     indices=[]
     for reference in sharp_refs:
