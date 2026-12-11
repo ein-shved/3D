@@ -37,6 +37,11 @@
   ],
   "green_border_max_error_mm": 5.7909195683159e-07,
   "old_main_side_vertex_removed": true,
+  "side_continued_to_front": true,
+  "side_original_surface_deviation_mm": 2.864375403532904e-14,
+  "side_front_contact_max_gap_mm": 1.1391072561842766e-06,
+  "side_front_contact_edge_length_mm": 6.437503375337808,
+  "side_added_area_mm2": 4.9760476326387675,
   "side_seam_refined": true,
   "front_extended_to_green": true
 }
