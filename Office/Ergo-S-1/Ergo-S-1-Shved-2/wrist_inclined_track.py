@@ -11,7 +11,7 @@ def smooth_fade(t):
     return 1-t*t*t*(10-15*t+6*t*t)
 
 
-def incline(face, delta, fade=None, band=None, upper_alignment=None):
+def incline(face, delta, fade=None, band=None):
     """Add delta*u^3*fade(v) using exact homogeneous Bernstein products.
 
     fade is one global quintic polynomial on the active interval. The short
@@ -40,23 +40,13 @@ def incline(face, delta, fade=None, band=None, upper_alignment=None):
         values=np.array([1. if fade is None else fade(a+t*(b-a)) for t in ts])
         av=np.linalg.solve(bern,values)
         product=np.zeros_like(neww)
-        alignment=np.zeros_like(neww)
         for i in range(3):
             ui=i+3
             uscale=math.comb(2,i)/math.comb(5,ui)
             for j in range(q+1):
                 for k in range(6):
                     product[ui,j+k]+=uscale*w[i,j]*math.comb(q,j)*math.comb(5,k)/math.comb(q+5,j+k)*av[k]
-        if upper_alignment is not None:
-            for i in range(3):
-                for j in range(q+1):
-                    for g in [0,1]:
-                        for k in range(6):
-                            alignment[i+g,j+k]+=(math.comb(2,i)*math.comb(3,g)/math.comb(5,i+g)*
-                                w[i,j]*math.comb(q,j)*math.comb(5,k)/math.comb(q+5,j+k)*av[k])
         num+=product[:,:,None]*np.array(tuple(delta))
-        if upper_alignment is not None:
-            num+=alignment[:,:,None]*np.array(tuple(upper_alignment))
         first=0 if not parts else 1
         parts.append((num/neww[:,:,None])[:,first:]);allweights.append(neww[:,first:])
     poles=np.concatenate(parts,axis=1);weights=np.concatenate(allweights,axis=1)
@@ -75,8 +65,6 @@ def incline(face, delta, fade=None, band=None, upper_alignment=None):
         t=float(t)
         for u in [0.,.2,.5,.8,1.]:
             expected=face.Surface.value(u,t)+delta*(u**3)*(1. if fade is None else fade(t))
-            if upper_alignment is not None:
-                expected+=upper_alignment*(1-3*u*u+2*u*u*u)*(1. if fade is None else fade(t))
             error=max(error,(surface.value(u,t)-expected).Length)
     assert error<1e-7,error
     return result,error
