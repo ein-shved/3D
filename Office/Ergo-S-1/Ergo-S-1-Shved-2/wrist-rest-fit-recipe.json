@@ -451,6 +451,12 @@
     "right_wall_to_plane": {
       "enabled": true,
       "trim_rounded_side": true
+    },
+    "bottom_3mm": {
+      "enabled": true,
+      "nominal_thickness_mm": 3.0,
+      "ignore_base": true,
+      "source_snapshot": "Archive/Before-Wrist-3mm-Bottom/Ergo-S-1-Shved-2.FCStd"
     }
   }
 }
