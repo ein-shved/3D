@@ -28,6 +28,16 @@ def render_document(doc,root,basename='wrist-cad-seams',views=None,focus_points=
               and o.Visibility and 'Plane' not in o.Name and o.Shape.Faces]
     triangles=[];rgb=[];lines=[];vertex_colors=[]
     light=np.array([-.35,-.3,1.]);light/=np.linalg.norm(light)
+    focus_frames=[]
+    if focus_points is not None and views is not None:
+        for _,camera,vertical,_ in views:
+            camera=np.asarray(camera,dtype=float);camera/=np.linalg.norm(camera)
+            vertical=np.asarray(vertical,dtype=float)-camera*np.dot(vertical,camera)
+            vertical/=np.linalg.norm(vertical)
+            frame=np.column_stack([np.cross(vertical,camera),vertical,camera])
+            projected=np.asarray(focus_points)@frame
+            focus_frames.append((frame,projected[:,:2].min(axis=0)-focus_padding,
+                                 projected[:,:2].max(axis=0)+focus_padding))
     for name in names:
         obj=doc.getObject(name)
         palette=colors.get(name,[(.88,.73,.47)])
@@ -38,9 +48,23 @@ def render_document(doc,root,basename='wrist-cad-seams',views=None,focus_points=
             vertices,indices=face.tessellate(mesh_deflection if name.startswith('Wrist') else .1)
             xyz=np.array([tuple(p) for p in vertices])
             if not len(indices):continue
+            indices=np.asarray(indices)
+            if focus_frames:
+                visible=np.zeros(len(indices),dtype=bool)
+                for frame,lo,hi in focus_frames:
+                    projected=xyz@frame
+                    bounds=projected[indices,:,:2]
+                    visible|=np.all(bounds.max(axis=1)>=lo,axis=1)&np.all(bounds.min(axis=1)<=hi,axis=1)
+                indices=indices[visible]
+                if not len(indices):continue
             if smooth_shading:
-                exact=np.array([tuple(face.normalAt(*face.Surface.parameter(p))) for p in vertices])
-                intensity=.58+.42*np.abs(exact@light)
+                active=np.unique(indices)
+                support=face.Surface
+                if type(support).__name__=='BSplineSurface':
+                    support.segment(*face.ParameterRange)
+                exact=np.array([tuple(face.normalAt(*support.parameter(vertices[j]))) for j in active])
+                intensity=np.ones(len(vertices))
+                intensity[active]=.58+.42*np.abs(exact@light)
                 color=np.asarray(palette[min(i,len(palette)-1)])
                 vertex_colors.append(color[None,None,:]*intensity[np.asarray(indices)][:,:,None]*255)
             xyz=xyz[np.array(indices)]
