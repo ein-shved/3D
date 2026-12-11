@@ -43,7 +43,9 @@ def compute_faces(D, gap=.3, sources=None, extend_to_opposite_plane=False):
      bottom=App.Vector(*np.linalg.solve(np.array([tuple(n1),tuple(n2),tuple(N)]),np.array([h1,h2,h])))
      # Only the last endpoint is extrapolated to the opposite green plane.
      boundary=floor.Surface.toShape() if extend_to_opposite_plane and i==len(spec) else floor
-     hits=[v.Point for v in Part.makeLine(bottom-N*10,bottom+N*100).section(boundary).Vertexes]
+     direction=n1.cross(n2);direction.normalize()
+     if direction.dot(N)<0:direction=-direction
+     hits=[v.Point for v in Part.makeLine(bottom-direction*10,bottom+direction*100).section(boundary).Vertexes]
      assert hits,i
      top=min(hits,key=lambda p:(p-bottom).Length)
      corners.append((bottom,top))
