@@ -430,6 +430,12 @@
     "extend_front_to_green": true,
     "continue_side_to_front": true,
     "side_extension_extent_mm": 8.0,
-    "trim_front_at_side": true
+    "trim_front_at_side": true,
+    "lower_perimeter": {
+      "enabled": true,
+      "base_feature": "BaseRemainingSeamsChamfer",
+      "base_face": "Face41",
+      "bottom_offset_mm": 0.325
+    }
   }
 }

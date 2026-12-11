@@ -11,6 +11,7 @@ import math
 import numpy as np
 from wrist_surface_extrapolation import extend_uv
 from wrist_skin_cleanup import merge_side_surfaces, extend_front_to_green, clean_main_border, continue_side_to_front, trim_front_at_side
+from wrist_lower_perimeter import compute_lower_perimeter
 
 
 def compute_junction(D,r,settings):
@@ -232,6 +233,18 @@ def build_junction(doc,root,settings):
         assert settings.get('continue_side_to_front',False)
         upper,trim_report=trim_front_at_side(upper,side)
         cleanup_report.update(trim_report)
+    lower_shape=None
+    lower_settings=settings.get('lower_perimeter',{})
+    if lower_settings.get('enabled',False):
+        base=doc.getObject(lower_settings['base_feature']).Shape.getElement(lower_settings['base_face'])
+        lower_shape,lower_report=compute_lower_perimeter(
+            doc.WristRestFitted_Face3933.Shape.Faces[0],
+            doc.WristRestRoundedLowerPatch.Shape.Faces[0],upper,side,
+            doc.WristSideTangentPlane.Shape.Faces[0],base,
+            lower_settings.get('bottom_offset_mm',.325))
+        lower_report['base_gap_mm']=lower_shape.distToShape(doc.Body.Shape)[0]
+        assert lower_report['base_gap_mm']>=.3-1e-6
+        cleanup_report['lower_perimeter']=lower_report
     critical=upper
     for key in [3939,3931,3924,3928]:
         critical=critical.fuse(new[key],tolerance)
@@ -304,5 +317,13 @@ def build_junction(doc,root,settings):
     doc.WristSideTangentPlane.ContainingEdge=(side_obj,['Edge'+str(idx+1)])
     doc.WristRestFittedUpperSurface.Visibility=False
     doc.WristRestFitted_Face3940.Visibility=False
+    if lower_shape is not None:
+        lower_obj=doc.WristLowerSideRedTrim
+        lower_appearance=list(lower_obj.ViewObject.ShapeAppearance) if App.GuiUp else None
+        lower_obj.Shape=lower_shape
+        lower_obj.Label='Кисть — нижняя грань по периметру до боковины'
+        if lower_appearance:
+            lower_obj.ViewObject.ShapeAppearance=lower_appearance
+        lower_obj.recompute()
     (root/'wrist-sharp-junction-report.json').write_text(json.dumps(report,indent=2)+'\n')
     return obj,report
