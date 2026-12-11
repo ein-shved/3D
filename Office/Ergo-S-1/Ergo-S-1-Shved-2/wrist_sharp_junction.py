@@ -325,5 +325,9 @@ def build_junction(doc,root,settings):
         if lower_appearance:
             lower_obj.ViewObject.ShapeAppearance=lower_appearance
         lower_obj.recompute()
+    if settings.get('opposite_tangent_plane',{}).get('enabled',False):
+        from wrist_tangent_plane import build_opposite_plane
+        _,plane_report=build_opposite_plane(doc,root,settings['opposite_tangent_plane'])
+        report['opposite_tangent_plane']=plane_report
     (root/'wrist-sharp-junction-report.json').write_text(json.dumps(report,indent=2)+'\n')
     return obj,report

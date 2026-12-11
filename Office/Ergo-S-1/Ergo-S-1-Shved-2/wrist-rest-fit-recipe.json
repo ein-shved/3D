@@ -436,6 +436,17 @@
       "base_feature": "BaseRemainingSeamsChamfer",
       "base_face": "Face41",
       "bottom_offset_mm": 0.325
+    },
+    "opposite_tangent_plane": {
+      "enabled": true,
+      "source_feature": "WristRestFitted_Face3946",
+      "source_face": 2,
+      "terminal_u": 1.0,
+      "upper_reference_point": [
+        154.643651750389,
+        17.2740094604543,
+        30.0659123981605
+      ]
     }
   }
 }
