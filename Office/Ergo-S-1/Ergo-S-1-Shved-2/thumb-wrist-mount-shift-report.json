@@ -1,44 +1,52 @@
 {
+  "mode": "source_history",
   "shift_mm": 2.0,
-  "extension_mm": 2.0,
-  "hole_diameter_mm": 4.5,
-  "effective_under_wrist_mm": 8.3,
-  "hole_centres": [
-    {
-      "local": [
-        0.0,
-        -28.969169678208782,
-        0.0
-      ],
-      "world": [
-        110.49831887992869,
-        46.652105233862315,
-        25.21029688100795
-      ],
-      "centre_to_thumb_front_mm": 5.99999999999125
-    },
-    {
-      "local": [
-        38.100000000000264,
-        -28.9446806327954,
-        0.0
-      ],
-      "world": [
-        146.30882959263488,
-        33.643727149945974,
-        25.214969611160953
-      ],
-      "centre_to_thumb_front_mm": 6.024489045404632
-    }
+  "shelf_extension_mm": 2.0,
+  "final_feature": "ThumbRemainingSeamsChamfer",
+  "native_face_count": 74,
+  "final_volume_mm3": 9375.372523106522,
+  "fixed_base_edge_world": [
+    [
+      88.78295419213879,
+      60.66741625897388,
+      26.071942307536276
+    ],
+    [
+      89.67022312808044,
+      61.3433268370083,
+      23.4529190931807
+    ]
   ],
-  "original_volume_mm3": 8997.868763901452,
-  "final_volume_mm3": 9324.86876393664,
-  "added_stock_mm3": 327.0000000000002,
-  "base_intersection_mm3": 0.0,
-  "solid_count": 1,
-  "bop_check_passed": true,
-  "native_features": true,
-  "parameters_feature": "ThumbMountShiftParameters",
-  "hole_profile": "ThumbWristMountHoles",
-  "final_feature": "ThumbWristMountPocket"
+  "fixed_base_edge_length_mm": 2.846644317704508,
+  "fixed_base_edge_unchanged": true,
+  "hole_centres_world": [
+    [
+      110.49831887992869,
+      46.652105233862315,
+      25.21029688100795
+    ],
+    [
+      146.30882959263488,
+      33.643727149945974,
+      25.214969611160953
+    ]
+  ],
+  "retired_operations": [
+    "ThumbWristMountPocket",
+    "ThumbWristMountHoles",
+    "ThumbWristExtension",
+    "ThumbWristExtensionProfile",
+    "ThumbWristFillHoles",
+    "ThumbWristFillHolesProfile"
+  ],
+  "rebound_references": {
+    "ThumbCounterpanelBore.Edge6": "Edge6",
+    "ThumbCounterpanelBore.Vertex2": "Vertex2",
+    "ThumbCounterpanelBore.Edge7": "Edge7",
+    "ThumbRemainingSeamsChamfer.Face4": "Face4",
+    "ThumbRemainingSeamsChamfer.Face11": "Face11"
+  },
+  "base_unchanged": true,
+  "assembly_intersection_mm3": 0.0,
+  "bop_check_passed": true
 }
