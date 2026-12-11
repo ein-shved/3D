@@ -62,5 +62,17 @@
     "base_gap_mm": 0.29999998499185193
   },
   "side_seam_refined": true,
-  "front_extended_to_green": true
+  "front_extended_to_green": true,
+  "right_wall_to_plane": {
+    "right_wall_extended_to_datum": true,
+    "trimmed_at_rounded_side": true,
+    "original_area_mm2": 504.1700580495376,
+    "extended_area_mm2": 518.8824101293742,
+    "final_area_mm2": 516.9447056034894,
+    "discarded_outer_area_mm2": 1.937704525884783,
+    "native_support_preserved": true,
+    "side_joint_bop_checked": true,
+    "base_gap_mm": 15.387005285167637,
+    "thumb_gap_mm": 0.3927831686569401
+  }
 }
