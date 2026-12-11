@@ -9,7 +9,7 @@ from PIL import Image,ImageDraw,ImageFont
 from matplotlib import font_manager
 
 
-def render_document(doc,root):
+def render_document(doc,root,basename='wrist-cad-seams'):
     with zipfile.ZipFile(root/'Ergo-S-1-Shved-2.FCStd') as archive:
         gui=ET.fromstring(archive.read('GuiDocument.xml'))
         colors={}
@@ -109,6 +109,6 @@ def render_document(doc,root):
         image.paste(inset,(1170,825));draw.rectangle((1170,825,1669,1214),outline=(100,110,120),width=2)
         draw.text((40,24),title,font=font,fill=(35,45,55))
         draw.text((1190,835),'Стык крупным планом',font=small,fill=(35,45,55))
-        path=root/'Views'/('wrist-cad-seams-'+suffix+'.png');image.save(path);outputs.append(str(path))
+        path=root/'Views'/(basename+'-'+suffix+'.png');image.save(path);outputs.append(str(path))
         print('Rendered',path,flush=True)
     return outputs

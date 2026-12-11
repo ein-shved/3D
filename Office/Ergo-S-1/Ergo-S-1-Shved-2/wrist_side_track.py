@@ -166,6 +166,14 @@ def build_extension(doc, root, settings):
         obj.setEditorMode(name,1)
     obj.Visibility = True
     obj.recompute()
+    # Refresh the persistent subelement names after the shell gained two faces.
+    # The original terminal edge and side support remain geometrically intact.
+    side_index = min(range(len(combined.Faces)),key=lambda i:abs(combined.Faces[i].Area-old.Area))
+    terminal = s.uIso(1).toShape()
+    edge_index = min(range(len(combined.Edges)),key=lambda i:abs(combined.Edges[i].Length-terminal.Length))
+    plane = doc.getObject('WristSideTangentPlane')
+    plane.SourceFace = (obj,['Face'+str(side_index+1)])
+    plane.ContainingEdge = (obj,['Edge'+str(edge_index+1)])
     for name in ['WristSidePlanarContinuation','WristSideClosingEdge']:
         guide = doc.getObject(name)
         if guide:
