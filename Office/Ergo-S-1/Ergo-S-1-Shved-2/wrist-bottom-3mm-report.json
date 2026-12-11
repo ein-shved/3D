@@ -2,77 +2,10 @@
   "nominal_thickness_mm": 3.0,
   "base_ignored": true,
   "source_snapshot": "Archive/Before-Wrist-3mm-Bottom/Ergo-S-1-Shved-2.FCStd",
-  "lower_face_count": 3,
-  "connected_lower_shells": 1,
+  "lower_face_count": 1,
+  "connected_lower_shells": 0,
   "main_method": "upper shape continued 3 mm down; smooth rim-constrained correction",
-  "inclined_method": "normal offset of the approved sloping roof",
-  "walls": {
-    "WristRestFitted_Face3930": {
-      "original_area_mm2": 516.9447056034894,
-      "trimmed_area_mm2": 187.57942488674576,
-      "face_count": 1,
-      "bop_check_passed": true
-    },
-    "WristRestFitted_Face3929": {
-      "original_area_mm2": 48.44204780935472,
-      "trimmed_area_mm2": 17.418656244808176,
-      "face_count": 1,
-      "bop_check_passed": true
-    },
-    "WristRestFitted_Face3928": {
-      "original_area_mm2": 272.62973152496846,
-      "trimmed_area_mm2": 107.37480503505732,
-      "face_count": 1,
-      "bop_check_passed": true
-    },
-    "WristRestFitted_Face3927": {
-      "original_area_mm2": 59.324157664748896,
-      "trimmed_area_mm2": 18.76745360244415,
-      "face_count": 1,
-      "bop_check_passed": true
-    },
-    "WristRestFitted_Face3926": {
-      "original_area_mm2": 283.04676588359376,
-      "trimmed_area_mm2": 89.18818362206777,
-      "face_count": 1,
-      "bop_check_passed": true
-    },
-    "WristRestFitted_Face3925": {
-      "original_area_mm2": 116.8949007788515,
-      "trimmed_area_mm2": 33.91123345865751,
-      "face_count": 1,
-      "bop_check_passed": true
-    },
-    "WristRestFitted_Face3923": {
-      "original_area_mm2": 112.64327577759472,
-      "trimmed_area_mm2": 29.12675047680195,
-      "face_count": 1,
-      "bop_check_passed": true
-    },
-    "WristRestFitted_Face3924": {
-      "original_area_mm2": 83.27771828576473,
-      "trimmed_area_mm2": 18.39038010591157,
-      "face_count": 1,
-      "bop_check_passed": true
-    },
-    "WristRestFitted_Face3931": {
-      "original_area_mm2": 213.49685296278008,
-      "trimmed_area_mm2": 55.727710941058355,
-      "face_count": 1,
-      "bop_check_passed": true
-    },
-    "WristRestFitted_Face3932": {
-      "original_area_mm2": 73.26095513683887,
-      "trimmed_area_mm2": 16.64699504753839,
-      "face_count": 1,
-      "bop_check_passed": true
-    },
-    "WristLowerSideRedTrim": {
-      "original_area_mm2": 736.9520475854371,
-      "trimmed_area_mm2": 201.32540609200194,
-      "face_count": 3,
-      "bop_check_passed": true
-    }
-  },
-  "bottom_bop_check_passed": true
+  "bottom_bop_check_passed": true,
+  "walls_modified": false,
+  "selected_face_only": true
 }

@@ -50,22 +50,3 @@ J31=commonpoint(ms['3932'],ms['3931']);J46=commonpoint(ms['3931'],ms['3924']);J1
 A=lr.Vertexes[0].Point;B=fr.Vertexes[-1].Point
 route=[part(Part.makeCompound([lr]),A,Q),part(ml,Q,TL),part(ms['3932'],TL,J31),part(ms['3931'],J31,J46),part(ms['3924'],J46,TM),part(mr,TM,P),part(ms['3928'],P,J103),part(ms['3929'],J103,J105),part(ms['3930'],J105,B),fr]
 main=face_on_surface(m.Surface,route,m,A);main.exportBrep(asset('wrist-bottom-main-final.brep'));print('MAIN',main.Area,len(main.Edges),flush=True)
-# Left underside meets the first small cylinder, rather than the divider.
-keys=['3932','low0','low1','low2'];sections={'3932':sec(left,walls['3932'])}
-for i in range(3):sections['low'+str(i)]=sec(left,D.WristLowerSideRedTrim.Shape.Faces[i])
-jj=[commonpoint(sections[a],sections[b]) for a,b in zip(keys,keys[1:])]
-route=[part(ml,Q,TL)];prev=TL
-for key,finish in zip(keys,jj+[Q]):route.append(part(sections[key],prev,finish));prev=finish
-lf=face_on_surface(left.Surface,route,left,Q);lf.exportBrep(asset('wrist-bottom-left-final.brep'));print('LEFT',lf.Area,len(lf.Edges),flush=True)
-# Middle underside ends on the other cylinder around the matrix cutout.
-keys=['3928','3927','3926','3925','3923','3924'];sections={key:sec(mid,walls[key]) for key in keys}
-jj=[commonpoint(sections[a],sections[b]) for a,b in zip(keys,keys[1:])]
-route=[part(mr,TM,P)];prev=P
-for key,finish in zip(keys,jj+[TM]):route.append(part(sections[key],prev,finish));prev=finish
-rf=face_on_surface(mid.Surface,route,mid,TM);rf.exportBrep(asset('wrist-bottom-middle-final.brep'));print('MIDDLE',rf.Area,len(rf.Edges),flush=True)
-# All lower faces must point down/outwards.
-for face in [main,lf,rf]:
- uv=face.Surface.parameter(face.CenterOfMass)
- if face.normalAt(*uv).dot(up)>0:face.reverse()
-result=main.fuse(lf,.005).fuse(rf,.005);result=Part.makeShell(result.Faces);result.check(True)
-print('SKIN',len(result.Faces),len(result.Shells),len(result.Edges),flush=True);result.exportBrep(asset('wrist-bottom-3mm-skin.brep'))

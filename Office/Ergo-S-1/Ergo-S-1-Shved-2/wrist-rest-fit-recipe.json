@@ -456,7 +456,9 @@
       "enabled": true,
       "nominal_thickness_mm": 3.0,
       "ignore_base": true,
-      "source_snapshot": "Archive/Before-Wrist-3mm-Bottom/Ergo-S-1-Shved-2.FCStd"
+      "source_snapshot": "Archive/Before-Wrist-3mm-Bottom/Ergo-S-1-Shved-2.FCStd",
+      "modify_walls": false,
+      "selected_face_only": true
     }
   }
 }
