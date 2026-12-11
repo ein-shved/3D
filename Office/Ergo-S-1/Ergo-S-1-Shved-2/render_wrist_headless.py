@@ -10,7 +10,7 @@ from matplotlib import font_manager
 
 
 def render_document(doc,root,basename='wrist-cad-seams',views=None,focus_points=None,
-                    show_inset=True,highlight_track=True):
+                    show_inset=True,highlight_track=True,highlight_polylines=None):
     with zipfile.ZipFile(root/'Ergo-S-1-Shved-2.FCStd') as archive:
         gui=ET.fromstring(archive.read('GuiDocument.xml'))
         colors={}
@@ -53,6 +53,8 @@ def render_document(doc,root,basename='wrist-cad-seams',views=None,focus_points=
     highlighted=[np.array([tuple(p) for p in healed.Edges[i-1].discretize(Number=301)]) for i in seam_report['chain_edge_indices']]
     if not highlight_track:
         highlighted=[]
+    if highlight_polylines is not None:
+        highlighted.extend(np.asarray(points) for points in highlight_polylines)
     anchor=np.array([4.2,80.4,25.6])
     font=ImageFont.truetype(font_manager.findfont('DejaVu Sans'),25)
     small=ImageFont.truetype(font_manager.findfont('DejaVu Sans'),18)
