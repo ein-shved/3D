@@ -99,7 +99,7 @@ def _join_curves(a, b):
     assert a.join(b)
     for i in reversed(range(2, len(a.getKnots()))):
         if a.getMultiplicities()[i-1] >= a.Degree:
-            for tol in [1e-12, 1e-11, 1e-10, 1e-9, 1e-8]:
+            for tol in [1e-12, 1e-11, 1e-10, 1e-9, 1e-8, 1e-7, 1e-6, 1e-5]:
                 if a.removeKnot(i, a.Degree-1, tol):
                     break
     return a
@@ -142,6 +142,19 @@ def clean_main_border(main):
     return _face(main.Surface, edges, main)
 
 
+def _on_support(edge, support):
+    # Construct the pcurve explicitly at tight precision. Letting MakeFace
+    # project a section using the assembly's 0.005 mm sewing tolerance can
+    # create an inconsistent 3D curve/pcurve pair on the warped front patch.
+    points = []
+    for p in edge.discretize(Number=601):
+        points.append(App.Base.Vector2d(*support.parameter(p)))
+    pc = Part.Geom2d.BSplineCurve2d()
+    pc.approximate(Points=points, DegMin=3, DegMax=8,
+                   Tolerance=1e-9, Continuity='C2')
+    return pc.toShape(support)
+
+
 def _curve_part(section, p, q):
     candidates = []
     for e in section.Edges:
@@ -175,8 +188,8 @@ def extend_front_to_green(upper, source_cap, green):
     foot = source_cap.Edges[7].valueAt(source_cap.Edges[7].FirstParameter)
     n = green.normalAt(0, 0)
     assert abs(n.dot(foot-green.Vertexes[0].Point)) < 1e-6
-    sharp = _curve_part(sharp_section, tip, old_tip)
-    left = _curve_part(support.toShape().section(green), foot, tip)
+    sharp = _on_support(_curve_part(sharp_section, tip, old_tip), support)
+    left = _on_support(_curve_part(support.toShape().section(green), foot, tip), support)
     bottom = _join_curves(_pcurve(source_cap, source_cap.Edges[7]),
                           _pcurve(source_cap, source_cap.Edges[0])).toShape(support)
     edges = [e for i, e in enumerate(cap.Edges) if i not in [0, 1, 7]]
