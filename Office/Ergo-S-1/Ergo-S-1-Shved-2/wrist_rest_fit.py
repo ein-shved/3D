@@ -684,7 +684,7 @@ def build_fit(doc, root, recompute=True):
     doc.WristRestContour.Visibility = False
     group.Visibility = True
     fit_settings = json.loads((root/'wrist-rest-fit-recipe.json').read_text())
-    if fit_settings.get('side_extension'):
+    if fit_settings.get('side_extension',{}).get('enabled',True) and fit_settings.get('side_extension'):
         script=root/'wrist_side_extension.py'
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
@@ -718,7 +718,7 @@ def build_fit(doc, root, recompute=True):
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
         namespace['apply_lower'](doc,root,fit_settings['lower_contour_match'],_fit_selected_region)
-    if fit_settings.get('side_closing_edge'):
+    if fit_settings.get('side_closing_edge',{}).get('enabled',True) and fit_settings.get('side_closing_edge'):
         script=root/'wrist_closing_edge.py'
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
@@ -730,7 +730,7 @@ def build_fit(doc, root, recompute=True):
         namespace['build_transition'](doc,root,fit_settings['side_transition'])
     elif doc.getObject('WristSideTransition'):
         doc.removeObject('WristSideTransition')
-    if fit_settings.get('side_planar_continuation'):
+    if fit_settings.get('side_planar_continuation',{}).get('enabled',True) and fit_settings.get('side_planar_continuation'):
         script=root/'wrist_planar_continuation.py'
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
@@ -774,5 +774,10 @@ def build_fit(doc, root, recompute=True):
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
         namespace['build_heal'](doc,root,fit_settings['cad_continuity'])
+    if fit_settings.get('side_track_extension',{}).get('enabled',True) and fit_settings.get('side_track_extension'):
+        script=root/'wrist_side_track.py'
+        namespace={}
+        exec(compile(script.read_text(),str(script),'exec'),namespace)
+        namespace['build_extension'](doc,root,fit_settings['side_track_extension'])
     _check_signature(doc, report['source_signature'])
     return report

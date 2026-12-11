@@ -16,6 +16,9 @@ def save_preserving_gui(doc,path,headless_copy):
         def property_element(name,prop):
             return next(p for p in providers[name].iter('Property') if p.get('name')==prop)
         property_element('WristRestFittedUpperSurface','Visibility').find('Bool').set('value','false')
+        for name in ['WristSidePlanarContinuation','WristSideClosingEdge']:
+            if name in providers and doc.getObject(name) and not doc.getObject(name).Visibility:
+                property_element(name,'Visibility').find('Bool').set('value','false')
         target=property_element('WristUpperClosedToRed','ShapeAppearance').find('MaterialList')
         main=property_element('WristRestFittedUpperSurface','ShapeAppearance').find('MaterialList')
         a,b=assets[target.get('file')],assets[main.get('file')]
