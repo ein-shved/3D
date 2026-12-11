@@ -38,7 +38,9 @@ def rebuild_cache(root):
                       source_snapshot=manifest['native_snapshot'],
                       lower_face_count=len(skin.Faces),
                       connected_lower_shells=len(skin.Shells),
-                      main_method='upper shape continued 3 mm down; smooth rim-constrained correction',
+                      main_method='approved support with existing neighbour curves as outer boundaries',
+                      existing_outer_curves_reused=True,
+                      boundary_fit_tolerance_mm=.025,
                       walls_modified=False,
                       selected_face_only=True,
                       bottom_bop_check_passed=True)
@@ -76,5 +78,15 @@ def apply_bottom(doc, root):
                 obj.ViewObject.LineColor = doc.WristLowerSideRedTrim.ViewObject.LineColor
                 obj.ViewObject.LineWidth = doc.WristLowerSideRedTrim.ViewObject.LineWidth
                 obj.ViewObject.Deviation = .03
+        if name == 'WristBottom3mm':
+            for prop, kind, value in [
+                ('BoundaryEdges', 'App::PropertyLinkSubList',
+                 [(doc.WristRestFitted_Face3946, ['Edge3', 'Edge7'])]),
+                ('BoundaryMethod', 'App::PropertyString', 'Existing neighbour curves'),
+                ('BoundaryFitTolerance', 'App::PropertyLength', .025)]:
+                if prop not in obj.PropertiesList:
+                    obj.addProperty(kind, prop, 'Bottom')
+                setattr(obj, prop, value)
+                obj.setEditorMode(prop, 1)
         obj.Visibility = True
     return doc.WristBottom3mm, report

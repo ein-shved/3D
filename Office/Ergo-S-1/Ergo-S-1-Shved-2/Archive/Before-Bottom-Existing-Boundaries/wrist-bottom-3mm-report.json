@@ -1,0 +1,11 @@
+{
+  "nominal_thickness_mm": 3.0,
+  "base_ignored": true,
+  "source_snapshot": "Archive/Before-Wrist-3mm-Bottom/Ergo-S-1-Shved-2.FCStd",
+  "lower_face_count": 1,
+  "connected_lower_shells": 0,
+  "main_method": "upper shape continued 3 mm down; smooth rim-constrained correction",
+  "bottom_bop_check_passed": true,
+  "walls_modified": false,
+  "selected_face_only": true
+}

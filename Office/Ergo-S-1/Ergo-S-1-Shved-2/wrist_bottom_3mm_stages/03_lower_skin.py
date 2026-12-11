@@ -1,6 +1,6 @@
 import FreeCAD as App,Part
 
-def face_on_surface(support,edges,normal_reference,start=None):
+def projected_boundary(support,edges,normal_reference,start=None):
  arrays=[];point=start
  for e in edges:
   pp=e.discretize(Number=max(101,int(e.Length*5)))
@@ -49,4 +49,41 @@ Q=cross(lr,left);TL=cross(ml,walls['3932']);TM=cross(mr,walls['3924']);P=cross(m
 J31=commonpoint(ms['3932'],ms['3931']);J46=commonpoint(ms['3931'],ms['3924']);J105=commonpoint(ms['3930'],ms['3929']);J103=commonpoint(ms['3929'],ms['3928'])
 A=lr.Vertexes[0].Point;B=fr.Vertexes[-1].Point
 route=[part(Part.makeCompound([lr]),A,Q),part(ml,Q,TL),part(ms['3932'],TL,J31),part(ms['3931'],J31,J46),part(ms['3924'],J46,TM),part(mr,TM,P),part(ms['3928'],P,J103),part(ms['3929'],J103,J105),part(ms['3930'],J105,B),fr]
-main=face_on_surface(m.Surface,route,m,A);main.exportBrep(asset('wrist-bottom-main-final.brep'));print('MAIN',main.Area,len(main.Edges),flush=True)
+# Use the approved support and internal intersection boundaries, but retain
+# the actual neighbour curves at both outer sides. Projecting these two
+# curves would generate independent, visibly different external borders.
+projected=projected_boundary(m.Surface,route,m,A)
+parameter=lr.Curve.parameter(Q)
+source_left=lr.Curve.toShape(lr.FirstParameter,parameter)
+source_rear=fr.Curve.toShape(fr.FirstParameter,fr.LastParameter)
+point=source_left.Vertexes[-1].Point
+rear_end=fr.valueAt(fr.LastParameter)
+boundary=[source_left]
+for i in range(1,len(projected.Edges)-1):
+ edge=projected.Edges[i]
+ endpoint=(max((v.Point for v in edge.Vertexes),key=lambda p:(p-point).Length)
+           if i<len(projected.Edges)-2 else rear_end)
+ curve=edge.Curve.copy();curve.segment(edge.FirstParameter,edge.LastParameter)
+ if (curve.value(curve.FirstParameter)-point).Length>(curve.value(curve.LastParameter)-point).Length:
+  curve.reverse()
+ curve.setPole(1,point);curve.setPole(curve.NbPoles,endpoint)
+ boundary.append(curve.toShape());point=endpoint
+source_rear.reverse();boundary.append(source_rear)
+# The geometric border is the exact existing 3-D curve. This tolerance
+# covers the pcurve fitting of that border onto the approved support.
+fit_tolerance=.025
+for edge in boundary:edge.fixTolerance(fit_tolerance)
+wire=Part.Wire(boundary);assert wire.isClosed() and len(wire.Edges)==10
+main=Part.Face(m.Surface,wire)
+main.fix(.00001,.000001,fit_tolerance);main.fixTolerance(fit_tolerance)
+uv=m.Surface.parameter(m.CenterOfMass)
+if main.normalAt(*uv).dot(m.normalAt(*uv))<0:main.reverse()
+main.check(True)
+# Do not accept a newly projected copy as a substitute for the source curve.
+assert main.Edges[0].Curve.getPoles()==lr.Curve.getPoles()
+assert main.Edges[-1].Curve.getPoles()==fr.Curve.getPoles()
+for vertex in main.Edges[0].Vertexes:
+ p=vertex.Point;parameter=lr.Curve.parameter(p)
+ assert (p-lr.Curve.value(parameter)).Length<1e-8
+main.exportBrep(asset('wrist-bottom-main-final.brep'))
+print('MAIN',main.Area,len(main.Edges),'existing outer curves retained',flush=True)
