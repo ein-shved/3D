@@ -338,5 +338,9 @@ def build_junction(doc,root,settings):
         from wrist_bottom_3mm import apply_bottom
         _,bottom_report=apply_bottom(doc,root)
         report['bottom_3mm']=bottom_report
+    if settings.get('base_bottom_clearance',{}).get('enabled',False):
+        from base_wrist_bottom_clearance import build_clearance
+        _,base_report=build_clearance(doc,root,settings['base_bottom_clearance'])
+        report['base_bottom_clearance']=base_report
     (root/'wrist-sharp-junction-report.json').write_text(json.dumps(report,indent=2)+'\n')
     return obj,report

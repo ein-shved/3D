@@ -9,9 +9,15 @@ import Part
 def _signature(doc):
     result = {}
     for body in [doc.Body, doc.ThumbBody]:
-        box = body.Shape.BoundBox
-        result[body.Name] = {'tip': body.Tip.Name, 'volume': body.Shape.Volume,
-                             'faces': len(body.Shape.Faces),
+        # Wrist fitting protects the original plate. The explicitly approved
+        # final clearance trim is a separate descendant of that same plate.
+        source = body.Tip
+        if source.Name == 'BaseWristBottomClearance':
+            source = source.SourceBase
+        shape = source.Shape
+        box = shape.BoundBox
+        result[body.Name] = {'tip': source.Name, 'volume': shape.Volume,
+                             'faces': len(shape.Faces),
                              'bounds': [box.XMin, box.YMin, box.ZMin, box.XMax, box.YMax, box.ZMax]}
     return result
 

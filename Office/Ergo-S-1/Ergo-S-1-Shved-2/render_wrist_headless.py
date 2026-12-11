@@ -23,7 +23,7 @@ def render_document(doc,root,basename='wrist-cad-seams',views=None,focus_points=
                     count=struct.unpack('<I',data[:4])[0]
                     colors[view.get('name')]=[(data[4+i*24+7]/255,data[4+i*24+6]/255,data[4+i*24+5]/255)
                                               for i in range(count)]
-    names=['BaseRemainingSeamsChamfer','ThumbRemainingSeamsChamfer']
+    names=[doc.Body.Tip.Name,doc.ThumbBody.Tip.Name]
     names += [o.Name for o in doc.Objects if o.TypeId=='Part::Feature' and o.Name.startswith('Wrist')
               and o.Visibility and 'Plane' not in o.Name and o.Shape.Faces]
     triangles=[];rgb=[];lines=[];vertex_colors=[]
