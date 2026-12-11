@@ -73,6 +73,9 @@
     "native_support_preserved": true,
     "side_joint_bop_checked": true,
     "base_gap_mm": 15.387005285167637,
-    "thumb_gap_mm": 0.3927831686569401
+    "thumb_gap_mm": 0.3927831686569401,
+    "rounded_side_trimmed_at_right_wall": true,
+    "trimmed_side_face_count": 2,
+    "trimmed_right_joint_bop_checked": true
   }
 }
