@@ -53,7 +53,7 @@ def render_document(doc,root,basename='wrist-cad-seams',views=None,focus_points=
                 visible=np.zeros(len(indices),dtype=bool)
                 for frame,lo,hi in focus_frames:
                     projected=xyz@frame
-                    bounds=projected[indices,:,:2]
+                    bounds=projected[indices][...,:2]
                     visible|=np.all(bounds.max(axis=1)>=lo,axis=1)&np.all(bounds.min(axis=1)<=hi,axis=1)
                 indices=indices[visible]
                 if not len(indices):continue
