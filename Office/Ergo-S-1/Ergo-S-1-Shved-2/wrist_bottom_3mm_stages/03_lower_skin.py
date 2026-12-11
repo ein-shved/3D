@@ -76,6 +76,9 @@ for edge in boundary:edge.fixTolerance(fit_tolerance)
 wire=Part.Wire(boundary);assert wire.isClosed() and len(wire.Edges)==10
 main=Part.Face(m.Surface,wire)
 main.fix(.00001,.000001,fit_tolerance);main.fixTolerance(fit_tolerance)
+# Keep support intersections precise; the larger fitting tolerance is local
+# to boundary edges, not the underlying face.
+main.fixTolerance(1e-7,Part.Face)
 uv=m.Surface.parameter(m.CenterOfMass)
 if main.normalAt(*uv).dot(m.normalAt(*uv))<0:main.reverse()
 main.check(True)

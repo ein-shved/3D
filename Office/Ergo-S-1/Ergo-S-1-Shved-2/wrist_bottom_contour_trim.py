@@ -46,8 +46,12 @@ def compute_trim(D):
                       for p in edge.discretize(Number=31))
             if error<1e-8:
                 assert edge.Curve.getPoles()==source.Curve.getPoles()
+                vertex_error=max((v.Point-source.Curve.value(source.Curve.parameter(v.Point))).Length
+                                 for v in edge.Vertexes)
+                assert vertex_error<1e-8
                 retained.append(dict(result_edge=i, source_edge=j,
-                                     maximum_deviation_mm=error))
+                                     maximum_deviation_mm=error,
+                                     source_curve_vertex_error_mm=vertex_error))
     assert len(retained)==2
     boundary_errors=[]
     for e in walls.Edges:

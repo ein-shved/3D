@@ -9,5 +9,6 @@
   "boundary_fit_tolerance_mm": 0.025,
   "walls_modified": false,
   "selected_face_only": true,
-  "bottom_bop_check_passed": true
+  "bottom_bop_check_passed": true,
+  "surface_tolerance_mm": 1e-07
 }

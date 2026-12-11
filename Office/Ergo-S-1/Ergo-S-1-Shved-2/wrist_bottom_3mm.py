@@ -41,6 +41,7 @@ def rebuild_cache(root):
                       main_method='approved support with existing neighbour curves as outer boundaries',
                       existing_outer_curves_reused=True,
                       boundary_fit_tolerance_mm=.025,
+                      surface_tolerance_mm=1e-7,
                       walls_modified=False,
                       selected_face_only=True,
                       bottom_bop_check_passed=True)
@@ -77,7 +78,7 @@ def apply_bottom(doc, root):
             if App.GuiUp:
                 obj.ViewObject.LineColor = doc.WristLowerSideRedTrim.ViewObject.LineColor
                 obj.ViewObject.LineWidth = doc.WristLowerSideRedTrim.ViewObject.LineWidth
-                obj.ViewObject.Deviation = .03
+                obj.ViewObject.Deviation = .0001
         if name == 'WristBottom3mm':
             for prop, kind, value in [
                 ('BoundaryEdges', 'App::PropertyLinkSubList',
