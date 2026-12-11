@@ -420,8 +420,8 @@
         "reverse": true
       }
     ],
-    "inclined_transition": {
-      "blend_length_mm": 12.0
-    }
+    "normal_sections_with_corner": true,
+    "corner_main_length_mm": 4.0,
+    "corner_cap_length_mm": 3.0
   }
 }

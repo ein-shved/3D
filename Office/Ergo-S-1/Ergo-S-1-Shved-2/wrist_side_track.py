@@ -83,6 +83,9 @@ def _sweep(curve, support, normal, offset, up, depth, start, end, da, db):
 
 
 def build_extension(doc, root, settings):
+    if settings.get('normal_sections_with_corner'):
+        from wrist_normal_transition import build_extension as build_normal
+        return build_normal(doc,root,settings)
     profile = json.loads((root/'wrist-rest-fit-report.json').read_text())['front_round']
     normal = np.array(profile['terminal_side_plane_normal'])
     up = np.array(profile['average_upper_plane_normal'])

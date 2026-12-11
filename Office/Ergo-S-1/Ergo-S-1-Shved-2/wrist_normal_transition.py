@@ -167,3 +167,42 @@ def compute_extension(D,r,settings):
     
     normal_report.update(corner_main_length_mm=settings.get('corner_main_length_mm',4.),corner_cap_length_mm=settings.get('corner_cap_length_mm',3.),corner_seams=seams,side_shell_face_count=len(shape.Faces),original_neighbour_profiles_preserved=True,bop_check_passed=True)
     return shape,old,normal_report
+
+
+def build_extension(doc,root,settings):
+    shape,old,report=compute_extension(doc,root,settings)
+    assert len(shape.Shells)==1 and len(shape.Faces)==6 and shape.isValid()
+    report.update(base_gap_mm=shape.distToShape(doc.Body.Shape)[0],
+                  thumb_gap_mm=shape.distToShape(doc.ThumbBody.Shape)[0])
+    assert report['base_gap_mm']>=.3-1e-6 and report['thumb_gap_mm']>=.3-1e-6
+    obj=doc.getObject(settings['source_feature'])
+    obj.Shape=shape
+    obj.Label='Кисть — профиль поперёк трека · плавный переход · 3 мм'
+    for name in ['LowerTransitionShift','TransitionInclination']:
+        if name in obj.PropertiesList:
+            obj.removeProperty(name)
+    for name,kind,value in [
+        ('TrackReference','App::PropertyString',settings['track_feature']),
+        ('NormalDepth','App::PropertyLength',3.),
+        ('OriginalSideSectionRestored','App::PropertyBool',True),
+        ('SectionAngleToTrack','App::PropertyAngle',90.),
+        ('CornerMode','App::PropertyString','G1 blend; adjoining profiles preserved'),
+    ]:
+        if name not in obj.PropertiesList:
+            obj.addProperty(kind,name,'Profile')
+        setattr(obj,name,value)
+        obj.setEditorMode(name,1)
+    obj.Visibility=True
+    obj.recompute()
+    terminal=old.Surface.uIso(1).toShape()
+    side_index=min(range(len(shape.Faces)),key=lambda i:abs(shape.Faces[i].Area-old.Area))
+    edge_index=min(range(len(shape.Edges)),key=lambda i:abs(shape.Edges[i].Length-terminal.Length))
+    plane=doc.WristSideTangentPlane
+    plane.SourceFace=(obj,['Face'+str(side_index+1)])
+    plane.ContainingEdge=(obj,['Edge'+str(edge_index+1)])
+    for name in ['WristSidePlanarContinuation','WristSideClosingEdge']:
+        guide=doc.getObject(name)
+        if guide:
+            guide.Visibility=False
+    (root/'wrist-side-track-report.json').write_text(json.dumps(report,indent=2)+'\n')
+    return obj,report
