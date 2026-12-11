@@ -463,6 +463,11 @@
     "base_bottom_clearance": {
       "enabled": true,
       "clearance_mm": 0.3
+    },
+    "thumb_wrist_mount_shift": {
+      "enabled": true,
+      "shift_mm": 2.0,
+      "extend_shelf": true
     }
   }
 }

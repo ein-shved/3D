@@ -342,5 +342,9 @@ def build_junction(doc,root,settings):
         from base_wrist_bottom_clearance import build_clearance
         _,base_report=build_clearance(doc,root,settings['base_bottom_clearance'])
         report['base_bottom_clearance']=base_report
+    if settings.get('thumb_wrist_mount_shift',{}).get('enabled',False):
+        from thumb_wrist_mount_shift import build_shift
+        _,thumb_mount_report=build_shift(doc,root,settings['thumb_wrist_mount_shift'])
+        report['thumb_wrist_mount_shift']=thumb_mount_report
     (root/'wrist-sharp-junction-report.json').write_text(json.dumps(report,indent=2)+'\n')
     return obj,report

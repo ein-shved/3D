@@ -14,6 +14,8 @@ def _signature(doc):
         source = body.Tip
         if source.Name == 'BaseWristBottomClearance':
             source = source.SourceBase
+        elif source.Name == 'ThumbWristMountPocket':
+            source = source.SourceThumb
         shape = source.Shape
         box = shape.BoundBox
         result[body.Name] = {'tip': source.Name, 'volume': shape.Volume,

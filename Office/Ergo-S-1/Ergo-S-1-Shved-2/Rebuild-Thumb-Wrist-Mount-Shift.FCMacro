@@ -1,0 +1,11 @@
+import FreeCAD as App
+from pathlib import Path
+import sys
+
+doc = App.ActiveDocument
+root = Path(doc.FileName).parent
+if str(root) not in sys.path:
+    sys.path.insert(0, str(root))
+from thumb_wrist_mount_shift import build_shift
+build_shift(doc, root)
+doc.save()

@@ -1,0 +1,44 @@
+{
+  "shift_mm": 2.0,
+  "extension_mm": 2.0,
+  "hole_diameter_mm": 4.5,
+  "effective_under_wrist_mm": 8.3,
+  "hole_centres": [
+    {
+      "local": [
+        0.0,
+        -28.969169678208782,
+        0.0
+      ],
+      "world": [
+        110.49831887992869,
+        46.652105233862315,
+        25.21029688100795
+      ],
+      "centre_to_thumb_front_mm": 5.99999999999125
+    },
+    {
+      "local": [
+        38.100000000000264,
+        -28.9446806327954,
+        0.0
+      ],
+      "world": [
+        146.30882959263488,
+        33.643727149945974,
+        25.214969611160953
+      ],
+      "centre_to_thumb_front_mm": 6.024489045404632
+    }
+  ],
+  "original_volume_mm3": 8997.86876390145,
+  "final_volume_mm3": 9324.86876393664,
+  "added_stock_mm3": 327.0000000000002,
+  "base_intersection_mm3": 0.0,
+  "solid_count": 1,
+  "bop_check_passed": true,
+  "native_features": true,
+  "parameters_feature": "ThumbMountShiftParameters",
+  "hole_profile": "ThumbWristMountHoles",
+  "final_feature": "ThumbWristMountPocket"
+}
