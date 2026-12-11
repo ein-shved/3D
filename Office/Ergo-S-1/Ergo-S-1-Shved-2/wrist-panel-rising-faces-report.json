@@ -12,7 +12,7 @@
   "connected_shells": 1,
   "minimum_base_gap_mm": 0.29999999999991184,
   "minimum_thumb_gap_mm": 0.2999999999999568,
-  "maximum_top_fit_error_mm": 4.501211234653328e-06,
+  "maximum_top_fit_error_mm": 7.334207607242765e-06,
   "panels_modified": false,
   "underside_modified": false,
   "bop_check_passed": true,
@@ -20,7 +20,7 @@
     {
       "source": "BaseWristBottomClearance",
       "edge": 56,
-      "area": 0.11222579210988165,
+      "area": 0.11222579210987466,
       "edge_count": 3,
       "base_gap": 0.29999999999992366,
       "thumb_gap": 63.70499358038724,
@@ -29,7 +29,7 @@
     {
       "source": "BaseWristBottomClearance",
       "edge": 55,
-      "area": 5.572403850511878,
+      "area": 5.5724038505119,
       "edge_count": 4,
       "base_gap": 0.29999999999992366,
       "thumb_gap": 57.6283306897258,
@@ -38,20 +38,20 @@
     {
       "source": "BaseWristBottomClearance",
       "edge": 14,
-      "area": 27.597198857383393,
+      "area": 27.597198857383365,
       "edge_count": 4,
       "base_gap": 0.29999999999994786,
       "thumb_gap": 40.766464436711296,
-      "top_fit_error_mm": 2.9562335397598914e-06
+      "top_fit_error_mm": 2.9562335431994923e-06
     },
     {
       "source": "BaseWristBottomClearance",
       "edge": 47,
-      "area": 14.74256690069951,
+      "area": 14.742566900699497,
       "edge_count": 4,
       "base_gap": 0.29999999999994786,
       "thumb_gap": 37.97916200444804,
-      "top_fit_error_mm": 3.760759035922007e-07
+      "top_fit_error_mm": 3.7607590014534055e-07
     },
     {
       "source": "BaseWristBottomClearance",
@@ -74,7 +74,7 @@
     {
       "source": "ThumbRemainingSeamsChamfer",
       "edge": 7,
-      "area": 98.7133053572453,
+      "area": 98.71330535724537,
       "edge_count": 4,
       "base_gap": 0.5263402430260138,
       "thumb_gap": 0.2999999999999568,
@@ -83,11 +83,16 @@
     {
       "source": "ThumbRemainingSeamsChamfer",
       "edge": 3,
-      "area": 260.44421407296096,
+      "area": 296.7629448509595,
       "edge_count": 4,
       "base_gap": 20.821995579167417,
       "thumb_gap": 0.2999999999999568,
-      "top_fit_error_mm": 4.2158411691412115e-06
+      "top_fit_error_mm": 7.334207607242765e-06
     }
-  ]
+  ],
+  "terminal_plane": "WristOppositeSideTangentPlane",
+  "terminal_plane_error_mm": 2.0761170560490427e-14,
+  "terminal_edge_length_mm": 4.192708389956034,
+  "bottom_extension_mm": 8.488515291315686,
+  "top_extrapolation_past_trim_mm": 1.2388735920980804e-13
 }
