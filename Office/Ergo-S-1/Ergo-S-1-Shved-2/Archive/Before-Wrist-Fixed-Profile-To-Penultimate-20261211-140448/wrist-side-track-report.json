@@ -1,0 +1,31 @@
+{
+  "normal_section_plane_error_mm": 9.965598000638565e-05,
+  "normal_depth_error_mm": 4.350434634758926e-08,
+  "maximum_upper_tangent_error_deg": 0.014195704510605912,
+  "normal_depth_mm": 3.0,
+  "corner_main_length_mm": 4.0,
+  "corner_cap_length_mm": 3.0,
+  "corner_seams": [
+    {
+      "maximum_gap_mm": 4.394688511382055e-14,
+      "maximum_tangent_error_deg": 6.344497900040611e-12
+    },
+    {
+      "maximum_gap_mm": 0.0,
+      "maximum_tangent_error_deg": 5.485618683041535e-11
+    },
+    {
+      "maximum_gap_mm": 0.0,
+      "maximum_tangent_error_deg": 3.872819831587644e-09
+    },
+    {
+      "maximum_gap_mm": 4.263487704750087e-14,
+      "maximum_tangent_error_deg": 3.385474220798281e-10
+    }
+  ],
+  "side_shell_face_count": 6,
+  "original_neighbour_profiles_preserved": true,
+  "bop_check_passed": true,
+  "base_gap_mm": 7.0959168428061155,
+  "thumb_gap_mm": 9.105030629815738
+}
