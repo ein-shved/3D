@@ -150,4 +150,8 @@ def build_faces(doc, root, settings=None):
     shape.exportBrep(str(root/'Reference'/'Wrist-Panel-Rising-Faces.brep'))
     (root/'wrist-panel-rising-faces-report.json').write_text(
         json.dumps(report, indent=2)+'\n')
-    return apply_faces(doc, shape, report), report
+    obj = apply_faces(doc, shape, report)
+    if settings.get('left_extension_edge', {}).get('enabled', False):
+        from wrist_left_rear_edge import build_edge
+        build_edge(doc, root, settings['left_extension_edge'])
+    return obj, report

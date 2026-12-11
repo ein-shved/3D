@@ -1,0 +1,17 @@
+{
+  "source_edge": 135,
+  "direction_method": "chord_of_reference_edge",
+  "start": [
+    24.4191957207059,
+    51.7332846568493,
+    20.7228864248973
+  ],
+  "end": [
+    1.54083635472508,
+    55.85901860135161,
+    17.62428413970338
+  ],
+  "length_mm": 23.452981558462668,
+  "target_plane_error_mm": 3.1086244689504383e-15,
+  "existing_faces_modified": false
+}

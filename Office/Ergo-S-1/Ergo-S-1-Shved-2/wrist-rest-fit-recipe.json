@@ -476,7 +476,11 @@
       "clearance_mm": 0.3,
       "clearance_direction": "panel_normal",
       "first_end": "point_on_underside",
-      "extend_to_opposite_plane": true
+      "extend_to_opposite_plane": true,
+      "left_extension_edge": {
+        "enabled": true,
+        "base_edge": 135
+      }
     }
   }
 }
