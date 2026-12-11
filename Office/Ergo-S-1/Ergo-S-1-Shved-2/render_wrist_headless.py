@@ -9,7 +9,8 @@ from PIL import Image,ImageDraw,ImageFont
 from matplotlib import font_manager
 
 
-def render_document(doc,root,basename='wrist-cad-seams'):
+def render_document(doc,root,basename='wrist-cad-seams',views=None,focus_points=None,
+                    show_inset=True,highlight_track=True):
     with zipfile.ZipFile(root/'Ergo-S-1-Shved-2.FCStd') as archive:
         gui=ET.fromstring(archive.read('GuiDocument.xml'))
         colors={}
@@ -50,10 +51,13 @@ def render_document(doc,root,basename='wrist-cad-seams'):
     healed=doc.WristUpperClosedToRed.Shape
     seam_report=json.loads((root/'wrist-cad-continuity-report.json').read_text())
     highlighted=[np.array([tuple(p) for p in healed.Edges[i-1].discretize(Number=301)]) for i in seam_report['chain_edge_indices']]
+    if not highlight_track:
+        highlighted=[]
     anchor=np.array([4.2,80.4,25.6])
     font=ImageFont.truetype(font_manager.findfont('DejaVu Sans'),25)
     small=ImageFont.truetype(font_manager.findfont('DejaVu Sans'),18)
-    views=[('top',up,np.array([0.,1.,0.]),'Сверху'),('side',n,up,'Со стороны C1 / мизинца')]
+    if views is None:
+        views=[('top',up,np.array([0.,1.,0.]),'Сверху'),('side',n,up,'Со стороны C1 / мизинца')]
     outputs=[]
     def raster(normal,vertical,width,height,detail=False):
         normal=normal/np.linalg.norm(normal);vertical=vertical-normal*(vertical@normal);vertical/=np.linalg.norm(vertical)
@@ -62,6 +66,9 @@ def render_document(doc,root,basename='wrist-cad-seams'):
         xyz=triangles@frame
         if detail:
             center=anchor@frame;lo=center[:2]-np.array([5.5,4.6]);hi=center[:2]+np.array([5.5,4.6])
+        elif focus_points is not None:
+            focus=np.asarray(focus_points)@frame
+            lo=focus[:,:2].min(axis=0)-6.;hi=focus[:,:2].max(axis=0)+6.
         else:
             lo=xyz[:,:,:2].min(axis=(0,1));hi=xyz[:,:,:2].max(axis=(0,1))
             center=(lo+hi)*.5
@@ -104,11 +111,12 @@ def render_document(doc,root,basename='wrist-cad-seams'):
         return Image.fromarray(canvas)
     for suffix,normal,vertical,title in views:
         image=raster(normal,vertical,1700,1250)
-        inset=raster(normal,vertical,500,390,True)
         draw=ImageDraw.Draw(image)
-        image.paste(inset,(1170,825));draw.rectangle((1170,825,1669,1214),outline=(100,110,120),width=2)
+        if show_inset:
+            inset=raster(normal,vertical,500,390,True)
+            image.paste(inset,(1170,825));draw.rectangle((1170,825,1669,1214),outline=(100,110,120),width=2)
+            draw.text((1190,835),'Стык крупным планом',font=small,fill=(35,45,55))
         draw.text((40,24),title,font=font,fill=(35,45,55))
-        draw.text((1190,835),'Стык крупным планом',font=small,fill=(35,45,55))
         path=root/'Views'/(basename+'-'+suffix+'.png');image.save(path);outputs.append(str(path))
         print('Rendered',path,flush=True)
     return outputs
