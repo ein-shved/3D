@@ -143,6 +143,21 @@ def build_extension(doc, root, settings):
         from wrist_inclined_track import incline_transition
         old,new,inclination = incline_transition(old,new,normal,up,depth,
                                                 settings['inclined_transition'].get('blend_length_mm',12.))
+        # Audit the final inclined surfaces, rather than reporting the source
+        # sweep measurements as if they were the result after the shear.
+        for face,info in zip(new,diagnostics):
+            a,b=face.ParameterRange[2:]
+            depths=[];plane_errors=[]
+            for t in np.linspace(a,b,151):
+                t=float(t)
+                p,q=face.Surface.value(0,t),face.Surface.value(1,t)
+                depths.append((p-q).dot(App.Vector(*up)))
+                plane_errors.append(abs(np.array(tuple(q))@normal-offset))
+            assert max(abs(d-depth) for d in depths)<1e-7
+            assert max(plane_errors)<1e-7
+            info.update(area_mm2=face.Area,minimum_normal_depth_mm=min(depths),
+                        maximum_normal_depth_mm=max(depths),
+                        maximum_green_plane_error_mm=max(plane_errors))
     seams = []
     for fa,fb,va,vb in [(old,new[0],old.ParameterRange[2],new[0].ParameterRange[2]),
                          (new[0],new[1],new[0].ParameterRange[3],new[1].ParameterRange[2])]:
@@ -170,6 +185,13 @@ def build_extension(doc, root, settings):
         setattr(obj,name,value)
         obj.setEditorMode(name,1)
     obj.Visibility = True
+    if inclination:
+        for name,kind,value in [('LowerTransitionShift','App::PropertyLength',inclination['lower_transition_shift_mm']),
+                                ('TransitionInclination','App::PropertyAngle',inclination['section_inclination_deg'])]:
+            if name not in obj.PropertiesList:
+                obj.addProperty(kind,name,'Profile')
+            setattr(obj,name,value)
+            obj.setEditorMode(name,1)
     obj.recompute()
     # Refresh the persistent subelement names after the shell gained two faces.
     # The original terminal edge and side support remain geometrically intact.
