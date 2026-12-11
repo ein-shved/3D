@@ -419,6 +419,9 @@
         "edge": "Edge7",
         "reverse": true
       }
-    ]
+    ],
+    "inclined_transition": {
+      "blend_length_mm": 12.0
+    }
   }
 }

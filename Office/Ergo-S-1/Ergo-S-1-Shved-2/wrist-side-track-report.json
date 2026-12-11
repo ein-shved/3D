@@ -16,31 +16,42 @@
   "seams": [
     {
       "maximum_gap_mm": 0.0046296368376820985,
-      "maximum_tangent_error_deg": 0.06463912679803285
+      "maximum_tangent_error_deg": 0.06069755938273271
     },
     {
-      "maximum_gap_mm": 0.0004504388281250498,
-      "maximum_tangent_error_deg": 0.013450676806819824
+      "maximum_gap_mm": 0.0004504388281252873,
+      "maximum_tangent_error_deg": 0.013210977512640672
     }
   ],
   "sweeps": [
     {
-      "area_mm2": 5.0552721540842915,
-      "max_upper_tangent_error_deg": 0.008804518979188079,
+      "area_mm2": 5.055272154083969,
+      "max_upper_tangent_error_deg": 0.008804518979362541,
       "minimum_normal_depth_mm": 2.999999999999992,
-      "maximum_normal_depth_mm": 3.0000000000000133,
-      "maximum_green_plane_error_mm": 8.881784197001252e-16
+      "maximum_normal_depth_mm": 3.0000000000000098,
+      "maximum_green_plane_error_mm": 1.7763568394002505e-15
     },
     {
-      "area_mm2": 96.63541909632417,
-      "max_upper_tangent_error_deg": 0.008619577003899575,
-      "minimum_normal_depth_mm": 2.9999999999999836,
+      "area_mm2": 96.6354190963243,
+      "max_upper_tangent_error_deg": 0.008619577003893484,
+      "minimum_normal_depth_mm": 2.999999999999987,
       "maximum_normal_depth_mm": 3.0000000000000173,
       "maximum_green_plane_error_mm": 2.6645352591003757e-15
     }
   ],
   "valid": true,
   "bop_check_passed": true,
+  "inclination": {
+    "lower_transition_shift_mm": 1.688942654359467,
+    "section_inclination_deg": 29.37867945913412,
+    "shift_direction": [
+      -3.469446951953614e-18,
+      -0.9757868492728204,
+      -0.21872362649293747
+    ],
+    "blend_length_mm": 12.0,
+    "maximum_exact_shear_error_mm": 9.954336658201353e-14
+  },
   "base_gap_mm": 7.0959168428061155,
   "thumb_gap_mm": 9.105030629815738
 }

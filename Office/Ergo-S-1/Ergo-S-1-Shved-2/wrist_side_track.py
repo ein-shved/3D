@@ -138,6 +138,11 @@ def build_extension(doc, root, settings):
                           start if i==0 else join,join if i==0 else field1(b),da,db)
         new.append(face)
         diagnostics.append(info)
+    inclination = None
+    if settings.get('inclined_transition'):
+        from wrist_inclined_track import incline_transition
+        old,new,inclination = incline_transition(old,new,normal,up,depth,
+                                                settings['inclined_transition'].get('blend_length_mm',12.))
     seams = []
     for fa,fb,va,vb in [(old,new[0],old.ParameterRange[2],new[0].ParameterRange[2]),
                          (new[0],new[1],new[0].ParameterRange[3],new[1].ParameterRange[2])]:
@@ -156,7 +161,7 @@ def build_extension(doc, root, settings):
     combined.check(True)
     obj = doc.getObject(settings['source_feature'])
     obj.Shape = combined
-    obj.Label = 'Кисть — исходный боковой профиль вдоль плавного трека · 3 мм'
+    obj.Label = 'Кисть — боковина вдоль плавного трека · 3 мм'
     for name,kind,value in [('TrackReference','App::PropertyString',settings['track_feature']),
                              ('NormalDepth','App::PropertyLength',depth),
                              ('OriginalSideSectionRestored','App::PropertyBool',True)]:
@@ -169,7 +174,7 @@ def build_extension(doc, root, settings):
     # Refresh the persistent subelement names after the shell gained two faces.
     # The original terminal edge and side support remain geometrically intact.
     side_index = min(range(len(combined.Faces)),key=lambda i:abs(combined.Faces[i].Area-old.Area))
-    terminal = s.uIso(1).toShape()
+    terminal = old.Surface.uIso(1).toShape()
     edge_index = min(range(len(combined.Edges)),key=lambda i:abs(combined.Edges[i].Length-terminal.Length))
     plane = doc.getObject('WristSideTangentPlane')
     plane.SourceFace = (obj,['Face'+str(side_index+1)])
@@ -181,6 +186,7 @@ def build_extension(doc, root, settings):
     report = dict(original_side_section_restored=True,normal_depth_mm=depth,
                   extension_track=settings['extension_edges'],new_face_count=2,side_shell_face_count=4,
                   seams=seams,sweeps=diagnostics,valid=True,bop_check_passed=True,
+                  inclination=inclination,
                   base_gap_mm=combined.distToShape(doc.Body.Shape)[0],
                   thumb_gap_mm=combined.distToShape(doc.ThumbBody.Shape)[0])
     assert report['base_gap_mm']>=.3-1e-6 and report['thumb_gap_mm']>=.3-1e-6,report
