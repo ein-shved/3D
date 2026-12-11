@@ -123,7 +123,7 @@ def build_history(doc, root, settings=None, write_reports=True):
     # Drop obsolete element-map aliases before changing their source shapes;
     # restore the geometric references after rebuilding those same objects.
     for obj, prop, is_list, pairs in references:
-        setattr(obj, prop, [] if is_list else (None, []))
+        setattr(obj, prop, [] if is_list else None)
     current_far = [min([v.Point for v in doc.getObject(n).Shape.Vertexes],
                        key=lambda p:inverse.multVec(p).y)
                    for n in ['ThumbUpperGapFace', 'ThumbLowerGapFace']]
