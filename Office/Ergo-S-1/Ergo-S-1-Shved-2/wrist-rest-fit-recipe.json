@@ -459,6 +459,10 @@
       "source_snapshot": "Archive/Before-Wrist-3mm-Bottom/Ergo-S-1-Shved-2.FCStd",
       "modify_walls": false,
       "selected_face_only": true
+    },
+    "base_bottom_clearance": {
+      "enabled": true,
+      "clearance_mm": 0.3
     }
   }
 }
