@@ -1,0 +1,16 @@
+{
+  "method": "local rational B-spline pole correction along panel normal",
+  "guide_unchanged": true,
+  "panels_modified": false,
+  "rising_faces_modified": false,
+  "final_face_count": 1,
+  "boundary_edge_count": 11,
+  "wire_count": 1,
+  "maximum_guide_gap_mm": 5.0725671493318706e-06,
+  "maximum_other_boundary_gap_mm": 8.975609638796211e-07,
+  "displacement_min_mm": -0.050295774134507226,
+  "displacement_max_mm": 0.09966834611476366,
+  "control_poles": 1763,
+  "active_control_poles": 594,
+  "bop_check_passed": true
+}
