@@ -470,6 +470,10 @@
       "extend_shelf": true,
       "mode": "source_history",
       "preserve_base_edge": true
+    },
+    "panel_rising_faces": {
+      "enabled": true,
+      "clearance_mm": 0.3
     }
   }
 }

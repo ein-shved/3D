@@ -346,5 +346,9 @@ def build_junction(doc,root,settings):
         from thumb_wrist_mount_shift import build_shift
         _,thumb_mount_report=build_shift(doc,root,settings['thumb_wrist_mount_shift'])
         report['thumb_wrist_mount_shift']=thumb_mount_report
+    if settings.get('panel_rising_faces',{}).get('enabled',False):
+        from wrist_panel_rising_faces import build_faces
+        _,rising_report=build_faces(doc,root,settings['panel_rising_faces'])
+        report['panel_rising_faces']=rising_report
     (root/'wrist-sharp-junction-report.json').write_text(json.dumps(report,indent=2)+'\n')
     return obj,report
