@@ -481,7 +481,7 @@
         "enabled": true,
         "base_edge": 135
       },
-      "trim_bottom_to_contour": true,
+      "trim_bottom_to_contour": false,
       "fit_bottom_to_left_edge": false,
       "align_side_to_bottom": false,
       "preserve_original_perimeter": true
