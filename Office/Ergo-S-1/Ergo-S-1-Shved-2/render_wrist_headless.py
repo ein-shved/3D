@@ -36,8 +36,14 @@ def render_document(doc,root,basename='wrist-cad-seams',views=None,focus_points=
             vertical/=np.linalg.norm(vertical)
             frame=np.column_stack([np.cross(vertical,camera),vertical,camera])
             projected=np.asarray(focus_points)@frame
-            focus_frames.append((frame,projected[:,:2].min(axis=0)-focus_padding,
-                                 projected[:,:2].max(axis=0)+focus_padding))
+            lo=projected[:,:2].min(axis=0)-focus_padding
+            hi=projected[:,:2].max(axis=0)+focus_padding
+            center=(lo+hi)/2
+            scale=min(1630/(hi[0]-lo[0]),1160/(hi[1]-lo[1]))
+            # Include the full viewport after aspect-ratio fitting, not just
+            # the focus rectangle; otherwise edge-of-frame triangles disappear.
+            half_view=np.array([850.,625.])/scale+.2
+            focus_frames.append((frame,center-half_view,center+half_view))
     for name in names:
         obj=doc.getObject(name)
         palette=colors.get(name,[(.88,.73,.47)])
