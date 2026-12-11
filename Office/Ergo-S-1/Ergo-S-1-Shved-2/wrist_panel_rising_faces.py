@@ -157,4 +157,7 @@ def build_faces(doc, root, settings=None):
     if settings.get('trim_bottom_to_contour', False):
         from wrist_bottom_contour_trim import build_trim
         build_trim(doc, root)
+    if settings.get('fit_bottom_to_left_edge', False):
+        from wrist_bottom_left_edge_fit import build_fit
+        build_fit(doc, root)
     return obj, report
