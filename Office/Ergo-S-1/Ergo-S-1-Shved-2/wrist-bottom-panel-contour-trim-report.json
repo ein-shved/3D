@@ -12,6 +12,18 @@
     0.9816271834476646
   ],
   "support_surface_unchanged": true,
+  "original_perimeter_preserved": [
+    {
+      "result_edge": 1,
+      "source_edge": 10,
+      "maximum_deviation_mm": 4.3341155984502414e-13
+    },
+    {
+      "result_edge": 11,
+      "source_edge": 1,
+      "maximum_deviation_mm": 4.243376391475939e-14
+    }
+  ],
   "panels_modified": false,
   "rising_faces_modified": false,
   "bop_check_passed": true
