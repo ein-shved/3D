@@ -10,7 +10,8 @@ from matplotlib import font_manager
 
 
 def render_document(doc,root,basename='wrist-cad-seams',views=None,focus_points=None,
-                    show_inset=True,highlight_track=True,highlight_polylines=None):
+                    show_inset=True,highlight_track=True,highlight_polylines=None,
+                    mesh_deflection=.1,smooth_shading=False,focus_padding=6.):
     with zipfile.ZipFile(root/'Ergo-S-1-Shved-2.FCStd') as archive:
         gui=ET.fromstring(archive.read('GuiDocument.xml'))
         colors={}
@@ -25,15 +26,23 @@ def render_document(doc,root,basename='wrist-cad-seams',views=None,focus_points=
     names=['BaseRemainingSeamsChamfer','ThumbRemainingSeamsChamfer']
     names += [o.Name for o in doc.Objects if o.TypeId=='Part::Feature' and o.Name.startswith('Wrist')
               and o.Visibility and 'Plane' not in o.Name and o.Shape.Faces]
-    triangles=[];rgb=[];lines=[]
+    triangles=[];rgb=[];lines=[];vertex_colors=[]
+    light=np.array([-.35,-.3,1.]);light/=np.linalg.norm(light)
     for name in names:
         obj=doc.getObject(name)
         palette=colors.get(name,[(.88,.73,.47)])
+        if name=='WristUpperClosedToRed' and len(obj.Shape.Faces)==2:
+            palette=[palette[0],colors.get('WristRestFittedUpperSurface',[palette[-1]])[0]]
         print('Mesh',name,len(obj.Shape.Faces),len(palette),flush=True)
         for i,face in enumerate(obj.Shape.Faces):
-            vertices,indices=face.tessellate(.10)
+            vertices,indices=face.tessellate(mesh_deflection if name.startswith('Wrist') else .1)
             xyz=np.array([tuple(p) for p in vertices])
             if not len(indices):continue
+            if smooth_shading:
+                exact=np.array([tuple(face.normalAt(*face.Surface.parameter(p))) for p in vertices])
+                intensity=.58+.42*np.abs(exact@light)
+                color=np.asarray(palette[min(i,len(palette)-1)])
+                vertex_colors.append(color[None,None,:]*intensity[np.asarray(indices)][:,:,None]*255)
             xyz=xyz[np.array(indices)]
             triangles.append(xyz)
             rgb.append(np.tile(palette[min(i,len(palette)-1)],(len(indices),1)))
@@ -41,9 +50,9 @@ def render_document(doc,root,basename='wrist-cad-seams',views=None,focus_points=
             points=edge.discretize(Deflection=.08)
             if len(points)>1:lines.append(np.array([tuple(p) for p in points]))
     triangles=np.concatenate(triangles);rgb=np.concatenate(rgb)
+    vertex_colors=np.concatenate(vertex_colors) if smooth_shading else None
     normals=np.cross(triangles[:,1]-triangles[:,0],triangles[:,2]-triangles[:,0])
     normals/=np.maximum(1e-20,np.linalg.norm(normals,axis=1))[:,None]
-    light=np.array([-.35,-.3,1.]);light/=np.linalg.norm(light)
     rgb=np.clip(rgb*(.58+.42*np.abs(normals@light))[:,None]*255,0,255).astype(np.uint8)
     report=json.loads((root/'wrist-round-profile-report.json').read_text()) if (root/'wrist-round-profile-report.json').exists() else json.loads((root/'wrist-rest-fit-report.json').read_text())['front_round']
     up=np.array(report.get('average_upper_plane_normal',[-.1185156995,-.2171821014,.9689096778]))
@@ -70,7 +79,7 @@ def render_document(doc,root,basename='wrist-cad-seams',views=None,focus_points=
             center=anchor@frame;lo=center[:2]-np.array([5.5,4.6]);hi=center[:2]+np.array([5.5,4.6])
         elif focus_points is not None:
             focus=np.asarray(focus_points)@frame
-            lo=focus[:,:2].min(axis=0)-6.;hi=focus[:,:2].max(axis=0)+6.
+            lo=focus[:,:2].min(axis=0)-focus_padding;hi=focus[:,:2].max(axis=0)+focus_padding
         else:
             lo=xyz[:,:,:2].min(axis=(0,1));hi=xyz[:,:,:2].max(axis=(0,1))
             center=(lo+hi)*.5
@@ -83,7 +92,7 @@ def render_document(doc,root,basename='wrist-cad-seams',views=None,focus_points=
         flat=project(triangles.reshape(-1,3)).reshape(-1,3,3)
         canvas=np.full((height,width,3),[246,248,251],dtype=np.uint8)
         depth=np.full((height,width),-np.inf)
-        for tri,color in zip(flat,rgb):
+        for triangle_index,(tri,color) in enumerate(zip(flat,rgb)):
             x0=max(0,int(np.floor(tri[:,0].min())));x1=min(width-1,int(np.ceil(tri[:,0].max())))
             y0=max(0,int(np.floor(tri[:,1].min())));y1=min(height-1,int(np.ceil(tri[:,1].max())))
             if x1<x0 or y1<y0:continue
@@ -96,7 +105,13 @@ def render_document(doc,root,basename='wrist-cad-seams',views=None,focus_points=
             wc=1-wa-wb;z=wa*a[2]+wb*b[2]+wc*c[2]
             target=depth[y0:y1+1,x0:x1+1]
             mask=(wa>=-1e-8)&(wb>=-1e-8)&(wc>=-1e-8)&(z>target)
-            target[mask]=z[mask];canvas[y0:y1+1,x0:x1+1][mask]=color
+            target[mask]=z[mask]
+            if smooth_shading:
+                shades=vertex_colors[triangle_index]
+                color=(wa[:,:,None]*shades[0]+wb[:,:,None]*shades[1]+wc[:,:,None]*shades[2])
+                canvas[y0:y1+1,x0:x1+1][mask]=np.clip(color[mask],0,255).astype(np.uint8)
+            else:
+                canvas[y0:y1+1,x0:x1+1][mask]=color
         def strokes(polylines,color,always=False):
             for points in polylines:
                 projected=project(points)
