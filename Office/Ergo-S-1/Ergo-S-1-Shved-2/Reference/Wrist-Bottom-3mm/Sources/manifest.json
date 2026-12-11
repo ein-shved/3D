@@ -1,0 +1,24 @@
+{
+  "sources": [
+    "WristRestFitted_Face3939",
+    "WristRestFitted_Face3930",
+    "WristRestFitted_Face3929",
+    "WristRestFitted_Face3928",
+    "WristRestFitted_Face3927",
+    "WristRestFitted_Face3926",
+    "WristRestFitted_Face3925",
+    "WristRestFitted_Face3923",
+    "WristRestFitted_Face3924",
+    "WristRestFitted_Face3931",
+    "WristRestFitted_Face3932",
+    "WristRestFitted_Face3946",
+    "WristLowerSideRedTrim",
+    "WristUpperClosedToRed"
+  ],
+  "average_up": [
+    -0.1185156994564614,
+    -0.2171821014369989,
+    0.9689096778326425
+  ],
+  "native_snapshot": "Archive/Before-Wrist-3mm-Bottom/Ergo-S-1-Shved-2.FCStd"
+}
