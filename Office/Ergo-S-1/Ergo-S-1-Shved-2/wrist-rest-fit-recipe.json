@@ -407,7 +407,7 @@
     }
   ],
   "side_track_extension": {
-    "enabled": true,
+    "enabled": false,
     "source_feature": "WristRestFitted_Face3946",
     "track_feature": "WristUpperClosedToRed",
     "extension_edges": [
@@ -421,5 +421,10 @@
       }
     ],
     "fixed_profile_to_penultimate": true
+  },
+  "sharp_wrist_junction": {
+    "enabled": true,
+    "front_patch_divider_x_mm": 43.0,
+    "working_tolerance_mm": 0.005
   }
 }
