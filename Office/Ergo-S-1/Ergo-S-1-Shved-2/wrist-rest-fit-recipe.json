@@ -480,7 +480,8 @@
       "left_extension_edge": {
         "enabled": true,
         "base_edge": 135
-      }
+      },
+      "trim_bottom_to_contour": true
     }
   }
 }

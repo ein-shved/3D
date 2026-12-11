@@ -154,4 +154,7 @@ def build_faces(doc, root, settings=None):
     if settings.get('left_extension_edge', {}).get('enabled', False):
         from wrist_left_rear_edge import build_edge
         build_edge(doc, root, settings['left_extension_edge'])
+    if settings.get('trim_bottom_to_contour', False):
+        from wrist_bottom_contour_trim import build_trim
+        build_trim(doc, root)
     return obj, report
