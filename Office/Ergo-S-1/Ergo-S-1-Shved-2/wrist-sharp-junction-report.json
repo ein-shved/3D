@@ -5,8 +5,8 @@
   "upper_face_count": 2,
   "connected_critical_face_count": 6,
   "sharp_edge_indices": [
-    2,
-    13
+    9,
+    12
   ],
   "sharp_crease_length_mm": 101.33709775189422,
   "minimum_plane_angle_deg": 53.9753427160788,
@@ -22,5 +22,21 @@
     "Face3931",
     "Face3924",
     "Face3928"
-  ]
+  ],
+  "front_original_area_mm2": 596.1873076117772,
+  "front_area_mm2": 663.225794520978,
+  "green_tip": [
+    1.2936859311466673,
+    80.5814615871081,
+    25.287910983716614
+  ],
+  "green_foot": [
+    2.7516777352171293,
+    100.14407479398373,
+    17.15438287470555
+  ],
+  "green_border_max_error_mm": 5.7909195683159e-07,
+  "old_main_side_vertex_removed": true,
+  "side_seam_refined": true,
+  "front_extended_to_green": true
 }
