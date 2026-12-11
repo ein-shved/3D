@@ -1,6 +1,6 @@
 """Rebuild/apply only the selected lower wrist face, without changing walls.
 
-Sources retain the approved pre-bottom geometry. Four deterministic stages
+Sources retain the approved pre-bottom geometry. Three deterministic stages
 fit the main surface to the rolled rim and use the sloping roof offsets to
 bound it. Existing walls, Base and Thumb are deliberately excluded.
 Run rebuild_cache(root) headlessly; apply_bottom(doc, root) preserves GUI
