@@ -10,7 +10,7 @@ import json
 import math
 import numpy as np
 from wrist_surface_extrapolation import extend_uv
-from wrist_skin_cleanup import merge_side_surfaces, extend_front_to_green, clean_main_border
+from wrist_skin_cleanup import merge_side_surfaces, extend_front_to_green, clean_main_border, continue_side_to_front
 
 
 def compute_junction(D,r,settings):
@@ -232,6 +232,11 @@ def build_junction(doc,root,settings):
     assert min(base_gap,thumb_gap)>=.3-1e-6
     side,stop,original_side=side_to_sharp(snapshot,fit,edges['mainL'],
                                         settings.get('refine_side_seam',False))
+    if settings.get('continue_side_to_front',False):
+        assert settings.get('refine_side_seam',False) and settings.get('extend_front_to_green',False)
+        side,side_report=continue_side_to_front(side,upper.Faces[0],
+            doc.WristSideTangentPlane.Shape.Faces[0],settings.get('side_extension_extent_mm',8.))
+        cleanup_report.update(side_report)
     sharp_refs=[edges['sharpL'],edges['sharpR']]
     indices=[]
     for reference in sharp_refs:

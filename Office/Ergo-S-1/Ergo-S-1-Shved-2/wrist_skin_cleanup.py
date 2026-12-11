@@ -205,3 +205,98 @@ def extend_front_to_green(upper, source_cap, green):
                         green_border_max_error_mm=max(abs(n.dot(p-green.Vertexes[0].Point))
                            for p in left.discretize(Number=301)),
                         old_main_side_vertex_removed=True)
+
+
+def continue_side_to_front(side, target, green, extent=8.):
+    """Continue the rounded side skin and trim it at the front support.
+
+    Translate its terminal profile without rotating it. A one millimetre C2
+    guide transition settles the 0.23 degree outward tangent component into
+    the green plane, keeping the continuation inside the target's boundary.
+    Concatenating the supports removes the artificial extrusion seam.
+    """
+    original, front = side.Faces
+    old = original.Surface
+    u0, u1, v0, v1 = old.bounds()
+    profile = old.vIso(v1)
+    direction = old.uIso(u0).getD1(v1)[1]
+    direction.normalize()
+    n = green.normalAt(0, 0)
+    normal_speed = n.dot(direction)
+    parallel = direction - n*normal_speed
+    transition = 1.
+    assert extent > transition
+    poles = [App.Vector(), direction*(transition/3),
+             parallel*(2*transition/3)+n*(normal_speed*transition/3),
+             parallel*transition+n*(normal_speed*transition/3)]
+    guide = Part.BSplineCurve()
+    guide.buildFromPolesMultsKnots(poles, [4, 4], [0., transition], False, 3)
+    tail = Part.BSplineCurve()
+    tail.buildFromPolesMultsKnots(
+        [poles[-1], parallel*extent+n*(normal_speed*transition/3)],
+        [2, 2], [transition, extent], False, 1)
+    assert guide.join(tail)
+    for i in reversed(range(2, len(guide.getKnots()))):
+        assert any(guide.removeKnot(i, 1, tol) for tol in [1e-10, 1e-9, 1e-8])
+    extension = Part.BSplineSurface()
+    extension.buildFromPolesMultsKnots(
+        [[p+o for p in guide.getPoles()] for o in profile.getPoles()],
+        profile.getMultiplicities(), guide.getMultiplicities(),
+        profile.getKnots(), guide.getKnots(), False, False,
+        profile.Degree, guide.Degree,
+        [[u*v for v in guide.getWeights()] for u in profile.getWeights()])
+    extension.increaseDegree(old.UDegree, old.VDegree)
+    p = np.array([[tuple(v) for v in row] for row in old.getPoles()])
+    w = np.array(old.getWeights())
+    kn, mu = old.getVKnots(), old.getVMultiplicities()
+    p2 = np.array([[tuple(v) for v in row] for row in extension.getPoles()])
+    w2 = np.array(extension.getWeights())
+    assert max(np.ptp(w2, axis=1)) < 1e-10
+    ratios = w[:, -1]/w2[:, 0]
+    assert np.ptp(ratios) < 1e-10
+    w2 *= ratios[0]
+    assert np.max(np.linalg.norm(p[:, -1]-p2[:, 0], axis=1)) < 1e-7
+    scale = extension.uIso(u0).getD1(0)[1].Length / old.uIso(u0).getD1(v1)[1].Length
+    poles = np.concatenate([p, p2[:, 1:]], axis=1)
+    weights = np.concatenate([w, w2[:, 1:]], axis=1)
+    vknots = list(kn)+[float(v1+k*scale) for k in extension.getVKnots()[1:]]
+    vmults = list(mu[:-1])+[old.VDegree]+extension.getVMultiplicities()[1:]
+    support = Part.BSplineSurface()
+    support.buildFromPolesMultsKnots(
+        [[App.Vector(*v) for v in row] for row in poles],
+        old.getUMultiplicities(), vmults, old.getUKnots(), vknots,
+        False, False, old.UDegree, old.VDegree, weights.tolist())
+    for tol in [1e-9, 1e-8, 1e-7, 1e-6, .00001, .0001, .001]:
+        trial = support.copy()
+        if trial.removeVKnot(len(kn), old.VDegree-1, tol):
+            support = trial
+            break
+    else:
+        raise ValueError('Unable to join side continuation smoothly')
+    deviation = max(
+        (support.value(float(u), float(v))-old.value(float(u), float(v))).Length
+        for u in np.linspace(u0, u1, 31) for v in np.linspace(v0, v1, 101))
+    assert deviation < .001
+    whole = support.toShape()
+    if whole.normalAt(.5, v0).dot(original.normalAt(.5, v0)) < 0:
+        whole.reverse()
+    whole.check(True)
+    _, mapping = whole.generalFuse([target], .00001)
+    reference = Part.Vertex(support.value(.5, (v0+v1)/2))
+    pieces = [f for shape in mapping[0] for f in shape.Faces]
+    trimmed = min(pieces, key=lambda f:f.distToShape(reference)[0])
+    assert trimmed.Area > original.Area
+    trimmed.check(True)
+    contact = [(max(target.distToShape(Part.Vertex(p))[0]
+                    for p in e.discretize(Number=101)), e) for e in trimmed.Edges]
+    error, boundary = min(contact, key=lambda pair:pair[0])
+    assert error < .00001
+    result = Part.makeShell([trimmed, front])
+    result.sewShape()
+    result.check(True)
+    assert len(result.Faces) == 2
+    return result, dict(side_continued_to_front=True,
+                        side_original_surface_deviation_mm=deviation,
+                        side_front_contact_max_gap_mm=error,
+                        side_front_contact_edge_length_mm=boundary.Length,
+                        side_added_area_mm2=trimmed.Area-original.Area)

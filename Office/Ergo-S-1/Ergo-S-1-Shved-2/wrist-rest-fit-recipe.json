@@ -427,6 +427,8 @@
     "front_patch_divider_x_mm": 43.0,
     "working_tolerance_mm": 0.005,
     "refine_side_seam": true,
-    "extend_front_to_green": true
+    "extend_front_to_green": true,
+    "continue_side_to_front": true,
+    "side_extension_extent_mm": 8.0
   }
 }
