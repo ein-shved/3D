@@ -58,8 +58,13 @@ def render_document(doc,root,basename='wrist-cad-seams',views=None,focus_points=
     up=np.array(report.get('average_upper_plane_normal',[-.1185156995,-.2171821014,.9689096778]))
     n=np.array(tuple(doc.WristSideTangentPlane.Shape.Faces[0].normalAt(0,0)))
     healed=doc.WristUpperClosedToRed.Shape
-    seam_report=json.loads((root/'wrist-cad-continuity-report.json').read_text())
-    highlighted=[np.array([tuple(p) for p in healed.Edges[i-1].discretize(Number=301)]) for i in seam_report['chain_edge_indices']]
+    if getattr(doc.WristUpperClosedToRed,'SharpJunction',False):
+        seam_report=json.loads((root/'wrist-sharp-junction-report.json').read_text())
+        edge_indices=seam_report['sharp_edge_indices']
+    else:
+        seam_report=json.loads((root/'wrist-cad-continuity-report.json').read_text())
+        edge_indices=seam_report['chain_edge_indices']
+    highlighted=[np.array([tuple(p) for p in healed.Edges[i-1].discretize(Number=301)]) for i in edge_indices]
     if not highlight_track:
         highlighted=[]
     if highlight_polylines is not None:

@@ -779,5 +779,10 @@ def build_fit(doc, root, recompute=True):
         namespace={}
         exec(compile(script.read_text(),str(script),'exec'),namespace)
         namespace['build_extension'](doc,root,fit_settings['side_track_extension'])
+    if fit_settings.get('sharp_wrist_junction',{}).get('enabled',False):
+        script=root/'wrist_sharp_junction.py'
+        namespace={}
+        exec(compile(script.read_text(),str(script),'exec'),namespace)
+        namespace['build_junction'](doc,root,fit_settings['sharp_wrist_junction'])
     _check_signature(doc, report['source_signature'])
     return report

@@ -169,3 +169,112 @@ def compute_junction(D,r,settings):
     right=F[3928];omit=[i for i,e in enumerate(right.Edges,1) if abs(e.Length-1.8271175909163413)<.01]
     new[3928]=build_face(3928,omit,['mainR','frontR'])
     return new,edges,fit,snapshot
+
+
+def side_to_sharp(snapshot,fit,guide_edge):
+    entry=next(v for v in fit['surfaces'] if v['source_face']=='Face3946')
+    original,front=snapshot.Faces[entry['snapshot_first_face']:entry['snapshot_first_face']+2]
+    profile=original.Surface.vIso(original.ParameterRange[2])
+    guide=guide_edge.Curve.copy()
+    guide.segment(guide_edge.FirstParameter,guide_edge.LastParameter)
+    anchor=profile.value(profile.FirstParameter)
+    if (guide.value(guide.FirstParameter)-anchor).Length>(guide.value(guide.LastParameter)-anchor).Length:
+        guide.reverse()
+    guide.translate(anchor-guide.value(guide.FirstParameter))
+    rows=[[p+o-anchor for p in guide.getPoles()] for o in profile.getPoles()]
+    surface=Part.BSplineSurface()
+    surface.buildFromPolesMultsKnots(
+        rows,profile.getMultiplicities(),guide.getMultiplicities(),
+        profile.getKnots(),guide.getKnots(),False,False,profile.Degree,guide.Degree,
+        [[u*v for v in guide.getWeights()] for u in profile.getWeights()])
+    side=surface.toShape()
+    if side.normalAt(.5,(guide.FirstParameter+guide.LastParameter)/2).x>0:
+        side.reverse()
+    fs=front.Surface
+    for i in reversed(range(2,len(fs.getVKnots()))):
+        if fs.getVMultiplicities()[i-1]>=fs.VDegree:
+            assert fs.removeVKnot(i,fs.VDegree-1,1e-6)
+    clean=fs.toShape()
+    if clean.Orientation!=front.Orientation:
+        clean.reverse()
+    result=Part.makeShell([original,clean,side])
+    result.sewShape()
+    result.check(True)
+    return result,guide.value(guide.LastParameter),original
+
+
+def build_junction(doc,root,settings):
+    new,edges,fit,snapshot=compute_junction(doc,root,settings)
+    tolerance=settings.get('working_tolerance_mm',.005)
+    upper=new[2208].fuse(new['M'],tolerance)
+    upper=Part.makeShell(upper.Faces)
+    assert len(upper.Faces)==2 and len(upper.Shells)==1
+    upper.check(True)
+    critical=upper
+    for key in [3939,3931,3924,3928]:
+        critical=critical.fuse(new[key],tolerance)
+    critical=Part.makeShell(critical.Faces)
+    assert len(critical.Faces)==6 and len(critical.Shells)==1
+    critical.check(True)
+    base_gap=critical.distToShape(doc.Body.Shape)[0]
+    thumb_gap=critical.distToShape(doc.ThumbBody.Shape)[0]
+    assert min(base_gap,thumb_gap)>=.3-1e-6
+    side,stop,original_side=side_to_sharp(snapshot,fit,edges['mainL'])
+    sharp_refs=[edges['sharpL'],edges['sharpR']]
+    indices=[]
+    for reference in sharp_refs:
+        index=min(range(len(upper.Edges)),key=lambda i:abs(upper.Edges[i].Length-reference.Length)+
+                  (upper.Edges[i].CenterOfMass-reference.CenterOfMass).Length)
+        assert abs(upper.Edges[index].Length-reference.Length)<.01
+        indices.append(index+1)
+    angles=[]
+    for key,edge in zip([2208,3939],sharp_refs):
+        for p in edge.discretize(Number=101):
+            a=new['M'].normalAt(*new['M'].Surface.parameter(p))
+            b=new[key].normalAt(*new[key].Surface.parameter(p))
+            angles.append(math.degrees(math.acos(min(1.,abs(a.dot(b))))))
+    report=dict(method='native-surface continuation and retrimming; transverse fillet removed',
+                fillet_source='WristRestFitted_Face3940',fillet_in_active_skin=False,
+                upper_face_count=2,connected_critical_face_count=6,
+                sharp_edge_indices=indices,sharp_crease_length_mm=sum(e.Length for e in sharp_refs),
+                minimum_plane_angle_deg=min(angles),maximum_plane_angle_deg=max(angles),
+                front_border_continuity=edges['frontL'].Curve.Continuity,
+                former_corner_connector_removed=True,base_gap_mm=base_gap,thumb_gap_mm=thumb_gap,
+                working_tolerance_mm=tolerance,bop_check_passed=True,
+                rebuilt_neighbours=['Face3939','Face3931','Face3924','Face3928'])
+    obj=doc.WristUpperClosedToRed
+    appearance=None
+    if App.GuiUp:
+        appearance=[obj.ViewObject.ShapeAppearance[0],
+                    doc.WristRestFittedUpperSurface.ViewObject.ShapeAppearance[0]]
+    obj.Shape=upper
+    obj.Label='Кисть — острый стык опоры и фигурной поверхности'
+    for name,kind,value in [('SharpJunction','App::PropertyBool',True),
+                             ('SharpCreaseLength','App::PropertyLength',report['sharp_crease_length_mm'])]:
+        if name not in obj.PropertiesList:
+            obj.addProperty(kind,name,'Junction')
+        setattr(obj,name,value)
+        obj.setEditorMode(name,1)
+    obj.Visibility=True
+    obj.recompute()
+    if appearance:
+        obj.ViewObject.ShapeAppearance=appearance
+    for key in [3939,3931,3924,3928]:
+        neighbour=doc.getObject('WristRestFitted_Face'+str(key))
+        neighbour.Shape=new[key]
+        neighbour.Label='Кисть — Face'+str(key)+' · острый стык'
+        neighbour.recompute()
+    side_obj=doc.WristRestFitted_Face3946
+    side_obj.Shape=side
+    side_obj.Label='Кисть — боковой профиль доведён до острого стыка'
+    if 'ProfileStopPoint' in side_obj.PropertiesList:
+        side_obj.ProfileStopPoint=stop
+    side_obj.recompute()
+    terminal=original_side.Surface.uIso(1).toShape()
+    idx=min(range(len(side.Edges)),key=lambda i:abs(side.Edges[i].Length-terminal.Length))
+    doc.WristSideTangentPlane.SourceFace=(side_obj,['Face1'])
+    doc.WristSideTangentPlane.ContainingEdge=(side_obj,['Edge'+str(idx+1)])
+    doc.WristRestFittedUpperSurface.Visibility=False
+    doc.WristRestFitted_Face3940.Visibility=False
+    (root/'wrist-sharp-junction-report.json').write_text(json.dumps(report,indent=2)+'\n')
+    return obj,report

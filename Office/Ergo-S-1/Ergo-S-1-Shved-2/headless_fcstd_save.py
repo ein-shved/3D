@@ -25,7 +25,10 @@ def save_preserving_gui(doc,path,headless_copy):
         na,nb=struct.unpack('<I',a[:4])[0],struct.unpack('<I',b[:4])[0]
         assert na>=2 and nb>=1 and target.get('version')=='3'
         assert not any(a[4+24*na:]) and not any(b[4+24*nb:])
-        materials=struct.pack('<I',3)+a[4:4+48]+b[4:4+24]+bytes(36)
+        face_count=len(doc.WristUpperClosedToRed.Shape.Faces)
+        assert face_count in [2,3]
+        records=(a[4:4+24] if face_count==2 else a[4:4+48])+b[4:4+24]
+        materials=struct.pack('<I',face_count)+records+bytes(12*face_count)
         target.set('file','ShapeAppearanceWristHealed')
         assets['ShapeAppearanceWristHealed']=materials
         gui_data=ET.tostring(gui,encoding='utf-8',xml_declaration=True)
@@ -43,11 +46,11 @@ def save_preserving_gui(doc,path,headless_copy):
             out.writestr('GuiDocument.xml',gui_data)
         with zipfile.ZipFile(temporary) as check:
             assert check.testzip() is None
-            assert struct.unpack('<I',check.read('ShapeAppearanceWristHealed')[:4])[0]==3
+            assert struct.unpack('<I',check.read('ShapeAppearanceWristHealed')[:4])[0]==face_count
             for name,data in assets.items():
                 assert check.read(name)==data
         os.replace(temporary,path)
     finally:
         if os.path.exists(temporary):os.unlink(temporary)
-    return dict(gui_assets_preserved=len(assets),healed_face_materials=3,
+    return dict(gui_assets_preserved=len(assets),healed_face_materials=face_count,
                 original_main_hidden=True)
