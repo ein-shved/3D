@@ -1,8 +1,8 @@
-"""Rebuild/apply the three-millimetre lower wrist skin and its trimmed walls.
+"""Rebuild/apply only the selected lower wrist face, without changing walls.
 
 Sources retain the approved pre-bottom geometry. Four deterministic stages
-fit the main surface to the rolled rim, offset the sloping roof, join the
-lower patches, and trim the walls. Base and Thumb are deliberately excluded.
+fit the main surface to the rolled rim and use the sloping roof offsets to
+bound it. Existing walls, Base and Thumb are deliberately excluded.
 Run rebuild_cache(root) headlessly; apply_bottom(doc, root) preserves GUI
 materials and does not recompute the unrelated sketch history.
 """
@@ -26,13 +26,12 @@ def rebuild_cache(root):
         namespace = dict(D=doc, up=App.Vector(*manifest['average_up']),
                          asset=lambda name:str(Path(workdir)/name))
         for filename in ['01_main_support.py', '02_offset_caps.py',
-                         '03_lower_skin.py', '04_trim_walls.py']:
+                         '03_lower_skin.py']:
             path = root/'wrist_bottom_3mm_stages'/filename
             exec(compile(path.read_text(), str(path), 'exec'), namespace)
-        skin = Part.read(str(Path(workdir)/'wrist-bottom-3mm-skin.brep'))
+        skin = Part.read(str(Path(workdir)/'wrist-bottom-main-final.brep'))
         skin.check(True)
-        outputs = dict(namespace['trimmed'])
-        outputs['WristBottom3mm'] = skin
+        outputs = {'WristBottom3mm': skin}
         for name, shape in outputs.items():
             shape.exportBrep(str(refs/(name+'.brep')))
         report = dict(nominal_thickness_mm=3., base_ignored=True,
@@ -40,8 +39,8 @@ def rebuild_cache(root):
                       lower_face_count=len(skin.Faces),
                       connected_lower_shells=len(skin.Shells),
                       main_method='upper shape continued 3 mm down; smooth rim-constrained correction',
-                      inclined_method='normal offset of the approved sloping roof',
-                      walls=namespace['wall_report'],
+                      walls_modified=False,
+                      selected_face_only=True,
                       bottom_bop_check_passed=True)
         (root/'wrist-bottom-3mm-report.json').write_text(
             json.dumps(report, indent=2)+'\n')
@@ -52,7 +51,7 @@ def apply_bottom(doc, root):
     root = Path(root)
     refs = root/'Reference'/'Wrist-Bottom-3mm'
     report = json.loads((root/'wrist-bottom-3mm-report.json').read_text())
-    names = list(report['walls'])+['WristBottom3mm']
+    names = ['WristBottom3mm']
     material = list(doc.WristLowerSideRedTrim.ViewObject.ShapeAppearance) if App.GuiUp else None
     for name in names:
         obj = doc.getObject(name)
@@ -65,10 +64,10 @@ def apply_bottom(doc, root):
         if appearance:
             obj.ViewObject.ShapeAppearance = appearance
         if name == 'WristBottom3mm':
-            obj.Label = 'Кисть — нижняя поверхность, около 3 мм'
+            obj.Label = 'Кисть — нижняя грань, около 3 мм'
             for prop, kind, value in [('NominalThickness', 'App::PropertyLength', 3.),
                                        ('BaseIgnored', 'App::PropertyBool', True),
-                                       ('WallTailsTrimmed', 'App::PropertyBool', True)]:
+                                       ('WallTailsTrimmed', 'App::PropertyBool', False)]:
                 if prop not in obj.PropertiesList:
                     obj.addProperty(kind, prop, 'Bottom')
                 setattr(obj, prop, value)
@@ -77,7 +76,5 @@ def apply_bottom(doc, root):
                 obj.ViewObject.LineColor = doc.WristLowerSideRedTrim.ViewObject.LineColor
                 obj.ViewObject.LineWidth = doc.WristLowerSideRedTrim.ViewObject.LineWidth
                 obj.ViewObject.Deviation = .03
-        else:
-            obj.Label = 'Кисть — '+name.replace('WristRestFitted_', '')+' · стенка под дно 3 мм'
         obj.Visibility = True
     return doc.WristBottom3mm, report
