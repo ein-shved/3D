@@ -8,14 +8,14 @@
   "joints": [
     {
       "shared_topological_vertex": true,
-      "vertex_tolerance_mm": 0.005814868351029242,
-      "curve_endpoint_gap_mm": 0.00462963670018617,
-      "tangent_angle_deg": 0.23307910358263245
+      "vertex_tolerance_mm": 0.005814868351029321,
+      "curve_endpoint_gap_mm": 0.004629636700193502,
+      "tangent_angle_deg": 0.23307910358419615
     },
     {
       "shared_topological_vertex": true,
       "vertex_tolerance_mm": 0.005,
-      "curve_endpoint_gap_mm": 0.0004504388280795381,
+      "curve_endpoint_gap_mm": 0.00045043882813096436,
       "tangent_angle_deg": 0.013218205457304738
     }
   ],
