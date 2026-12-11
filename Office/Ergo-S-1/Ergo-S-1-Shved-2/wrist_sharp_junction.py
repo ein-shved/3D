@@ -71,8 +71,9 @@ def compute_junction(D,r,settings):
      return edge
     # Reconstruct the native planar left side of the main surface.
     left=M.Edges[3];pts=np.array([tuple(p) for p in left.discretize(Number=301)]);_,_,vv=np.linalg.svd(pts-pts.mean(axis=0),full_matrices=False);ln=App.Vector(*vv[-1]);origin=App.Vector(*pts.mean(axis=0));lu=App.Vector(0,1,0);lu-=ln*lu.dot(ln);lu.normalize();lv=ln.cross(lu);corners=[origin+lu*x+lv*y for x,y in [(-200,-200),(200,-200),(200,200),(-200,200)]];support['Left']=Part.Face(Part.makePolygon(corners+[corners[0]]));support['Div']=plane_at_x(settings.get('front_patch_divider_x_mm',43.))
+    support['Red']=D.WristParallelRedPlane.Shape.Faces[0]
     sharpLeft=sec('M',2208);sharpMid=sec('M',3939)
-    PL=points_intersection(sharpLeft,support['Left'],App.Vector(4,81,26));PR=points_intersection(sharpMid,support[3928],App.Vector(104,85,41));SL=points_intersection(sharpLeft,support['Div']);SR=points_intersection(sharpMid,support['Div'])
+    PL=points_intersection(sharpLeft,support['Red'],App.Vector(4,81,26));PR=points_intersection(sharpMid,support[3928],App.Vector(104,85,41));SL=points_intersection(sharpLeft,support['Div']);SR=points_intersection(sharpMid,support['Div'])
     pfl=sec(2208,3931);pfm=sec(3939,3931);DL=points_intersection(pfl,support['Div']);DR=points_intersection(pfm,support['Div'])
     pface=F[3931];generator=pface.Edges[2];gp=generator.Vertexes[0].Point;gq=generator.Vertexes[-1].Point;gd=gq-gp;gd.normalize();assert abs((gq-gp).Length-generator.Length)<1e-7
     line=Part.makeLine(gp-gd*100,gq+gd*100);PC=points_intersection(line,support[3939],gq)
@@ -80,12 +81,29 @@ def compute_junction(D,r,settings):
     edges={}
     edges['sharpL']=curve_part(sharpLeft,PL,SL,'sharpL');edges['sharpR']=curve_part(sharpMid,SR,PR,'sharpR')
     leftOld=M.Edges[3].Vertexes[0].Point;rightOld=App.Vector(104.340614913234,84.8002604152915,40.6161572127927)
-    edges['mainL']=curve_part(sec('M','Left'),leftOld,PL,'mainL');edges['mainR']=curve_part(sec('M',3928),rightOld,PR,'mainR')
+    # Continue the main side tangentially to the front's existing cutting
+    # plane. Its offset from the old side plane is only eight micrometres.
+    # This avoids a separate connector and the resulting false corner below.
+    uv0=App.Base.Vector2d(*support['M'].Surface.parameter(leftOld))
+    uv1=App.Base.Vector2d(*support['M'].Surface.parameter(PL))
+    pc,pa,pb=M.curveOnSurface(M.Edges[3])
+    t=pa if (pc.value(pa)-uv0).Length<(pc.value(pb)-uv0).Length else pb
+    tangent=pc.tangent(t)
+    delta=uv1-uv0
+    if tangent.x*delta.x+tangent.y*delta.y<0:tangent=-tangent
+    chord=math.hypot(delta.x,delta.y)
+    pc=Part.Geom2d.BSplineCurve2d()
+    pc.buildFromPolesMultsKnots([uv0,uv0+tangent*(chord/3),
+                                uv1-tangent*(chord/3),uv1],
+                               [4,4],[0.,1.],False,3)
+    edges['mainL']=pc.toShape(support['M'].Surface)
+    edges['mainR']=curve_part(sec('M',3928),rightOld,PR,'mainR')
     cap=F[2208];mid=F[3939]
     Pold=App.Vector(34.14517738761615,80.98289570248413,30.126532135240673);Bleft=App.Vector(4.242490340967343,80.92987964623046,25.31318955902043)
-    # Main's planar side and the red cut differ by a few micrometres: connect only
-    # the new small front band, keeping the long existing red boundary unchanged.
-    pca=support[2208].Surface.parameter(Bleft);pcb=support[2208].Surface.parameter(PL);ll=Part.Geom2d.Line2dSegment(App.Base.Vector2d(*pca),App.Base.Vector2d(*pcb));edges['frontL']=ll.toShape(support[2208].Surface)
+    # One continuous intersection replaces both the old border and the short
+    # UV-line connector; the latter bent laterally despite its small size.
+    front_end=App.Vector(5.808079370543781,101.81117657287413,16.551401938009448)
+    edges['frontL']=curve_part(sec(2208,'Red'),front_end,PL,'frontL')
     edges['divL']=curve_part(sec(2208,'Div'),SL,DL,'divL');edges['divR']=curve_part(sec(3939,'Div'),SR,DR,'divR')
     edges['planeL']=curve_part(pfl,Pold,DL,'planeL');edges['planeR']=curve_part(pfm,DR,PC,'planeR')
     CB=App.Vector(49.800475870935,82.2875935210342,29.94804500236)
@@ -142,7 +160,7 @@ def compute_junction(D,r,settings):
      return face
     new={}
     new['M']=build_face('M',[5],['mainL','sharpL','sharpR','mainR'])
-    new[2208]=build_face(2208,[5,6],['frontL','sharpL','divL','planeL'])
+    new[2208]=build_face(2208,[5,6,7],['frontL','sharpL','divL','planeL'])
     new[3939]=build_face(3939,[6,7,8,9],['cylinderFront','planeR','divR','sharpR','frontR'])
     new[3931]=build_face(3931,[2,3],['planeL','planeR','generator'])
     new[3924]=build_face(3924,[1,2,6],['cylinderFront','generator'])
