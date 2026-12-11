@@ -467,7 +467,9 @@
     "thumb_wrist_mount_shift": {
       "enabled": true,
       "shift_mm": 2.0,
-      "extend_shelf": true
+      "extend_shelf": true,
+      "mode": "source_history",
+      "preserve_base_edge": true
     }
   }
 }
