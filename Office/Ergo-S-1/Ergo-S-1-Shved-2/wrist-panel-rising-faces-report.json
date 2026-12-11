@@ -1,0 +1,85 @@
+{
+  "clearance_mm": 0.3,
+  "face_count": 8,
+  "connected_shells": 1,
+  "minimum_base_gap_mm": 0.2999999999999823,
+  "minimum_thumb_gap_mm": 0.2999999999999126,
+  "maximum_top_fit_error_mm": 4.514354163295457e-06,
+  "panels_modified": false,
+  "underside_modified": false,
+  "bop_check_passed": true,
+  "faces": [
+    {
+      "source": "BaseWristBottomClearance",
+      "edge": 56,
+      "side_face": 39,
+      "area": 1.1415759205930338,
+      "base_gap": 0.635646918136316,
+      "thumb_gap": 63.704405175143656,
+      "top_fit_error_mm": 1.2448366441777264e-06
+    },
+    {
+      "source": "BaseWristBottomClearance",
+      "edge": 55,
+      "side_face": 38,
+      "area": 11.764191719989778,
+      "base_gap": 0.3990794993030042,
+      "thumb_gap": 57.28933401930559,
+      "top_fit_error_mm": 1.6866100791885926e-06
+    },
+    {
+      "source": "BaseWristBottomClearance",
+      "edge": 14,
+      "side_face": 2,
+      "area": 52.719077263710986,
+      "base_gap": 0.38338902177858725,
+      "thumb_gap": 40.91611328106791,
+      "top_fit_error_mm": 2.6882474566906907e-06
+    },
+    {
+      "source": "BaseWristBottomClearance",
+      "edge": 47,
+      "side_face": 13,
+      "area": 23.84933005693089,
+      "base_gap": 0.38338902177858725,
+      "thumb_gap": 38.13878703485271,
+      "top_fit_error_mm": 1.3843242366921175e-06
+    },
+    {
+      "source": "BaseWristBottomClearance",
+      "edge": 54,
+      "side_face": 31,
+      "area": 13.564853908114651,
+      "base_gap": 0.39080398564622276,
+      "thumb_gap": 35.79412424609218,
+      "top_fit_error_mm": 4.4002719550880564e-07
+    },
+    {
+      "source": "BaseWristBottomClearance",
+      "edge": 53,
+      "side_face": 37,
+      "area": 145.92358038916842,
+      "base_gap": 0.2999999999999823,
+      "thumb_gap": 0.3805706372712146,
+      "top_fit_error_mm": 2.2094801780891067e-06
+    },
+    {
+      "source": "ThumbRemainingSeamsChamfer",
+      "edge": 7,
+      "side_face": 2,
+      "area": 104.09196414125424,
+      "base_gap": 0.34631529251306037,
+      "thumb_gap": 0.2999999999999126,
+      "top_fit_error_mm": 4.514354163295457e-06
+    },
+    {
+      "source": "ThumbRemainingSeamsChamfer",
+      "edge": 3,
+      "side_face": 1,
+      "area": 276.5869388132634,
+      "base_gap": 20.89305903965015,
+      "thumb_gap": 0.2999999999999785,
+      "top_fit_error_mm": 4.188158420277472e-06
+    }
+  ]
+}
