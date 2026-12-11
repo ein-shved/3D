@@ -1,30 +1,20 @@
 {
-  "normal_section_plane_error_mm": 9.965598000638565e-05,
-  "normal_depth_error_mm": 4.350434634758926e-08,
-  "maximum_upper_tangent_error_deg": 0.014195704510605912,
+  "method": "rigid translation of the original profile; fixed world orientation",
+  "stop_before_long_descent": true,
+  "original_side_and_front_preserved": true,
+  "profile_rotation_deg": 0.0,
+  "maximum_profile_deformation_mm": 6.07234146456646e-14,
   "normal_depth_mm": 3.0,
-  "corner_main_length_mm": 4.0,
-  "corner_cap_length_mm": 3.0,
-  "corner_seams": [
-    {
-      "maximum_gap_mm": 4.394688511382055e-14,
-      "maximum_tangent_error_deg": 6.344497900040611e-12
-    },
-    {
-      "maximum_gap_mm": 0.0,
-      "maximum_tangent_error_deg": 5.485618683041535e-11
-    },
-    {
-      "maximum_gap_mm": 0.0,
-      "maximum_tangent_error_deg": 3.872819831587644e-09
-    },
-    {
-      "maximum_gap_mm": 4.263487704750087e-14,
-      "maximum_tangent_error_deg": 3.385474220798281e-10
-    }
+  "maximum_normal_depth_error_mm": 8.43769498715119e-15,
+  "upper_track_alignment_mm": 0.0046296368376820985,
+  "end_point": [
+    4.23791376674522,
+    80.92985977948071,
+    25.31252693185174
   ],
-  "side_shell_face_count": 6,
-  "original_neighbour_profiles_preserved": true,
+  "maximum_join_gap_mm": 4.440892098500626e-16,
+  "maximum_join_tangent_error_deg": 0.05357595399027506,
+  "side_shell_face_count": 3,
   "bop_check_passed": true,
   "base_gap_mm": 7.0959168428061155,
   "thumb_gap_mm": 9.105030629815738

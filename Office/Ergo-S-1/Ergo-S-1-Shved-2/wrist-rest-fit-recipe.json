@@ -420,8 +420,6 @@
         "reverse": true
       }
     ],
-    "normal_sections_with_corner": true,
-    "corner_main_length_mm": 4.0,
-    "corner_cap_length_mm": 3.0
+    "fixed_profile_to_penultimate": true
   }
 }

@@ -83,6 +83,9 @@ def _sweep(curve, support, normal, offset, up, depth, start, end, da, db):
 
 
 def build_extension(doc, root, settings):
+    if settings.get('fixed_profile_to_penultimate'):
+        from wrist_fixed_profile import build_extension as build_fixed
+        return build_fixed(doc,root,settings)
     if settings.get('normal_sections_with_corner'):
         from wrist_normal_transition import build_extension as build_normal
         return build_normal(doc,root,settings)
