@@ -46,6 +46,21 @@
   "front_trimmed_area_mm2": 660.65558414907,
   "front_removed_flap_area_mm2": 2.5702103719079332,
   "front_side_joint_checked": true,
+  "lower_perimeter": {
+    "lower_perimeter_extended": true,
+    "lower_face_count": 3,
+    "bottom_plane_offset_mm": 0.325,
+    "bottom_plane_max_error_mm": 1.1885471440375994e-08,
+    "side_bottom_termination": [
+      1.5652101487734784,
+      62.141213866265105,
+      18.82302413267722
+    ],
+    "native_lower_support_preserved": true,
+    "historical_polyline_guide_smoothed": true,
+    "lower_side_joint_bop_checked": true,
+    "base_gap_mm": 0.29999998499185193
+  },
   "side_seam_refined": true,
   "front_extended_to_green": true
 }
