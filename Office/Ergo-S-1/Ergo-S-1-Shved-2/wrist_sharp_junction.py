@@ -10,6 +10,7 @@ import json
 import math
 import numpy as np
 from wrist_surface_extrapolation import extend_uv
+from wrist_skin_cleanup import merge_side_surfaces, extend_front_to_green, clean_main_border
 
 
 def compute_junction(D,r,settings):
@@ -171,7 +172,7 @@ def compute_junction(D,r,settings):
     return new,edges,fit,snapshot
 
 
-def side_to_sharp(snapshot,fit,guide_edge):
+def side_to_sharp(snapshot,fit,guide_edge,refine=False):
     entry=next(v for v in fit['surfaces'] if v['source_face']=='Face3946')
     original,front=snapshot.Faces[entry['snapshot_first_face']:entry['snapshot_first_face']+2]
     profile=original.Surface.vIso(original.ParameterRange[2])
@@ -200,6 +201,8 @@ def side_to_sharp(snapshot,fit,guide_edge):
     result=Part.makeShell([original,clean,side])
     result.sewShape()
     result.check(True)
+    if refine:
+        result=merge_side_surfaces(result)
     return result,guide.value(guide.LastParameter),original
 
 
@@ -210,6 +213,14 @@ def build_junction(doc,root,settings):
     upper=Part.makeShell(upper.Faces)
     assert len(upper.Faces)==2 and len(upper.Shells)==1
     upper.check(True)
+    cleanup_report={}
+    if settings.get('extend_front_to_green',False):
+        upper,cleanup_report=extend_front_to_green(
+            upper,doc.WristRestCornerAdjusted.Shape.Faces[0],
+            doc.WristSideTangentPlane.Shape.Faces[0])
+    elif settings.get('refine_side_seam',False):
+        upper=Part.makeShell(new[2208].fuse(clean_main_border(new['M']),tolerance).Faces)
+        upper.check(True)
     critical=upper
     for key in [3939,3931,3924,3928]:
         critical=critical.fuse(new[key],tolerance)
@@ -219,7 +230,8 @@ def build_junction(doc,root,settings):
     base_gap=critical.distToShape(doc.Body.Shape)[0]
     thumb_gap=critical.distToShape(doc.ThumbBody.Shape)[0]
     assert min(base_gap,thumb_gap)>=.3-1e-6
-    side,stop,original_side=side_to_sharp(snapshot,fit,edges['mainL'])
+    side,stop,original_side=side_to_sharp(snapshot,fit,edges['mainL'],
+                                        settings.get('refine_side_seam',False))
     sharp_refs=[edges['sharpL'],edges['sharpR']]
     indices=[]
     for reference in sharp_refs:
@@ -242,6 +254,9 @@ def build_junction(doc,root,settings):
                 former_corner_connector_removed=True,base_gap_mm=base_gap,thumb_gap_mm=thumb_gap,
                 working_tolerance_mm=tolerance,bop_check_passed=True,
                 rebuilt_neighbours=['Face3939','Face3931','Face3924','Face3928'])
+    report.update(cleanup_report)
+    report['side_seam_refined']=settings.get('refine_side_seam',False)
+    report['front_extended_to_green']=settings.get('extend_front_to_green',False)
     obj=doc.WristUpperClosedToRed
     appearance=None
     if App.GuiUp:
@@ -265,13 +280,17 @@ def build_junction(doc,root,settings):
         neighbour.Label='Кисть — Face'+str(key)+' · острый стык'
         neighbour.recompute()
     side_obj=doc.WristRestFitted_Face3946
+    side_appearance=list(side_obj.ViewObject.ShapeAppearance) if App.GuiUp else None
     side_obj.Shape=side
-    side_obj.Label='Кисть — боковой профиль доведён до острого стыка'
+    side_obj.Label='Кисть — единая боковая поверхность' if settings.get('refine_side_seam',False) else 'Кисть — боковой профиль доведён до острого стыка'
+    if side_appearance:
+        side_obj.ViewObject.ShapeAppearance=side_appearance
     if 'ProfileStopPoint' in side_obj.PropertiesList:
         side_obj.ProfileStopPoint=stop
     side_obj.recompute()
-    terminal=original_side.Surface.uIso(1).toShape()
-    idx=min(range(len(side.Edges)),key=lambda i:abs(side.Edges[i].Length-terminal.Length))
+    terminal=(side.Faces[0] if settings.get('refine_side_seam',False) else original_side).Surface.uIso(1).toShape()
+    idx=min(range(len(side.Edges)),key=lambda i:abs(side.Edges[i].Length-terminal.Length)+
+            (side.Edges[i].CenterOfMass-terminal.CenterOfMass).Length)
     doc.WristSideTangentPlane.SourceFace=(side_obj,['Face1'])
     doc.WristSideTangentPlane.ContainingEdge=(side_obj,['Edge'+str(idx+1)])
     doc.WristRestFittedUpperSurface.Visibility=False
