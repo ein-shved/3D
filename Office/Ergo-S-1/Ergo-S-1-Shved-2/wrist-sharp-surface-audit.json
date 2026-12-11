@@ -1,0 +1,23 @@
+[
+  {
+    "face": "main",
+    "retained_surface_change_mm": 1.7823862200729838e-13,
+    "minimum_parameter_tangent_sine": 0.9999999999999997,
+    "sample_count": 870,
+    "maximum_absolute_curvature": 0.000877823726729019
+  },
+  {
+    "face": "front_left",
+    "retained_surface_change_mm": 5.123796534383003e-14,
+    "minimum_parameter_tangent_sine": 0.3544689459720689,
+    "sample_count": 451,
+    "maximum_absolute_curvature": 0.4043206492255801
+  },
+  {
+    "face": "front_middle",
+    "retained_surface_change_mm": 1.7346558842822478e-13,
+    "minimum_parameter_tangent_sine": 0.383005108580672,
+    "sample_count": 645,
+    "maximum_absolute_curvature": 0.17941542703843194
+  }
+]
