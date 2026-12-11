@@ -449,7 +449,8 @@
       ]
     },
     "right_wall_to_plane": {
-      "enabled": true
+      "enabled": true,
+      "trim_rounded_side": true
     }
   }
 }

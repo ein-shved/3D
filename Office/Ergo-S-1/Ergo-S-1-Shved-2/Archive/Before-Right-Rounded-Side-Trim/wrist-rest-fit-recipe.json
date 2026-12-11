@@ -1,0 +1,455 @@
+{
+  "finalized": true,
+  "extend_left_surface": true,
+  "extend_right_surface": true,
+  "continue_right_lower_tangent": true,
+  "front_contour_ellipse": {
+    "bulge_mm": 3.0,
+    "straight_edge": 4,
+    "edge_chain": [
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  "front_round": {
+    "normal_depth_mm": 3.0,
+    "profile_width_mm": 3.0,
+    "side_upper_edge": 4,
+    "width_blend_length_mm": 8.0,
+    "source_face": "Face3946",
+    "profile_edge": 3,
+    "spine_edges": [
+      3,
+      2,
+      1,
+      12,
+      11,
+      10
+    ],
+    "end_point": [
+      161.159156585084,
+      35.1671850541874,
+      34.493638681228
+    ]
+  },
+  "rear_curve_extension": {
+    "enabled": false,
+    "source_feature": "WristRestFitted_Face3946",
+    "source_edge": "Edge1",
+    "target_feature": "WristRestFitted_Face3933",
+    "target_edge": "Edge8",
+    "target_fraction": 0.5
+  },
+  "side_tangent_plane": true,
+  "relaxed_side_transition": {
+    "enabled": false,
+    "cross_tangent_scale": 0.5,
+    "source_features": [
+      "WristRestFitted_Face3946",
+      "WristRestFitted_Face3940",
+      "WristRestCornerAdjusted",
+      "WristRestRoundedLowerPatch",
+      "WristSidePlanarContinuation",
+      "WristSideTangentPlane"
+    ]
+  },
+  "side_planar_continuation": {
+    "source_feature": "WristRestFitted_Face3946",
+    "source_edge": "Edge2",
+    "target_feature": "WristRestRoundedLowerPatch",
+    "target_edge": "Edge4",
+    "target_fraction": 0.5,
+    "enabled": false
+  },
+  "side_closing_edge": {
+    "visible": false,
+    "tangent_curve": true,
+    "start_tangent": {
+      "feature": "WristRestCornerAdjusted",
+      "edge": "Edge6"
+    },
+    "start_curvature": {
+      "feature": "WristRestCornerAdjusted",
+      "edge": "Edge7"
+    },
+    "start_support": {
+      "feature": "WristRestCornerAdjusted",
+      "face": "Face1"
+    },
+    "end_tangent": {
+      "feature": "WristRestFitted_Face3946",
+      "edge": "Edge3"
+    },
+    "start": {
+      "feature": "WristRestCornerAdjusted",
+      "vertex": "Vertex7"
+    },
+    "end": {
+      "feature": "WristRestFitted_Face3946",
+      "vertex": "Vertex3"
+    },
+    "enabled": false
+  },
+  "side_plane_trim": {
+    "source_faces": [
+      "Face2208"
+    ]
+  },
+  "contour_blend": {
+    "source_feature": "WristRestFitted_Face2208",
+    "radius_mm": 2.0,
+    "elliptic_side": {
+      "straight_length_fraction": 0.3333333333333333
+    }
+  },
+  "cap_corner_adjustment": {
+    "native_corner": true,
+    "source_feature": "WristRestContourBlend",
+    "corner": "Vertex7"
+  },
+  "cap_upper_join": {
+    "side_feature": "WristRestCornerAdjusted",
+    "upper_feature": "WristRestFitted_Face3940",
+    "join_tolerance_mm": 0.001,
+    "curve_tolerance_mm": 0.002
+  },
+  "parallel_red_plane": {
+    "reference_plane": "WristSideTangentPlane",
+    "source_feature": "WristSideUpperJoined",
+    "source_edge": "Edge15",
+    "point_fraction": 0.5
+  },
+  "red_plane_trim": {
+    "plane_feature": "WristParallelRedPlane",
+    "keep_sign": -1,
+    "targets": [
+      {
+        "source_feature": "WristSideUpperJoined",
+        "faces": [
+          "Face1"
+        ],
+        "output_feature": "WristSideUpperRedTrim",
+        "label": "\u041a\u0438\u0441\u0442\u044c \u2014 \u0431\u043e\u043a\u043e\u0432\u0430\u044f \u0433\u0440\u0430\u043d\u044c, \u0441\u0440\u0435\u0437 \u0441\u043e \u0441\u0442\u043e\u0440\u043e\u043d\u044b C1"
+      },
+      {
+        "source_feature": "WristRestRoundedLowerPatch",
+        "faces": [
+          "Face1"
+        ],
+        "output_feature": "WristLowerRoundRedTrim",
+        "label": "\u041a\u0438\u0441\u0442\u044c \u2014 \u043d\u0438\u0436\u043d\u0435\u0435 \u0441\u043a\u0440\u0443\u0433\u043b\u0435\u043d\u0438\u0435, \u0441\u0440\u0435\u0437 \u0441\u043e \u0441\u0442\u043e\u0440\u043e\u043d\u044b C1"
+      },
+      {
+        "source_feature": "WristRestFitted_Face3933",
+        "faces": [
+          "Face1"
+        ],
+        "output_feature": "WristLowerSideRedTrim",
+        "label": "\u041a\u0438\u0441\u0442\u044c \u2014 \u043d\u0438\u0436\u043d\u044f\u044f \u0431\u043e\u043a\u043e\u0432\u0430\u044f \u0433\u0440\u0430\u043d\u044c, \u0441\u0440\u0435\u0437 \u0441\u043e \u0441\u0442\u043e\u0440\u043e\u043d\u044b C1"
+      }
+    ]
+  },
+  "upper_to_red": {
+    "source_feature": "WristSideUpperRedTrim",
+    "face_index": 2,
+    "plane_feature": "WristParallelRedPlane",
+    "extra_v_parameter": 0.02
+  },
+  "cad_continuity": {
+    "rounded_feature": "WristUpperClosedToRed",
+    "main_feature": "WristRestFittedUpperSurface",
+    "fusion_tolerance_mm": 0.005,
+    "maximum_vertex_tolerance_mm": 0.006,
+    "angular_tolerance_deg": 0.3
+  },
+  "side_transition": {
+    "enabled": false,
+    "left": {
+      "feature": "WristRestFitted_Face3946",
+      "edge": "Edge2",
+      "face": "Face1"
+    },
+    "top": {
+      "feature": "WristRestFitted_Face3940",
+      "edge": "Edge8",
+      "face": "Face1"
+    },
+    "right": {
+      "feature": "WristRestCornerAdjusted",
+      "edge": "Edge6",
+      "face": "Face1"
+    },
+    "bottom": {
+      "feature": "WristSideClosingEdge",
+      "edge": "Edge1"
+    }
+  },
+  "side_extension": {
+    "source_feature": "WristRestFitted_Face3946",
+    "boundary_snapshot": "Reference/Wrist-Approved-Side-Boundary.brep",
+    "blend_length_mm": 12.0,
+    "enabled": false
+  },
+  "fair_side_transition": {
+    "enabled": false,
+    "source_features": [
+      "WristRestFitted_Face3946",
+      "WristRestFitted_Face3940",
+      "WristRestCornerAdjusted",
+      "WristRestRoundedLowerPatch",
+      "WristSidePlanarContinuation",
+      "WristSideTangentPlane"
+    ]
+  },
+  "lower_contour_match": {
+    "enabled": true,
+    "side_edges_parallel_to_green": true,
+    "source_feature": "WristRestFitted_Face3933",
+    "upper_feature": "WristRestCornerAdjusted",
+    "upper_edges": [
+      8
+    ],
+    "generator_extent": 1.6
+  },
+  "removed_source_faces": [
+    "Face3934"
+  ],
+  "regions": [
+    {
+      "source_face": "Face3933",
+      "method": "whole_surface_retrim",
+      "preserved_edge": 6,
+      "targets": [
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face41",
+          "gap_mm": 0.325
+        },
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face42"
+        }
+      ]
+    },
+    {
+      "source_face": "Face3932",
+      "method": "whole_surface_retrim",
+      "preserved_edge": 6,
+      "targets": [
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face41",
+          "gap_mm": 0.325
+        },
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face42"
+        }
+      ]
+    },
+    {
+      "source_face": "Face3931",
+      "method": "whole_surface_retrim_local_offset",
+      "preserved_edges": [
+        1,
+        2
+      ],
+      "targets": [
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face32"
+        },
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face42"
+        },
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face43"
+        },
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face65"
+        },
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face110"
+        }
+      ]
+    },
+    {
+      "source_face": "Face3924",
+      "method": "whole_surface_retrim",
+      "preserved_edges": [
+        1,
+        6
+      ],
+      "targets": [
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face33"
+        },
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face65"
+        }
+      ]
+    },
+    {
+      "source_face": "Face3923",
+      "method": "whole_surface_retrim",
+      "preserved_edge": 4,
+      "targets": [
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face33"
+        }
+      ]
+    },
+    {
+      "source_face": "Face3925",
+      "method": "whole_surface_retrim",
+      "preserved_edge": 1,
+      "targets": [
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face33"
+        }
+      ]
+    },
+    {
+      "source_face": "Face3926",
+      "method": "whole_surface_retrim_face_clearance",
+      "preserved_edge": 8,
+      "targets": [
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face33"
+        },
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face34"
+        },
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face35"
+        },
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face73"
+        },
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face77"
+        },
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face148"
+        }
+      ]
+    },
+    {
+      "source_face": "Face3927",
+      "method": "whole_surface_primary_profile",
+      "preserved_edge": 1,
+      "side_edges": [
+        5,
+        2
+      ],
+      "targets": [
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face148"
+        },
+        {
+          "feature": "BaseRemainingSeamsChamfer",
+          "face": "Face154"
+        },
+        {
+          "feature": "ThumbRemainingSeamsChamfer",
+          "face": "Face4"
+        }
+      ]
+    },
+    {
+      "source_face": "Face3928",
+      "method": "whole_surface_retrim_face_clearance",
+      "preserved_edges": [
+        1,
+        2,
+        7
+      ],
+      "targets": [
+        {
+          "feature": "ThumbRemainingSeamsChamfer",
+          "face": "Face4"
+        },
+        {
+          "feature": "ThumbRemainingSeamsChamfer",
+          "face": "Face11"
+        }
+      ]
+    },
+    {
+      "source_face": "Face3929",
+      "method": "whole_surface_retrim_face_clearance",
+      "preserved_edge": 9,
+      "targets": [
+        {
+          "feature": "ThumbRemainingSeamsChamfer",
+          "face": "Face4"
+        }
+      ]
+    }
+  ],
+  "side_track_extension": {
+    "enabled": false,
+    "source_feature": "WristRestFitted_Face3946",
+    "track_feature": "WristUpperClosedToRed",
+    "extension_edges": [
+      {
+        "edge": "Edge10",
+        "reverse": false
+      },
+      {
+        "edge": "Edge7",
+        "reverse": true
+      }
+    ],
+    "fixed_profile_to_penultimate": true
+  },
+  "sharp_wrist_junction": {
+    "enabled": true,
+    "front_patch_divider_x_mm": 43.0,
+    "working_tolerance_mm": 0.005,
+    "refine_side_seam": true,
+    "extend_front_to_green": true,
+    "continue_side_to_front": true,
+    "side_extension_extent_mm": 8.0,
+    "trim_front_at_side": true,
+    "lower_perimeter": {
+      "enabled": true,
+      "base_feature": "BaseRemainingSeamsChamfer",
+      "base_face": "Face41",
+      "bottom_offset_mm": 0.325
+    },
+    "opposite_tangent_plane": {
+      "enabled": true,
+      "source_feature": "WristRestFitted_Face3946",
+      "source_face": 2,
+      "terminal_u": 1.0,
+      "upper_reference_point": [
+        154.643651750389,
+        17.2740094604543,
+        30.0659123981605
+      ]
+    },
+    "right_wall_to_plane": {
+      "enabled": true
+    }
+  }
+}

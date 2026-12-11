@@ -72,4 +72,33 @@ def apply_right_wall(doc, root, settings, upper, side, fit, snapshot):
     obj.Label = 'Кисть — правая грань до зелёной плоскости, стык с боковиной'
     if appearance:
         obj.ViewObject.ShapeAppearance = appearance
+    if settings.get('trim_rounded_side', False):
+        trimmed_side, trim_report = trim_side_at_right_wall(side, result)
+        side_obj = doc.WristRestFitted_Face3946
+        side_appearance = list(side_obj.ViewObject.ShapeAppearance) if App.GuiUp else None
+        side_obj.Shape = trimmed_side
+        side_obj.Label = 'Кисть — закруглённая боковина, правый стык подрезан'
+        if side_appearance:
+            side_obj.ViewObject.ShapeAppearance = side_appearance
+        report.update(trim_report)
     return obj, report
+
+
+def trim_side_at_right_wall(side, wall):
+    """Remove the small rounded-rim flap beyond the completed right wall."""
+    _, mapping = side.Faces[1].generalFuse([wall], .00001)
+    pieces = [f for shape in mapping[0] for f in shape.Faces]
+    assert len(pieces) == 2
+    kept = max(pieces, key=lambda face:face.Area)
+    assert kept.Area < side.Faces[1].Area
+    kept.check(True)
+    result = Part.makeShell([side.Faces[0], kept])
+    result.sewShape()
+    result.check(True)
+    assert len(result.Faces) == 2 and len(result.Edges) == 7
+    joint = kept.fuse(wall, .00001)
+    assert len(joint.Faces) == 2
+    joint.check(True)
+    return result, dict(rounded_side_trimmed_at_right_wall=True,
+                        trimmed_side_face_count=2,
+                        trimmed_right_joint_bop_checked=True)
