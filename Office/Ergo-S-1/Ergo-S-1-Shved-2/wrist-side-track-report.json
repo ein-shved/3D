@@ -1,0 +1,46 @@
+{
+  "original_side_section_restored": true,
+  "normal_depth_mm": 3.0,
+  "extension_track": [
+    {
+      "edge": "Edge10",
+      "reverse": false
+    },
+    {
+      "edge": "Edge7",
+      "reverse": true
+    }
+  ],
+  "new_face_count": 2,
+  "side_shell_face_count": 4,
+  "seams": [
+    {
+      "maximum_gap_mm": 0.0046296368376820985,
+      "maximum_tangent_error_deg": 0.06463912679803285
+    },
+    {
+      "maximum_gap_mm": 0.0004504388281250498,
+      "maximum_tangent_error_deg": 0.013450676806819824
+    }
+  ],
+  "sweeps": [
+    {
+      "area_mm2": 5.0552721540842915,
+      "max_upper_tangent_error_deg": 0.008804518979188079,
+      "minimum_normal_depth_mm": 2.999999999999992,
+      "maximum_normal_depth_mm": 3.0000000000000133,
+      "maximum_green_plane_error_mm": 8.881784197001252e-16
+    },
+    {
+      "area_mm2": 96.63541909632417,
+      "max_upper_tangent_error_deg": 0.008619577003899575,
+      "minimum_normal_depth_mm": 2.9999999999999836,
+      "maximum_normal_depth_mm": 3.0000000000000173,
+      "maximum_green_plane_error_mm": 2.6645352591003757e-15
+    }
+  ],
+  "valid": true,
+  "bop_check_passed": true,
+  "base_gap_mm": 7.0959168428061155,
+  "thumb_gap_mm": 9.105030629815738
+}

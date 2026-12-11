@@ -11,9 +11,9 @@
         {
           "source_face": "Face1",
           "original_area_mm2": 618.4003315997875,
-          "kept_area_mm2": 562.7991239013912,
-          "removed_area_mm2": 55.60120769839625,
-          "minimum_kept_side_offset_mm": -2.8449465006019636e-15,
+          "kept_area_mm2": 562.7991239013902,
+          "removed_area_mm2": 55.601207698397275,
+          "minimum_kept_side_offset_mm": -8.271161533457416e-15,
           "native_boundary_representation_rebuilt": false,
           "support_surface_preserved": true
         }
@@ -43,9 +43,9 @@
         {
           "source_face": "Face1",
           "original_area_mm2": 435.5035262007185,
-          "kept_area_mm2": 426.29838169696586,
-          "removed_area_mm2": 9.20514450375265,
-          "minimum_kept_side_offset_mm": -2.3570998508581908e-07,
+          "kept_area_mm2": 426.2983816969659,
+          "removed_area_mm2": 9.205144503752592,
+          "minimum_kept_side_offset_mm": -2.357099990746292e-07,
           "native_boundary_representation_rebuilt": true,
           "support_surface_preserved": true
         }
