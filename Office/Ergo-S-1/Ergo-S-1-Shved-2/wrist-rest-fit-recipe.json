@@ -482,8 +482,9 @@
         "base_edge": 135
       },
       "trim_bottom_to_contour": true,
-      "fit_bottom_to_left_edge": true,
-      "align_side_to_bottom": false
+      "fit_bottom_to_left_edge": false,
+      "align_side_to_bottom": false,
+      "preserve_original_perimeter": true
     }
   }
 }

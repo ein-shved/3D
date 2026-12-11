@@ -38,6 +38,17 @@ def compute_trim(D):
     # The trim changes only the boundary, never the underlying surface.
     a, b = floor.Surface, keep.Surface
     assert a.getPoles() == b.getPoles()
+    # Retain exactly the original external curves, only shortening ranges.
+    retained=[]
+    for i,edge in enumerate(keep.Edges,1):
+        for j,source in enumerate(floor.Edges,1):
+            error=max(Part.Vertex(p).distToShape(source)[0]
+                      for p in edge.discretize(Number=31))
+            if error<1e-8:
+                assert edge.Curve.getPoles()==source.Curve.getPoles()
+                retained.append(dict(result_edge=i, source_edge=j,
+                                     maximum_deviation_mm=error))
+    assert len(retained)==2
     boundary_errors=[]
     for e in walls.Edges:
         if all(Part.Vertex(p).distToShape(floor)[0]<1e-4
@@ -50,7 +61,8 @@ def compute_trim(D):
                 boundary_edge_count=len(keep.Edges), wire_count=len(keep.Wires),
                 maximum_wall_boundary_error_mm=max(boundary_errors),
                 left_guide_projection_direction=tuple(N),
-                support_surface_unchanged=True, panels_modified=False,
+                support_surface_unchanged=True, original_perimeter_preserved=retained,
+                panels_modified=False,
                 rising_faces_modified=False, bop_check_passed=True)
     return keep, report
 
@@ -81,6 +93,8 @@ def apply_trim(doc, shape, report):
         obj.ViewObject.LineColor=style.LineColor
         obj.ViewObject.LineWidth=style.LineWidth
         obj.ViewObject.Deviation=style.Deviation
+    legacy=doc.getObject('WristBottomLeftEdgeFit')
+    if legacy:legacy.Visibility=False
     source.Visibility=False
     doc.WristLeftRearEdge.Visibility=False
     obj.Visibility=True
