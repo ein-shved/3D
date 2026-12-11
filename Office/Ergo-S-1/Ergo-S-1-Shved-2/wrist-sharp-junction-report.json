@@ -1,0 +1,26 @@
+{
+  "method": "native-surface continuation and retrimming; transverse fillet removed",
+  "fillet_source": "WristRestFitted_Face3940",
+  "fillet_in_active_skin": false,
+  "upper_face_count": 2,
+  "connected_critical_face_count": 6,
+  "sharp_edge_indices": [
+    2,
+    13
+  ],
+  "sharp_crease_length_mm": 101.33709775189422,
+  "minimum_plane_angle_deg": 53.9753427160788,
+  "maximum_plane_angle_deg": 85.76638250520377,
+  "front_border_continuity": "C2",
+  "former_corner_connector_removed": true,
+  "base_gap_mm": 0.2999999233725645,
+  "thumb_gap_mm": 0.2999997799463012,
+  "working_tolerance_mm": 0.005,
+  "bop_check_passed": true,
+  "rebuilt_neighbours": [
+    "Face3939",
+    "Face3931",
+    "Face3924",
+    "Face3928"
+  ]
+}
