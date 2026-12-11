@@ -15,7 +15,7 @@ SOURCES = [('BaseWristBottomClearance', [56, 55, 14, 47, 54, 53]),
            ('ThumbRemainingSeamsChamfer', [7, 3])]
 
 
-def compute_faces(D, gap=.3, sources=None):
+def compute_faces(D, gap=.3, sources=None, extend_to_opposite_plane=False):
     sources = sources or SOURCES
     floor = D.WristBottom3mm.Shape.Faces[0]
     N = D.Socket_T01.Placement.Rotation.multVec(App.Vector(0, 0, 1))
@@ -33,10 +33,17 @@ def compute_faces(D, gap=.3, sources=None):
     corners=[]
     for i in range(len(spec)+1):
      if i==0:n1,h1=spec[0]['t'],spec[0]['t'].dot(spec[0]['a']);n2,h2=spec[0]['n'],spec[0]['h']
-     elif i==len(spec):n1,h1=spec[-1]['n'],spec[-1]['h'];n2,h2=spec[-1]['t'],spec[-1]['t'].dot(spec[-1]['b'])
+     elif i==len(spec):
+      n1,h1=spec[-1]['n'],spec[-1]['h']
+      if extend_to_opposite_plane:
+       target=D.WristOppositeSideTangentPlane.Shape.Faces[0]
+       n2=target.normalAt(0,0);h2=n2.dot(target.Vertexes[0].Point)
+      else:n2,h2=spec[-1]['t'],spec[-1]['t'].dot(spec[-1]['b'])
      else:n1,h1=spec[i-1]['n'],spec[i-1]['h'];n2,h2=spec[i]['n'],spec[i]['h']
      bottom=App.Vector(*np.linalg.solve(np.array([tuple(n1),tuple(n2),tuple(N)]),np.array([h1,h2,h])))
-     hits=[v.Point for v in Part.makeLine(bottom-N*10,bottom+N*100).section(floor).Vertexes]
+     # Only the last endpoint is extrapolated to the opposite green plane.
+     boundary=floor.Surface.toShape() if extend_to_opposite_plane and i==len(spec) else floor
+     hits=[v.Point for v in Part.makeLine(bottom-N*10,bottom+N*100).section(boundary).Vertexes]
      assert hits,i
      top=min(hits,key=lambda p:(p-bottom).Length)
      corners.append((bottom,top))
@@ -49,7 +56,8 @@ def compute_faces(D, gap=.3, sources=None):
      a,A=corners[i];b,B=corners[i+1]
      n=s['n'];t=s['t'];origin=s['a']
      pp=[origin+t*x+N*y for x,y in [(-200,-200),(300,-200),(300,300),(-200,300)]];plane=Part.Face(Part.makePolygon(pp+[pp[0]]))
-     sec=plane.section(floor);top=_curve_part(sec,A,B)
+     boundary=floor.Surface.toShape() if extend_to_opposite_plane and i==len(spec)-1 else floor
+     sec=plane.section(boundary);top=_curve_part(sec,A,B)
      c=top.Curve.copy();c.segment(top.FirstParameter,top.LastParameter)
      if (c.value(c.FirstParameter)-A).Length>(c.value(c.LastParameter)-A).Length:c.reverse()
      c.setPole(1,A);c.setPole(c.NbPoles,B);top=c.toShape()
@@ -64,7 +72,7 @@ def compute_faces(D, gap=.3, sources=None):
      face.check(True)
      bgap=face.distToShape(D.Body.Shape)[0];tgap=face.distToShape(D.ThumbBody.Shape)[0]
      assert min(bgap,tgap)>=gap-1e-6
-     top_error=max(Part.Vertex(p).distToShape(floor)[0] for p in top.discretize(Number=31))
+     top_error=max(Part.Vertex(p).distToShape(boundary)[0] for p in top.discretize(Number=31))
      assert top_error<1e-4
      assert abs(face.normalAt(0,0).dot(N))<1e-8
      faces.append(face)
@@ -82,6 +90,18 @@ def compute_faces(D, gap=.3, sources=None):
                   maximum_top_fit_error_mm=max(f['top_fit_error_mm'] for f in reports),
                   panels_modified=False, underside_modified=False,
                   bop_check_passed=True, faces=reports)
+    if extend_to_opposite_plane:
+        terminal=Part.makeLine(*corners[-1])
+        target=D.WristOppositeSideTangentPlane.Shape.Faces[0]
+        normal=target.normalAt(0,0)
+        origin=target.Vertexes[0].Point
+        residual=max(abs(normal.dot(v.Point-origin)) for v in terminal.Vertexes)
+        assert residual<1e-7
+        report.update(terminal_plane='WristOppositeSideTangentPlane',
+                      terminal_plane_error_mm=residual,
+                      terminal_edge_length_mm=terminal.Length,
+                      bottom_extension_mm=(corners[-1][0]-(spec[-1]['b']+N*gap)).Length,
+                      top_extrapolation_past_trim_mm=Part.Vertex(corners[-1][1]).distToShape(floor)[0])
     return shell, report
 
 
@@ -105,6 +125,11 @@ def apply_faces(doc, shape, report):
             obj.addProperty(kind, name, 'Wrist faces')
         setattr(obj, name, value)
         obj.setEditorMode(name, 1)
+    if report.get('terminal_plane'):
+        if 'TerminalPlane' not in obj.PropertiesList:
+            obj.addProperty('App::PropertyLinkSub', 'TerminalPlane', 'Wrist faces')
+        obj.TerminalPlane=(doc.getObject(report['terminal_plane']), ['Face1'])
+        obj.setEditorMode('TerminalPlane', 1)
     obj.recompute()
     if appearance:
         obj.ViewObject.ShapeAppearance = appearance
@@ -118,7 +143,8 @@ def apply_faces(doc, shape, report):
 def build_faces(doc, root, settings=None):
     root = Path(root)
     settings = settings or {}
-    shape, report = compute_faces(doc, settings.get('clearance_mm', .3))
+    shape, report = compute_faces(doc, settings.get('clearance_mm', .3),
+                                  extend_to_opposite_plane=settings.get('extend_to_opposite_plane', False))
     shape.exportBrep(str(root/'Reference'/'Wrist-Panel-Rising-Faces.brep'))
     (root/'wrist-panel-rising-faces-report.json').write_text(
         json.dumps(report, indent=2)+'\n')

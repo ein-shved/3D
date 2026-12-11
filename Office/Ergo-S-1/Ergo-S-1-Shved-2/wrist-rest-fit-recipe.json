@@ -475,7 +475,8 @@
       "enabled": true,
       "clearance_mm": 0.3,
       "clearance_direction": "panel_normal",
-      "first_end": "point_on_underside"
+      "first_end": "point_on_underside",
+      "extend_to_opposite_plane": true
     }
   }
 }
