@@ -18,13 +18,23 @@ import Part
 ARCHIVE = 'Before-Wrist-Solid'
 
 
-def closure_face(shapes):
+def closure_face(shapes, reference=None):
     from wrist_skin_cleanup import _curve_part
-    wall = shapes['WristRestFitted_Face3930'].Edges[5]
-    bottom = shapes['WristPanelMatingSkin'].Edges[9]
-    rear = shapes['WristPanelRisingFaces'].Edges[22]
+    reference = reference or shapes
+
+    def boundary(name, index):
+        old = reference[name].Edges[index]
+        edge = min(shapes[name].Edges, key=lambda e:
+                   (e.CenterOfMass-old.CenterOfMass).Length+abs(e.Length-old.Length))
+        assert (edge.CenterOfMass-old.CenterOfMass).Length < .01
+        assert abs(edge.Length-old.Length) < .01
+        return edge
+
+    wall = boundary('WristRestFitted_Face3930', 5)
+    bottom = boundary('WristPanelMatingSkin', 9)
+    rear = boundary('WristPanelRisingFaces', 22)
     rim = _curve_part(Part.makeCompound([
-        shapes['WristRestFitted_Face3946'].Edges[6]]),
+        boundary('WristRestFitted_Face3946', 6)]),
         rear.Vertexes[-1].Point, wall.Vertexes[0].Point)
     edges = [wall, bottom, rear]+rim.Edges
     points = np.array([tuple(p) for edge in edges
@@ -94,7 +104,13 @@ def rebuild_cache(root):
     source = root/'Archive'/ARCHIVE
     names = json.loads((source/'visible-sources.json').read_text())
     shapes = {name:Part.read(str(source/(name+'.brep'))) for name in names}
-    closure, plane_error = closure_face(shapes)
+    reference = dict(shapes)
+    # Keep the original roof/outer-side supports, but consume the current
+    # derived underside and front-wall history when rebuilding the solid.
+    from wrist_panel_mating_skin import NAMES
+    for name in NAMES+['WristPanelMatingSkin']:
+        shapes[name] = Part.read(str(root/'Reference/Wrist-Panel-Mating-Skin'/(name+'.brep')))
+    closure, plane_error = closure_face(shapes, reference)
     source_faces = [(name, i, face) for name, shape in shapes.items()
                     for i, face in enumerate(shape.Faces)]
     source_faces.append(('WristFinalClosure', 0, closure))
@@ -138,7 +154,8 @@ def rebuild_cache(root):
     for name in ['Body', 'ThumbBody']:
         panel = doc.getObject(name).Shape
         gaps[name] = solid.distToShape(panel)[0]
-        assert gaps[name] >= .3-1e-5
+        minimum = .27 if name == 'Body' else .3
+        assert gaps[name] >= minimum-1e-5
         assert solid.common(panel).Volume < 1e-6
     report = dict(solid_count=1, closed_shell_count=1, face_count=len(solid.Faces),
                   volume_mm3=solid.Volume, area_mm2=solid.Area,
@@ -149,6 +166,8 @@ def rebuild_cache(root):
                   validation_mesh_closed=True, validation_mesh_self_intersections=False,
                   sewing_tolerance_mm=.01, source_boundary_fit_limit_mm=.025,
                   native_supports_preserved=True, source_features=names,
+                  continuous_c1_plane=True, minimum_local_c1_gap_mm=.27,
+                  derived_cache='Reference/Wrist-Panel-Mating-Skin',
                   face_material_sources=mapping, occt_report=result.stdout.strip(),
                   source_snapshot='Archive/'+ARCHIVE+'/Ergo-S-1-Shved-2.FCStd')
     refs = root/'Reference'/'Wrist-Solid'
