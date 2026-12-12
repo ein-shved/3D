@@ -2,8 +2,8 @@
   "solid_count": 1,
   "closed_shell_count": 1,
   "face_count": 44,
-  "volume_mm3": 53326.53181016583,
-  "area_mm2": 26716.034516745785,
+  "volume_mm3": 53325.92755322159,
+  "area_mm2": 26716.656363391452,
   "closure_area_mm2": 53.65701660621952,
   "closure_plane_error_mm": 0.0006602562431594072,
   "minimum_base_gap_mm": 0.2767380642389672,
@@ -38,10 +38,10 @@
   "refinement": {
     "faces_before": 45,
     "faces_after": 44,
-    "edges_before": 143,
-    "edges_after": 128,
-    "vertices_before": 99,
-    "vertices_after": 85,
+    "edges_before": 142,
+    "edges_after": 127,
+    "vertices_before": 98,
+    "vertices_after": 84,
     "linear_tolerance_mm": 1e-06,
     "angular_tolerance_rad": 0.003,
     "added_volume_mm3": 0.0,
@@ -49,6 +49,22 @@
     "geometry_unchanged": true,
     "bop_check_passed": true,
     "occt_report": "faces 44 -> 44 max curve error 0.0181996 valid 1"
+  },
+  "corner_smoothing": {
+    "removed_vertex": [
+      9.40407835779535,
+      101.565427094657,
+      16.7537135628909
+    ],
+    "old_tangent_jump_deg": 5.0312980479,
+    "new_curve_continuity": "C2",
+    "new_curve_length_mm": 43.8434464744104,
+    "supports_unchanged": true,
+    "fitting_tolerance_mm": 0.0001,
+    "source_features": [
+      "WristLowerSideRedTrim",
+      "WristUpperClosedToRed"
+    ]
   },
   "continuous_c1_plane": true,
   "minimum_local_c1_gap_mm": 0.27,
