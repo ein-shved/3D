@@ -65,6 +65,7 @@ def rebuild_cache(root):
                       skin_thumb_gap_mm=thumb_gaps['WristPanelMatingSkin'],
                       boolean_tolerance_mm=.0002,
                       bolt_holes_and_panel_split_filled=True,
+                      panel_split_edge_chamfers_ignored=True,
                       original_floor_support_retained_at_c1=True,
                       roof_and_rounded_outer_side_unchanged=True,
                       base_and_thumb_unchanged=True,
@@ -104,6 +105,7 @@ def apply_cached(doc, root):
                 ('SourcePanels', 'App::PropertyLinkList', [doc.Body, doc.ThumbBody]),
                 ('BoltHolesIgnored', 'App::PropertyBool', True),
                 ('PanelSplitIgnored', 'App::PropertyBool', True),
+                ('PanelEdgeChamfersIgnored', 'App::PropertyBool', True),
                 ('BOPChecked', 'App::PropertyBool', True)]:
                 if prop not in obj.PropertiesList:
                     obj.addProperty(kind, prop, 'Mating skin')

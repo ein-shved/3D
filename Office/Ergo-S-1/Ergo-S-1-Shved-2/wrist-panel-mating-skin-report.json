@@ -47,5 +47,6 @@
     "WristRestFitted_Face3927": 0.3000000000000529,
     "WristRestFitted_Face3929": 0.30000000000011473,
     "WristRestFitted_Face3930": 0.29999959184394953
-  }
+  },
+  "panel_split_edge_chamfers_ignored": true
 }
