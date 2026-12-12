@@ -65,6 +65,12 @@ terms=sorted(terms,key=lambda x:(len(x),x));reduced=[]
 for term in terms:
  if not any(set(t).issubset(term) for t in reduced):reduced.append(term)
 reduced += [tuple(21 if i==6 else i for i in t) for t in reduced if 6 in t]
+# Omit the edge chamfers bordering the panel split: continue their
+# parent flat / C6 mating planes across the gap.
+aliases={5:0,12:18,19:0,20:0}
+reduced=sorted(set(tuple(sorted(set(aliases.get(i,i) for i in t))) for t in reduced))
+# Retain the raised C6 patch, bounded by its two neighbouring ramps.
+reduced.append((11,15,18))
 print('TERMS',len(terms),'REDUCED',len(reduced),flush=True)
 def evaluate(q,coeff):
  vv=coeff@q;minima=[min(((vv[i],i) for i in term)) for term in reduced]
