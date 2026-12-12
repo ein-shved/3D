@@ -460,3 +460,26 @@ Original hardware copyright Wizard Keyboards, LLC 2022; CERN-OHL-S-v2.
   Снимок перед замыканием прикидочных поверхностей:
   Archive/Before-Thumb-Gap-Solid-20261208-011328.
 
+2026-12-12 — Нижняя поверхность кисти над клавишными панелями
+
+  WristPanelMatingSkin повторяет обращённые к кисти поверхности Base и
+  Thumb с нормальным зазором 0,3 мм. Отверстия крепежа и щель между
+  панелями перекрыты. Передние стенки продолжены на своих исходных
+  поверхностях до нового низа; основной верх и округлая боковина сохранены.
+  У C1 использован прежний опорный B-spline, соответствующий вырезу Base.
+
+  Проверены связная оболочка из 21 грани, BOP и минимальные расстояния
+  до обоих тел. Максимальная ошибка стыка с передней кромкой менее
+  0,00001 мм. Геометрия Base и Thumb не менялась. Сборка кисти в единое
+  замкнутое тело остаётся отдельной последующей операцией.
+
+  Проверенные BREP: Reference/Wrist-Panel-Mating-Skin.
+  Повторное применение: Apply-Wrist-Panel-Mating-Skin.FCMacro.
+  Пересчёт кэша в headless FreeCAD:
+    import wrist_panel_mating_skin
+    wrist_panel_mating_skin.rebuild_cache(root)
+  Сохранение FCStd выполняется в GUI для сохранения материалов.
+  Отчёт: wrist-panel-mating-skin-report.json.
+  Снимок для отката: Archive/Before-Wrist-Panel-Mating-Skin.
+  Вид снизу: Views/Wrist-Panel-Mating-Underside.png.
+
