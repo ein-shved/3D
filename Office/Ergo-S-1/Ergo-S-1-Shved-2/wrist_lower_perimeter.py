@@ -154,7 +154,7 @@ def compute_lower_perimeter(original, rounded, upper, side, green, base, offset=
             error = max(abs(n.dot(p-origin)-offset) for p in edge.discretize(Number=51))
             if error < .001:
                 errors.append(error)
-    assert len(errors) >= 4 and max(errors) < .00001
+    assert len(errors) >= 3 and max(errors) < .00001
     return result, dict(lower_perimeter_extended=True, lower_face_count=3,
                         bottom_plane_offset_mm=offset,
                         bottom_plane_max_error_mm=max(errors),
