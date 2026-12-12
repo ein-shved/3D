@@ -129,6 +129,10 @@ def rebuild_cache(root):
             assert np.max(np.linalg.norm(old_poles-new_poles, axis=2)) < 1e-7
         mapping.append([name, number])
     assert len(set(indices)) == len(source_faces) == len(solid.Faces)
+    import MeshPart
+    mesh = MeshPart.meshFromShape(Shape=solid, LinearDeflection=.08,
+                                  AngularDeflection=.25, Relative=False)
+    assert mesh.isSolid() and not mesh.hasSelfIntersections()
     doc = App.openDocument(str(source/'Ergo-S-1-Shved-2.FCStd'))
     gaps = {}
     for name in ['Body', 'ThumbBody']:
@@ -141,6 +145,8 @@ def rebuild_cache(root):
                   closure_area_mm2=closure.Area, closure_plane_error_mm=plane_error,
                   minimum_base_gap_mm=gaps['Body'], minimum_thumb_gap_mm=gaps['ThumbBody'],
                   panel_intersections_mm3=0., bop_check_passed=True,
+                  validation_mesh_facets=mesh.CountFacets,
+                  validation_mesh_closed=True, validation_mesh_self_intersections=False,
                   sewing_tolerance_mm=.01, source_boundary_fit_limit_mm=.025,
                   native_supports_preserved=True, source_features=names,
                   face_material_sources=mapping, occt_report=result.stdout.strip(),

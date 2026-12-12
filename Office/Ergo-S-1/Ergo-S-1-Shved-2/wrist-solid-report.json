@@ -219,5 +219,8 @@
     ]
   ],
   "occt_report": "free_edges=0 multiple_edges=0\nmaximum_curve_fit_error_mm=0.0245439",
-  "source_snapshot": "Archive/Before-Wrist-Solid/Ergo-S-1-Shved-2.FCStd"
+  "source_snapshot": "Archive/Before-Wrist-Solid/Ergo-S-1-Shved-2.FCStd",
+  "validation_mesh_facets": 4290,
+  "validation_mesh_closed": true,
+  "validation_mesh_self_intersections": false
 }
