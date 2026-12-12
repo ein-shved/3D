@@ -229,6 +229,7 @@ def apply_cached(doc, root):
         ('MinimumBaseGap', 'App::PropertyLength', report['minimum_base_gap_mm']),
         ('ContinuousC1Plane', 'App::PropertyBool', True),
         ('Refined', 'App::PropertyBool', True),
+        ('CornerSmoothed', 'App::PropertyBool', bool(report.get('corner_smoothing'))),
         ('BOPChecked', 'App::PropertyBool', True)]:
         if prop not in obj.PropertiesList:
             obj.addProperty(kind, prop, 'Wrist solid')
