@@ -116,7 +116,17 @@ def rebuild_cache(root):
                 (face.CenterOfMass-source_faces[i][2].CenterOfMass).Length)
         indices.append(i)
         name, number, original = source_faces[i]
-        assert (face.CenterOfMass-original.CenterOfMass).Length < .05
+        # Centroids of the broad imported splines vary slightly with the
+        # integration tolerance after trimming. Check their actual support
+        # poles as well as the unambiguous one-to-one material assignment.
+        assert (face.CenterOfMass-original.CenterOfMass).Length < .25
+        if isinstance(original.Surface, Part.BSplineSurface):
+            old_poles = np.array([[tuple(p) for p in row]
+                                  for row in original.Surface.getPoles()])
+            new_poles = np.array([[tuple(p) for p in row]
+                                  for row in face.Surface.getPoles()])
+            assert old_poles.shape == new_poles.shape
+            assert np.max(np.linalg.norm(old_poles-new_poles, axis=2)) < 1e-7
         mapping.append([name, number])
     assert len(set(indices)) == len(source_faces) == len(solid.Faces)
     doc = App.openDocument(str(source/'Ergo-S-1-Shved-2.FCStd'))
