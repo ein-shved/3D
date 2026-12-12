@@ -104,9 +104,10 @@ def smooth_sources(shapes):
     new_lower = face_on_support(lower, fixed_lower+[seam])
     new_upper = face_on_support(upper, fixed_upper+extra+[seam])
     changed = {
-        LOWER:Part.makeCompound([new_lower]+shapes[LOWER].Faces[1:]),
-        UPPER:Part.makeCompound([new_upper]+shapes[UPPER].Faces[1:])}
+        LOWER:Part.makeShell([new_lower]+shapes[LOWER].Faces[1:]),
+        UPPER:Part.makeShell([new_upper]+shapes[UPPER].Faces[1:])}
     for shape in changed.values():
+        shape.sewShape()
         shape.check(True)
     report = dict(removed_vertex=list(TARGET), old_tangent_jump_deg=5.0312980479,
                   new_curve_continuity=smooth.Continuity,
