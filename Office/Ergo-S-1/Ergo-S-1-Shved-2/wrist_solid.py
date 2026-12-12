@@ -74,7 +74,7 @@ def closure_face(shapes, reference=None):
     return face, error
 
 
-def compile_helper(root, work):
+def compile_helper(root, work, source='wrist_solid_occt.cpp'):
     compiler = shutil.which('c++') or shutil.which('g++')
     if compiler is None:
         choices = sorted(Path('/nix/store').glob('*gcc-wrapper*/bin/c++'))
@@ -88,9 +88,9 @@ def compile_helper(root, work):
                  if (p/'include/opencascade/BRepBuilderAPI_Sewing.hxx').exists()), None)
     if occt is None:
         raise RuntimeError('Set OCCT_ROOT to the OCCT SDK matching FreeCAD '+Part.OCC_VERSION)
-    binary = work/'wrist-solid-occt'
+    binary = work/Path(source).stem
     command = [compiler, '-std=c++17', '-O2', '-I'+str(occt/'include/opencascade'),
-               str(root/'wrist_solid_occt.cpp'), '-L'+str(occt/'lib'),
+               str(root/source), '-L'+str(occt/'lib'),
                '-Wl,-rpath,'+str(occt/'lib')]
     command += ['-l'+n for n in ['TKShHealing', 'TKTopAlgo', 'TKBRep',
                                  'TKGeomBase', 'TKG3d', 'TKG2d', 'TKMath', 'TKernel']]
@@ -145,6 +145,8 @@ def rebuild_cache(root):
             assert np.max(np.linalg.norm(old_poles-new_poles, axis=2)) < 1e-7
         mapping.append([name, number])
     assert len(set(indices)) == len(source_faces) == len(solid.Faces)
+    from wrist_refine import refine_shape
+    solid, mapping, refinement = refine_shape(root, solid, mapping)
     import MeshPart
     mesh = MeshPart.meshFromShape(Shape=solid, LinearDeflection=.08,
                                   AngularDeflection=.25, Relative=False)
@@ -166,6 +168,7 @@ def rebuild_cache(root):
                   validation_mesh_closed=True, validation_mesh_self_intersections=False,
                   sewing_tolerance_mm=.01, source_boundary_fit_limit_mm=.025,
                   native_supports_preserved=True, source_features=names,
+                  refinement=refinement,
                   continuous_c1_plane=True, minimum_local_c1_gap_mm=.27,
                   derived_cache='Reference/Wrist-Panel-Mating-Skin',
                   face_material_sources=mapping, occt_report=result.stdout.strip(),
@@ -208,6 +211,7 @@ def apply_cached(doc, root):
         ('AssemblyGap', 'App::PropertyLength', .3),
         ('MinimumBaseGap', 'App::PropertyLength', report['minimum_base_gap_mm']),
         ('ContinuousC1Plane', 'App::PropertyBool', True),
+        ('Refined', 'App::PropertyBool', True),
         ('BOPChecked', 'App::PropertyBool', True)]:
         if prop not in obj.PropertiesList:
             obj.addProperty(kind, prop, 'Wrist solid')
