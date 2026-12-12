@@ -16,7 +16,9 @@ int main(int argc,char**argv){
  if(argc!=4)return 2;try{
  TopoDS_Shape input;BRep_Builder builder;if(!BRepTools::Read(input,argv[1],builder))return 3;
  ShapeUpgrade_UnifySameDomain unify(input,true,true,true);
- unify.SetSafeInputMode(true);unify.SetLinearTolerance(1e-6);unify.SetAngularTolerance(1e-5);unify.Build();
+ // Permit the small tangent discrepancies of the imported spline segments.
+ // The Python caller also requires zero CAD difference in both directions.
+ unify.SetSafeInputMode(true);unify.SetLinearTolerance(1e-6);unify.SetAngularTolerance(.003);unify.Build();
  TopoDS_Shape shape=unify.Shape();
  TopTools_IndexedMapOfShape oldFaces,newFaces;TopExp::MapShapes(input,TopAbs_FACE,oldFaces);TopExp::MapShapes(shape,TopAbs_FACE,newFaces);
  std::ofstream mapping(argv[3]);

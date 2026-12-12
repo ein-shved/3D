@@ -84,7 +84,7 @@ def refine_shape(root, original, materials):
     report = dict(faces_before=len(original.Faces), faces_after=len(refined.Faces),
                   edges_before=len(original.Edges), edges_after=len(refined.Edges),
                   vertices_before=len(original.Vertexes), vertices_after=len(refined.Vertexes),
-                  linear_tolerance_mm=1e-6, angular_tolerance_rad=1e-5,
+                  linear_tolerance_mm=1e-6, angular_tolerance_rad=.003,
                   added_volume_mm3=added, removed_volume_mm3=removed,
                   geometry_unchanged=True, bop_check_passed=True,
                   occt_report=result.stdout.strip())
