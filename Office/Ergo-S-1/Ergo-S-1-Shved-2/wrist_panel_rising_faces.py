@@ -163,4 +163,7 @@ def build_faces(doc, root, settings=None):
     if settings.get('align_side_to_bottom', False):
         from wrist_side_bottom_alignment import build_alignment
         build_alignment(doc, root)
+    if settings.get('mating_skin', {}).get('enabled', False):
+        from wrist_panel_mating_skin import apply_cached
+        apply_cached(doc, root)
     return obj, report

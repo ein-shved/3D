@@ -133,7 +133,7 @@
           "Face1"
         ],
         "output_feature": "WristSideUpperRedTrim",
-        "label": "\u041a\u0438\u0441\u0442\u044c \u2014 \u0431\u043e\u043a\u043e\u0432\u0430\u044f \u0433\u0440\u0430\u043d\u044c, \u0441\u0440\u0435\u0437 \u0441\u043e \u0441\u0442\u043e\u0440\u043e\u043d\u044b C1"
+        "label": "Кисть — боковая грань, срез со стороны C1"
       },
       {
         "source_feature": "WristRestRoundedLowerPatch",
@@ -141,7 +141,7 @@
           "Face1"
         ],
         "output_feature": "WristLowerRoundRedTrim",
-        "label": "\u041a\u0438\u0441\u0442\u044c \u2014 \u043d\u0438\u0436\u043d\u0435\u0435 \u0441\u043a\u0440\u0443\u0433\u043b\u0435\u043d\u0438\u0435, \u0441\u0440\u0435\u0437 \u0441\u043e \u0441\u0442\u043e\u0440\u043e\u043d\u044b C1"
+        "label": "Кисть — нижнее скругление, срез со стороны C1"
       },
       {
         "source_feature": "WristRestFitted_Face3933",
@@ -149,7 +149,7 @@
           "Face1"
         ],
         "output_feature": "WristLowerSideRedTrim",
-        "label": "\u041a\u0438\u0441\u0442\u044c \u2014 \u043d\u0438\u0436\u043d\u044f\u044f \u0431\u043e\u043a\u043e\u0432\u0430\u044f \u0433\u0440\u0430\u043d\u044c, \u0441\u0440\u0435\u0437 \u0441\u043e \u0441\u0442\u043e\u0440\u043e\u043d\u044b C1"
+        "label": "Кисть — нижняя боковая грань, срез со стороны C1"
       }
     ]
   },
@@ -484,7 +484,12 @@
       "trim_bottom_to_contour": true,
       "fit_bottom_to_left_edge": false,
       "align_side_to_bottom": false,
-      "preserve_original_perimeter": true
+      "preserve_original_perimeter": true,
+      "mating_skin": {
+        "enabled": true,
+        "gap_mm": 0.3,
+        "mode": "checked_cached_native_surfaces"
+      }
     }
   }
 }
