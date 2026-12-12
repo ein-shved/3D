@@ -110,6 +110,9 @@ def rebuild_cache(root):
     from wrist_panel_mating_skin import NAMES
     for name in NAMES+['WristPanelMatingSkin']:
         shapes[name] = Part.read(str(root/'Reference/Wrist-Panel-Mating-Skin'/(name+'.brep')))
+    from wrist_corner_smoothing import smooth_sources
+    changed, smooth_seam, smoothing_report = smooth_sources(shapes)
+    shapes.update(changed)
     closure, plane_error = closure_face(shapes, reference)
     source_faces = [(name, i, face) for name, shape in shapes.items()
                     for i, face in enumerate(shape.Faces)]
@@ -169,6 +172,7 @@ def rebuild_cache(root):
                   sewing_tolerance_mm=.01, source_boundary_fit_limit_mm=.025,
                   native_supports_preserved=True, source_features=names,
                   refinement=refinement,
+                  corner_smoothing=smoothing_report,
                   continuous_c1_plane=True, minimum_local_c1_gap_mm=.27,
                   derived_cache='Reference/Wrist-Panel-Mating-Skin',
                   face_material_sources=mapping, occt_report=result.stdout.strip(),
@@ -177,6 +181,11 @@ def rebuild_cache(root):
     refs.mkdir(exist_ok=True)
     closure.exportBrep(str(refs/'WristFinalClosure.brep'))
     solid.exportBrep(str(refs/'WristSolid.brep'))
+    smoothing_refs = root/'Reference'/'Wrist-C1-Corner-Smoothing'
+    smoothing_refs.mkdir(exist_ok=True)
+    for name, shape in changed.items():
+        shape.exportBrep(str(smoothing_refs/(name+'.brep')))
+    smooth_seam.exportBrep(str(smoothing_refs/'SmoothSeam.brep'))
     (root/'wrist-solid-report.json').write_text(json.dumps(report, indent=2)+'\n')
     return solid, report
 
@@ -186,6 +195,14 @@ def apply_cached(doc, root):
     refs = root/'Reference'/'Wrist-Solid'
     report = json.loads((root/'wrist-solid-report.json').read_text())
     style = doc.WristUpperClosedToRed.ViewObject if App.GuiUp else None
+    smoothing = report.get('corner_smoothing', {})
+    for name in smoothing.get('source_features', []):
+        source = doc.getObject(name)
+        appearance = list(source.ViewObject.ShapeAppearance) if App.GuiUp else None
+        source.Shape = Part.read(str(root/'Reference/Wrist-C1-Corner-Smoothing'/(name+'.brep')))
+        source.recompute()
+        if appearance:
+            source.ViewObject.ShapeAppearance = appearance
     closure = doc.getObject('WristFinalClosure')
     if closure is None:
         closure = doc.addObject('Part::Feature', 'WristFinalClosure')
