@@ -6,9 +6,8 @@ import time
 start=time.time();raw=json.loads(Path(str(WORK/'wrist-main-cells-all-adjusted.json')).read_text())
 groups=[dict(g,field=np.array(g['field']),n=App.Vector(*g['n']),poly=wkt.loads(g['polygon'])) for g in raw if not any(x[0]=='BaseWristBottomClearance' and x[1]==84 for x in g['sources'])]
 
-f=D.BaseWristBottomClearance.Shape.Faces[90];n=f.normalAt(0,0);h=n.dot(f.Vertexes[0].Point)+.3
-field=np.array([-n.dot(U)/n.dot(N),-n.dot(V)/n.dot(N),h/n.dot(N)])
-groups.append(dict(sources=[['BaseWristBottomClearance',91]],n=n,h=h,field=field,poly=Polygon()))
+# Continue the main C1 plane across the outer strip. The small rim face
+# must not introduce another plane solely to enforce an exact 0.3 mm gap.
 new=np.array([g['field'] for g in groups]);old=new.copy()
 for i,g in enumerate(groups):old[i,2]-=.3/g['n'].dot(N)
 def wire_points(w):
@@ -64,7 +63,6 @@ for cell in originalcells:
 terms=sorted(terms,key=lambda x:(len(x),x));reduced=[]
 for term in terms:
  if not any(set(t).issubset(term) for t in reduced):reduced.append(term)
-reduced += [tuple(21 if i==6 else i for i in t) for t in reduced if 6 in t]
 # Omit the edge chamfers bordering the panel split: continue their
 # parent flat / C6 mating planes across the gap.
 aliases={5:0,12:18,19:0,20:0}

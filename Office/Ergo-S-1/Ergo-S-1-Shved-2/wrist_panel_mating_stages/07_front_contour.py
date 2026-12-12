@@ -11,7 +11,7 @@ for name,shape in objects.items():
  print('FRONTEDGES',name,len(edges),sum(e.Length for e in edges),'old',sum(D.getObject(n).Shape.Edges[i-1].Length for n,i in frontspec if n==name),flush=True)
  frontedges.extend(edges)
 # Sort the whole front contour left to right with exact native curves.
-remaining=list(frontedges);ordered=[];tip=App.Vector(1.5679216923262533,63.28127503972553,19.055249119349035)
+remaining=list(frontedges);ordered=[];tip=App.Vector(*lower_report['side_bottom_termination'])
 while remaining:
  dist,k,rev=min(((e.valueAt(e.LastParameter if rev else e.FirstParameter)-tip).Length,k,rev) for k,e in enumerate(remaining) for rev in [False,True])
 

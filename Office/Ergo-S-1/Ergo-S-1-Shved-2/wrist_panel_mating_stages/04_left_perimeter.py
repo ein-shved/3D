@@ -65,5 +65,5 @@ for name in dict.fromkeys(n for n,i in frontspec if 'LowerSide' in n):
 
 from wrist_lower_perimeter import compute_lower_perimeter
 native=Part.read(str(WORK/'mating-WristLowerSideRedTrim.brep')).Faces[0]
-result,lower_report=compute_lower_perimeter(native,D.WristRestRoundedLowerPatch.Shape.Faces[0],D.WristUpperClosedToRed.Shape,D.WristRestFitted_Face3946.Shape,D.WristSideTangentPlane.Shape.Faces[0],D.BaseWristBottomClearance.Shape.Faces[90],.3)
+result,lower_report=compute_lower_perimeter(native,D.WristRestRoundedLowerPatch.Shape.Faces[0],D.WristUpperClosedToRed.Shape,D.WristRestFitted_Face3946.Shape,D.WristSideTangentPlane.Shape.Faces[0],D.BaseWristBottomClearance.Shape.Faces[40],.3)
 result.exportBrep(str(WORK/'mating-WristLowerSideRedTrim.brep'))

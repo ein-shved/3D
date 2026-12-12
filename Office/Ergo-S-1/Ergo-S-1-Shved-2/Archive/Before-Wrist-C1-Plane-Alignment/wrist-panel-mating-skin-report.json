@@ -1,0 +1,52 @@
+{
+  "assembly_gap_mm": 0.3,
+  "gap_mode": "normal to mating planes",
+  "face_count": 18,
+  "connected_shells": 1,
+  "skin_area_mm2": 3396.314141331886,
+  "front_edge_error_mm": 9.177538419161119e-06,
+  "minimum_base_gap_mm": 0.2999976926953204,
+  "minimum_thumb_gap_mm": 0.29999959184394953,
+  "skin_base_gap_mm": 0.29999986594539924,
+  "skin_thumb_gap_mm": 0.30000000000001587,
+  "boolean_tolerance_mm": 0.0002,
+  "bolt_holes_and_panel_split_filled": true,
+  "original_floor_support_retained_at_c1": true,
+  "roof_and_rounded_outer_side_unchanged": true,
+  "base_and_thumb_unchanged": true,
+  "bop_check_passed": true,
+  "source_snapshot": "Archive/Before-Wrist-Panel-Mating-Skin/Ergo-S-1-Shved-2.FCStd",
+  "updated_front_walls": [
+    "WristLowerSideRedTrim",
+    "WristRestFitted_Face3932",
+    "WristRestFitted_Face3931",
+    "WristRestFitted_Face3924",
+    "WristRestFitted_Face3926",
+    "WristRestFitted_Face3927",
+    "WristRestFitted_Face3929",
+    "WristRestFitted_Face3930"
+  ],
+  "base_gaps_mm": {
+    "WristPanelMatingSkin": 0.29999986594539924,
+    "WristLowerSideRedTrim": 0.2999976926953204,
+    "WristRestFitted_Face3932": 0.2999999999999695,
+    "WristRestFitted_Face3931": 0.2999999999999752,
+    "WristRestFitted_Face3924": 0.299999999999987,
+    "WristRestFitted_Face3926": 0.29999999999996724,
+    "WristRestFitted_Face3927": 0.29999999999999755,
+    "WristRestFitted_Face3929": 12.227049111809626,
+    "WristRestFitted_Face3930": 15.34109533914185
+  },
+  "thumb_gaps_mm": {
+    "WristPanelMatingSkin": 0.30000000000001587,
+    "WristLowerSideRedTrim": 60.29751408817906,
+    "WristRestFitted_Face3932": 56.819656166030526,
+    "WristRestFitted_Face3931": 38.04506587500833,
+    "WristRestFitted_Face3924": 34.409137899007995,
+    "WristRestFitted_Face3926": 2.619620466991043,
+    "WristRestFitted_Face3927": 0.3000000000000529,
+    "WristRestFitted_Face3929": 0.30000000000011473,
+    "WristRestFitted_Face3930": 0.29999959184394953
+  },
+  "panel_split_edge_chamfers_ignored": true
+}

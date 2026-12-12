@@ -1,0 +1,226 @@
+{
+  "solid_count": 1,
+  "closed_shell_count": 1,
+  "face_count": 46,
+  "volume_mm3": 53228.40358250326,
+  "area_mm2": 26705.152419728813,
+  "closure_area_mm2": 53.657016606219464,
+  "closure_plane_error_mm": 0.0006602562431705372,
+  "minimum_base_gap_mm": 0.2999976926953204,
+  "minimum_thumb_gap_mm": 0.29999959184394953,
+  "panel_intersections_mm3": 0.0,
+  "bop_check_passed": true,
+  "sewing_tolerance_mm": 0.01,
+  "source_boundary_fit_limit_mm": 0.025,
+  "native_supports_preserved": true,
+  "source_features": [
+    "WristRestFitted_Face3939",
+    "WristRestFitted_Face3930",
+    "WristRestFitted_Face3929",
+    "WristRestFitted_Face3928",
+    "WristRestFitted_Face3927",
+    "WristRestFitted_Face3926",
+    "WristRestFitted_Face3925",
+    "WristRestFitted_Face3923",
+    "WristRestFitted_Face3924",
+    "WristRestFitted_Face3931",
+    "WristRestFitted_Face3932",
+    "WristRestFitted_Face3946",
+    "WristLowerSideRedTrim",
+    "WristUpperClosedToRed",
+    "WristPanelRisingFaces",
+    "WristBottomPanelContourTrim",
+    "WristPanelMatingSkin"
+  ],
+  "face_material_sources": [
+    [
+      "WristRestFitted_Face3939",
+      0
+    ],
+    [
+      "WristRestFitted_Face3928",
+      0
+    ],
+    [
+      "WristRestFitted_Face3930",
+      0
+    ],
+    [
+      "WristRestFitted_Face3929",
+      0
+    ],
+    [
+      "WristRestFitted_Face3927",
+      0
+    ],
+    [
+      "WristRestFitted_Face3926",
+      0
+    ],
+    [
+      "WristRestFitted_Face3925",
+      0
+    ],
+    [
+      "WristRestFitted_Face3923",
+      0
+    ],
+    [
+      "WristRestFitted_Face3924",
+      0
+    ],
+    [
+      "WristRestFitted_Face3931",
+      0
+    ],
+    [
+      "WristRestFitted_Face3932",
+      0
+    ],
+    [
+      "WristRestFitted_Face3946",
+      1
+    ],
+    [
+      "WristRestFitted_Face3946",
+      0
+    ],
+    [
+      "WristLowerSideRedTrim",
+      0
+    ],
+    [
+      "WristLowerSideRedTrim",
+      1
+    ],
+    [
+      "WristLowerSideRedTrim",
+      2
+    ],
+    [
+      "WristUpperClosedToRed",
+      0
+    ],
+    [
+      "WristUpperClosedToRed",
+      1
+    ],
+    [
+      "WristBottomPanelContourTrim",
+      0
+    ],
+    [
+      "WristPanelRisingFaces",
+      0
+    ],
+    [
+      "WristPanelRisingFaces",
+      1
+    ],
+    [
+      "WristPanelRisingFaces",
+      2
+    ],
+    [
+      "WristPanelRisingFaces",
+      3
+    ],
+    [
+      "WristPanelRisingFaces",
+      4
+    ],
+    [
+      "WristPanelRisingFaces",
+      5
+    ],
+    [
+      "WristPanelRisingFaces",
+      6
+    ],
+    [
+      "WristPanelRisingFaces",
+      7
+    ],
+    [
+      "WristPanelMatingSkin",
+      0
+    ],
+    [
+      "WristPanelMatingSkin",
+      1
+    ],
+    [
+      "WristPanelMatingSkin",
+      2
+    ],
+    [
+      "WristPanelMatingSkin",
+      3
+    ],
+    [
+      "WristPanelMatingSkin",
+      4
+    ],
+    [
+      "WristPanelMatingSkin",
+      5
+    ],
+    [
+      "WristPanelMatingSkin",
+      6
+    ],
+    [
+      "WristPanelMatingSkin",
+      7
+    ],
+    [
+      "WristPanelMatingSkin",
+      8
+    ],
+    [
+      "WristPanelMatingSkin",
+      9
+    ],
+    [
+      "WristPanelMatingSkin",
+      10
+    ],
+    [
+      "WristPanelMatingSkin",
+      11
+    ],
+    [
+      "WristPanelMatingSkin",
+      12
+    ],
+    [
+      "WristPanelMatingSkin",
+      13
+    ],
+    [
+      "WristPanelMatingSkin",
+      14
+    ],
+    [
+      "WristPanelMatingSkin",
+      15
+    ],
+    [
+      "WristPanelMatingSkin",
+      16
+    ],
+    [
+      "WristPanelMatingSkin",
+      17
+    ],
+    [
+      "WristFinalClosure",
+      0
+    ]
+  ],
+  "occt_report": "free_edges=0 multiple_edges=0\nmaximum_curve_fit_error_mm=0.0245439",
+  "source_snapshot": "Archive/Before-Wrist-Solid/Ergo-S-1-Shved-2.FCStd",
+  "validation_mesh_facets": 4290,
+  "validation_mesh_closed": true,
+  "validation_mesh_self_intersections": false
+}

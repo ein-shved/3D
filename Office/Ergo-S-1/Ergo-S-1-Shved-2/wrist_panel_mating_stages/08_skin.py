@@ -1,7 +1,7 @@
 exec(stage('_context.py'))
 sys.path.insert(0,str(ROOT));from wrist_skin_cleanup import _curve_part
 frontshape=Part.read(str(WORK/'wrist-mating-front-edges.brep'));frontedges=frontshape.Edges
-C=App.Vector(1.5679216923262533,63.28127503972553,19.055249119349035)
+C=App.Vector(*lower_report['side_bottom_termination'])
 R=App.Vector(163.73500247977762,32.678931749681055,26.50288453830284)
 left=_curve_part(Part.makeCompound([D.WristRestFitted_Face3946.Shape.Edges[2]]),rear[0],C)
 

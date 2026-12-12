@@ -53,7 +53,11 @@ def rebuild_cache(root):
                 for name, shape in outputs.items()}
         thumb_gaps = {name:shape.distToShape(doc.ThumbBody.Shape)[0]
                       for name, shape in outputs.items()}
-        assert min(gaps.values()) >= .3-1e-5
+        for name, distance in gaps.items():
+            # At the outer C1 rim the approved continuous plane takes
+            # precedence over an exact 0.3 mm clearance to its tiny facet.
+            minimum = .27 if name in ['WristPanelMatingSkin', 'WristLowerSideRedTrim'] else .3
+            assert distance >= minimum-1e-5
         assert min(thumb_gaps.values()) >= .3-1e-5
         assert front_error < .0002
         report = dict(assembly_gap_mm=.3, gap_mode='normal to mating planes',
@@ -66,6 +70,7 @@ def rebuild_cache(root):
                       boolean_tolerance_mm=.0002,
                       bolt_holes_and_panel_split_filled=True,
                       panel_split_edge_chamfers_ignored=True,
+                      continuous_c1_plane=True, minimum_local_c1_gap_mm=.27,
                       original_floor_support_retained_at_c1=True,
                       roof_and_rounded_outer_side_unchanged=True,
                       base_and_thumb_unchanged=True,
@@ -99,7 +104,7 @@ def apply_cached(doc, root):
             obj.ViewObject.ShapeAppearance = material
         obj.Visibility = True
         if name == 'WristPanelMatingSkin':
-            obj.Label = 'Кисть — низ по Base и Thumb · зазор 0,3 мм'
+            obj.Label = 'Кисть — низ по Base и Thumb, единая плоскость C1'
             for prop, kind, value in [
                 ('AssemblyGap', 'App::PropertyLength', .3),
                 ('SourcePanels', 'App::PropertyLinkList', [doc.Body, doc.ThumbBody]),
