@@ -111,6 +111,7 @@ def apply_cached(doc, root):
                 ('BoltHolesIgnored', 'App::PropertyBool', True),
                 ('PanelSplitIgnored', 'App::PropertyBool', True),
                 ('PanelEdgeChamfersIgnored', 'App::PropertyBool', True),
+                ('ContinuousC1Plane', 'App::PropertyBool', True),
                 ('BOPChecked', 'App::PropertyBool', True)]:
                 if prop not in obj.PropertiesList:
                     obj.addProperty(kind, prop, 'Mating skin')

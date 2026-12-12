@@ -206,6 +206,8 @@ def apply_cached(doc, root):
         ('SourceSurfaces', 'App::PropertyLinkList',
          [doc.getObject(n) for n in report['source_features']]+[closure]),
         ('AssemblyGap', 'App::PropertyLength', .3),
+        ('MinimumBaseGap', 'App::PropertyLength', report['minimum_base_gap_mm']),
+        ('ContinuousC1Plane', 'App::PropertyBool', True),
         ('BOPChecked', 'App::PropertyBool', True)]:
         if prop not in obj.PropertiesList:
             obj.addProperty(kind, prop, 'Wrist solid')
