@@ -1,0 +1,44 @@
+{
+  "target": "C2_R3",
+  "reference": "C4_R3",
+  "source_name": "BaseC2R2Wedge",
+  "feature_name": "BaseC2R3Wedge",
+  "source_faces": 624,
+  "source_area": 26118.797689938703,
+  "result_faces": 624,
+  "new_face": 125,
+  "new_edge": 384,
+  "projection_angle_deg": 3.5209600674189426e-14,
+  "maximum_upper_contour_cut_mm": 0.08353512905218441,
+  "maximum_cut_mm": 0.0916032228314494,
+  "removed_material_mm3": 1.9937187306677515,
+  "through_actual_stock": true,
+  "prismatic": true,
+  "cut_normal_world": [
+    0.9857477172843369,
+    -0.03370441854192465,
+    0.16481944678790178
+  ],
+  "cut_normal_socket": [
+    0.9999848988060092,
+    -0.005495649182368152,
+    0.0
+  ],
+  "angle_to_socket_plane_deg": 90.0,
+  "anchor_local": [
+    7.3000000000000185,
+    -8.199999999999633,
+    -2.9999999999999836
+  ],
+  "bop_checked": true,
+  "single_closed_solid": true,
+  "mesh_closed": true,
+  "mesh_self_intersections": false,
+  "sliced": false,
+  "lower_anchor_preserved": true,
+  "anchor_end": "rear",
+  "rim_before_cut_mm": 1.2,
+  "nominal_maximum_cut_mm": 0.09342744696625929,
+  "nominal_minimum_remaining_rim_mm": 1.1065725530337407,
+  "print_plane_angle_deg": 3.3892785824345603e-13
+}
