@@ -1,0 +1,63 @@
+{
+  "source": {
+    "faces": 91,
+    "area": 28837.92794056406,
+    "volume": 55364.80472544583
+  },
+  "result": {
+    "faces": 92,
+    "area": 28794.470613841062,
+    "volume": 55340.19442757828
+  },
+  "radius_mm": 1.27,
+  "source_edges": [
+    68,
+    116,
+    113,
+    110
+  ],
+  "closed_loop": false,
+  "closed_loop_attempt": "Native 15-edge contour rejected: invalid results",
+  "left_runout": "Straight guide continues outward, terminates on the native side",
+  "fillet_face": 92,
+  "angular_tolerance_rad": 0.01,
+  "tangent_contacts": [
+    {
+      "source_face": 35,
+      "maximum_normal_angle_deg": 0.1894577946812293
+    },
+    {
+      "source_face": 18,
+      "maximum_normal_angle_deg": 0.08873170365476944
+    },
+    {
+      "source_face": 52,
+      "maximum_normal_angle_deg": 0.019271387401269723
+    },
+    {
+      "source_face": 33,
+      "maximum_normal_angle_deg": 0.25161697545279155
+    },
+    {
+      "source_face": 32,
+      "maximum_normal_angle_deg": 0.0
+    }
+  ],
+  "green_plane": {
+    "face": 15,
+    "surface": "Plane",
+    "maximum_datum_error_mm": 5.900885335918815e-11
+  },
+  "bop_checked": true,
+  "single_closed_solid": true,
+  "mesh_closed": true,
+  "mesh_self_intersections": false,
+  "sliced": false,
+  "reference_mesh_volume_mm3": 55418.45703125,
+  "result_mesh_volume_mm3": 55391.55859375,
+  "material_removed_mesh_mm3": 26.8984375,
+  "kernel_output": "maximum_curve_fit_error_mm=0.00349505\nmaximum_green_vertex_move_mm=1.30439e-11\n",
+  "profile_radius_max_error_mm": 0.0008767134342997362,
+  "offset_solver_max_error_mm": 8.925428070592477e-09,
+  "green_contact_parameter": 105.360057432809
+}
