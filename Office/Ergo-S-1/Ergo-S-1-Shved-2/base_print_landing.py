@@ -48,11 +48,13 @@ def rebuild_cache(root, doc):
     assert len(side_curves) == 1
     extended_curves[edges[144].hashCode()] = side_curves[0]
     moved = {}
+    transverse_curves = {}
     for key, point in selected_vertices.items():
         transverse = [e for e in edges if e.hashCode() not in selected_edges
                       and any(v.hashCode() == key for v in e.Vertexes)]
         assert len(transverse) == 1, (point, len(transverse))
         edge = transverse[0]
+        transverse_curves[key] = extended_curves.get(edge.hashCode(), edge.Curve)
         if isinstance(edge.Curve, Part.Line):
             a, b = [v.Point for v in edge.Vertexes]
             vec = b-a
@@ -69,6 +71,14 @@ def rebuild_cache(root, doc):
                 hit = point+travel*((offset-normal.dot(point))/normal.dot(travel))
             else:
                 hit = a+vec*((offset-normal.dot(a))/normal.dot(vec))
+            if old_normal.dot(hit-point) < -1e-6:
+                # The narrow old landing triangles (80/98) meet the larger
+                # stock planes at an angle. Preserve these old triangles and
+                # bridge them outside the old body, rather than shaving them.
+                support = max(neighbors, key=lambda f: f.Area)
+                na = support.normalAt(0, 0)
+                travel = normal-na*normal.dot(na)
+                hit = point+travel*((offset-normal.dot(point))/normal.dot(travel))
         else:
             curve = extended_curves[edge.hashCode()]
             hits, segments = curve.intersectCS(plane)
@@ -77,16 +87,15 @@ def rebuild_cache(root, doc):
         assert abs(normal.dot(hit)-offset) < 1e-7
         assert old_normal.dot(hit-point) > -1e-6
         moved[key] = hit
-    # All modified edges are shared by the rebuilt native faces.
+    # Build only the added volume outside the old landing. Native surfaces
+    # continue wherever possible; two small planar triangles bridge the old
+    # top/bottom seams where continuing both supports would cut original stock.
     def destination(point):
         match = min(selected_vertices, key=lambda k: (point-selected_vertices[k]).Length)
         return moved[match] if (point-selected_vertices[match]).Length < 1e-6 else point
 
     edge_map = {}
-    for edge in edges:
-        if not any(v.hashCode() in moved for v in edge.Vertexes):
-            edge_map[edge.hashCode()] = edge
-            continue
+    for edge in landing.Edges:
         a = destination(edge.valueAt(edge.FirstParameter))
         b = destination(edge.valueAt(edge.LastParameter))
         if isinstance(edge.Curve, Part.Line):
@@ -107,35 +116,72 @@ def rebuild_cache(root, doc):
         assert new.isClosed()
         return new
 
-    rebuilt = []
-    modified = []
-    for index, face in enumerate(faces, 1):
-        if not any(v.hashCode() in moved for v in face.Vertexes):
-            rebuilt.append(face)
+    connectors = {}
+    for key, point in selected_vertices.items():
+        hit = moved[key]
+        if (hit-point).Length < 1e-7:
+            connectors[key] = None
             continue
-        wires = [wire(w) for w in face.Wires]
-        if index == 82:
-            assert len(wires) == 1
-            new = Part.Face(plane, wires[0])
-        elif isinstance(face.Surface, Part.Plane):
-            new = Part.makeFace(wires, 'Part::FaceMakerBullseye')
+        curve = transverse_curves[key]
+        if isinstance(curve, Part.Line):
+            connectors[key] = Part.makeLine(point, hit)
         else:
-            assert index == 38 and len(wires) == 1
-            new = Part.Face(face.Surface, wires[0])
-            # Rebuild p-curves for the newly intersected 3D boundary on the
-            # existing offset surface, within its native ~0.0002-mm tolerance.
-            new.fix(1e-6, 1e-7, .001)
-        assert new.isValid(), index
-        if new.normalAt(0, 0).dot(face.normalAt(0, 0)) < 0:
-            new.reverse()
-        rebuilt.append(new)
-        modified.append(index)
-    shell = Part.makeShell(rebuilt)
+            a, b = curve.parameter(point), curve.parameter(hit)
+            connectors[key] = curve.toShape(min(a, b), max(a, b))
+        connectors[key].fixTolerance(1e-6)
+    outside = Part.Face(plane, wire(landing.OuterWire))
+    if outside.normalAt(0, 0).dot(normal) < 0:
+        outside.reverse()
+    inside = landing.copy()
+    inside.reverse()
+    extension_faces = [inside, outside]
+    modified = [82]
+    transition_triangles = 0
+    for edge in landing.Edges:
+        neighbor_index, neighbor = next((i, f) for i, f in enumerate(faces, 1)
+                                       if i != 82 and any(e.isSame(edge) for e in f.Edges))
+        modified.append(neighbor_index)
+        keys = [v.hashCode() for v in edge.Vertexes]
+        a, b = [selected_vertices[k] for k in keys]
+        aa, bb = [moved[k] for k in keys]
+        boundary = [edge, edge_map[edge.hashCode()]]
+        boundary.extend(connectors[k] for k in keys if connectors[k] is not None)
+        outline = Part.Wire(Part.__sortEdges__(boundary))
+        assert outline.isClosed()
+        nn = neighbor.normalAt(0, 0)
+        on_plane = (isinstance(neighbor.Surface, Part.Plane)
+                    and max(abs(nn.dot(v.Point-neighbor.CenterOfMass))
+                            for v in outline.Vertexes) < 1e-6)
+        if on_plane:
+            patches = [Part.makeFace(outline, 'Part::FaceMakerBullseye')]
+        elif not isinstance(neighbor.Surface, Part.Plane):
+            assert neighbor_index == 38
+            patch = Part.Face(neighbor.Surface, outline)
+            patch.fix(1e-6, 1e-7, .001)
+            patches = [patch]
+        else:
+            # Keep one extension triangle in the old seam's supporting plane;
+            # the other joins the continued main panel without an inward cut.
+            if abs(nn.dot(bb-neighbor.CenterOfMass)) < 1e-6:
+                polygons = [[a, b, bb], [a, bb, aa]]
+            else:
+                assert abs(nn.dot(aa-neighbor.CenterOfMass)) < 1e-6
+                polygons = [[a, b, aa], [b, bb, aa]]
+            patches = [Part.Face(Part.makePolygon(p+[p[0]])) for p in polygons]
+            transition_triangles += 1
+        for patch in patches:
+            assert patch.isValid() and patch.Area > 1e-8, neighbor_index
+            if patch.normalAt(0, 0).dot(nn) < 0:
+                patch.reverse()
+            extension_faces.append(patch)
+    shell = Part.makeShell(extension_faces)
     shell.sewShape()
     assert shell.isClosed() and shell.isValid()
-    result = Part.makeSolid(shell)
-    if result.Volume < 0:
-        result.reverse()
+    extension = Part.makeSolid(shell)
+    if extension.Volume < 0:
+        extension.reverse()
+    extension.check(True)
+    result = source.fuse(extension).removeSplitter()
     result.check(True)
     assert result.isValid() and len(result.Solids) == 1
     removed = abs(source.cut(result).Volume)
@@ -147,8 +193,8 @@ def rebuild_cache(root, doc):
     intersections = {name: abs(result.common(doc.getObject(name).Shape).Volume)
                      for name in ['WristBody', 'ThumbBody']}
     assert all(v < 1e-5 for v in intersections.values()), intersections
-    # Every unchanged face survives, including all socket walls and wedges.
-    assert len(result.Faces) == len(faces)
+    intrusion = abs(result.common(doc.AllSwitchCutouts.Shape).Volume)
+    assert intrusion < 1e-5, intrusion
     landing_matches = [i for i, f in enumerate(result.Faces, 1)
                        if isinstance(f.Surface, Part.Plane)
                        and abs(abs(f.normalAt(0, 0).dot(normal))-1) < 1e-10
@@ -176,10 +222,12 @@ def rebuild_cache(root, doc):
                   edge_plane_angle_deg=math.degrees(math.asin(min(1, abs(normal.dot(direction))))),
                   depth_direction_plane_angle_deg=math.degrees(math.asin(min(1, abs(normal.dot(depth_direction))))),
                   checked_bridge_edges=checked_edges,
+                  additional_transition_triangles=transition_triangles,
                   maximum_outward_growth_mm=max(old_normal.dot(moved[k]-p)
                                                 for k, p in selected_vertices.items()),
                   added_volume_mm3=result.Volume-source.Volume,
-                  removed_volume_mm3=removed, modified_faces=modified,
+                  removed_volume_mm3=removed, modified_faces=sorted(set(modified)),
+                  socket_clearance_intrusion_mm3=intrusion,
                   result_faces=len(result.Faces), result_volume_mm3=result.Volume,
                   assembly_intersections_mm3=intersections,
                   bop_checked=True, single_closed_solid=True,
