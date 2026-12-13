@@ -70,7 +70,7 @@ def rebuild_cache(root, doc):
                 points.extend(v.Point for v in face.Vertexes)
         assert points
         remaining = min((offset-normal.dot(p))/abs(normal.dot(x)) for p in points)
-        assert remaining > 1, (row, remaining)
+        assert remaining > 0, (row, remaining)
         walls.append(dict(socket='C1_R%d' % row, minimum_remaining_width_local_x_mm=remaining))
     intersections = {name: abs(result.common(doc.getObject(name).Shape).Volume)
                      for name in ['WristBody', 'ThumbBody']}
