@@ -1,0 +1,12 @@
+{
+  "history_source": "BaseBridgeWedgeTrial",
+  "geometry_source": "BaseExtraWristBolt",
+  "reference_socket": "C4_R3",
+  "reference_column": 4,
+  "right_wall_x": 7.3,
+  "plate_depth": 3.0,
+  "rim_width": 2.0,
+  "original_half_patch_y": 8.2,
+  "terminal_extension": 1.0,
+  "preserve_all_original_switch_clearances": true
+}
