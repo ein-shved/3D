@@ -1,0 +1,26 @@
+{
+  "source": {
+    "faces": 106,
+    "area": 28837.172614684605,
+    "volume": 55355.642107350825
+  },
+  "result": {
+    "faces": 103,
+    "area": 28837.172616167332,
+    "volume": 55356.931277251344
+  },
+  "removed_source_edges": [
+    238,
+    249,
+    250
+  ],
+  "preserved_source_edge": 204,
+  "preserved_result_edge": 204,
+  "preserved_edge_curve_error_mm": 0.0,
+  "preserved_edge_topology_unchanged": true,
+  "bop_checked": true,
+  "single_closed_solid": true,
+  "mesh_closed": true,
+  "mesh_self_intersections": false,
+  "sliced": false
+}
