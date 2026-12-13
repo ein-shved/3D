@@ -114,7 +114,4 @@ def apply_cached(doc, root):
             view.ShapeAppearance=appearance
             for key,value in settings.items():setattr(view,key,value)
         for old in body.Group:old.Visibility=old==obj
-    if doc.getObject('BaseBridgeWedges') is not None:
-        from base_bridge_wedges import apply_cached as apply_all_wedges
-        apply_all_wedges(doc,root)
     return report
