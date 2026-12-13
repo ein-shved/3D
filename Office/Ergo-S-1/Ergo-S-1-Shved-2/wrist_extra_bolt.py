@@ -102,6 +102,10 @@ def rebuild_cache(root, doc):
         assert any(abs(f.Area-old.Area)<1e-5 and
                    (f.CenterOfMass-old.CenterOfMass).Length<1e-5
                    for f in wrist_result.Faces)
+    band = doc.WristUpperRound.Shape.Faces[91]
+    assert any(abs(f.Area-band.Area)<1e-5 and
+               (f.CenterOfMass-band.CenterOfMass).Length<1e-5
+               for f in wrist_result.Faces)
     (root/'wrist-extra-bolt-report.json').write_text(json.dumps(report,indent=2)+'\n')
     return report
 
