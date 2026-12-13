@@ -10,5 +10,6 @@
   "half_patch_y": 8.2,
   "terminal_extension": 1.0,
   "join_overlap_allowance": 0.11,
-  "junction_cleanup_radius": 0.08
+  "junction_cleanup_radius": 0.08,
+  "triangulate_nonplanar_faces": true
 }

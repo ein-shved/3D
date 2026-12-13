@@ -89,7 +89,7 @@ def rebuild_cache(root,doc,config_name='base-c1-right-rims.json',
         wire=Part.Wire(ordered)
         assert wire.isClosed()
         return wire
-    newfaces=[];mapping=[];removed=[]
+    newfaces=[];mapping=[];removed=[];triangulated=[]
     for i,face in enumerate(faces,1):
         if i not in affected_ids:
             newfaces.append(face);mapping.append(i);continue
@@ -97,7 +97,28 @@ def rebuild_cache(root,doc,config_name='base-c1-right-rims.json',
         points=np.array([tuple(dest(v.Point)) for v in face.Vertexes])
         center=points.mean(0);_,values,axes=np.linalg.svd(points-center)
         if values[1]<1e-7:removed.append(i);continue
-        assert max(abs((points-center)@axes[-1]))<1e-6,i
+        deviation=max(abs((points-center)@axes[-1]))
+        if deviation>=1e-6:
+            assert p.get('triangulate_nonplanar_faces',False),(i,deviation)
+            assert len(face.Wires)==1 and len(face.Vertexes)==4,i
+            corners=[dest(v.Point) for v in face.OuterWire.OrderedVertexes]
+            options=[[(0,1,2),(0,2,3)],[(0,1,3),(1,2,3)]]
+            def quality(tris):
+                # Avoid leaving a tiny corner triangle next to a long seam.
+                return min((corners[b]-corners[a]).cross(corners[c]-corners[a]).Length/
+                           max((corners[a]-corners[b]).Length**2,
+                               (corners[b]-corners[c]).Length**2,
+                               (corners[c]-corners[a]).Length**2)
+                           for a,b,c in tris)
+            chosen=max(options,key=quality)
+            for indices in chosen:
+                pts=[corners[j] for j in indices]
+                rebuilt=Part.Face(Part.makePolygon(pts+[pts[0]]))
+                if rebuilt.normalAt(0,0).dot(face.normalAt(0,0))<0:rebuilt.reverse()
+                rebuilt.check(True)
+                newfaces.append(rebuilt);mapping.append(i)
+            triangulated.append(i)
+            continue
         shape=Part.makeFace([make_wire(w) for w in face.Wires],'Part::FaceMakerBullseye')
         assert len(shape.Faces)==1
         rebuilt=shape.Faces[0]
@@ -135,6 +156,7 @@ def rebuild_cache(root,doc,config_name='base-c1-right-rims.json',
     assert intrusion<1e-5,intrusion
     report=dict(parameters=p,source=signature(source),result=signature(result),
         source_face_mapping=mapping,affected_faces=sorted(affected_ids),collapsed_faces=removed,
+        triangulated_neighbor_faces=triangulated,
         master_corners=len(anchors),moved_vertices=len(moved),junction_vertices_merged=cluster_count,
         maximum_old_junction_offset_mm=maximum_cluster_distance,
         preserved_round_faces=len(rounds),preserved_c3_trial_edge=matches[0],
