@@ -1,0 +1,14 @@
+{
+  "source": "BaseC5R5Wedge",
+  "column": 6,
+  "original_right_boundary": 8.5,
+  "opening_right_boundary": 7.3,
+  "original_rim": 1.2,
+  "right_rim": 3.0,
+  "right_rim_overrides": {},
+  "plate_depth": 3.0,
+  "half_patch_y": 8.2,
+  "terminal_extension": 1.0,
+  "join_overlap_allowance": 0.11,
+  "junction_cleanup_radius": 0.08
+}
