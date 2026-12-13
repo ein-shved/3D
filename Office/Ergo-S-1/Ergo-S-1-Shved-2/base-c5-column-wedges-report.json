@@ -1,0 +1,162 @@
+{
+  "source": "BaseC3R5Wedge",
+  "reference": "C4_R3",
+  "rims_widened": false,
+  "steps": [
+    {
+      "socket": "C5_R1",
+      "row": 1,
+      "cut": true,
+      "parameters": {
+        "target": "C5_R1",
+        "source_name": "BaseC3R5Wedge",
+        "feature_name": "BaseC5R1Wedge",
+        "reference": "C4_R3",
+        "cache_name": "Base-C5-Column-Wedges",
+        "report_name": "base-c5-r1-wedge-report.json"
+      },
+      "anchor_local": [
+        7.299999999999599,
+        -8.199999999999989,
+        -2.999999999999787
+      ],
+      "maximum_cut_mm": 0.6280073889647726,
+      "print_plane_angle_deg": 9.223608576244199e-14
+    },
+    {
+      "socket": "C5_R2",
+      "row": 2,
+      "cut": true,
+      "parameters": {
+        "target": "C5_R2",
+        "source_name": "BaseC5R1Wedge",
+        "feature_name": "BaseC5R2Wedge",
+        "reference": "C4_R3",
+        "cache_name": "Base-C5-Column-Wedges",
+        "report_name": "base-c5-r2-wedge-report.json"
+      },
+      "anchor_local": [
+        7.300000000000168,
+        -8.199999999999676,
+        -3.0000000000001705
+      ],
+      "maximum_cut_mm": 0.354315961477778,
+      "print_plane_angle_deg": 2.3400931068867824e-12
+    },
+    {
+      "socket": "C5_R3",
+      "row": 3,
+      "cut": true,
+      "parameters": {
+        "target": "C5_R3",
+        "source_name": "BaseC5R2Wedge",
+        "feature_name": "BaseC5R3Wedge",
+        "reference": "C4_R3",
+        "cache_name": "Base-C5-Column-Wedges",
+        "report_name": "base-c5-r3-wedge-report.json"
+      },
+      "anchor_local": [
+        7.300000000000381,
+        -8.200000000000173,
+        -3.0000000000001528
+      ],
+      "maximum_cut_mm": 0.06372226247912938,
+      "print_plane_angle_deg": 9.035508584535771e-13
+    },
+    {
+      "socket": "C5_R4",
+      "row": 4,
+      "cut": true,
+      "parameters": {
+        "target": "C5_R4",
+        "source_name": "BaseC5R3Wedge",
+        "feature_name": "BaseC5R4Wedge",
+        "reference": "C4_R3",
+        "cache_name": "Base-C5-Column-Wedges",
+        "report_name": "base-c5-r4-wedge-report.json"
+      },
+      "anchor_local": [
+        7.300000000000082,
+        8.200000000000188,
+        -2.9999999999999574
+      ],
+      "maximum_cut_mm": 0.23011819655652932,
+      "print_plane_angle_deg": 1.3962635051624838e-12
+    },
+    {
+      "socket": "C5_R5",
+      "row": 5,
+      "cut": true,
+      "parameters": {
+        "target": "C5_R5",
+        "source_name": "BaseC5R4Wedge",
+        "feature_name": "BaseC5R5Wedge",
+        "reference": "C4_R3",
+        "cache_name": "Base-C5-Column-Wedges",
+        "report_name": "base-c5-r5-wedge-report.json"
+      },
+      "anchor_local": [
+        7.299999999999912,
+        8.200000000000017,
+        -2.999999999999986
+      ],
+      "maximum_cut_mm": 0.5131740588072633,
+      "print_plane_angle_deg": 2.067360542951286e-14
+    }
+  ],
+  "final_feature": "BaseC5R5Wedge",
+  "final_faces": 622,
+  "final_volume_mm3": 27480.609392560084,
+  "print_landing_face": 108,
+  "original_c3_r1_edge": 1169,
+  "preserved_bridge_edges": [
+    {
+      "source_edge": 986,
+      "result_edge": 990
+    },
+    {
+      "source_edge": 154,
+      "result_edge": 154
+    },
+    {
+      "source_edge": 472,
+      "result_edge": 474
+    },
+    {
+      "source_edge": 799,
+      "result_edge": 802
+    },
+    {
+      "source_edge": 131,
+      "result_edge": 131
+    },
+    {
+      "source_edge": 423,
+      "result_edge": 425
+    },
+    {
+      "source_edge": 475,
+      "result_edge": 477
+    },
+    {
+      "source_edge": 664,
+      "result_edge": 666
+    },
+    {
+      "source_edge": 647,
+      "result_edge": 649
+    },
+    {
+      "source_edge": 655,
+      "result_edge": 657
+    }
+  ],
+  "preserved_round_faces": 12,
+  "assembly_intersections_mm3": {
+    "WristBody": 0.0,
+    "ThumbBody": 0.0
+  },
+  "wrist_modified": false,
+  "thumb_modified": false,
+  "sliced": false
+}
