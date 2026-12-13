@@ -5,52 +5,66 @@
     "volume": 52846.24377538852
   },
   "result": {
-    "faces": 89,
-    "area": 29075.258809106203,
-    "volume": 55627.0457758852
+    "faces": 92,
+    "area": 29082.015155157856,
+    "volume": 55633.90624930169
   },
   "parameters": {
     "thickness": 3.0,
-    "recess": 0.25,
-    "root_embed": 0.8,
-    "station_spacing": 1.5,
+    "inner_root_embed": 0.8,
+    "right_transition_fraction": 0.05450990809500545,
     "union_tolerance": 0.01
   },
   "height_mm": 4.192708138515333,
-  "height_vector": [
-    0.41929368260699107,
-    0.698154984173101,
-    -4.112854721549599
-  ],
-  "height_law": "constant",
   "height_range_mm": [
-    4.192708138515333,
-    4.192708138515333
+    4.192699391965424,
+    4.192708537501571
   ],
-  "left_end_mode": "intersection_with_existing_descending_side",
-  "intersection_edge_cleanup": "Split 1 C0 representations into 20 exact curve segments; surfaces unchanged",
-  "rim_length_mm": 231.60301672852185,
-  "stations": 184,
+  "height_law": "constant section height",
+  "outline_displacement_mm": 0.0,
+  "native_rim_curves_reused": true,
+  "shared_rim": [
+    {
+      "source_edge": 46,
+      "shared_edges": [
+        154
+      ],
+      "maximum_reference_curve_error_mm": 9.264343823933031e-14
+    },
+    {
+      "source_edge": 47,
+      "shared_edges": [
+        195
+      ],
+      "maximum_reference_curve_error_mm": 4.062390663644194e-06
+    }
+  ],
+  "right_end_alignment": {
+    "edge_indices": [
+      10,
+      11
+    ],
+    "maximum_line_error_mm": 1.2635879360643356e-13,
+    "maximum_join_gap_mm": 0.0,
+    "shared_vertices": true
+  },
+  "measured_thickness_range_mm": [
+    2.9995004913209327,
+    3.0000035976928823
+  ],
   "source_material_removed_mm3": 0.0,
-  "added_material_mm3": 2815.8834188976907,
   "left_end_cap_outside_source_mm2": 0.0,
   "assembly": {
     "Base": {
-      "overlap_mm3": 0.0,
-      "minimum_gap_to_added_material_mm": 6.005343060177525
+      "overlap_mm3": 0.0
     },
     "Thumb": {
-      "overlap_mm3": 0.0,
-      "minimum_gap_to_added_material_mm": 5.243791410927447
+      "overlap_mm3": 0.0
     }
   },
   "bop_checked": true,
   "closed": true,
   "sliced": false,
-  "measured_thickness_range_mm": [
-    2.99719679585157,
-    3.0015551512693897
-  ],
   "mesh_closed": true,
   "mesh_self_intersections": false
 }
