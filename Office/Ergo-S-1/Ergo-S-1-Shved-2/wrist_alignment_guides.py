@@ -134,7 +134,8 @@ def apply_cached(doc, root):
             centers = [f.CenterOfMass for f in source.Shape.Faces]
             materials = []
             for f in shape.Faces:
-                i = min(range(len(centers)), key=lambda j: (centers[j]-f.CenterOfMass).Length)
+                center = f.CenterOfMass
+                i = min(range(len(centers)), key=lambda j: (centers[j]-center).Length)
                 materials.append(old_materials[i] if len(old_materials) > 1 else old_materials[0])
         obj.Shape = shape
         obj.Label = ('Кисть — ответные конические выборки' if name == 'WristBody'
