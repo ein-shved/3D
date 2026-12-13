@@ -40,7 +40,6 @@ def rebuild_cache(root, doc):
             replacement[edge.hashCode()] = Part.makeLine(a, b)
         else:
             replacement[edge.hashCode()] = edge
-    new_left_edge = Part.makeLine(left.Point, new_corner)
     front_edge = next(e for e in first.Edges
                       if any(v.isSame(corner) for v in e.Vertexes)
                       and any(v.isSame(right) for v in e.Vertexes))
@@ -48,21 +47,31 @@ def rebuild_cache(root, doc):
     internal_top = {e.hashCode() for e in top.Edges
                     if any(any(e.isSame(q) for q in f.Edges) for f in [first, second])}
     assert len(internal_top) == 2
+    old_side_edge = next(e for e in top.OuterWire.Edges
+                         if e.hashCode() not in internal_top
+                         and any(v.isSame(left) for v in e.Vertexes))
+    rear = next(v for v in old_side_edge.Vertexes if not v.isSame(left))
+    new_left_edge = Part.makeLine(rear.Point, new_corner)
+    direction = new_corner-rear.Point
+    assert max((p-rear.Point).cross(direction).Length/direction.Length
+               for p in old_side_edge.discretize(Number=21)) < 1e-6
 
     def wire(parts):
         new = Part.Wire(Part.__sortEdges__(parts))
         assert new.isClosed()
         return new
 
-    top_outer = wire([e for e in top.OuterWire.Edges if e.hashCode() not in internal_top]
+    top_outer = wire([e for e in top.OuterWire.Edges
+                      if e.hashCode() not in internal_top and not e.isSame(old_side_edge)]
                      +[new_left_edge, new_front_edge])
     top_wires = [top_outer]+[w for w in top.Wires if not w.isSame(top.OuterWire)]
     bed_wires = []
     for old_wire in bed.Wires:
         parts = [replacement[e.hashCode()] for e in old_wire.Edges
-                 if not any(v.isSame(redundant) for v in e.Vertexes)]
+                 if not any(v.isSame(redundant) for v in e.Vertexes)
+                 and not e.isSame(old_side_edge)]
         if len(parts) != len(old_wire.Edges):
-            assert len(old_wire.Edges)-len(parts) == 2
+            assert len(old_wire.Edges)-len(parts) == 3
             parts.append(new_left_edge)
         bed_wires.append(wire(parts))
     front_wires = [wire([replacement[e.hashCode()] for e in w.Edges]) for w in front.Wires]
