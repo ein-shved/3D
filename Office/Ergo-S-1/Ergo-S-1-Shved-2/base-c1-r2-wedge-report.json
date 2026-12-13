@@ -5,13 +5,13 @@
   "feature_name": "BaseC1R2Wedge",
   "source_faces": 615,
   "source_area": 25325.61698023229,
-  "result_faces": 614,
+  "result_faces": 615,
   "new_face": 281,
   "new_edge": 583,
-  "projection_angle_deg": 5.4394004460288184e-14,
-  "maximum_upper_contour_cut_mm": 0.9962787381668585,
-  "maximum_cut_mm": 1.0905822289105709,
-  "removed_material_mm3": 24.123198612986016,
+  "projection_angle_deg": 4.3400933603955474e-14,
+  "maximum_upper_contour_cut_mm": 0.9792874114879355,
+  "maximum_cut_mm": 1.0735909022316514,
+  "removed_material_mm3": 23.37174135478199,
   "through_actual_stock": true,
   "prismatic": true,
   "cut_normal_world": [
@@ -26,13 +26,18 @@
   ],
   "angle_to_socket_plane_deg": 90.0,
   "anchor_local": [
-    7.300000000000036,
-    8.463730711218972,
-    -2.963730711218645
+    7.300000000000011,
+    8.200000000000216,
+    -3.0000000000000497
   ],
   "bop_checked": true,
   "single_closed_solid": true,
   "mesh_closed": true,
   "mesh_self_intersections": false,
-  "sliced": false
+  "sliced": false,
+  "lower_anchor_preserved": true,
+  "fixed_end_rim_mm": 2.200000000000072,
+  "anchor_end": "front",
+  "measurement_vertex": 337,
+  "measurement_edge": 712
 }
