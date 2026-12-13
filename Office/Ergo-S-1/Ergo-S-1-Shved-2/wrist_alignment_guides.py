@@ -183,4 +183,7 @@ def apply_cached(doc, root):
             source.Visibility = False
             obj.Visibility = True
             body.Visibility = True
+    if doc.getObject('WristHeatSetSeats') is not None:
+        from wrist_insert_seats import apply_cached as apply_seats
+        apply_seats(doc, root)
     return report

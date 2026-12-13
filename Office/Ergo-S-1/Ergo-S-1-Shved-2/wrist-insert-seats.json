@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "baseline": "Archive/Before-Wrist-Insert-Seats",
+  "insert": {
+    "part": "McMaster 94180A351 / M4 x 0.7",
+    "equivalent": "Stanley Dodge Ultrasert II 6075-4BR047",
+    "length": 4.7,
+    "body_diameter": 6.35,
+    "manufacturer_minimum_hole_depth": 5.47,
+    "manufacturer_minimum_boss_diameter": 12.7,
+    "source": "https://www.stanleyengineeredfastening.com/-/media/Web/SEF/Resources/Docs/Dodge/Dodge_Catalog_rev-F.pdf#page=14"
+  },
+  "parameters": {
+    "assembly_gap": 0.3,
+    "embed": 0.05,
+    "contact_diameter": 10.0,
+    "seat_small_diameter": 5.74,
+    "seat_mouth_diameter": 5.94,
+    "seat_taper_included_angle": 8.0,
+    "seat_depth": 5.7
+  },
+  "mounts": [
+    {
+      "name": "BaseC4",
+      "panel": "Body",
+      "center": [
+        80.41969959313666,
+        64.65629596523938,
+        26.499215507074894
+      ],
+      "normal": [
+        -0.06526051994650367,
+        -0.17930180493491107,
+        0.9816271834476646
+      ]
+    },
+    {
+      "name": "BaseC1",
+      "panel": "Body",
+      "center": [
+        19.2732369463065,
+        79.14731101950822,
+        14.364164514606067
+      ],
+      "normal": [
+        -0.07334771852174037,
+        0.3061266189167346,
+        0.949161000767659
+      ]
+    },
+    {
+      "name": "ThumbOuter",
+      "panel": "ThumbBody",
+      "center": [
+        146.30882959263485,
+        33.64372714994595,
+        25.21496961116097
+      ],
+      "normal": [
+        -0.06526051994650367,
+        -0.17930180493491107,
+        0.9816271834476646
+      ]
+    },
+    {
+      "name": "ThumbInner",
+      "panel": "ThumbBody",
+      "center": [
+        110.49831887992869,
+        46.6521052338623,
+        25.210296881007952
+      ],
+      "normal": [
+        -0.06526051994650367,
+        -0.17930180493491107,
+        0.9816271834476646
+      ]
+    }
+  ]
+}
