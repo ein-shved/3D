@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "source_cache": "Reference/Wrist-Insert-Seats/WristHeatSetSeats.brep",
   "reference_edge": {
     "feature": "WristHeatSetSeats",
@@ -24,9 +24,8 @@
   ],
   "parameters": {
     "thickness": 3.0,
-    "recess": 0.25,
-    "root_embed": 0.8,
-    "station_spacing": 1.5,
+    "inner_root_embed": 0.8,
+    "right_transition_fraction": 0.05450990809500545,
     "union_tolerance": 0.01
   },
   "rim_edges": [
@@ -73,5 +72,18 @@
     "Thumb": "Reference/Thumb-M3-Insert/ThumbM3HeatSetSeat.brep"
   },
   "left_end_mode": "intersection_with_existing_descending_side",
-  "left_end_note": "Constant section ends inside descending side, after its natural intersection; no height taper."
+  "left_end_note": "Constant section ends inside descending side, after its natural intersection; no height taper.",
+  "construction": "Existing rim curves are used exactly as the outside upper edges. No outline displacement.",
+  "right_mating_edge": {
+    "start": [
+      100.758843613653,
+      43.8683129437683,
+      24.3599310637847
+    ],
+    "end": [
+      159.948686627163,
+      22.3249719159636,
+      24.3599310637847
+    ]
+  }
 }
