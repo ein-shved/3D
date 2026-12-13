@@ -1,0 +1,116 @@
+{
+  "rim_width_mm": 2.2,
+  "reference": "C4_R3",
+  "first_cut": {
+    "target": "C1_R1",
+    "reference": "C4_R3",
+    "source_name": "BaseC1RightRims",
+    "feature_name": "BaseC1R1Wedge",
+    "source_faces": 615,
+    "source_area": 25350.368900412417,
+    "result_faces": 615,
+    "new_face": 289,
+    "new_edge": 573,
+    "projection_angle_deg": 1.1455185724572597e-13,
+    "maximum_upper_contour_cut_mm": 1.9230865815664808,
+    "maximum_cut_mm": 2.105078546898185,
+    "removed_material_mm3": 46.65446863072066,
+    "through_actual_stock": true,
+    "prismatic": true,
+    "cut_normal_world": [
+      0.986266771882492,
+      0.07643932152752918,
+      0.14640657363964002
+    ],
+    "cut_normal_socket": [
+      0.9923910388435345,
+      0.12312605744947118,
+      2.7755575615628914e-17
+    ],
+    "angle_to_socket_plane_deg": 90.0,
+    "anchor_local": [
+      7.3,
+      8.5,
+      -3.0
+    ],
+    "bop_checked": true,
+    "single_closed_solid": true,
+    "mesh_closed": true,
+    "mesh_self_intersections": false,
+    "sliced": false,
+    "from_bottom": true,
+    "front_bottom_measurement_vertex": 343,
+    "front_bottom_measurement_edge": 563,
+    "front_bottom_rim_mm": 2.200000000000003,
+    "lower_anchor_preserved": true,
+    "preserved_c3_trial_edge": 1129,
+    "upper_frame_closed": true,
+    "assembly_intersections_mm3": {
+      "WristBody": 0.0,
+      "ThumbBody": 0.0
+    },
+    "minimum_nominal_lower_rear_rim_mm": 0.090808265378719
+  },
+  "steps": [
+    {
+      "socket": "C1_R2",
+      "row": 2,
+      "cut": true,
+      "parameters": {
+        "target": "C1_R2",
+        "source_name": "BaseC1R1Wedge",
+        "feature_name": "BaseC1R2Wedge",
+        "reference": "C4_R3",
+        "cache_name": "Base-C1-Column-Wedges",
+        "report_name": "base-c1-r2-wedge-report.json"
+      },
+      "anchor_local": [
+        7.300000000000011,
+        8.200000000000216,
+        -3.0000000000000497
+      ],
+      "anchor_end": "front",
+      "fixed_end_rim_mm": 2.200000000000072,
+      "maximum_cut_mm": 1.0735909022316514
+    },
+    {
+      "socket": "C1_R3",
+      "row": 3,
+      "cut": false,
+      "reason": "already aligned in projection",
+      "slope": 3.8424124992886277e-16
+    },
+    {
+      "socket": "C1_R4",
+      "row": 4,
+      "cut": true,
+      "parameters": {
+        "target": "C1_R4",
+        "source_name": "BaseC1R2Wedge",
+        "feature_name": "BaseC1R4Wedge",
+        "reference": "C4_R3",
+        "cache_name": "Base-C1-Column-Wedges",
+        "report_name": "base-c1-r4-wedge-report.json"
+      },
+      "anchor_local": [
+        7.299999999999997,
+        -8.499999999999957,
+        -2.9999999999999787
+      ],
+      "anchor_end": "rear",
+      "fixed_end_rim_mm": 2.2000000000000166,
+      "maximum_cut_mm": 1.0929189432478355
+    }
+  ],
+  "final_feature": "BaseC1R4Wedge",
+  "final_faces": 614,
+  "preserved_c3_trial_edge": 1129,
+  "preserved_round_faces": 12,
+  "assembly_intersections_mm3": {
+    "WristBody": 0.0,
+    "ThumbBody": 0.0
+  },
+  "wrist_modified": false,
+  "thumb_modified": false,
+  "sliced": false
+}
