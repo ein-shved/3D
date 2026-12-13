@@ -21,6 +21,8 @@ Base; координаты зафиксированы в `wrist-extra-bolt.json`
 над посадочным по окружности наружного диаметра вставки — 5,13 мм.
 
 Новые операции истории: `BaseExtraWristBolt` и `WristExtraBoltSeat`.
+После них ответные поверхности кисти подогнаны к обновлённой базе:
+текущий Tip кисти — `WristUpdatedBaseFit` (`Wrist-Updated-Base-Fit.md`).
 Рецепт и отчёт: `wrist-extra-bolt.json`, `wrist-extra-bolt-report.json`.
 Восстановление кэша: `wrist_extra_bolt.rebuild_cache(root, doc)`.
 Применение в GUI с сохранением цветов: `wrist_extra_bolt.apply_cached(doc, root)`.
