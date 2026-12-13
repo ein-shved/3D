@@ -96,7 +96,7 @@ def rebuild_cache(root):
     widths = []
     for i in range(501):
         t = i/500
-        across = curves[0].tangent(t).cross(up)
+        across = boundaries[0].tangentAt(t).cross(up)
         across.normalize()
         widths.append((curves[1].value(t)-curves[0].value(t)).dot(across))
     assert min(widths) > p['thickness']-.01 and max(widths) < p['thickness']+.01
