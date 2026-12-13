@@ -1,0 +1,66 @@
+{
+  "insert": {
+    "part": "Stanley Dodge Ultrasert II 6075-3BR038 / M3 x 0.5",
+    "length": 3.8,
+    "body_diameter": 5.56,
+    "manufacturer_minimum_hole_depth": 4.57,
+    "manufacturer_minimum_boss_diameter": 11.13,
+    "source": "https://catalog2.sef.ao.sbd-prod.com/en-GB/catalog-eu/6075-3br038/p"
+  },
+  "parameters": {
+    "extension": 3.3,
+    "mouth_boss_radius": 5.565,
+    "seat_small_diameter": 5.05,
+    "seat_mouth_diameter": 5.31,
+    "seat_depth": 4.6,
+    "seat_included_angle": 8.0,
+    "bolt_clearance": 3.4
+  },
+  "source": {
+    "faces": 81,
+    "area": 8166.052784615508,
+    "volume": 9303.363409707648
+  },
+  "axis": [
+    -0.4578171563096915,
+    0.30811148218424633,
+    0.8339488988749456
+  ],
+  "mouth": [
+    124.04896790674044,
+    93.0273394628138,
+    22.597835962314452
+  ],
+  "taper_depth_mm": 1.859086613372549,
+  "socket_overlap_mm3": 0.0,
+  "results": {
+    "ThumbM3InsertBoss": {
+      "faces": 86,
+      "area": 8280.665218574628,
+      "volume": 9744.20418651599,
+      "bop_checked": true,
+      "closed": true,
+      "mesh_closed": true,
+      "mesh_self_intersections": false
+    },
+    "ThumbM3HeatSetSeat": {
+      "faces": 88,
+      "area": 8320.31776300935,
+      "volume": 9661.92087026383,
+      "bop_checked": true,
+      "closed": true,
+      "mesh_closed": true,
+      "mesh_self_intersections": false
+    }
+  },
+  "assembly_intersections_mm3": {
+    "Base": 0.0,
+    "Wrist": 0.0
+  },
+  "sliced": false,
+  "minimum_axial_neck_around_bolt_mm": 1.5630991659112579,
+  "minimum_wall_to_installed_insert_mm": 2.259718882833005,
+  "maximum_above_print_plane_mm": 1.7763568394002505e-15,
+  "head_plane_to_insert_mouth_mm": 8.819972038245915,
+  "ideal_M3x8_thread_overlap_mm": 2.980027961754085
+}
