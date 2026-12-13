@@ -186,26 +186,58 @@
       "area": 25315.484925108805,
       "volume": 26651.099911937825,
       "bop_checked": true,
-      "closed": true
+      "closed": true,
+      "mesh_closed": true,
+      "mesh_self_intersections": false
     },
     "ThumbBody": {
       "faces": 85,
       "area": 8167.480666495925,
       "volume": 9460.318392332778,
       "bop_checked": true,
-      "closed": true
+      "closed": true,
+      "mesh_closed": true,
+      "mesh_self_intersections": false
     },
     "WristBody": {
       "faces": 58,
       "area": 26762.492323070077,
       "volume": 53181.554791299204,
       "bop_checked": true,
-      "closed": true
+      "closed": true,
+      "mesh_closed": true,
+      "mesh_self_intersections": false
     }
   },
   "intersections_mm3": {
     "Body / ThumbBody": 0.0,
     "Body / WristBody": 0.0,
     "ThumbBody / WristBody": 0.0
+  },
+  "reserved_insert_regions": {
+    "BaseC4": {
+      "reserve_radius_mm": 6.35,
+      "reserve_depth_mm": 6.5,
+      "removed_mm3": 0.0,
+      "distance_to_recess_mm": 1.6948920584769063
+    },
+    "BaseC1": {
+      "reserve_radius_mm": 6.35,
+      "reserve_depth_mm": 6.5,
+      "removed_mm3": 0.0,
+      "distance_to_recess_mm": 1.933118714502159
+    },
+    "ThumbOuter": {
+      "reserve_radius_mm": 6.35,
+      "reserve_depth_mm": 6.5,
+      "removed_mm3": 0.0,
+      "distance_to_recess_mm": 1.6100736438783114
+    },
+    "ThumbInner": {
+      "reserve_radius_mm": 6.35,
+      "reserve_depth_mm": 6.5,
+      "removed_mm3": 0.0,
+      "distance_to_recess_mm": 16.281385627047314
+    }
   }
 }
