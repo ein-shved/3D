@@ -1,0 +1,26 @@
+{
+  "source": {
+    "faces": 92,
+    "area": 29082.015155157856,
+    "volume": 55633.90624930169
+  },
+  "result": {
+    "faces": 106,
+    "area": 28837.179763588632,
+    "volume": 55425.461593599226
+  },
+  "nominal_setback_mm": 0.8786796564403575,
+  "face_width_range_mm": [
+    1.2422655626040182,
+    1.242722178633974
+  ],
+  "left_runout": "Straight; no chamfer around the toe",
+  "left_step_removed": true,
+  "local_side_skin": "Coons patch on the existing outer boundary",
+  "sliver_limit_mm": 0.0001,
+  "bop_checked": true,
+  "closed": true,
+  "mesh_closed": true,
+  "mesh_self_intersections": false,
+  "sliced": false
+}
