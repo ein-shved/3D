@@ -2,18 +2,75 @@
   "source": "BaseC1R4Wedge",
   "feature": "BasePrintLanding",
   "source_face": 82,
-  "landing_face": 82,
+  "landing_face": 165,
   "plane_normal": [
-    -0.9999010639432488,
-    0.014061528085155404,
-    0.00036844683371453825
+    -0.9485859731492977,
+    0.02162326753107475,
+    -0.3157801226259806
   ],
-  "plane_offset": -8.733705209447631,
+  "plane_offset": -6.938994956866713,
   "reference_socket": "Socket_C4_R3",
-  "rotation_deg": 0.8059693183093435,
-  "edge_plane_angle_deg": 1.547181446000014e-16,
-  "maximum_outward_growth_mm": 1.7353980537399298,
-  "added_volume_mm3": 320.8870723989676,
+  "alignment": "parallel to the full right-wall plane of C4-R3",
+  "rotation_deg": 18.452574518152797,
+  "edge_plane_angle_deg": 1.987846675914698e-16,
+  "depth_direction_plane_angle_deg": 3.1805546814635168e-15,
+  "checked_bridge_edges": [
+    {
+      "source_edge": 944,
+      "result_edge": 936,
+      "angle_deg": 1.4908850069360234e-13
+    },
+    {
+      "source_edge": 154,
+      "result_edge": 259,
+      "angle_deg": 2.560346518578131e-13
+    },
+    {
+      "source_edge": 467,
+      "result_edge": 447,
+      "angle_deg": 1.1012670584567426e-13
+    },
+    {
+      "source_edge": 710,
+      "result_edge": 754,
+      "angle_deg": 1.0575344315866194e-13
+    },
+    {
+      "source_edge": 131,
+      "result_edge": 131,
+      "angle_deg": 7.156248033292914e-15
+    },
+    {
+      "source_edge": 402,
+      "result_edge": 389,
+      "angle_deg": 6.301473962649593e-14
+    },
+    {
+      "source_edge": 470,
+      "result_edge": 450,
+      "angle_deg": 5.148522890619068e-14
+    },
+    {
+      "source_edge": 588,
+      "result_edge": 688,
+      "angle_deg": 6.91770643218315e-14
+    },
+    {
+      "source_edge": 571,
+      "result_edge": 910,
+      "angle_deg": 8.269442171805144e-14
+    },
+    {
+      "source_edge": 579,
+      "result_edge": 919,
+      "angle_deg": 2.0037494493220155e-13
+    }
+  ],
+  "additional_transition_triangles": 2,
+  "added_stock_wrist_minimum_gap_mm": 0.3940896758591774,
+  "wrist_clearance_envelope_axis_shift_mm": 0.65,
+  "maximum_outward_growth_mm": 8.722083160880398,
+  "added_volume_mm3": 1088.147408091445,
   "removed_volume_mm3": 0.0,
   "modified_faces": [
     36,
@@ -36,8 +93,9 @@
     150,
     151
   ],
-  "result_faces": 614,
-  "result_volume_mm3": 26855.446014897487,
+  "socket_clearance_intrusion_mm3": 0.0,
+  "result_faces": 625,
+  "result_volume_mm3": 27622.706350589953,
   "assembly_intersections_mm3": {
     "WristBody": 0.0,
     "ThumbBody": 0.0
