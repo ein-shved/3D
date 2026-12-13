@@ -18,9 +18,11 @@ def rebuild_cache(root):
     keep = source.Edges[203]
     keep_id, kept = min(enumerate(result.Edges, 1), key=lambda q:
         abs(q[1].Length-keep.Length)+(q[1].CenterOfMass-keep.CenterOfMass).Length)
-    error = max(Part.Vertex(keep.valueAt(keep.FirstParameter+
-        (keep.LastParameter-keep.FirstParameter)*i/30)).distToShape(kept)[0]
-        for i in range(31))
+    assert kept.isSame(keep) and kept.isEqual(keep)
+    error = max((keep.valueAt(keep.FirstParameter+
+        (keep.LastParameter-keep.FirstParameter)*i/30)-
+        kept.valueAt(kept.FirstParameter+
+        (kept.LastParameter-kept.FirstParameter)*i/30)).Length for i in range(31))
     assert error < 1e-8 and abs(kept.Length-keep.Length) < 1e-8
     adjacent = [f for f in result.Faces if any(e.isSame(kept) for e in f.Edges)]
     assert len(adjacent) == 2
@@ -37,6 +39,7 @@ def rebuild_cache(root):
     report = dict(source=signature(source), result=signature(result),
         removed_source_edges=[238, 249, 250], preserved_source_edge=204,
         preserved_result_edge=keep_id, preserved_edge_curve_error_mm=error,
+        preserved_edge_topology_unchanged=True,
         bop_checked=True, single_closed_solid=True, mesh_closed=True,
         mesh_self_intersections=False, sliced=False)
     (root/'wrist-planar-side-refine-report.json').write_text(json.dumps(report, indent=2)+'\n')
