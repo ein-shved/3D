@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "source_cache": "Reference/Wrist-Insert-Seats/WristHeatSetSeats.brep",
   "reference_edge": {
     "feature": "WristHeatSetSeats",
@@ -26,7 +26,6 @@
     "thickness": 3.0,
     "recess": 0.25,
     "root_embed": 0.8,
-    "fade_length": 55.0,
     "station_spacing": 1.5,
     "union_tolerance": 0.01
   },
@@ -54,10 +53,25 @@
         62.0911821215545,
         18.8128161416344
       ]
+    },
+    {
+      "start": [
+        1.56509218054559,
+        62.0911821215545,
+        18.8128161416344
+      ],
+      "end": [
+        1.64471329925559,
+        84.9674693149511,
+        23.2712787002292
+      ],
+      "trim_length_mm": 10.157504206583269
     }
   ],
   "assembly_checks": {
     "Base": "Reference/Wrist-Alignment-Guides/Body.brep",
     "Thumb": "Reference/Thumb-M3-Insert/ThumbM3HeatSetSeat.brep"
-  }
+  },
+  "left_end_mode": "intersection_with_existing_descending_side",
+  "left_end_note": "Constant section ends inside descending side, after its natural intersection; no height taper."
 }

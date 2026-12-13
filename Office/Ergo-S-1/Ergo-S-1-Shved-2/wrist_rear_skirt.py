@@ -2,6 +2,8 @@
 from pathlib import Path
 import json
 import math
+import subprocess
+import tempfile
 
 import FreeCAD as App
 import Part
@@ -36,6 +38,8 @@ def rebuild_cache(root):
         c.segment(e.FirstParameter, e.LastParameter)
         if (c.value(c.FirstParameter)-a).Length > (c.value(c.LastParameter)-a).Length:
             c.reverse()
+        if 'trim_length_mm' in anchor:
+            c.segment(c.FirstParameter, c.toShape().getParameterByLength(anchor['trim_length_mm']))
         edges.append(c.toShape())
     lengths = [e.Length for e in edges]
     length = sum(lengths)
@@ -52,10 +56,9 @@ def rebuild_cache(root):
             inside = edge.tangentAt(t).cross(up)
             inside.normalize()
             station = sum(lengths[:k])+distance
-            blend = max(0., min(1., (station-(length-p['fade_length']))/p['fade_length']))
-            # Quintic fade has zero first and second derivatives at both ends.
-            fade = 1-(10*blend**3-15*blend**4+6*blend**5)
-            h = height*fade
+            # Keep the entire section constant. On the left it enters the
+            # existing descending side; the union determines the visible end.
+            h = height
             point += inside*p['recess']
             rows[0].append(point+up*p['root_embed'])
             rows[1].append(point+inside*p['thickness']+up*p['root_embed'])
@@ -80,13 +83,38 @@ def rebuild_cache(root):
     # to .025 mm. A .01 mm fuzzy union resolves near-coincident trim curves
     # without changing the existing supports; zero removed volume is checked.
     result = source.fuse(wall, p['union_tolerance']).removeSplitter()
-    result.check(True)
+    edge_cleanup = None
+    try:
+        result.check(True)
+    except ValueError as exc:
+        message = str(exc)
+        if 'GeomAbs_C0' not in message or any(
+                'Error in' in line and 'GeomAbs_C0' not in line for line in message.splitlines()):
+            raise
+        # The boolean intersection can concatenate exact curve segments into
+        # a C0 representation. Split at its existing knots; the helper keeps
+        # all surfaces and curves exactly, without changing the solid's form.
+        from wrist_solid import compile_helper
+        with tempfile.TemporaryDirectory(prefix='wrist-skirt-edges-') as work:
+            work = Path(work)
+            result.exportBrep(str(work/'input.brep'))
+            binary = compile_helper(root, work, source='wrist_skirt_edges_occt.cpp')
+            run = subprocess.run([str(binary), str(work/'input.brep'), str(work/'output.brep')],
+                                 check=True, capture_output=True, text=True)
+            face_count = len(result.Faces)
+            result = Part.read(str(work/'output.brep'))
+            assert len(result.Faces) == face_count
+            edge_cleanup = run.stdout.strip()
+        result.check(True)
     assert result.isValid() and result.isClosed() and len(result.Solids) == 1
     removed = abs(source.cut(result).Volume)
     assert removed < 1e-6
     extra = result.cut(source)
     report = {'source': signature(source), 'result': signature(result),
               'parameters': p, 'height_mm': height, 'height_vector': list(down),
+              'height_law': 'constant', 'height_range_mm': [height, height],
+              'left_end_mode': 'intersection_with_existing_descending_side',
+              'intersection_edge_cleanup': edge_cleanup,
               'rim_length_mm': length, 'stations': len(parameters),
               'source_material_removed_mm3': removed,
               'added_material_mm3': extra.Volume,
@@ -144,12 +172,15 @@ def apply_cached(doc, root):
             appearance.append(materials[i] if len(materials) > 1 else materials[0])
     obj.Shape = shape
     obj.Label = 'Кисть — задняя юбка 3 мм'
+    if 'FadeLength' in obj.PropertiesList:
+        obj.removeProperty('FadeLength')
     props = [('Source', 'App::PropertyLink', source),
              ('Recipe', 'App::PropertyString', 'wrist-rear-skirt.json'),
              ('Height', 'App::PropertyLength', report['height_mm']),
              ('Thickness', 'App::PropertyLength', report['parameters']['thickness']),
              ('Recess', 'App::PropertyLength', report['parameters']['recess']),
-             ('FadeLength', 'App::PropertyLength', report['parameters']['fade_length']),
+             ('ConstantHeight', 'App::PropertyBool', True),
+             ('LeftEnd', 'App::PropertyString', 'Intersection with descending wrist side'),
              ('BOPChecked', 'App::PropertyBool', True)]
     for prop, kind, value in props:
         if prop not in obj.PropertiesList:
