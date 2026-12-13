@@ -1,0 +1,18 @@
+{
+  "target": "C3_R1",
+  "reference": "C4_R3",
+  "source_faces": 618,
+  "source_area": 25350.114773418554,
+  "result_faces": 617,
+  "new_face": 464,
+  "new_edge": 1135,
+  "projection_angle_deg": 8.537117197907437e-14,
+  "maximum_upper_contour_cut_mm": 0.5452479351668247,
+  "maximum_cut_mm": 0.803916442778001,
+  "removed_material_mm3": 16.71768768466427,
+  "bop_checked": true,
+  "single_closed_solid": true,
+  "mesh_closed": true,
+  "mesh_self_intersections": false,
+  "sliced": false
+}
