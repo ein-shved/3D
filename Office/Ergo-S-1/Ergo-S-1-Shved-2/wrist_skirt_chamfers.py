@@ -184,6 +184,29 @@ def coherent_left_side(shape):
     return result
 
 
+def boundary_report(source, result):
+    old_side = Part.makeCompound([source.Faces[73], source.Faces[91]])
+    errors = []
+    for face in result.Faces[-3:]:
+        u0, u1, v0, v1 = face.ParameterRange
+        for i in range(11):
+            for j in range(11):
+                point = face.Surface.value(u0+(u1-u0)*i/10, v0+(v1-v0)*j/10)
+                errors.append(Part.Vertex(point).distToShape(old_side)[0])
+    assert max(errors) < .005
+    boundary = Part.makeCompound(result.Edges)
+    rims = {}
+    for number in [154, 195]:
+        edge = source.Edges[number-1]
+        error = max(Part.Vertex(edge.valueAt(edge.FirstParameter+
+            (edge.LastParameter-edge.FirstParameter)*i/50)).distToShape(boundary)[0]
+            for i in range(51))
+        assert error < 1e-5
+        rims[str(number)] = error
+    return dict(outside_side_fit_sample_max_mm=max(errors),
+                native_shared_rim_edge_error_mm=rims)
+
+
 def rebuild_cache(root):
     import MeshPart
     root = Path(root)
@@ -215,6 +238,7 @@ def rebuild_cache(root):
         local_side_skin='Coons patch on the existing outer boundary',
         sliver_limit_mm=.0001, bop_checked=True, closed=True,
         mesh_closed=True, mesh_self_intersections=False, sliced=False)
+    report.update(boundary_report(source, result))
     (root/'wrist-skirt-chamfers-report.json').write_text(json.dumps(report, indent=2)+'\n')
     return report
 
