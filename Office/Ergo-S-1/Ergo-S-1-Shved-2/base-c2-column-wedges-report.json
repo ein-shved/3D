@@ -1,0 +1,172 @@
+{
+  "source": "BasePrintLanding",
+  "reference": "C4_R3",
+  "rim_width_before_cut_mm": 1.2,
+  "rims_widened": false,
+  "steps": [
+    {
+      "socket": "C2_R1",
+      "row": 1,
+      "cut": true,
+      "parameters": {
+        "target": "C2_R1",
+        "source_name": "BasePrintLanding",
+        "feature_name": "BaseC2R1Wedge",
+        "reference": "C4_R3",
+        "cache_name": "Base-C2-Column-Wedges",
+        "report_name": "base-c2-r1-wedge-report.json"
+      },
+      "anchor_local": [
+        7.299999999999969,
+        8.500000000000199,
+        -3.0000000000001137
+      ],
+      "anchor_end": "front",
+      "maximum_cut_mm": 1.1366150180159993,
+      "nominal_minimum_remaining_rim_mm": 0.061245819783285915,
+      "print_plane_angle_deg": 1.828818941841522e-14
+    },
+    {
+      "socket": "C2_R2",
+      "row": 2,
+      "cut": true,
+      "parameters": {
+        "target": "C2_R2",
+        "source_name": "BaseC2R1Wedge",
+        "feature_name": "BaseC2R2Wedge",
+        "reference": "C4_R3",
+        "cache_name": "Base-C2-Column-Wedges",
+        "report_name": "base-c2-r2-wedge-report.json"
+      },
+      "anchor_local": [
+        7.300000000000061,
+        8.199999999999477,
+        -2.9999999999999254
+      ],
+      "anchor_end": "front",
+      "maximum_cut_mm": 0.5272130953211063,
+      "nominal_minimum_remaining_rim_mm": 0.6622877669526918,
+      "print_plane_angle_deg": 1.5187148603988292e-13
+    },
+    {
+      "socket": "C2_R3",
+      "row": 3,
+      "cut": true,
+      "parameters": {
+        "target": "C2_R3",
+        "source_name": "BaseC2R2Wedge",
+        "feature_name": "BaseC2R3Wedge",
+        "reference": "C4_R3",
+        "cache_name": "Base-C2-Column-Wedges",
+        "report_name": "base-c2-r3-wedge-report.json"
+      },
+      "anchor_local": [
+        7.3000000000000185,
+        -8.199999999999633,
+        -2.9999999999999836
+      ],
+      "anchor_end": "rear",
+      "maximum_cut_mm": 0.0916032228314494,
+      "nominal_minimum_remaining_rim_mm": 1.1065725530337407,
+      "print_plane_angle_deg": 3.3892785824345603e-13
+    },
+    {
+      "socket": "C2_R4",
+      "row": 4,
+      "cut": true,
+      "parameters": {
+        "target": "C2_R4",
+        "source_name": "BaseC2R3Wedge",
+        "feature_name": "BaseC2R4Wedge",
+        "reference": "C4_R3",
+        "cache_name": "Base-C2-Column-Wedges",
+        "report_name": "base-c2-r4-wedge-report.json"
+      },
+      "anchor_local": [
+        7.299999999999976,
+        -8.200000000000031,
+        -3.000000000000014
+      ],
+      "anchor_end": "rear",
+      "maximum_cut_mm": 0.705292171437546,
+      "nominal_minimum_remaining_rim_mm": 0.48066235110582434,
+      "print_plane_angle_deg": 1.5107634736951704e-13
+    },
+    {
+      "socket": "C2_R5",
+      "row": 5,
+      "cut": true,
+      "parameters": {
+        "target": "C2_R5",
+        "source_name": "BaseC2R4Wedge",
+        "feature_name": "BaseC2R5Wedge",
+        "reference": "C4_R3",
+        "cache_name": "Base-C2-Column-Wedges",
+        "report_name": "base-c2-r5-wedge-report.json"
+      },
+      "anchor_local": [
+        7.299999999999997,
+        -8.499999999999986,
+        -2.9999999999999716
+      ],
+      "anchor_end": "rear",
+      "maximum_cut_mm": 1.0232298473810433,
+      "nominal_minimum_remaining_rim_mm": 0.17663790660079126,
+      "print_plane_angle_deg": 2.3854160110976374e-14
+    }
+  ],
+  "final_feature": "BaseC2R5Wedge",
+  "final_faces": 623,
+  "final_volume_mm3": 27546.056494068045,
+  "print_landing_face": 104,
+  "preserved_bridge_edges": [
+    {
+      "source_edge": 936,
+      "result_edge": 983
+    },
+    {
+      "source_edge": 259,
+      "result_edge": 152
+    },
+    {
+      "source_edge": 447,
+      "result_edge": 473
+    },
+    {
+      "source_edge": 754,
+      "result_edge": 798
+    },
+    {
+      "source_edge": 131,
+      "result_edge": 129
+    },
+    {
+      "source_edge": 389,
+      "result_edge": 424
+    },
+    {
+      "source_edge": 450,
+      "result_edge": 476
+    },
+    {
+      "source_edge": 688,
+      "result_edge": 662
+    },
+    {
+      "source_edge": 910,
+      "result_edge": 645
+    },
+    {
+      "source_edge": 919,
+      "result_edge": 653
+    }
+  ],
+  "preserved_round_faces": 12,
+  "assembly_intersections_mm3": {
+    "WristBody": 0.0,
+    "ThumbBody": 0.0
+  },
+  "wrist_modified": false,
+  "thumb_modified": false,
+  "sliced": false
+}
