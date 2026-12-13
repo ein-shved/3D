@@ -56,5 +56,8 @@
   "mesh_closed": true,
   "mesh_self_intersections": false,
   "sliced": false,
-  "kernel_output": "maximum_curve_fit_error_mm=0.00474229\nmaximum_vertex_move_mm=0.000821456\nplanar_faces=4\n"
+  "kernel_output": "maximum_curve_fit_error_mm=0.00474229\nmaximum_vertex_move_mm=0.000821456\nplanar_faces=4\n",
+  "reference_mesh_volume_mm3": 55417.71875,
+  "result_mesh_volume_mm3": 55417.59765625,
+  "mesh_volume_change_mm3": -0.12109375
 }

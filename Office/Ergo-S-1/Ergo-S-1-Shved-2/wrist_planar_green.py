@@ -1,7 +1,6 @@
 """Replace the four selected side patches with analytic faces in the green datum."""
 from pathlib import Path
 import json
-import re
 import subprocess
 import tempfile
 import FreeCAD as App
@@ -91,6 +90,19 @@ def planar_report(shape, datum):
     return details
 
 
+def material_comparison(source, result):
+    import MeshPart
+    meshes = [MeshPart.meshFromShape(Shape=shape, LinearDeflection=.015,
+              AngularDeflection=.12, Relative=False) for shape in [source, result]]
+    volumes = [mesh.Volume for mesh in meshes]
+    # Equal meshing settings avoid the parameterisation sensitivity of the
+    # imported high-degree surfaces' default CAD volume quadrature.
+    assert abs(volumes[1]-volumes[0]) < 2.
+    return dict(reference_mesh_volume_mm3=volumes[0],
+                result_mesh_volume_mm3=volumes[1],
+                mesh_volume_change_mm3=volumes[1]-volumes[0])
+
+
 def rebuild_cache(root):
     import MeshPart
     from wrist_solid import compile_helper
@@ -121,6 +133,7 @@ def rebuild_cache(root):
         retrimmed_neighbour_faces=neighbours, single_closed_solid=True,
         bop_checked=True, mesh_closed=True, mesh_self_intersections=False,
         sliced=False, kernel_output=process.stdout)
+    report.update(material_comparison(source, result))
     result.exportBrep(str(refs/'WristPlanarGreenSide.brep'))
     (root/'wrist-planar-green-report.json').write_text(json.dumps(report, indent=2)+'\n')
     return report
