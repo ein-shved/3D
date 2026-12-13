@@ -121,7 +121,4 @@ def apply_cached(doc, root, target=TARGET, source_name='BaseExtraWristBolt',
             view.ShapeAppearance=appearance
             for key,value in settings.items():setattr(view,key,value)
         for old in body.Group:old.Visibility=old==obj
-    if feature_name=='BaseBridgeWedgeTrial' and doc.getObject('BaseC1R1Wedge') is not None:
-        from base_c1_r1_wedge import apply_cached as apply_c1
-        apply_c1(doc,root)
     return report
