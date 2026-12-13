@@ -1,0 +1,169 @@
+{
+  "source": "BaseC6R4Wedge",
+  "source_face": 108,
+  "source_vertex": 207,
+  "point": [
+    5.23075930193189,
+    61.3319174194057,
+    18.6909624509333
+  ],
+  "plane_normal": [
+    -0.9485859731492977,
+    0.021623267531074755,
+    -0.3157801226259806
+  ],
+  "plane_offset": -9.537862858932526,
+  "inward_shift_mm": 2.5988679020658143,
+  "rotation_deg": 0,
+  "source_faces": 626,
+  "source_area": 26280.44011396966,
+  "result_faces": 620,
+  "result_volume_mm3": 26865.82563362504,
+  "print_landing_faces": [
+    99
+  ],
+  "print_landing_face": 99,
+  "removed_volume_mm3": 929.4467581065255,
+  "remaining_wall_measurements": [
+    {
+      "socket": "C1_R1",
+      "minimum_remaining_width_local_x_mm": 5.1512119511397145
+    },
+    {
+      "socket": "C1_R2",
+      "minimum_remaining_width_local_x_mm": 1.2309650746727852
+    },
+    {
+      "socket": "C1_R3",
+      "minimum_remaining_width_local_x_mm": 1.0690440306694513
+    },
+    {
+      "socket": "C1_R4",
+      "minimum_remaining_width_local_x_mm": 1.2309650746726937
+    }
+  ],
+  "preserved_bridge_edges": [
+    {
+      "feature": "BaseC1R1Wedge",
+      "result_edge": 656,
+      "angle_deg": 2.0037494493220155e-13
+    },
+    {
+      "feature": "BaseC1R2Wedge",
+      "result_edge": 630,
+      "angle_deg": 6.838192565146562e-14
+    },
+    {
+      "feature": "BaseC1R4Wedge",
+      "result_edge": 131,
+      "angle_deg": 7.156248033292914e-15
+    },
+    {
+      "feature": "BaseC2R1Wedge",
+      "result_edge": 872,
+      "angle_deg": 1.828818941841522e-14
+    },
+    {
+      "feature": "BaseC2R2Wedge",
+      "result_edge": 539,
+      "angle_deg": 1.5187148603988292e-13
+    },
+    {
+      "feature": "BaseC2R3Wedge",
+      "result_edge": 365,
+      "angle_deg": 3.3892785824345603e-13
+    },
+    {
+      "feature": "BaseC2R4Wedge",
+      "result_edge": 94,
+      "angle_deg": 1.5107634736951704e-13
+    },
+    {
+      "feature": "BaseC2R5Wedge",
+      "result_edge": 27,
+      "angle_deg": 2.3854160110976374e-14
+    },
+    {
+      "feature": "BaseC3R2Wedge",
+      "result_edge": 841,
+      "angle_deg": 1.2881246459927243e-13
+    },
+    {
+      "feature": "BaseC3R3Wedge",
+      "result_edge": 510,
+      "angle_deg": 5.242945607725016e-14
+    },
+    {
+      "feature": "BaseC3R4Wedge",
+      "result_edge": 405,
+      "angle_deg": 3.252117161796446e-13
+    },
+    {
+      "feature": "BaseC3R5Wedge",
+      "result_edge": 119,
+      "angle_deg": 1.033680271475643e-13
+    },
+    {
+      "feature": "BaseC5R1Wedge",
+      "result_edge": 1403,
+      "angle_deg": 9.223608576244199e-14
+    },
+    {
+      "feature": "BaseC5R2Wedge",
+      "result_edge": 1257,
+      "angle_deg": 2.3400931068867824e-12
+    },
+    {
+      "feature": "BaseC5R3Wedge",
+      "result_edge": 1019,
+      "angle_deg": 9.035508584535771e-13
+    },
+    {
+      "feature": "BaseC5R4Wedge",
+      "result_edge": 730,
+      "angle_deg": 1.3962635051624838e-12
+    },
+    {
+      "feature": "BaseC5R5Wedge",
+      "result_edge": 593,
+      "angle_deg": 2.067360542951286e-14
+    },
+    {
+      "feature": "BaseC6R1Wedge",
+      "result_edge": 1182,
+      "angle_deg": 2.493554870267397e-12
+    },
+    {
+      "feature": "BaseC6R2Wedge",
+      "result_edge": 1220,
+      "angle_deg": 1.5696037353022456e-12
+    },
+    {
+      "feature": "BaseC6R3Wedge",
+      "result_edge": 1168,
+      "angle_deg": 8.799203310936411e-13
+    },
+    {
+      "feature": "BaseC6R4Wedge",
+      "result_edge": 944,
+      "angle_deg": 2.198558423561656e-13
+    },
+    {
+      "feature": "BaseBridgeWedgeTrial",
+      "result_edge": 1109,
+      "angle_deg": 9.54166404439055e-15
+    }
+  ],
+  "preserved_round_faces": 12,
+  "assembly_intersections_mm3": {
+    "WristBody": 0.0,
+    "ThumbBody": 0.0
+  },
+  "bop_checked": true,
+  "single_closed_solid": true,
+  "mesh_closed": true,
+  "mesh_self_intersections": false,
+  "wrist_modified": false,
+  "thumb_modified": false,
+  "sliced": false
+}
