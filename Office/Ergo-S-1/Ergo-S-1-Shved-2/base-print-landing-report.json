@@ -1,0 +1,52 @@
+{
+  "source": "BaseC1R4Wedge",
+  "feature": "BasePrintLanding",
+  "source_face": 82,
+  "landing_face": 82,
+  "plane_normal": [
+    -0.9999010639432488,
+    0.014061528085155404,
+    0.00036844683371453825
+  ],
+  "plane_offset": -8.733705209447631,
+  "reference_socket": "Socket_C4_R3",
+  "rotation_deg": 0.8059693183093435,
+  "edge_plane_angle_deg": 1.547181446000014e-16,
+  "maximum_outward_growth_mm": 1.7353980537399298,
+  "added_volume_mm3": 320.8870723989676,
+  "removed_volume_mm3": 0.0,
+  "modified_faces": [
+    36,
+    38,
+    40,
+    80,
+    82,
+    98,
+    137,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151
+  ],
+  "result_faces": 614,
+  "result_volume_mm3": 26855.446014897487,
+  "assembly_intersections_mm3": {
+    "WristBody": 0.0,
+    "ThumbBody": 0.0
+  },
+  "bop_checked": true,
+  "single_closed_solid": true,
+  "mesh_closed": true,
+  "mesh_self_intersections": false,
+  "wrist_modified": false,
+  "thumb_modified": false,
+  "sliced": false
+}
