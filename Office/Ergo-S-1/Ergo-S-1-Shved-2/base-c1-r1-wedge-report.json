@@ -1,0 +1,21 @@
+{
+  "target": "C1_R1",
+  "reference": "C4_R3",
+  "source_name": "BaseC1RightRims",
+  "feature_name": "BaseC1R1Wedge",
+  "source_faces": 615,
+  "source_area": 25349.307919509938,
+  "result_faces": 615,
+  "new_face": 288,
+  "new_edge": 572,
+  "projection_angle_deg": 3.134763874432299e-14,
+  "maximum_upper_contour_cut_mm": 1.7369814285117053,
+  "maximum_cut_mm": 2.542216101697343,
+  "removed_material_mm3": 52.46448903174678,
+  "through_actual_stock": true,
+  "bop_checked": true,
+  "single_closed_solid": true,
+  "mesh_closed": true,
+  "mesh_self_intersections": false,
+  "sliced": false
+}
