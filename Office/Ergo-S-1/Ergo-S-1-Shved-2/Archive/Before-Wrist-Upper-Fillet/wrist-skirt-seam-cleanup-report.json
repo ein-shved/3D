@@ -1,0 +1,85 @@
+{
+  "source": {
+    "faces": 103,
+    "area": 28837.172616167332,
+    "volume": 55356.931277251344
+  },
+  "result": {
+    "faces": 91,
+    "area": 28837.927940564055,
+    "volume": 55364.80472544574
+  },
+  "removed_artifact_faces": [
+    77,
+    78,
+    80,
+    85
+  ],
+  "joined_source_groups": [
+    [
+      42,
+      41,
+      68
+    ],
+    [
+      43,
+      76,
+      67,
+      78,
+      77
+    ],
+    [
+      11,
+      44,
+      66
+    ],
+    [
+      45,
+      79,
+      65,
+      80,
+      85
+    ]
+  ],
+  "joined_band_faces": [
+    62,
+    61,
+    60,
+    59
+  ],
+  "source_edges": 247,
+  "result_edges": 223,
+  "source_vertices": 158,
+  "result_vertices": 146,
+  "redundant_points_removed_after_band_join": 5,
+  "green_plane": {
+    "face": 32,
+    "surface": "Plane",
+    "maximum_datum_error_mm": 5.900885335918815e-11
+  },
+  "single_closed_solid": true,
+  "bop_checked": true,
+  "mesh_closed": true,
+  "mesh_self_intersections": false,
+  "sliced": false,
+  "reference_mesh_volume_mm3": 55417.58984375,
+  "result_mesh_volume_mm3": 55418.4375,
+  "mesh_volume_change_mm3": 0.84765625,
+  "kernel_output": "maximum_curve_fit_error_mm=0.00474362\n",
+  "join_continuity": "C1",
+  "knot_removal_tolerances_mm": [
+    0.001,
+    0.0001
+  ],
+  "sampled_track_change_mm": 0.0003586991510758061,
+  "audited_skirt_faces": [
+    62,
+    61,
+    60,
+    59,
+    32,
+    31
+  ],
+  "remaining_redundant_points": [],
+  "native_upper_rim_curve_error_mm": 0.0
+}
