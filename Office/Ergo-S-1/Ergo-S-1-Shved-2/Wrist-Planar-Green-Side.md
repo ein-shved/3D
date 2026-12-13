@@ -1,8 +1,15 @@
 # Плоская боковина в зелёной плоскости
 
-Текущая операция `WristBody` — `WristPlanarGreenSide`, источник —
+Операция плоских граней — `WristPlanarGreenSide`, источник —
 `WristSkirtChamfers`. Предыдущее состояние сохранено в истории и отдельно
 в `Archive/Before-Planar-Green-Side`.
+
+Текущая операция `WristBody` — `WristPlanarSideRefine`: штатное
+`removeSplitter()` объединило эти четыре плоские грани в одну и удалило
+Edge238, Edge249, Edge250. Edge204 на стыке фаски сохранено.
+Построение и применение — `wrist_planar_side_refine.py`, отчёт —
+`wrist-planar-side-refine-report.json`. Повторное применение плоских граней
+автоматически возвращает и эту операцию.
 
 Face92, Face104, Face105 и Face106 заменены аналитическими поверхностями
 `Part.Plane` в плоскости `WristSideTangentPlane`. Их кривые границ

@@ -178,4 +178,7 @@ def apply_cached(doc, root):
         for old in body.Group:
             old.Visibility = old == obj
         body.Visibility = True
+    if doc.getObject('WristPlanarSideRefine') is not None:
+        from wrist_planar_side_refine import apply_cached as apply_side_refine
+        apply_side_refine(doc, root)
     return report
