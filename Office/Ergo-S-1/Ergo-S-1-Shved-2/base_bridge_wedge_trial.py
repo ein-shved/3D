@@ -121,4 +121,7 @@ def apply_cached(doc, root, target=TARGET, source_name='BaseExtraWristBolt',
             view.ShapeAppearance=appearance
             for key,value in settings.items():setattr(view,key,value)
         for old in body.Group:old.Visibility=old==obj
+    if feature_name=='BaseBridgeWedgeTrial' and doc.getObject('BaseC1RightRims') is not None:
+        from base_c1_right_rims import apply_cached as apply_c1_rims
+        apply_c1_rims(doc,root)
     return report
