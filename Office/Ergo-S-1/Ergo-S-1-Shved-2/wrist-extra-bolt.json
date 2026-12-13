@@ -1,0 +1,17 @@
+{
+  "base_source": "BaseWristLocators",
+  "wrist_source": "WristContactPadTrim",
+  "center": [60.78382330768126, 72.68883888961757, 21.547710199777878],
+  "normal": [-0.20528936256234606, 0.4425187944967154, 0.8729452412012563],
+  "clearance_diameter": 4.5,
+  "contact_diameter": 10.8,
+  "assembly_gap": 0.3,
+  "embed": 0.05,
+  "cone_radius": 4.3,
+  "cone_height": 1.0,
+  "radial_clearance": 0.2,
+  "tip_clearance": 0.25,
+  "insert_recipe": "wrist-insert-seats.json",
+  "selected_face": "WristContactPadTrim.Face14",
+  "selected_point": [60.72223663330078, 72.82159423828125, 21.809593200683594]
+}

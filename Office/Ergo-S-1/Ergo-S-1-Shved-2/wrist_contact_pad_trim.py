@@ -101,4 +101,7 @@ def apply_cached(doc, root):
         for old in body.Group:
             old.Visibility = old == obj
         body.Visibility = True
+    if doc.getObject('WristExtraBoltSeat') is not None:
+        from wrist_extra_bolt import apply_cached as apply_extra_bolt
+        apply_extra_bolt(doc, root)
     return report
