@@ -1,0 +1,29 @@
+{
+  "target": "C1_R1",
+  "reference": "C4_R3",
+  "source_faces": 619,
+  "source_area": 25326.71411634749,
+  "result_faces": 619,
+  "new_face_45": 360,
+  "new_top_edge": 585,
+  "projection_angle_deg": 8.753556475881503e-14,
+  "overhang_angle_deg": 45.0,
+  "normal_45": [
+    -0.8722822654042381,
+    -0.332827300593876,
+    0.35825917635232163
+  ],
+  "anchor": [
+    33.68243808935786,
+    166.89068709554556,
+    8.137417229136446
+  ],
+  "removed_ledge_face": 361,
+  "upper_edge_preserved": true,
+  "removed_additional_mm3": 1.0383324359936523,
+  "bop_checked": true,
+  "single_closed_solid": true,
+  "mesh_closed": true,
+  "mesh_self_intersections": false,
+  "sliced": false
+}
