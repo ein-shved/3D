@@ -1,26 +1,45 @@
 {
   "target": "C1_R1",
   "reference": "C4_R3",
-  "source_faces": 619,
-  "source_area": 25326.71411634749,
-  "result_faces": 619,
-  "new_face_45": 360,
-  "new_top_edge": 585,
-  "projection_angle_deg": 8.753556475881503e-14,
-  "overhang_angle_deg": 45.0,
-  "normal_45": [
-    -0.8722822654042381,
-    -0.332827300593876,
-    0.35825917635232163
+  "source_name": "BaseBridgeWedgeTrial",
+  "source_faces": 617,
+  "source_area": 25341.100561680618,
+  "result_faces": 620,
+  "front_face": 293,
+  "rear_face": 298,
+  "front_top_edges": [
+    587
   ],
-  "anchor": [
-    33.68243808935786,
-    166.89068709554556,
-    8.137417229136446
+  "rear_top_edges": [
+    591
   ],
-  "removed_ledge_face": 361,
-  "upper_edge_preserved": true,
-  "removed_additional_mm3": 1.0383324359936523,
+  "common_edge": 739,
+  "normal_front": [
+    0.9485859731492977,
+    -0.02162326753107475,
+    0.3157801226259806
+  ],
+  "normal_rear": [
+    -0.7631184636943024,
+    0.6389556641792132,
+    0.09688069767579172
+  ],
+  "front_anchor": [
+    31.416399530195555,
+    174.19215402382667,
+    15.444444490409829
+  ],
+  "rear_anchor": [
+    31.629142493305018,
+    161.97098246962472,
+    8.618193229694892
+  ],
+  "front_angle_deg": 4.969616689786746e-17,
+  "rear_angle_deg": 45.00000000000001,
+  "projection_angle_deg": 0,
+  "removed_mm3": 45.894399366552534,
+  "direction_convention": "front=toward fingertips, rear=toward wrist",
+  "no_added_material": true,
   "bop_checked": true,
   "single_closed_solid": true,
   "mesh_closed": true,
