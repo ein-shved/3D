@@ -287,4 +287,7 @@ def apply_cached(doc, root):
         for old in body.Group:
             old.Visibility = old == obj
         body.Visibility = True
+    if doc.getObject('WristSkirtChamfers') is not None:
+        from wrist_skirt_chamfers import apply_cached as apply_chamfers
+        apply_chamfers(doc, root)
     return report
