@@ -129,12 +129,14 @@ def apply_cached(doc, root, target=TARGET, source_name='BaseExtraWristBolt',
         obj = body.newObject('PartDesign::Feature',feature_name)
     obj.Shape,obj.Label = shape,'Проба — клиновидный срез '+target+' по направлению C4'
     for prop,kind,value in [('Source','App::PropertyLink',source),
-            ('TargetSocket','App::PropertyLink',doc.getObject('Socket_'+target)),
-            ('ReferenceSocket','App::PropertyLink',doc.getObject('Socket_'+reference)),
+            ('TargetSocket','App::PropertyLinkGlobal',doc.getObject('Socket_'+target)),
+            ('ReferenceSocket','App::PropertyLinkGlobal',doc.getObject('Socket_'+reference)),
             ('ProjectionAngle','App::PropertyAngle',report['projection_angle_deg']),
             ('ThroughActualStock','App::PropertyBool',report.get('through_actual_stock',False)),
             ('Prismatic','App::PropertyBool',report.get('prismatic',False)),
             ('BOPChecked','App::PropertyBool',True)]:
+        if prop in obj.PropertiesList and kind=='App::PropertyLinkGlobal' and obj.getTypeIdOfProperty(prop)!=kind:
+            obj.removeProperty(prop)
         if prop not in obj.PropertiesList:obj.addProperty(kind,prop,'Wedge trial')
         setattr(obj,prop,value)
         obj.setEditorMode(prop,1)

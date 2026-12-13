@@ -43,7 +43,9 @@ def rebuild_cache(root,doc):
                                   if inv.multVec(v.Point).z<=-1.5+1e-5)
         assert candidates
         side=1 if slope>0 else -1
-        anchor=max(candidates,key=lambda q:(side*q.y,-q.z))
+        lower=[q for q in candidates if abs(q.z+3)<1e-5]
+        assert lower,key
+        anchor=max(lower,key=lambda q:(side*q.y,-q.z))
         kw=parameters(row,source_name)
         cut=trial.rebuild_cache(root,doc,through_stock=True,prismatic=True,
                                 anchor_local=tuple(anchor),**kw)
