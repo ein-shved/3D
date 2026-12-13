@@ -152,4 +152,7 @@ def apply_cached(doc, root):
                 view.ShapeAppearance=appearance
                 for key,value in settings.items():setattr(view,key,value)
             for old in body.Group:old.Visibility=old==obj
+    if doc.getObject('BaseBridgeWedgeTrial') is not None:
+        from base_bridge_wedge_trial import apply_cached as apply_trial
+        apply_trial(doc, root)
     return report
