@@ -1,0 +1,23 @@
+{
+  "source_faces": 92,
+  "source_area": 28794.470613841062,
+  "result_faces": 91,
+  "mount": "ThumbOuter",
+  "old_contact_diameter_mm": 10.0,
+  "contact_diameter_mm": 9.6,
+  "taper_angle_deg": 45,
+  "removed_material_mm3": 1.908406297430373,
+  "minimum_contact_ring_width_mm": 1.8299999999999996,
+  "preserved_source_faces": [
+    8,
+    9,
+    10,
+    92
+  ],
+  "bop_checked": true,
+  "single_closed_solid": true,
+  "mesh_closed": true,
+  "mesh_self_intersections": false,
+  "kernel_output": "maximum_curve_fit_error_mm=0.00349504\nmaximum_green_vertex_move_mm=4.88498e-15\n",
+  "sliced": false
+}
