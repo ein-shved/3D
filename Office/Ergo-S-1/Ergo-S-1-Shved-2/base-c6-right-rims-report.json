@@ -703,5 +703,58 @@
   "single_closed_solid": true,
   "mesh_closed": true,
   "mesh_self_intersections": false,
-  "sliced": false
+  "sliced": false,
+  "rim_measurements": [
+    {
+      "socket": "C6_R1",
+      "z": 0,
+      "edge": 949,
+      "width_mm": 3.000000000000219
+    },
+    {
+      "socket": "C6_R1",
+      "z": -3,
+      "edge": 951,
+      "width_mm": 3.000000000000044
+    },
+    {
+      "socket": "C6_R2",
+      "z": 0,
+      "edge": 960,
+      "width_mm": 3.000000000000283
+    },
+    {
+      "socket": "C6_R2",
+      "z": -3,
+      "edge": 953,
+      "width_mm": 3.000000000000146
+    },
+    {
+      "socket": "C6_R3",
+      "z": 0,
+      "edge": 958,
+      "width_mm": 2.9999999999999636
+    },
+    {
+      "socket": "C6_R3",
+      "z": -3,
+      "edge": 955,
+      "width_mm": 2.9999999999997224
+    },
+    {
+      "socket": "C6_R4",
+      "z": 0,
+      "edge": 785,
+      "width_mm": 2.9999999999999036
+    },
+    {
+      "socket": "C6_R4",
+      "z": -3,
+      "edge": 774,
+      "width_mm": 3.000000000000145
+    }
+  ],
+  "print_landing_face": 108,
+  "print_landing_preserved": true,
+  "c6_wedges_applied": false
 }
