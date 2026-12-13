@@ -68,11 +68,11 @@ def rebuild_cache(root):
         # Reverse the complete contact arrangement, not just the pin. The
         # reversed stop grows from the wrist underside down to the panel top.
         axis = -n if reversed_pair else n
-        root = c+n*gap if reversed_pair else c
+        stop_root = c+n*gap if reversed_pair else c
         contact = c if reversed_pair else c+n*gap
         # Both root and locating cone have 45 degree slopes. Only the small
         # annular stop at the existing wrist contact plane is flat.
-        stop = taper(root-axis*embed, axis, d, p['stop_radius']+gap+embed,
+        stop = taper(stop_root-axis*embed, axis, d, p['stop_radius']+gap+embed,
                      p['stop_radius'], gap+embed, half)
         cone = Part.makeCone(r, r-height, height, contact, axis)
         male = stop.fuse(cone).removeSplitter()
