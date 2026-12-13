@@ -132,14 +132,15 @@
     "WristBody": 0.0,
     "ThumbBody": 0.0
   },
-  "repaired_face_candidates": [
-    614
-  ],
   "bop_checked": true,
   "single_closed_solid": true,
   "mesh_closed": true,
   "mesh_self_intersections": false,
   "wrist_modified": false,
   "thumb_modified": false,
-  "sliced": false
+  "sliced": false,
+  "restored_faces": [
+    608,
+    85
+  ]
 }
