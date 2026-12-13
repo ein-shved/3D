@@ -1,0 +1,82 @@
+{
+  "parameters": {
+    "base_source": "BaseWristLocators",
+    "wrist_source": "WristContactPadTrim",
+    "center": [
+      60.78382330768126,
+      72.68883888961757,
+      21.547710199777878
+    ],
+    "normal": [
+      -0.20528936256234606,
+      0.4425187944967154,
+      0.8729452412012563
+    ],
+    "clearance_diameter": 4.5,
+    "contact_diameter": 10.8,
+    "assembly_gap": 0.3,
+    "embed": 0.05,
+    "cone_radius": 4.3,
+    "cone_height": 1.0,
+    "radial_clearance": 0.2,
+    "tip_clearance": 0.25,
+    "insert_recipe": "wrist-insert-seats.json",
+    "selected_face": "WristContactPadTrim.Face14",
+    "selected_point": [
+      60.72223663330078,
+      72.82159423828125,
+      21.809593200683594
+    ]
+  },
+  "insert": {
+    "part": "McMaster 94180A351 / M4 x 0.7",
+    "equivalent": "Stanley Dodge Ultrasert II 6075-4BR047",
+    "length": 4.7,
+    "body_diameter": 6.35,
+    "manufacturer_minimum_hole_depth": 5.47,
+    "manufacturer_minimum_boss_diameter": 12.7,
+    "source": "https://www.stanleyengineeredfastening.com/-/media/Web/SEF/Resources/Docs/Dodge/Dodge_Catalog_rev-F.pdf#page=14"
+  },
+  "results": {
+    "Body": {
+      "faces": 618,
+      "area": 25350.114773418554,
+      "bop_checked": true,
+      "single_closed_solid": true,
+      "mesh_closed": true,
+      "mesh_self_intersections": false
+    },
+    "WristBody": {
+      "faces": 98,
+      "area": 28912.505670096783,
+      "bop_checked": true,
+      "single_closed_solid": true,
+      "mesh_closed": true,
+      "mesh_self_intersections": false
+    }
+  },
+  "sources": {
+    "Body": {
+      "faces": 615,
+      "area": 25315.484925108805
+    },
+    "WristBody": {
+      "faces": 91,
+      "area": 28794.100848016013
+    }
+  },
+  "seat_origin": [
+    60.527211604478325,
+    73.24198738273847,
+    22.63889175127945
+  ],
+  "seat_depth_mm": 5.7,
+  "minimum_cone_tip_wall_mm": 1.0499999999999998,
+  "flat_stop_width_mm": 0.9000000000000004,
+  "support_and_locator_slope_deg": 45,
+  "sliced": false,
+  "minimum_material_around_nominal_seat_mm": 2.732654387221327,
+  "minimum_roof_above_seat_over_insert_od_mm": 5.130333075298311,
+  "new_locator_intersection_mm3": 0.0,
+  "clearance_hole_residual_mm3": 0.0
+}
