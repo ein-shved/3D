@@ -1,0 +1,37 @@
+{
+  "layers": 678,
+  "bridge_extrusion_segments": 333,
+  "longest_bridge_infill_line_mm": 18.09600533266942,
+  "bridge_z_range_mm": [
+    13.6,
+    122.8
+  ],
+  "longest_lines": [
+    {
+      "length_mm": 18.09600533266942,
+      "z_mm": 80.4
+    },
+    {
+      "length_mm": 18.079508676952475,
+      "z_mm": 101.4
+    },
+    {
+      "length_mm": 17.629864917236322,
+      "z_mm": 59.8
+    },
+    {
+      "length_mm": 17.613005904728475,
+      "z_mm": 59.2
+    },
+    {
+      "length_mm": 17.60845799608812,
+      "z_mm": 59.0
+    }
+  ],
+  "estimated_time": "2h 37m 27s",
+  "filament_m": 10.77632,
+  "filament_cm3": 25.92,
+  "supports": false,
+  "brim_mm": 20,
+  "note": "Bridge line length includes anchoring; not a measured unsupported span."
+}
