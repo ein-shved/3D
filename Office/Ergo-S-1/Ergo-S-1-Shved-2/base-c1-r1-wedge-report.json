@@ -6,16 +6,31 @@
   "source_faces": 615,
   "source_area": 25349.307919509938,
   "result_faces": 615,
-  "new_face": 288,
-  "new_edge": 572,
-  "projection_angle_deg": 3.134763874432299e-14,
-  "maximum_upper_contour_cut_mm": 1.7369814285117053,
-  "maximum_cut_mm": 2.542216101697343,
-  "removed_material_mm3": 52.46448903174678,
+  "new_face": 285,
+  "new_edge": 575,
+  "projection_angle_deg": 2.919944050546519e-13,
+  "maximum_upper_contour_cut_mm": 1.7369814285116485,
+  "maximum_cut_mm": 1.9185866472065571,
+  "removed_material_mm3": 38.49011685227015,
   "through_actual_stock": true,
+  "prismatic": true,
+  "cut_normal_world": [
+    0.986266771882492,
+    0.07643932152752918,
+    0.14640657363964002
+  ],
+  "cut_normal_socket": [
+    0.9923910388435345,
+    0.12312605744947118,
+    2.7755575615628914e-17
+  ],
+  "angle_to_socket_plane_deg": 90.0,
   "bop_checked": true,
   "single_closed_solid": true,
   "mesh_closed": true,
   "mesh_self_intersections": false,
-  "sliced": false
+  "sliced": false,
+  "front_bottom_measurement_vertex": 344,
+  "front_bottom_measurement_edge": 565,
+  "front_bottom_rim_mm": 2.100000000000008
 }
