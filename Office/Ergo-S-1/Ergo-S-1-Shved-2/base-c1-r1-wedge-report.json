@@ -34,17 +34,5 @@
   "single_closed_solid": true,
   "mesh_closed": true,
   "mesh_self_intersections": false,
-  "sliced": false,
-  "from_bottom": true,
-  "front_bottom_measurement_vertex": 343,
-  "front_bottom_measurement_edge": 563,
-  "front_bottom_rim_mm": 2.200000000000003,
-  "lower_anchor_preserved": true,
-  "preserved_c3_trial_edge": 1129,
-  "upper_frame_closed": true,
-  "assembly_intersections_mm3": {
-    "WristBody": 0.0,
-    "ThumbBody": 0.0
-  },
-  "minimum_nominal_lower_rear_rim_mm": 0.090808265378719
+  "sliced": false
 }
