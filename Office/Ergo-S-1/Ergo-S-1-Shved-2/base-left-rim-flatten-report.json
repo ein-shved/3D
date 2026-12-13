@@ -3,7 +3,7 @@
   "source_faces": 617,
   "source_area": 25638.61502546353,
   "result_faces": 615,
-  "result_volume_mm3": 26921.034979697448,
+  "result_volume_mm3": 26921.03497968847,
   "merged_source_faces": [
     608,
     615,
@@ -23,7 +23,7 @@
     1.9608199630223107
   ],
   "maximum_shave_mm": 0.12456291924532792,
-  "removed_volume_mm3": 1.985874529906141,
+  "removed_volume_mm3": 1.9858745388846728,
   "preserved_bridge_edges": [
     {
       "feature": "BaseC1R1Wedge",
