@@ -24,10 +24,13 @@ def rebuild_cache(root, doc):
     assert (old_normal-App.Vector(-1, 0, 0)).Length < 1e-8
     reference = doc.Socket_C4_R3.Placement
     direction = reference.Rotation.multVec(App.Vector(0, 1, 0))
-    normal = old_normal-direction*old_normal.dot(direction)
+    depth_direction = reference.Rotation.multVec(App.Vector(0, 0, 1))
+    # All bridge-edge directions have zero local X in C4-R3. The landing
+    # must contain BOTH local Y and Z, rather than only the reference edge.
+    normal = reference.Rotation.multVec(App.Vector(-1, 0, 0))
     normal.normalize()
-    # The least rotation that contains C4's edge direction. Put the plane
-    # outside every old boundary point, so no existing stock is shaved off.
+    # Put the plane outside every old boundary point, so no original stock
+    # is shaved off. Rebuild the previous landing feature from its source.
     samples = [p for e in landing.Edges for p in e.discretize(Number=101)]
     offset = max(normal.dot(p) for p in samples)
     plane = Part.Plane(normal*offset, normal)
@@ -53,7 +56,19 @@ def rebuild_cache(root, doc):
         if isinstance(edge.Curve, Part.Line):
             a, b = [v.Point for v in edge.Vertexes]
             vec = b-a
-            hit = a+vec*((offset-normal.dot(a))/normal.dot(vec))
+            neighbors = [f for f in faces if any(e.isSame(edge) for e in f.Edges)]
+            assert len(neighbors) == 2
+            na, nb = [f.normalAt(0, 0) for f in neighbors]
+            coplanar = (all(isinstance(f.Surface, Part.Plane) for f in neighbors)
+                        and abs(abs(na.dot(nb))-1) < 1e-10)
+            if coplanar:
+                # This transverse edge is only a seam within one plane.
+                # Extending its old direction can overshoot the new border;
+                # move its endpoint within the same supporting plane instead.
+                travel = normal-na*normal.dot(na)
+                hit = point+travel*((offset-normal.dot(point))/normal.dot(travel))
+            else:
+                hit = a+vec*((offset-normal.dot(a))/normal.dot(vec))
         else:
             curve = extended_curves[edge.hashCode()]
             hits, segments = curve.intersectCS(plane)
@@ -139,12 +154,28 @@ def rebuild_cache(root, doc):
                        and abs(abs(f.normalAt(0, 0).dot(normal))-1) < 1e-10
                        and abs(normal.dot(f.CenterOfMass)-offset) < 1e-6]
     assert len(landing_matches) == 1
+    checked_edges = []
+    for edge_index in [944, 154, 467, 710, 131, 402, 470, 588, 571, 579]:
+        edge = edges[edge_index-1]
+        vector = edge.Vertexes[1].Point-edge.Vertexes[0].Point
+        vector.normalize()
+        angle = math.degrees(math.asin(min(1, abs(normal.dot(vector)))))
+        assert angle < 1e-8, (edge_index, angle)
+        matches = [i for i, e in enumerate(result.Edges, 1)
+                   if abs(e.Length-edge.Length) < 1e-7
+                   and (e.CenterOfMass-edge.CenterOfMass).Length < 1e-7]
+        assert len(matches) == 1, (edge_index, matches)
+        checked_edges.append(dict(source_edge=edge_index,
+                                  result_edge=matches[0], angle_deg=angle))
     report = dict(source=SOURCE, feature=FEATURE, source_face=82,
                   landing_face=landing_matches[0],
                   plane_normal=tuple(normal), plane_offset=offset,
                   reference_socket='Socket_C4_R3',
+                  alignment='parallel to the full right-wall plane of C4-R3',
                   rotation_deg=math.degrees(old_normal.getAngle(normal)),
                   edge_plane_angle_deg=math.degrees(math.asin(min(1, abs(normal.dot(direction))))),
+                  depth_direction_plane_angle_deg=math.degrees(math.asin(min(1, abs(normal.dot(depth_direction))))),
+                  checked_bridge_edges=checked_edges,
                   maximum_outward_growth_mm=max(old_normal.dot(moved[k]-p)
                                                 for k, p in selected_vertices.items()),
                   added_volume_mm3=result.Volume-source.Volume,
