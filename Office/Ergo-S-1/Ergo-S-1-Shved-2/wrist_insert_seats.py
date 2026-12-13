@@ -171,5 +171,6 @@ def apply_cached(doc, root):
                 view.Deviation = style.Deviation
             source.Visibility = False
             obj.Visibility = True
+            body.Visibility = True
         source = obj
     return report
