@@ -33,7 +33,7 @@ def rebuild_cache(root):
     root = Path(root)
     recipe = json.loads((root/'wrist-insert-seats.json').read_text())
     p = recipe['parameters']
-    baseline = root/recipe['baseline']
+    baseline = root/recipe.get('source_cache', recipe['baseline'])
     source = Part.read(str(baseline/'WristBody.brep'))
     panels = {name: Part.read(str(baseline/(name+'.brep')))
               for name in ['Body', 'ThumbBody']}

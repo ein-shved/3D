@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "baseline": "Archive/Before-Wrist-Alignment-Guides",
   "parameters": {
     "assembly_gap": 0.3,
@@ -42,7 +42,8 @@
       "edge_clearance_mm": 5.041953008543649,
       "name": "BasePrimary",
       "panel": "Body",
-      "slot": false
+      "slot": false,
+      "male_part": "Body"
     },
     {
       "uv": [
@@ -74,7 +75,8 @@
       "edge_clearance_mm": 5.710938729099473,
       "name": "BaseSecondary",
       "panel": "Body",
-      "slot": true
+      "slot": true,
+      "male_part": "Body"
     },
     {
       "uv": [
@@ -106,7 +108,8 @@
       "edge_clearance_mm": 5.506779438642015,
       "name": "ThumbPrimary",
       "panel": "ThumbBody",
-      "slot": false
+      "slot": false,
+      "male_part": "WristBody"
     },
     {
       "uv": [
@@ -138,7 +141,8 @@
       "edge_clearance_mm": 5.425534877198253,
       "name": "ThumbSecondary",
       "panel": "ThumbBody",
-      "slot": true
+      "slot": true,
+      "male_part": "WristBody"
     }
   ],
   "reserved_mounts": [

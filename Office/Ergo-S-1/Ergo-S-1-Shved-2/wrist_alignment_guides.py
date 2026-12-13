@@ -47,8 +47,9 @@ def rebuild_cache(root):
     p = recipe['parameters']
     source = {name: Part.read(str(root/recipe['baseline']/(name+'.brep')))
               for name in SOURCES}
-    additions = {'Body': [], 'ThumbBody': []}
-    tools, records = [], []
+    additions = {name: [] for name in SOURCES}
+    tools = {name: [] for name in SOURCES}
+    records = []
     gap, embed = p['assembly_gap'], p['embed']
     r, height = p['cone_radius'], p['cone_height']
     assert 0 < height < r and p['stop_radius'] > r+p['radial_clearance']
@@ -61,38 +62,53 @@ def rebuild_cache(root):
         d -= n*d.dot(n)
         d.normalize()
         half = p['slot_half_length'] if locator['slot'] else 0
+        reversed_pair = locator.get('male_part', locator['panel']) == 'WristBody'
+        male_part = 'WristBody' if reversed_pair else locator['panel']
+        female_part = locator['panel'] if reversed_pair else 'WristBody'
+        # Reverse the complete contact arrangement, not just the pin. The
+        # reversed stop grows from the wrist underside down to the panel top.
+        axis = -n if reversed_pair else n
+        root = c+n*gap if reversed_pair else c
+        contact = c if reversed_pair else c+n*gap
         # Both root and locating cone have 45 degree slopes. Only the small
         # annular stop at the existing wrist contact plane is flat.
-        stop = taper(c-n*embed, n, d, p['stop_radius']+gap+embed,
+        stop = taper(root-axis*embed, axis, d, p['stop_radius']+gap+embed,
                      p['stop_radius'], gap+embed, half)
-        cone = Part.makeCone(r, r-height, height, c+n*gap, n)
+        cone = Part.makeCone(r, r-height, height, contact, axis)
         male = stop.fuse(cone).removeSplitter()
         mouth = r+p['radial_clearance']
         depth = height+p['tip_clearance']
-        cavity = taper(c+n*gap, n, d, mouth, mouth-depth, depth, half)
-        tool = taper(c+n*(gap-embed), n, d, mouth+embed,
+        cavity = taper(contact, axis, d, mouth, mouth-depth, depth, half)
+        tool = taper(contact-axis*embed, axis, d, mouth+embed,
                      mouth-depth, depth+embed, half)
         male.check(True)
         cavity.check(True)
-        assert abs(cavity.cut(source['WristBody']).Volume) < 1e-6
+        assert abs(cavity.cut(source[female_part]).Volume) < 1e-6
         # Exclude only the contact underside: the distance to every other
         # original face measures the remaining roof or side wall.
         outer = []
-        for face in source['WristBody'].Faces:
-            contact = (isinstance(face.Surface, Part.Plane)
+        for face in source[female_part].Faces:
+            contact_face = (isinstance(face.Surface, Part.Plane)
                        and abs(abs(face.normalAt(0, 0).dot(n))-1) < 1e-8
-                       and abs(n.dot(face.Vertexes[0].Point-c)-gap) < .001)
-            if not contact:
+                       and abs(n.dot(face.Vertexes[0].Point-contact)) < .001)
+            if not contact_face:
                 outer.append(face)
         wall = Part.makeCompound(outer).distToShape(cavity)[0]
         assert wall > 1.2, (locator['name'], wall)
-        additions[locator['panel']].append(male)
-        tools.append(tool)
-        records.append(dict(locator, slot_direction=list(d), minimum_wall_mm=wall))
+        additions[male_part].append(male)
+        tools[female_part].append(tool)
+        records.append(dict(locator, slot_direction=list(d), minimum_wall_mm=wall,
+                            male_part=male_part, female_part=female_part,
+                            pocket_depth_mm=depth))
     result = {}
-    for name, bosses in additions.items():
-        result[name] = source[name].fuse(bosses[0].multiFuse(bosses[1:])).removeSplitter()
-    result['WristBody'] = source['WristBody'].cut(tools[0].multiFuse(tools[1:])).removeSplitter()
+    for name in SOURCES:
+        shape = source[name]
+        bosses, cutters = additions[name], tools[name]
+        if bosses:
+            shape = shape.fuse(bosses[0].multiFuse(bosses[1:])).removeSplitter()
+        if cutters:
+            shape = shape.cut(cutters[0].multiFuse(cutters[1:])).removeSplitter()
+        result[name] = shape
     report = {'parameters': p, 'locators': records,
               'sources': {name: signature(s) for name, s in source.items()},
               'results': {}, 'intersections_mm3': {}}
@@ -102,8 +118,12 @@ def rebuild_cache(root):
         mesh = MeshPart.meshFromShape(Shape=shape, LinearDeflection=.08,
                                       AngularDeflection=.25, Relative=False)
         assert mesh.isSolid() and not mesh.hasSelfIntersections()
-        if name != 'WristBody':
+        if name != 'WristBody' and not tools[name]:
             assert abs(source[name].cut(shape).Volume) < 1e-5
+        if name != 'WristBody' and not additions[name]:
+            # A panel with reversed guides gains no material, preserving its
+            # original flat printing surface.
+            assert abs(shape.cut(source[name]).Volume) < 1e-5
         report['results'][name] = dict(signature(shape), bop_checked=True, closed=True,
                                        mesh_closed=True, mesh_self_intersections=False)
     for a, b in [('Body', 'ThumbBody'), ('Body', 'WristBody'), ('ThumbBody', 'WristBody')]:
@@ -111,11 +131,12 @@ def rebuild_cache(root):
         assert volume < 1e-5, (a, b, volume)
         report['intersections_mm3'][a+' / '+b] = volume
     removed = source['WristBody'].cut(result['WristBody'])
+    added = result['WristBody'].cut(source['WristBody'])
     report['reserved_insert_regions'] = {}
     for bolt in recipe.get('reserved_mounts', []):
         envelope = Part.makeCylinder(bolt['reserve_radius'], bolt['reserve_depth'],
                                       App.Vector(*bolt['center']), App.Vector(*bolt['normal']))
-        volume = abs(removed.common(envelope).Volume)
+        volume = abs(removed.common(envelope).Volume)+abs(added.common(envelope).Volume)
         assert volume < 1e-5
         report['reserved_insert_regions'][bolt['name']] = {
             'reserve_radius_mm': bolt['reserve_radius'],
@@ -156,13 +177,18 @@ def apply_cached(doc, root):
                 i = min(range(len(centers)), key=lambda j: (centers[j]-center).Length)
                 materials.append(old_materials[i] if len(old_materials) > 1 else old_materials[0])
         obj.Shape = shape
-        obj.Label = ('Кисть — ответные конические выборки' if name == 'WristBody'
-                     else ('Base' if name == 'Body' else 'Thumb')+' — конические направляющие')
+        pins_here = any(p['male_part'] == name for p in report['locators'])
+        pockets_here = any(p['female_part'] == name for p in report['locators'])
+        kind = ('направляющие и ответные выборки' if pins_here and pockets_here
+                else 'конические направляющие' if pins_here else 'ответные конические выборки')
+        obj.Label = ('Кисть' if name == 'WristBody' else 'Base' if name == 'Body' else 'Thumb')+' — '+kind
         props = [('Source', 'App::PropertyLink', source),
                  ('Recipe', 'App::PropertyString', 'wrist-alignment-guides.json'),
                  ('GuideHeight', 'App::PropertyLength', report['parameters']['cone_height']),
                  ('RadialClearance', 'App::PropertyLength', report['parameters']['radial_clearance']),
                  ('TipClearance', 'App::PropertyLength', report['parameters']['tip_clearance']),
+                 ('ReversedPanels', 'App::PropertyStringList',
+                  sorted({p['panel'] for p in report['locators'] if p['male_part'] == 'WristBody'})),
                  ('TaperAngle', 'App::PropertyAngle', 45),
                  ('BOPChecked', 'App::PropertyBool', True)]
         for prop, kind, value in props:
