@@ -145,7 +145,7 @@ def rebuild_cache(root,doc):
     return report
 
 
-def apply_cached(doc,root):
+def apply_cached(doc,root,cascade=True):
     root=Path(root)
     report=json.loads((root/'base-c1-right-rims-report.json').read_text())
     body,source=doc.Body,doc.getObject(report['parameters']['source'])
@@ -160,7 +160,7 @@ def apply_cached(doc,root):
                     for i in report['source_face_mapping']]
     obj=doc.getObject('BaseC1RightRims')
     if obj is None:obj=body.newObject('PartDesign::Feature','BaseC1RightRims')
-    obj.Shape,obj.Label=shape,'База — правая полка C1_R1 2,2 мм; остальные C1 2,1 мм'
+    obj.Shape,obj.Label=shape,'База — правые полки всего C1 2,2 мм, согласованные грани'
     for prop,kind,value in [('Source','App::PropertyLink',source),
             ('RightRimWidth','App::PropertyLength',report['parameters']['right_rim']),
             ('PreviousRightRimWidth','App::PropertyLength',report['parameters']['original_rim']),
@@ -174,7 +174,7 @@ def apply_cached(doc,root):
             view.ShapeAppearance=appearance
             for key,value in settings.items():setattr(view,key,value)
         for old in body.Group:old.Visibility=old==obj
-    if doc.getObject('BaseC1R1Wedge') is not None:
+    if cascade and doc.getObject('BaseC1R1Wedge') is not None:
         from base_c1_r1_wedge import apply_cached as apply_c1_wedge
         apply_c1_wedge(doc,root)
     return report
