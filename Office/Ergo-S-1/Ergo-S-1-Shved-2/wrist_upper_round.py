@@ -425,4 +425,7 @@ def apply_cached(doc, root):
         for old in body.Group:
             old.Visibility = old == obj
         body.Visibility = True
+    if doc.getObject('WristContactPadTrim') is not None:
+        from wrist_contact_pad_trim import apply_cached as apply_pad_trim
+        apply_pad_trim(doc, root)
     return report
