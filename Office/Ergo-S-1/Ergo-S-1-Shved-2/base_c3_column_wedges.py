@@ -25,13 +25,14 @@ def edge_match(shape, edge):
 
 
 def rebuild_column(root, doc, column, source_name, previous_report_name, rows,
-                   retained_rows=()):
-    """Shared C3/C5 construction, retaining the already validated source."""
+                   retained_rows=(), rim_width=1.2):
+    """Shared column construction, retaining the already validated source."""
     root = Path(root)
     initial_source = source_name
     stock = doc.getObject(initial_source).Shape
     previous = json.loads((root/previous_report_name).read_text())
-    landing = stock.Faces[previous['print_landing_face']-1]
+    previous_stock = doc.getObject(previous.get('final_feature', initial_source)).Shape
+    landing = previous_stock.Faces[previous['print_landing_face']-1]
     bed_normal = landing.normalAt(0, 0)
     ref_x = doc.Socket_C4_R3.Placement.Rotation.multVec(App.Vector(1, 0, 0))
     steps = [dict(socket='C%d_R%d' % (column, row), row=row, cut=False,
@@ -65,11 +66,12 @@ def rebuild_column(root, doc, column, source_name, previous_report_name, rows,
         vector.normalize()
         angle = math.degrees(math.asin(min(1, abs(bed_normal.dot(vector)))))
         assert angle < 1e-8
-        cut.update(lower_anchor_preserved=True, rim_before_cut_mm=1.2,
+        cut.update(lower_anchor_preserved=True, rim_before_cut_mm=rim_width,
                    anchor_end='front' if side > 0 else 'rear', print_plane_angle_deg=angle)
         (root/kw['report_name']).write_text(json.dumps(cut, indent=2)+'\n')
         steps.append(dict(socket='C%d_R%d' % (column, row), row=row, cut=True, parameters=kw,
                           anchor_local=tuple(anchor), maximum_cut_mm=cut['maximum_cut_mm'],
+                          rim_before_cut_mm=rim_width,
                           print_plane_angle_deg=angle))
         source_name = kw['feature_name']
         print('CUT C%d_R%d' % (column, row), cut['maximum_cut_mm'], 'angle', angle, flush=True)
@@ -80,7 +82,7 @@ def rebuild_column(root, doc, column, source_name, previous_report_name, rows,
     assert len(landing_matches) == 1
     preserved = []
     for entry in previous['preserved_bridge_edges']:
-        edge = stock.Edges[entry['result_edge']-1]
+        edge = previous_stock.Edges[entry['result_edge']-1]
         preserved.append(dict(source_edge=entry['result_edge'], result_edge=edge_match(final, edge)))
     for step in previous['steps']:
         if not step['cut']:
@@ -100,7 +102,8 @@ def rebuild_column(root, doc, column, source_name, previous_report_name, rows,
                      for name in ['WristBody', 'ThumbBody']}
     assert all(v < 1e-5 for v in intersections.values()), intersections
     assert abs(final.cut(stock).Volume) < 1e-5
-    report = dict(source=initial_source, reference='C4_R3', rims_widened=False, steps=steps,
+    report = dict(source=initial_source, reference='C4_R3', rims_widened=False,
+                  rim_before_cut_mm=rim_width, steps=steps,
                   final_feature=source_name, final_faces=len(final.Faces),
                   final_volume_mm3=final.Volume, print_landing_face=landing_matches[0],
                   original_c3_r1_edge=first_edge_index, preserved_bridge_edges=preserved,
@@ -128,7 +131,7 @@ def apply_cached(doc, root, column=3):
         for prop, kind, value in [
                 ('FromBottom', 'App::PropertyBool', True),
                 ('AnchorLocal', 'App::PropertyVector', App.Vector(*step['anchor_local'])),
-                ('RimBeforeCut', 'App::PropertyLength', 1.2),
+                ('RimBeforeCut', 'App::PropertyLength', step.get('rim_before_cut_mm', 1.2)),
                 ('PrintPlaneAngle', 'App::PropertyAngle', step['print_plane_angle_deg'])]:
             if prop not in obj.PropertiesList:
                 obj.addProperty(kind, prop, 'Wedge trial')
