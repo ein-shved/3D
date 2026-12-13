@@ -9,14 +9,17 @@ TARGET = 'C3_R1'
 REFERENCE = 'C4_R3'
 
 
-def rebuild_cache(root, doc):
+def rebuild_cache(root, doc, target=TARGET, source_name='BaseExtraWristBolt',
+                  feature_name='BaseBridgeWedgeTrial', reference=REFERENCE,
+                  cache_name='Base-Bridge-Wedge-Trial',
+                  report_name='base-bridge-wedge-trial-report.json'):
     import MeshPart
     root = Path(root)
-    source = doc.BaseExtraWristBolt.Shape
-    pose = doc.getObject('Socket_'+TARGET).Placement
+    source = doc.getObject(source_name).Shape
+    pose = doc.getObject('Socket_'+target).Placement
     inv = pose.inverse()
     x = pose.Rotation.multVec(App.Vector(1,0,0))
-    ref = doc.getObject('Socket_'+REFERENCE).Placement
+    ref = doc.getObject('Socket_'+reference).Placement
     m = ref.Rotation.multVec(App.Vector(1,0,0))
     original_faces = []
     for f in source.Faces:
@@ -63,7 +66,8 @@ def rebuild_cache(root, doc):
     ry = ref.Rotation.multVec(App.Vector(0,1,0))
     angle = math.degrees(math.atan2(projected.cross(ry).Length,abs(projected.dot(ry))))
     assert angle<1e-8
-    report = dict(target=TARGET,reference=REFERENCE,source_faces=len(source.Faces),
+    report = dict(target=target,reference=reference,source_name=source_name,
+        feature_name=feature_name,source_faces=len(source.Faces),
         source_area=source.Area,result_faces=len(result.Faces),new_face=face_id,
         new_edge=edge_id,projection_angle_deg=angle,
         maximum_upper_contour_cut_mm=max(inv.multVec(v.Point).x-7.3 for v in edge.Vertexes),
@@ -71,21 +75,24 @@ def rebuild_cache(root, doc):
         removed_material_mm3=source.Volume-result.Volume,
         bop_checked=True,single_closed_solid=True,mesh_closed=True,
         mesh_self_intersections=False,sliced=False)
-    refs = root/'Reference/Base-Bridge-Wedge-Trial'
+    refs = root/'Reference'/cache_name
     refs.mkdir(exist_ok=True)
-    result.exportBrep(str(refs/'BaseBridgeWedgeTrial.brep'))
+    result.exportBrep(str(refs/(feature_name+'.brep')))
     tool.exportBrep(str(refs/'Wedge.brep'))
-    (root/'base-bridge-wedge-trial-report.json').write_text(json.dumps(report,indent=2)+'\n')
+    (root/report_name).write_text(json.dumps(report,indent=2)+'\n')
     return report
 
 
-def apply_cached(doc, root):
+def apply_cached(doc, root, target=TARGET, source_name='BaseExtraWristBolt',
+                 feature_name='BaseBridgeWedgeTrial', reference=REFERENCE,
+                 cache_name='Base-Bridge-Wedge-Trial',
+                 report_name='base-bridge-wedge-trial-report.json'):
     root = Path(root)
-    report = json.loads((root/'base-bridge-wedge-trial-report.json').read_text())
-    body, source = doc.Body,doc.BaseExtraWristBolt
+    report = json.loads((root/report_name).read_text())
+    body, source = doc.Body,doc.getObject(source_name)
     assert len(source.Shape.Faces)==report['source_faces']
     assert abs(source.Shape.Area-report['source_area'])<.002
-    shape = Part.read(str(root/'Reference/Base-Bridge-Wedge-Trial/BaseBridgeWedgeTrial.brep'))
+    shape = Part.read(str(root/'Reference'/cache_name/(feature_name+'.brep')))
     if App.GuiUp:
         settings = {k:getattr(body.ViewObject,k) for k in
             ['LineColor','LineWidth','Transparency','Deviation','PointSize']}
@@ -94,13 +101,13 @@ def apply_cached(doc, root):
         appearance = [materials[min(range(len(centers)),key=lambda j:
             (centers[j]-f.CenterOfMass).Length)] if len(materials)>1 else materials[0]
             for f in shape.Faces]
-    obj = doc.getObject('BaseBridgeWedgeTrial')
+    obj = doc.getObject(feature_name)
     if obj is None:
-        obj = body.newObject('PartDesign::Feature','BaseBridgeWedgeTrial')
-    obj.Shape,obj.Label = shape,'Проба — клиновидный срез C3_R1 по направлению C4'
+        obj = body.newObject('PartDesign::Feature',feature_name)
+    obj.Shape,obj.Label = shape,'Проба — клиновидный срез '+target+' по направлению C4'
     for prop,kind,value in [('Source','App::PropertyLink',source),
-            ('TargetSocket','App::PropertyLink',doc.getObject('Socket_'+TARGET)),
-            ('ReferenceSocket','App::PropertyLink',doc.getObject('Socket_'+REFERENCE)),
+            ('TargetSocket','App::PropertyLink',doc.getObject('Socket_'+target)),
+            ('ReferenceSocket','App::PropertyLink',doc.getObject('Socket_'+reference)),
             ('ProjectionAngle','App::PropertyAngle',report['projection_angle_deg']),
             ('BOPChecked','App::PropertyBool',True)]:
         if prop not in obj.PropertiesList:obj.addProperty(kind,prop,'Wedge trial')
@@ -114,4 +121,7 @@ def apply_cached(doc, root):
             view.ShapeAppearance=appearance
             for key,value in settings.items():setattr(view,key,value)
         for old in body.Group:old.Visibility=old==obj
+    if feature_name=='BaseBridgeWedgeTrial' and doc.getObject('BaseC1R1Wedge') is not None:
+        from base_c1_r1_wedge import apply_cached as apply_c1
+        apply_c1(doc,root)
     return report
