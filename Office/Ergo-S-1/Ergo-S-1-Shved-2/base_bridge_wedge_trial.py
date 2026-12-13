@@ -13,7 +13,7 @@ def rebuild_cache(root, doc, target=TARGET, source_name='BaseExtraWristBolt',
                   feature_name='BaseBridgeWedgeTrial', reference=REFERENCE,
                   cache_name='Base-Bridge-Wedge-Trial',
                   report_name='base-bridge-wedge-trial-report.json',
-                  through_stock=False, prismatic=False):
+                  through_stock=False, prismatic=False, anchor_local=None):
     import MeshPart
     root = Path(root)
     source = doc.getObject(source_name).Shape
@@ -39,7 +39,8 @@ def rebuild_cache(root, doc, target=TARGET, source_name='BaseExtraWristBolt',
             points = [v.Point for v in f.OuterWire.OrderedVertexes]
             original_faces.append(Part.Face(Part.makePolygon(points+[points[0]])))
     assert len(original_faces)==2
-    offset = (m.dot(pose.multVec(App.Vector(7.3,7,0))) if prismatic else
+    prism_anchor=App.Vector(*(anchor_local or (7.3,7,0)))
+    offset = (m.dot(pose.multVec(prism_anchor)) if prismatic else
               max(m.dot(v.Point) for f in original_faces for v in f.Vertexes))
     center = pose.multVec(App.Vector(7.3,0,-1.5))
     anchor = center+m*(offset-m.dot(center))
@@ -93,6 +94,7 @@ def rebuild_cache(root, doc, target=TARGET, source_name='BaseExtraWristBolt',
         prismatic=prismatic,cut_normal_world=tuple(m),
         cut_normal_socket=tuple(pose.Rotation.inverted().multVec(m)),
         angle_to_socket_plane_deg=math.degrees(math.atan2(m.cross(socket_normal).Length,abs(m.dot(socket_normal)))),
+        anchor_local=tuple(prism_anchor) if prismatic else None,
         bop_checked=True,single_closed_solid=True,mesh_closed=True,
         mesh_self_intersections=False,sliced=False)
     refs = root/'Reference'/cache_name
@@ -121,7 +123,7 @@ def apply_cached(doc, root, target=TARGET, source_name='BaseExtraWristBolt',
         centers = np.array([tuple(f.CenterOfMass) for f in source.Shape.Faces])
         targets = np.array([tuple(f.CenterOfMass) for f in shape.Faces])
         nearest = np.square(targets[:,None,:]-centers[None,:,:]).sum(axis=2).argmin(axis=1)
-        appearance = [materials[int(i)] if len(materials)>1 else materials[0] for i in nearest]
+        appearance = [materials[min(int(i),len(materials)-1)] if len(materials)>1 else materials[0] for i in nearest]
     obj = doc.getObject(feature_name)
     if obj is None:
         obj = body.newObject('PartDesign::Feature',feature_name)
