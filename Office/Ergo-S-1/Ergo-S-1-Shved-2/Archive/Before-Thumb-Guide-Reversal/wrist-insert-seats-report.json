@@ -1,0 +1,130 @@
+{
+  "insert": {
+    "part": "McMaster 94180A351 / M4 x 0.7",
+    "equivalent": "Stanley Dodge Ultrasert II 6075-4BR047",
+    "length": 4.7,
+    "body_diameter": 6.35,
+    "manufacturer_minimum_hole_depth": 5.47,
+    "manufacturer_minimum_boss_diameter": 12.7,
+    "source": "https://www.stanleyengineeredfastening.com/-/media/Web/SEF/Resources/Docs/Dodge/Dodge_Catalog_rev-F.pdf#page=14"
+  },
+  "parameters": {
+    "assembly_gap": 0.3,
+    "embed": 0.05,
+    "contact_diameter": 10.0,
+    "seat_small_diameter": 5.74,
+    "seat_mouth_diameter": 5.94,
+    "seat_taper_included_angle": 8.0,
+    "seat_depth": 5.7
+  },
+  "source": {
+    "faces": 58,
+    "area": 26762.49232307008,
+    "volume": 53181.5547912992
+  },
+  "mounts": [
+    {
+      "name": "BaseC4",
+      "panel": "Body",
+      "center": [
+        80.41969959313666,
+        64.65629596523938,
+        26.499215507074894
+      ],
+      "normal": [
+        -0.06526051994650367,
+        -0.17930180493491107,
+        0.9816271834476646
+      ],
+      "minimum_wall_mm": 1.7239325142889834,
+      "minimum_axial_roof_mm": 1.7099851533543329,
+      "roof_radial_samples": 3,
+      "roof_angular_samples": 72,
+      "contact_area_mm2": 50.82814170169459
+    },
+    {
+      "name": "BaseC1",
+      "panel": "Body",
+      "center": [
+        19.2732369463065,
+        79.14731101950822,
+        14.364164514606067
+      ],
+      "normal": [
+        -0.07334771852174037,
+        0.3061266189167346,
+        0.949161000767659
+      ],
+      "minimum_wall_mm": 2.03,
+      "minimum_axial_roof_mm": 5.166829764513954,
+      "roof_radial_samples": 3,
+      "roof_angular_samples": 72,
+      "contact_area_mm2": 50.828141701694605
+    },
+    {
+      "name": "ThumbOuter",
+      "panel": "ThumbBody",
+      "center": [
+        146.30882959263485,
+        33.64372714994595,
+        25.21496961116097
+      ],
+      "normal": [
+        -0.06526051994650367,
+        -0.17930180493491107,
+        0.9816271834476646
+      ],
+      "minimum_wall_mm": 2.0300000000000002,
+      "minimum_axial_roof_mm": 2.1493732883652323,
+      "roof_radial_samples": 3,
+      "roof_angular_samples": 72,
+      "contact_area_mm2": 50.828141701694406
+    },
+    {
+      "name": "ThumbInner",
+      "panel": "ThumbBody",
+      "center": [
+        110.49831887992869,
+        46.6521052338623,
+        25.210296881007952
+      ],
+      "normal": [
+        -0.06526051994650367,
+        -0.17930180493491107,
+        0.9816271834476646
+      ],
+      "minimum_wall_mm": 2.0300000000000002,
+      "minimum_axial_roof_mm": 2.3912518506919302,
+      "roof_radial_samples": 3,
+      "roof_angular_samples": 72,
+      "contact_area_mm2": 50.828141701694605
+    }
+  ],
+  "results": {
+    "WristInsertSupports": {
+      "faces": 67,
+      "area": 26778.7904570971,
+      "volume": 53283.552894143875,
+      "bop_checked": true,
+      "closed": true,
+      "mesh_closed": true,
+      "mesh_self_intersections": false
+    },
+    "WristHeatSetSeats": {
+      "faces": 79,
+      "area": 27184.651560302707,
+      "volume": 52688.22962664021,
+      "bop_checked": true,
+      "closed": true,
+      "mesh_closed": true,
+      "mesh_self_intersections": false
+    }
+  },
+  "assembly_intersections_mm3": {
+    "Body": 0.0,
+    "ThumbBody": 0.0
+  },
+  "added_support_material_mm3": 100.02039859584843,
+  "removed_seat_material_mm3": 595.3232675036634,
+  "sliced": false
+}
