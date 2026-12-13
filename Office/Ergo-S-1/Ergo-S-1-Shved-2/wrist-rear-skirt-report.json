@@ -1,0 +1,50 @@
+{
+  "source": {
+    "faces": 83,
+    "area": 27186.079442183123,
+    "volume": 52846.24377538852
+  },
+  "result": {
+    "faces": 89,
+    "area": 28807.79676811783,
+    "volume": 55507.137772689886
+  },
+  "parameters": {
+    "thickness": 3.0,
+    "recess": 0.25,
+    "root_embed": 0.8,
+    "fade_length": 55.0,
+    "station_spacing": 1.5,
+    "union_tolerance": 0.01
+  },
+  "height_mm": 4.192708138515333,
+  "height_vector": [
+    0.41929368260699107,
+    0.698154984173101,
+    -4.112854721549599
+  ],
+  "rim_length_mm": 221.44551252193858,
+  "stations": 154,
+  "source_material_removed_mm3": 0.0,
+  "added_material_mm3": 2633.7556202193255,
+  "left_end_cap_outside_source_mm2": 0.0,
+  "assembly": {
+    "Base": {
+      "overlap_mm3": 0.0,
+      "minimum_gap_to_added_material_mm": 6.4446570770366876
+    },
+    "Thumb": {
+      "overlap_mm3": 0.0,
+      "minimum_gap_to_added_material_mm": 5.243791410927458
+    }
+  },
+  "bop_checked": true,
+  "closed": true,
+  "sliced": false,
+  "measured_thickness_range_mm": [
+    2.997193486079744,
+    3.0015365715567577
+  ],
+  "mesh_closed": true,
+  "mesh_self_intersections": false
+}
