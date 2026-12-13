@@ -173,4 +173,7 @@ def apply_cached(doc, root):
             obj.Visibility = True
             body.Visibility = True
         source = obj
+    if doc.getObject('WristRearSkirt') is not None:
+        from wrist_rear_skirt import apply_cached as apply_skirt
+        apply_skirt(doc, root)
     return report

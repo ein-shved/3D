@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "source_cache": "Reference/Wrist-Insert-Seats/WristHeatSetSeats.brep",
+  "reference_edge": {
+    "feature": "WristHeatSetSeats",
+    "edge": "Edge60",
+    "endpoints": [
+      [
+        159.948686627163,
+        22.3249719159636,
+        24.3599310637847
+      ],
+      [
+        159.529392944556,
+        21.6268169317905,
+        28.4727857853343
+      ]
+    ]
+  },
+  "height_vector": [
+    0.41929368260699107,
+    0.698154984173101,
+    -4.112854721549599
+  ],
+  "parameters": {
+    "thickness": 3.0,
+    "recess": 0.25,
+    "root_embed": 0.8,
+    "fade_length": 55.0,
+    "station_spacing": 1.5,
+    "union_tolerance": 0.01
+  },
+  "rim_edges": [
+    {
+      "start": [
+        159.529392944556,
+        21.6268169317905,
+        28.4727857853343
+      ],
+      "end": [
+        1.5470521225821,
+        24.9870993605387,
+        10.6509422757478
+      ]
+    },
+    {
+      "start": [
+        1.5470521225821,
+        24.9870993605387,
+        10.6509422757478
+      ],
+      "end": [
+        1.56509218054559,
+        62.0911821215545,
+        18.8128161416344
+      ]
+    }
+  ],
+  "assembly_checks": {
+    "Base": "Reference/Wrist-Alignment-Guides/Body.brep",
+    "Thumb": "Reference/Thumb-M3-Insert/ThumbM3HeatSetSeat.brep"
+  }
+}
