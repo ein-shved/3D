@@ -11,4 +11,8 @@ def rebuild_cache(root,doc):
 
 
 def apply_cached(doc,root):
-    return trial.apply_cached(doc,root,**PARAMETERS)
+    report=trial.apply_cached(doc,root,**PARAMETERS)
+    if doc.getObject('BaseC1R1Wedge45') is not None:
+        from base_c1_r1_wedge_45 import apply_cached as apply_45
+        apply_45(doc,root)
+    return report
