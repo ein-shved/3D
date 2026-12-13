@@ -22,5 +22,10 @@
   "closed": true,
   "mesh_closed": true,
   "mesh_self_intersections": false,
-  "sliced": false
+  "sliced": false,
+  "outside_side_fit_sample_max_mm": 0.00435563896138404,
+  "native_shared_rim_edge_error_mm": {
+    "154": 9.264343823933031e-14,
+    "195": 4.06239062231635e-06
+  }
 }
