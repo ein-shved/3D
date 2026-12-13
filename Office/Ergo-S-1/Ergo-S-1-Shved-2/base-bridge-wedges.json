@@ -7,6 +7,7 @@
   "plate_depth": 3.0,
   "rim_width": 2.0,
   "original_half_patch_y": 8.2,
+  "minimum_half_rim_footprint_y": 8.55,
   "terminal_extension": 1.0,
   "preserve_all_original_switch_clearances": true
 }

@@ -62,8 +62,10 @@ def rebuild_cache(root,doc):
         tools.append(tool)
         col,row=key.split('_');row=int(row[1:])
         last=max(int(k.split('_R')[1]) for k in keys if k.startswith(col+'_'))
-        ymin=-p['original_half_patch_y']-(p['terminal_extension'] if row==last else 0)
-        ymax=p['original_half_patch_y']+(p['terminal_extension'] if row==1 else 0)
+        ymin=-max(p['minimum_half_rim_footprint_y'],p['original_half_patch_y']+
+                  (p['terminal_extension'] if row==last else 0))
+        ymax=max(p['minimum_half_rim_footprint_y'],p['original_half_patch_y']+
+                 (p['terminal_extension'] if row==1 else 0))
         band=Part.makeBox(6,ymax-ymin,p['plate_depth'],
             App.Vector(p['right_wall_x'],ymin,-p['plate_depth']))
         band.Placement=pose
