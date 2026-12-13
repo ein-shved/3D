@@ -189,9 +189,9 @@ def rebuild_cache(root, doc):
     wrist_local = wrist.common(window)
     assert abs(extension.common(wrist).cut(wrist_local).Volume) < 1e-5
     copies = [wrist_local]
-    clearance_shift = .52
+    clearance_shift = .65
     for axis in [App.Vector(1, 0, 0), App.Vector(0, 1, 0), App.Vector(0, 0, 1)]:
-        for sign in [-1, 1]:
+        for sign in [1, -1]:
             copy = wrist_local.copy()
             copy.translate(axis*(sign*clearance_shift))
             copies.append(copy)
