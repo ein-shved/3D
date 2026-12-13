@@ -1,0 +1,20 @@
+{
+  "target": "C1_R1",
+  "reference": "C4_R3",
+  "source_name": "BaseBridgeWedgeTrial",
+  "feature_name": "BaseC1R1Wedge",
+  "source_faces": 617,
+  "source_area": 25341.100561680618,
+  "result_faces": 619,
+  "new_face": 291,
+  "new_edge": 585,
+  "projection_angle_deg": 8.753556475881503e-14,
+  "maximum_upper_contour_cut_mm": 1.1999999999999966,
+  "maximum_cut_mm": 2.5228484669547244,
+  "removed_material_mm3": 52.26267153540903,
+  "bop_checked": true,
+  "single_closed_solid": true,
+  "mesh_closed": true,
+  "mesh_self_intersections": false,
+  "sliced": false
+}
