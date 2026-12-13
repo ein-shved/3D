@@ -2,8 +2,6 @@
 from pathlib import Path
 import json
 import math
-import subprocess
-import tempfile
 
 import FreeCAD as App
 import Part
@@ -21,7 +19,6 @@ def signature(shape):
 def rebuild_cache(root, doc):
     import MeshPart
     from wrist_insert_seats import build_seat
-    from wrist_solid import compile_helper
     root = Path(root)
     p = json.loads((root/'wrist-extra-bolt.json').read_text())
     insert = json.loads((root/p['insert_recipe']).read_text())
@@ -45,24 +42,15 @@ def rebuild_cache(root, doc):
                            c-n*embed, n)
     seat_origin = c+n*depth
     seat = build_seat(seat_origin, n, insert['parameters'], .01)
-    wrist_raw = supports.cut(cavity.fuse(seat)).removeSplitter()
+    wrist_result = supports.cut(cavity.fuse(seat)).removeSplitter()
     refs = root/'Reference/Wrist-Extra-Bolt'
     refs.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='wrist-extra-bolt-') as work:
-        work = Path(work)
-        wrist_raw.exportBrep(str(work/'raw.brep'))
-        helper = compile_helper(root, work, source='wrist_upper_round_occt.cpp')
-        process = subprocess.run([str(helper), str(work/'raw.brep'),
-            str(root/'Reference/Wrist-Planar-Green-Side/GreenPlane.brep'),
-            str(work/'result.brep')], capture_output=True, text=True, check=True)
-        wrist_result = Part.read(str(work/'result.brep'))
     report = dict(parameters=p, insert=insert['insert'], results={},
                   sources={'Body':signature(base), 'WristBody':signature(wrist)},
                   seat_origin=list(seat_origin), seat_depth_mm=insert['parameters']['seat_depth'],
                   minimum_cone_tip_wall_mm=radius-height-p['clearance_diameter']/2,
                   flat_stop_width_mm=pad_radius-mouth,
-                  support_and_locator_slope_deg=45, sliced=False,
-                  kernel_output=process.stdout)
+                  support_and_locator_slope_deg=45, sliced=False)
     for name, shape in [('Body', base_result), ('WristBody', wrist_result)]:
         shape.exportBrep(str(refs/(name+'.brep')))
         print('Checking', name, flush=True)
