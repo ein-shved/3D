@@ -71,5 +71,15 @@
     0.001,
     0.0001
   ],
-  "sampled_track_change_mm": 0.0003586991510758061
+  "sampled_track_change_mm": 0.0003586991510758061,
+  "audited_skirt_faces": [
+    62,
+    61,
+    60,
+    59,
+    32,
+    31
+  ],
+  "remaining_redundant_points": [],
+  "native_upper_rim_curve_error_mm": 0.0
 }

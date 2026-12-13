@@ -1,4 +1,4 @@
-"""Refine the three coplanar seams; retain the physical edge of the bevel."""
+"""Refine the three coplanar seams; retain the then-selected bevel edge."""
 from pathlib import Path
 import json
 import FreeCAD as App
@@ -84,4 +84,7 @@ def apply_cached(doc, root):
         for old in body.Group:
             old.Visibility = old == obj
         body.Visibility = True
+    if doc.getObject('WristSkirtSeamCleanup') is not None:
+        from wrist_skirt_seam_cleanup import apply_cached as apply_seam_cleanup
+        apply_seam_cleanup(doc, root)
     return report

@@ -1,0 +1,8 @@
+from pathlib import Path
+import sys, importlib
+root = Path(App.ActiveDocument.FileName).parent
+sys.path.insert(0, str(root))
+import wrist_skirt_seam_cleanup
+importlib.reload(wrist_skirt_seam_cleanup)
+wrist_skirt_seam_cleanup.apply_cached(App.ActiveDocument, root)
+App.ActiveDocument.save()

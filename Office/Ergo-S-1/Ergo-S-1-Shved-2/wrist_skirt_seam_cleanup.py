@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import subprocess
 import tempfile
+import math
 import FreeCAD as App
 import Part
 import numpy as np
@@ -225,6 +226,46 @@ def green_report(shape, datum):
     return found[0]
 
 
+def local_topology_report(source, result, bands, green):
+    outside = min(range(1, len(result.Faces)+1), key=lambda i:
+        (result.Faces[i-1].CenterOfMass-source.Faces[80].CenterOfMass).Length)
+    face_ids = bands+[green['face'], outside]
+    vertices = []
+    for number in face_ids:
+        for vertex in result.Faces[number-1].Vertexes:
+            if not any(vertex.isSame(old) for old in vertices):
+                vertices.append(vertex)
+    redundant = []
+    for vertex in vertices:
+        edges = [edge for edge in result.Edges
+                 if any(vertex.isSame(q) for q in edge.Vertexes)]
+        if len(edges) != 2:
+            continue
+        owners = [[i for i, face in enumerate(result.Faces)
+                   if any(edge.isSame(q) for q in face.Edges)] for edge in edges]
+        if len(owners[0]) != 2 or owners[0] != owners[1]:
+            continue
+        tangents = []
+        for edge in edges:
+            t = min([edge.FirstParameter, edge.LastParameter],
+                    key=lambda t:(edge.valueAt(t)-vertex.Point).Length)
+            tangents.append(edge.tangentAt(t))
+        angle = math.acos(min(1., abs(tangents[0].dot(tangents[1]))))
+        if angle < .003:
+            redundant.append(list(vertex.Point))
+    assert not redundant
+    native = source.Edges[171]
+    rim = min(result.Edges, key=lambda edge:abs(edge.Length-native.Length)+
+              (edge.CenterOfMass-native.CenterOfMass).Length)
+    error = max((native.valueAt(native.FirstParameter+
+        (native.LastParameter-native.FirstParameter)*i/100)-
+        rim.valueAt(rim.FirstParameter+(rim.LastParameter-rim.FirstParameter)*i/100)).Length
+        for i in range(101))
+    assert error < 1e-8
+    return dict(audited_skirt_faces=face_ids, remaining_redundant_points=redundant,
+                native_upper_rim_curve_error_mm=error)
+
+
 def rebuild_cache(root):
     import MeshPart
     from wrist_solid import compile_helper
@@ -269,6 +310,7 @@ def rebuild_cache(root):
         mesh_closed=True, mesh_self_intersections=False, sliced=False,
         reference_mesh_volume_mm3=volumes[0], result_mesh_volume_mm3=volumes[1],
         mesh_volume_change_mm3=volumes[1]-volumes[0], kernel_output=process.stdout, **details)
+    report.update(local_topology_report(source, result, report['joined_band_faces'], green))
     refs = root/'Reference/Wrist-Skirt-Seam-Cleanup'
     refs.mkdir(exist_ok=True)
     result.exportBrep(str(refs/'WristSkirtSeamCleanup.brep'))
