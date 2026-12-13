@@ -156,7 +156,8 @@ def apply_cached(doc,root):
         settings={k:getattr(body.ViewObject,k) for k in
             ['LineColor','LineWidth','Transparency','Deviation','PointSize']}
         materials=list(source.ViewObject.ShapeAppearance)
-        appearance=[materials[i-1] if len(materials)>1 else materials[0] for i in report['source_face_mapping']]
+        appearance=[materials[min(i-1,len(materials)-1)] if len(materials)>1 else materials[0]
+                    for i in report['source_face_mapping']]
     obj=doc.getObject('BaseC1RightRims')
     if obj is None:obj=body.newObject('PartDesign::Feature','BaseC1RightRims')
     obj.Shape,obj.Label=shape,'База — правая полка C1_R1 2,2 мм; остальные C1 2,1 мм'
