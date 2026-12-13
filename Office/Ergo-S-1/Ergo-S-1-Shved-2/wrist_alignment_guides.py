@@ -41,6 +41,7 @@ def signature(shape):
 
 
 def rebuild_cache(root):
+    import MeshPart
     root = Path(root)
     recipe = json.loads((root/'wrist-alignment-guides.json').read_text())
     p = recipe['parameters']
@@ -98,11 +99,28 @@ def rebuild_cache(root):
     for name, shape in result.items():
         shape.check(True)
         assert shape.isValid() and shape.isClosed() and len(shape.Solids) == 1
-        report['results'][name] = dict(signature(shape), bop_checked=True, closed=True)
+        mesh = MeshPart.meshFromShape(Shape=shape, LinearDeflection=.08,
+                                      AngularDeflection=.25, Relative=False)
+        assert mesh.isSolid() and not mesh.hasSelfIntersections()
+        if name != 'WristBody':
+            assert abs(source[name].cut(shape).Volume) < 1e-5
+        report['results'][name] = dict(signature(shape), bop_checked=True, closed=True,
+                                       mesh_closed=True, mesh_self_intersections=False)
     for a, b in [('Body', 'ThumbBody'), ('Body', 'WristBody'), ('ThumbBody', 'WristBody')]:
         volume = abs(result[a].common(result[b]).Volume)
         assert volume < 1e-5, (a, b, volume)
         report['intersections_mm3'][a+' / '+b] = volume
+    removed = source['WristBody'].cut(result['WristBody'])
+    report['reserved_insert_regions'] = {}
+    for bolt in recipe.get('reserved_mounts', []):
+        envelope = Part.makeCylinder(bolt['reserve_radius'], bolt['reserve_depth'],
+                                      App.Vector(*bolt['center']), App.Vector(*bolt['normal']))
+        volume = abs(removed.common(envelope).Volume)
+        assert volume < 1e-5
+        report['reserved_insert_regions'][bolt['name']] = {
+            'reserve_radius_mm': bolt['reserve_radius'],
+            'reserve_depth_mm': bolt['reserve_depth'], 'removed_mm3': volume,
+            'distance_to_recess_mm': removed.distToShape(envelope)[0]}
     refs = root/'Reference/Wrist-Alignment-Guides'
     refs.mkdir(parents=True, exist_ok=True)
     for name, shape in result.items():

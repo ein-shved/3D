@@ -253,4 +253,7 @@ def apply_cached(doc, root):
     doc.WristRestFittedSurfaces.Visibility = False
     obj.Visibility = True
     body.Visibility = True
+    if doc.getObject('WristAlignmentRecesses') is not None:
+        from wrist_alignment_guides import apply_cached as apply_guides
+        apply_guides(doc, root)
     return body, report
