@@ -1,0 +1,37 @@
+{
+  "source_document": "Ergo_S_1_Shved_2",
+  "source_feature": "BaseLeftRimFlatten",
+  "sockets": [
+    "C1R1",
+    "C1R2",
+    "C2R1",
+    "C2R2"
+  ],
+  "crop_frame": "Socket_C2_R2",
+  "right_crop_x_mm": 10.5,
+  "row_crop_y_intercept_mm": -10.41007811760345,
+  "row_crop_slope": -0.1344,
+  "print_rotation_quaternion": [
+    -0.013329524681095675,
+    -0.5847497434448226,
+    -0.0,
+    0.8111042234589771
+  ],
+  "print_translation": [
+    8.780284881591797,
+    -134.91384887695312,
+    -9.537862777709961
+  ],
+  "volume_mm3": 2725.340899499938,
+  "facets": 302,
+  "dimensions_mm": [
+    27.522403717041016,
+    44.99851989746094,
+    43.52510070800781
+  ],
+  "valid": true,
+  "single_solid": true,
+  "closed_mesh": true,
+  "mesh_self_intersections": false,
+  "original_modified": false
+}
