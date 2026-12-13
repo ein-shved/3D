@@ -1,7 +1,8 @@
 """Extend the C1 landing to a plane parallel to the C4 right edges.
 
-Keep the native neighbouring supports, including the curved rear transition.
-Only their boundaries are extended; switch cavities are untouched.
+Keep the native stock and continue its neighbouring supports, including the
+curved rear transition. Two planar triangles bridge the old landing seams.
+Switch cavities are untouched; added stock clears the existing wrist.
 """
 from pathlib import Path
 import json
@@ -280,6 +281,11 @@ def apply_cached(doc, root):
              ('MaximumGrowth', 'App::PropertyLength', report['maximum_outward_growth_mm']),
              ('Rotation', 'App::PropertyAngle', report['rotation_deg']),
              ('EdgePlaneAngle', 'App::PropertyAngle', report['edge_plane_angle_deg']),
+             ('BridgeEdgesMaximumAngle', 'App::PropertyAngle',
+              max(e['angle_deg'] for e in report['checked_bridge_edges'])),
+             ('AddedStockWristClearance', 'App::PropertyLength',
+              report['added_stock_wrist_minimum_gap_mm']),
+             ('Alignment', 'App::PropertyString', 'C4-R3 local YZ plane'),
              ('BOPChecked', 'App::PropertyBool', True)]
     for prop, kind, value in props:
         if prop not in obj.PropertiesList:
