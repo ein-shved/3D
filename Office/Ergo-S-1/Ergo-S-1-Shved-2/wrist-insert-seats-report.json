@@ -18,9 +18,9 @@
     "seat_depth": 5.7
   },
   "source": {
-    "faces": 58,
-    "area": 26762.49232307008,
-    "volume": 53181.5547912992
+    "faces": 62,
+    "area": 26763.920204950493,
+    "volume": 53339.88560261055
   },
   "mounts": [
     {
@@ -102,18 +102,18 @@
   ],
   "results": {
     "WristInsertSupports": {
-      "faces": 67,
-      "area": 26778.7904570971,
-      "volume": 53283.552894143875,
+      "faces": 71,
+      "area": 26780.218338977516,
+      "volume": 53441.68072845022,
       "bop_checked": true,
       "closed": true,
       "mesh_closed": true,
       "mesh_self_intersections": false
     },
     "WristHeatSetSeats": {
-      "faces": 79,
-      "area": 27184.651560302707,
-      "volume": 52688.22962664021,
+      "faces": 83,
+      "area": 27186.079442183123,
+      "volume": 52846.24377538851,
       "bop_checked": true,
       "closed": true,
       "mesh_closed": true,
@@ -125,6 +125,6 @@
     "ThumbBody": 0.0
   },
   "added_support_material_mm3": 100.02039859584843,
-  "removed_seat_material_mm3": 595.3232675036634,
+  "removed_seat_material_mm3": 595.4369530617114,
   "sliced": false
 }
