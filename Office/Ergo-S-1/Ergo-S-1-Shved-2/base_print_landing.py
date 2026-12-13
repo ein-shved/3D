@@ -107,6 +107,9 @@ def rebuild_cache(root, doc):
         else:
             assert index == 38 and len(wires) == 1
             new = Part.Face(face.Surface, wires[0])
+            # Rebuild p-curves for the newly intersected 3D boundary on the
+            # existing offset surface, within its native ~0.0002-mm tolerance.
+            new.fix(1e-6, 1e-7, .001)
         assert new.isValid(), index
         if new.normalAt(0, 0).dot(face.normalAt(0, 0)) < 0:
             new.reverse()
