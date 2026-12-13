@@ -64,6 +64,8 @@ def rebuild_cache(root, doc):
                   support_and_locator_slope_deg=45, sliced=False,
                   kernel_output=process.stdout)
     for name, shape in [('Body', base_result), ('WristBody', wrist_result)]:
+        shape.exportBrep(str(refs/(name+'.brep')))
+        print('Checking', name, flush=True)
         shape.check(True)
         assert shape.isValid() and shape.isClosed() and len(shape.Solids)==1
         mesh = MeshPart.meshFromShape(Shape=shape, LinearDeflection=.05,
