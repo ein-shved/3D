@@ -40,6 +40,9 @@
 ---------------------
 
 Исходник сохранён в `Archive/Before-Wrist-Insert-Seats` вместе с FCStd.
+После обращения направляющих Thumb источник перестроения берётся из
+`Reference/Wrist-Alignment-Guides`: сначала перестраивается кэш направляющих,
+затем кэш площадок и посадочных. Архив исходной версии сохранён.
 Рецепт — `wrist-insert-seats.json`, измерения — `wrist-insert-seats-report.json`.
 В headless FreeCAD вызывается `wrist_insert_seats.rebuild_cache(root)`.
 В GUI макрос `Apply-Wrist-Insert-Seats.FCMacro` применяет BREP и сохраняет цвета.

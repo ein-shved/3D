@@ -1,7 +1,7 @@
 """Four wrist clamping lands and blind seats for the original M4 heat inserts.
 
 Build in headless FreeCAD; apply in the GUI to preserve face appearances.
-Uses immutable pre-seat geometry, so a rebuild cannot accumulate operations.
+Uses the preceding guide cache, never its own output, to avoid accumulation.
 """
 from pathlib import Path
 import json
