@@ -57,7 +57,7 @@ def rebuild_cache(root,doc):
     return report
 
 
-def apply_cached(doc,root):
+def apply_cached(doc,root,cascade=True):
     report=trial.apply_cached(doc,root,**PARAMETERS)
     obj=doc.BaseC1R1Wedge
     obj.Label='C1_R1 — призматический клин от нижней точки вверх'
@@ -67,4 +67,7 @@ def apply_cached(doc,root):
             ('AnchorLocal','App::PropertyVector',App.Vector(*ANCHOR))]:
         if prop not in obj.PropertiesList:obj.addProperty(kind,prop,'Wedge trial')
         setattr(obj,prop,value);obj.setEditorMode(prop,1)
+    if cascade and doc.getObject('BaseC1R2Wedge') is not None:
+        from base_c1_column_wedges import apply_cached as apply_remaining
+        apply_remaining(doc,root,apply_first=False)
     return report
