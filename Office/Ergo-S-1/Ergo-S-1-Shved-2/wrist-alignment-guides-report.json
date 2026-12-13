@@ -41,12 +41,15 @@
       "name": "BasePrimary",
       "panel": "Body",
       "slot": false,
+      "male_part": "Body",
       "slot_direction": [
         0.860174042144554,
         -0.46221285047867366,
         0.21554558235574728
       ],
-      "minimum_wall_mm": 2.316974597255436
+      "minimum_wall_mm": 2.316974597255436,
+      "female_part": "WristBody",
+      "pocket_depth_mm": 1.75
     },
     {
       "uv": [
@@ -79,12 +82,15 @@
       "name": "BaseSecondary",
       "panel": "Body",
       "slot": true,
+      "male_part": "Body",
       "slot_direction": [
         -0.9052451221069318,
         0.4245348358995779,
         0.017362085396765783
       ],
-      "minimum_wall_mm": 2.123652218588768
+      "minimum_wall_mm": 2.123652218588768,
+      "female_part": "WristBody",
+      "pocket_depth_mm": 1.75
     },
     {
       "uv": [
@@ -117,12 +123,15 @@
       "name": "ThumbPrimary",
       "panel": "ThumbBody",
       "slot": false,
+      "male_part": "WristBody",
       "slot_direction": [
         0.7866352992840344,
         -0.614500895269302,
         -0.05994627289118089
       ],
-      "minimum_wall_mm": 3.4888752992457635
+      "minimum_wall_mm": 1.249999999999971,
+      "female_part": "ThumbBody",
+      "pocket_depth_mm": 1.75
     },
     {
       "uv": [
@@ -155,12 +164,15 @@
       "name": "ThumbSecondary",
       "panel": "ThumbBody",
       "slot": true,
+      "male_part": "WristBody",
       "slot_direction": [
         -0.7866352992840344,
         0.614500895269302,
         0.05994627289118089
       ],
-      "minimum_wall_mm": 2.0370334720954206
+      "minimum_wall_mm": 1.2499999999999818,
+      "female_part": "ThumbBody",
+      "pocket_depth_mm": 1.75
     }
   ],
   "sources": {
@@ -191,18 +203,18 @@
       "mesh_self_intersections": false
     },
     "ThumbBody": {
-      "faces": 85,
-      "area": 8167.480666495925,
-      "volume": 9460.318392332778,
+      "faces": 81,
+      "area": 8166.052784615508,
+      "volume": 9303.363409707652,
       "bop_checked": true,
       "closed": true,
       "mesh_closed": true,
       "mesh_self_intersections": false
     },
     "WristBody": {
-      "faces": 58,
-      "area": 26762.492323070077,
-      "volume": 53181.554791299204,
+      "faces": 62,
+      "area": 26763.920204950497,
+      "volume": 53339.88560261055,
       "bop_checked": true,
       "closed": true,
       "mesh_closed": true,
@@ -219,7 +231,7 @@
       "reserve_radius_mm": 6.35,
       "reserve_depth_mm": 6.5,
       "removed_mm3": 0.0,
-      "distance_to_recess_mm": 1.6948920584769063
+      "distance_to_recess_mm": 1.6948920584769205
     },
     "BaseC1": {
       "reserve_radius_mm": 6.35,
@@ -231,13 +243,13 @@
       "reserve_radius_mm": 6.35,
       "reserve_depth_mm": 6.5,
       "removed_mm3": 0.0,
-      "distance_to_recess_mm": 1.6100736438783114
+      "distance_to_recess_mm": 71.78186749203172
     },
     "ThumbInner": {
       "reserve_radius_mm": 6.35,
       "reserve_depth_mm": 6.5,
       "removed_mm3": 0.0,
-      "distance_to_recess_mm": 16.281385627047314
+      "distance_to_recess_mm": 33.68209043364598
     }
   }
 }
