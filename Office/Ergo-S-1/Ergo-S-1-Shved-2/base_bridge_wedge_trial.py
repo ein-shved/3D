@@ -12,7 +12,8 @@ REFERENCE = 'C4_R3'
 def rebuild_cache(root, doc, target=TARGET, source_name='BaseExtraWristBolt',
                   feature_name='BaseBridgeWedgeTrial', reference=REFERENCE,
                   cache_name='Base-Bridge-Wedge-Trial',
-                  report_name='base-bridge-wedge-trial-report.json'):
+                  report_name='base-bridge-wedge-trial-report.json',
+                  through_stock=False):
     import MeshPart
     root = Path(root)
     source = doc.getObject(source_name).Shape
@@ -37,8 +38,16 @@ def rebuild_cache(root, doc, target=TARGET, source_name='BaseExtraWristBolt',
     anchor = center+m*(offset-m.dot(center))
     halfbox = Part.makeBox(80,80,40,App.Vector(-40,-40,-40))
     halfbox.Placement = App.Placement(anchor,App.Rotation(App.Vector(0,0,1),m))
-    wedges = [f.extrude(x*3).common(halfbox).Solids[0] for f in original_faces]
-    tool = wedges[0].fuse(wedges[1]).removeSplitter()
+    if through_stock:
+        # Carry the same aligning plane through the actual transition stock;
+        # stopping at the nominal 3-mm underside would leave a triangular ledge.
+        points=[pose.multVec(App.Vector(7.3,y,z)) for y,z in
+            [(-7,3),(7,3),(7,-1.5),(8.5,-3),(8.5,-20),(-8.5,-20),(-8.5,-3),(-7,-1.5)]]
+        profile=Part.Face(Part.makePolygon(points+[points[0]]))
+        tool=profile.extrude(x*8).common(halfbox).removeSplitter()
+    else:
+        wedges = [f.extrude(x*3).common(halfbox).Solids[0] for f in original_faces]
+        tool = wedges[0].fuse(wedges[1]).removeSplitter()
     tool.check(True)
     result = source.cut(tool).removeSplitter()
     result.check(True)
@@ -73,6 +82,7 @@ def rebuild_cache(root, doc, target=TARGET, source_name='BaseExtraWristBolt',
         maximum_upper_contour_cut_mm=max(inv.multVec(v.Point).x-7.3 for v in edge.Vertexes),
         maximum_cut_mm=max(inv.multVec(v.Point).x-7.3 for v in face.Vertexes),
         removed_material_mm3=source.Volume-result.Volume,
+        through_actual_stock=through_stock,
         bop_checked=True,single_closed_solid=True,mesh_closed=True,
         mesh_self_intersections=False,sliced=False)
     refs = root/'Reference'/cache_name
@@ -94,13 +104,14 @@ def apply_cached(doc, root, target=TARGET, source_name='BaseExtraWristBolt',
     assert abs(source.Shape.Area-report['source_area'])<.002
     shape = Part.read(str(root/'Reference'/cache_name/(feature_name+'.brep')))
     if App.GuiUp:
+        import numpy as np
         settings = {k:getattr(body.ViewObject,k) for k in
             ['LineColor','LineWidth','Transparency','Deviation','PointSize']}
         materials = list(source.ViewObject.ShapeAppearance)
-        centers = [f.CenterOfMass for f in source.Shape.Faces]
-        appearance = [materials[min(range(len(centers)),key=lambda j:
-            (centers[j]-f.CenterOfMass).Length)] if len(materials)>1 else materials[0]
-            for f in shape.Faces]
+        centers = np.array([tuple(f.CenterOfMass) for f in source.Shape.Faces])
+        targets = np.array([tuple(f.CenterOfMass) for f in shape.Faces])
+        nearest = np.square(targets[:,None,:]-centers[None,:,:]).sum(axis=2).argmin(axis=1)
+        appearance = [materials[int(i)] if len(materials)>1 else materials[0] for i in nearest]
     obj = doc.getObject(feature_name)
     if obj is None:
         obj = body.newObject('PartDesign::Feature',feature_name)
@@ -109,6 +120,7 @@ def apply_cached(doc, root, target=TARGET, source_name='BaseExtraWristBolt',
             ('TargetSocket','App::PropertyLink',doc.getObject('Socket_'+target)),
             ('ReferenceSocket','App::PropertyLink',doc.getObject('Socket_'+reference)),
             ('ProjectionAngle','App::PropertyAngle',report['projection_angle_deg']),
+            ('ThroughActualStock','App::PropertyBool',report.get('through_actual_stock',False)),
             ('BOPChecked','App::PropertyBool',True)]:
         if prop not in obj.PropertiesList:obj.addProperty(kind,prop,'Wedge trial')
         setattr(obj,prop,value)

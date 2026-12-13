@@ -172,4 +172,7 @@ def apply_cached(doc,root):
             view.ShapeAppearance=appearance
             for key,value in settings.items():setattr(view,key,value)
         for old in body.Group:old.Visibility=old==obj
+    if doc.getObject('BaseC1R1Wedge') is not None:
+        from base_c1_r1_wedge import apply_cached as apply_c1_wedge
+        apply_c1_wedge(doc,root)
     return report
