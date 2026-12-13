@@ -13,7 +13,7 @@ def rebuild_cache(root, doc, target=TARGET, source_name='BaseExtraWristBolt',
                   feature_name='BaseBridgeWedgeTrial', reference=REFERENCE,
                   cache_name='Base-Bridge-Wedge-Trial',
                   report_name='base-bridge-wedge-trial-report.json',
-                  through_stock=False):
+                  through_stock=False, prismatic=False):
     import MeshPart
     root = Path(root)
     source = doc.getObject(source_name).Shape
@@ -22,6 +22,12 @@ def rebuild_cache(root, doc, target=TARGET, source_name='BaseExtraWristBolt',
     x = pose.Rotation.multVec(App.Vector(1,0,0))
     ref = doc.getObject('Socket_'+reference).Placement
     m = ref.Rotation.multVec(App.Vector(1,0,0))
+    socket_normal=pose.Rotation.multVec(App.Vector(0,0,1))
+    if prismatic:
+        # Match the edge direction in the reference projection, while keeping
+        # the cutting face perpendicular to the socket's seating planes.
+        m-=socket_normal*m.dot(socket_normal)
+        m.normalize()
     original_faces = []
     for f in source.Faces:
         q = inv.multVec(f.CenterOfMass)
@@ -33,7 +39,8 @@ def rebuild_cache(root, doc, target=TARGET, source_name='BaseExtraWristBolt',
             points = [v.Point for v in f.OuterWire.OrderedVertexes]
             original_faces.append(Part.Face(Part.makePolygon(points+[points[0]])))
     assert len(original_faces)==2
-    offset = max(m.dot(v.Point) for f in original_faces for v in f.Vertexes)
+    offset = (m.dot(pose.multVec(App.Vector(7.3,7,0))) if prismatic else
+              max(m.dot(v.Point) for f in original_faces for v in f.Vertexes))
     center = pose.multVec(App.Vector(7.3,0,-1.5))
     anchor = center+m*(offset-m.dot(center))
     halfbox = Part.makeBox(80,80,40,App.Vector(-40,-40,-40))
@@ -83,6 +90,9 @@ def rebuild_cache(root, doc, target=TARGET, source_name='BaseExtraWristBolt',
         maximum_cut_mm=max(inv.multVec(v.Point).x-7.3 for v in face.Vertexes),
         removed_material_mm3=source.Volume-result.Volume,
         through_actual_stock=through_stock,
+        prismatic=prismatic,cut_normal_world=tuple(m),
+        cut_normal_socket=tuple(pose.Rotation.inverted().multVec(m)),
+        angle_to_socket_plane_deg=math.degrees(math.atan2(m.cross(socket_normal).Length,abs(m.dot(socket_normal)))),
         bop_checked=True,single_closed_solid=True,mesh_closed=True,
         mesh_self_intersections=False,sliced=False)
     refs = root/'Reference'/cache_name
@@ -121,6 +131,7 @@ def apply_cached(doc, root, target=TARGET, source_name='BaseExtraWristBolt',
             ('ReferenceSocket','App::PropertyLink',doc.getObject('Socket_'+reference)),
             ('ProjectionAngle','App::PropertyAngle',report['projection_angle_deg']),
             ('ThroughActualStock','App::PropertyBool',report.get('through_actual_stock',False)),
+            ('Prismatic','App::PropertyBool',report.get('prismatic',False)),
             ('BOPChecked','App::PropertyBool',True)]:
         if prop not in obj.PropertiesList:obj.addProperty(kind,prop,'Wedge trial')
         setattr(obj,prop,value)

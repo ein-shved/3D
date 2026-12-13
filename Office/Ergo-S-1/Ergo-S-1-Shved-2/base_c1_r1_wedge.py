@@ -7,7 +7,7 @@ PARAMETERS=dict(target='C1_R1',source_name='BaseC1RightRims',
 
 
 def rebuild_cache(root,doc):
-    return trial.rebuild_cache(root,doc,through_stock=True,**PARAMETERS)
+    return trial.rebuild_cache(root,doc,through_stock=True,prismatic=True,**PARAMETERS)
 
 
 def apply_cached(doc,root):
