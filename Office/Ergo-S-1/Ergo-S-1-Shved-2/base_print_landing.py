@@ -181,6 +181,26 @@ def rebuild_cache(root, doc):
     if extension.Volume < 0:
         extension.reverse()
     extension.check(True)
+    # The new outward stock reaches the wrist's curved corner. Use a local,
+    # conservative clearance envelope rather than modifying the wrist. The
+    # full wrist has offset singularities at its small attachment details.
+    wrist = doc.WristBody.Shape
+    window = Part.makeBox(50, 65, 45, App.Vector(-35, 35, -5))
+    wrist_local = wrist.common(window)
+    assert abs(extension.common(wrist).cut(wrist_local).Volume) < 1e-5
+    copies = [wrist_local]
+    clearance_shift = .52
+    for axis in [App.Vector(1, 0, 0), App.Vector(0, 1, 0), App.Vector(0, 0, 1)]:
+        for sign in [-1, 1]:
+            copy = wrist_local.copy()
+            copy.translate(axis*(sign*clearance_shift))
+            copies.append(copy)
+    clearance = copies[0].multiFuse(copies[1:]).removeSplitter()
+    assert clearance.isValid()
+    extension = extension.cut(clearance)
+    extension.check(True)
+    added_stock_wrist_gap = extension.distToShape(wrist)[0]
+    assert added_stock_wrist_gap >= .3-1e-6, added_stock_wrist_gap
     result = source.fuse(extension).removeSplitter()
     result.check(True)
     assert result.isValid() and len(result.Solids) == 1
@@ -223,6 +243,8 @@ def rebuild_cache(root, doc):
                   depth_direction_plane_angle_deg=math.degrees(math.asin(min(1, abs(normal.dot(depth_direction))))),
                   checked_bridge_edges=checked_edges,
                   additional_transition_triangles=transition_triangles,
+                  added_stock_wrist_minimum_gap_mm=added_stock_wrist_gap,
+                  wrist_clearance_envelope_axis_shift_mm=clearance_shift,
                   maximum_outward_growth_mm=max(old_normal.dot(moved[k]-p)
                                                 for k, p in selected_vertices.items()),
                   added_volume_mm3=result.Volume-source.Volume,
@@ -267,10 +289,14 @@ def apply_cached(doc, root):
     for prop in ['LineColor', 'LineWidth', 'Transparency', 'Deviation', 'PointSize']:
         setattr(obj.ViewObject, prop, getattr(source.ViewObject, prop))
     obj.ViewObject.ShapeColor = source.ViewObject.ShapeColor
-    # Face order is unchanged by the shared-edge reconstruction.
+    # The union and refinement can reorder faces; preserve their appearance
+    # using the nearest original supporting region, including new faces.
+    import numpy as np
+    centers = np.array([tuple(f.CenterOfMass) for f in source.Shape.Faces])
+    mapping = [int(np.argmin(np.sum((centers-np.array(tuple(f.CenterOfMass)))**2, axis=1)))
+               for f in shape.Faces]
     materials = source.ViewObject.ShapeAppearance
-    obj.ViewObject.ShapeAppearance = [materials[min(i, len(materials)-1)]
-                                      for i in range(len(shape.Faces))]
+    obj.ViewObject.ShapeAppearance = [materials[min(i, len(materials)-1)] for i in mapping]
     obj.ViewObject.DisplayMode = 'Flat Lines'
     for feature in body.Group:
         if hasattr(feature, 'ViewObject'):
