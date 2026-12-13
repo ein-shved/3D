@@ -1,0 +1,430 @@
+{
+  "cuts_only": {
+    "faces": 606,
+    "sockets": [
+      {
+        "socket": "C1_R1",
+        "new_faces": [
+          244
+        ],
+        "top_edges": [
+          568
+        ]
+      },
+      {
+        "socket": "C1_R2",
+        "new_faces": [
+          78,
+          240
+        ],
+        "top_edges": [
+          580
+        ]
+      },
+      {
+        "socket": "C1_R3",
+        "new_faces": [
+          157
+        ],
+        "top_edges": [
+          401
+        ]
+      },
+      {
+        "socket": "C1_R4",
+        "new_faces": [
+          78,
+          240
+        ],
+        "top_edges": [
+          139
+        ]
+      },
+      {
+        "socket": "C2_R1",
+        "new_faces": [
+          351
+        ],
+        "top_edges": [
+          981
+        ]
+      },
+      {
+        "socket": "C2_R2",
+        "new_faces": [
+          175
+        ],
+        "top_edges": [
+          517
+        ]
+      },
+      {
+        "socket": "C2_R3",
+        "new_faces": [
+          52
+        ],
+        "top_edges": [
+          204
+        ]
+      },
+      {
+        "socket": "C2_R4",
+        "new_faces": [
+          6
+        ],
+        "top_edges": [
+          31
+        ]
+      },
+      {
+        "socket": "C2_R5",
+        "new_faces": [
+          11
+        ],
+        "top_edges": [
+          51
+        ]
+      },
+      {
+        "socket": "C3_R1",
+        "new_faces": [
+          400
+        ],
+        "top_edges": [
+          1131
+        ]
+      },
+      {
+        "socket": "C3_R2",
+        "new_faces": [
+          289
+        ],
+        "top_edges": [
+          814
+        ]
+      },
+      {
+        "socket": "C3_R3",
+        "new_faces": [
+          165
+        ],
+        "top_edges": [
+          493
+        ]
+      },
+      {
+        "socket": "C3_R4",
+        "new_faces": [
+          101
+        ],
+        "top_edges": [
+          352
+        ]
+      },
+      {
+        "socket": "C3_R5",
+        "new_faces": [
+          71
+        ],
+        "top_edges": [
+          127
+        ]
+      },
+      {
+        "socket": "C5_R1",
+        "new_faces": [
+          516
+        ],
+        "top_edges": [
+          1331
+        ]
+      },
+      {
+        "socket": "C5_R2",
+        "new_faces": [
+          491
+        ],
+        "top_edges": [
+          1253
+        ]
+      },
+      {
+        "socket": "C5_R3",
+        "new_faces": [
+          414
+        ],
+        "top_edges": [
+          1004
+        ]
+      },
+      {
+        "socket": "C5_R4",
+        "new_faces": [
+          315
+        ],
+        "top_edges": [
+          730
+        ]
+      },
+      {
+        "socket": "C5_R5",
+        "new_faces": [
+          264
+        ],
+        "top_edges": [
+          602
+        ]
+      },
+      {
+        "socket": "C6_R1",
+        "new_faces": [
+          375
+        ],
+        "top_edges": [
+          1050
+        ]
+      },
+      {
+        "socket": "C6_R2",
+        "new_faces": [
+          385
+        ],
+        "top_edges": [
+          1093
+        ]
+      },
+      {
+        "socket": "C6_R3",
+        "new_faces": [
+          427
+        ],
+        "top_edges": [
+          1085
+        ]
+      },
+      {
+        "socket": "C6_R4",
+        "new_faces": [
+          332
+        ],
+        "top_edges": [
+          921
+        ]
+      }
+    ]
+  },
+  "with_rims": {
+    "faces": 670,
+    "sockets": [
+      {
+        "socket": "C1_R1",
+        "new_faces": [
+          542
+        ],
+        "top_edges": [
+          1303
+        ]
+      },
+      {
+        "socket": "C1_R2",
+        "new_faces": [
+          441,
+          525
+        ],
+        "top_edges": [
+          1034
+        ]
+      },
+      {
+        "socket": "C1_R3",
+        "new_faces": [
+          505
+        ],
+        "top_edges": [
+          1211
+        ]
+      },
+      {
+        "socket": "C1_R4",
+        "new_faces": [
+          441,
+          525
+        ],
+        "top_edges": [
+          1263
+        ]
+      },
+      {
+        "socket": "C2_R1",
+        "new_faces": [
+          336
+        ],
+        "top_edges": [
+          775
+        ]
+      },
+      {
+        "socket": "C2_R2",
+        "new_faces": [
+          319
+        ],
+        "top_edges": [
+          743
+        ]
+      },
+      {
+        "socket": "C2_R3",
+        "new_faces": [
+          379
+        ],
+        "top_edges": [
+          881
+        ]
+      },
+      {
+        "socket": "C2_R4",
+        "new_faces": [
+          483
+        ],
+        "top_edges": [
+          1224
+        ]
+      },
+      {
+        "socket": "C2_R5",
+        "new_faces": [
+          522
+        ],
+        "top_edges": [
+          1251
+        ]
+      },
+      {
+        "socket": "C3_R1",
+        "new_faces": [
+          187
+        ],
+        "top_edges": [
+          394
+        ]
+      },
+      {
+        "socket": "C3_R2",
+        "new_faces": [
+          175
+        ],
+        "top_edges": [
+          377
+        ]
+      },
+      {
+        "socket": "C3_R3",
+        "new_faces": [
+          263
+        ],
+        "top_edges": [
+          626
+        ]
+      },
+      {
+        "socket": "C3_R4",
+        "new_faces": [
+          348
+        ],
+        "top_edges": [
+          893
+        ]
+      },
+      {
+        "socket": "C3_R5",
+        "new_faces": [
+          476
+        ],
+        "top_edges": [
+          1237
+        ]
+      },
+      {
+        "socket": "C5_R1",
+        "new_faces": [
+          3
+        ],
+        "top_edges": [
+          10
+        ]
+      },
+      {
+        "socket": "C5_R2",
+        "new_faces": [
+          25
+        ],
+        "top_edges": [
+          68
+        ]
+      },
+      {
+        "socket": "C5_R3",
+        "new_faces": [
+          76
+        ],
+        "top_edges": [
+          205
+        ]
+      },
+      {
+        "socket": "C5_R4",
+        "new_faces": [
+          162
+        ],
+        "top_edges": [
+          407
+        ]
+      },
+      {
+        "socket": "C5_R5",
+        "new_faces": [
+          255
+        ],
+        "top_edges": [
+          655
+        ]
+      },
+      {
+        "socket": "C6_R1",
+        "new_faces": [
+          72
+        ],
+        "top_edges": [
+          129
+        ]
+      },
+      {
+        "socket": "C6_R2",
+        "new_faces": [
+          127
+        ],
+        "top_edges": [
+          320
+        ]
+      },
+      {
+        "socket": "C6_R3",
+        "new_faces": [
+          212
+        ],
+        "top_edges": [
+          543
+        ]
+      },
+      {
+        "socket": "C6_R4",
+        "new_faces": [
+          308
+        ],
+        "top_edges": [
+          793
+        ]
+      }
+    ]
+  }
+}

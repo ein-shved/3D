@@ -1,0 +1,32 @@
+{
+  "C1_R1": {
+    "offset": 30.9116009479981,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 1.2
+  },
+  "C6_R1": {
+    "offset": 131.26540717483934,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 1.19157181592
+  },
+  "C6_R2": {
+    "offset": 132.2215789777208,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 0.488445121696
+  },
+  "C6_R3": {
+    "offset": 132.30367316622903,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 1.11189923339
+  },
+  "C6_R4": {
+    "offset": 132.1077322139677,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 1.1928322264
+  }
+}
