@@ -193,12 +193,15 @@ def rebuild_cache(root, doc):
             assert np.max(np.abs(old_poles-new_poles)) < 1e-8
         assert abs(a.Area-b.Area) < .002
         assert (a.CenterOfMass-b.CenterOfMass).Length < .002
-    left_gap = base.Faces[84].distToShape(result)[0]
+    restored_left_stock = base.cut(doc.BaseLeftPlaneTrim.Shape)
+    left_gap = restored_left_stock.distToShape(result)[0]
     assert abs(left_gap-.25) < .005, left_gap
+    curved_gap = base.Faces[84].distToShape(result)[0]
+    assert abs(curved_gap-.3) < .005, curved_gap
     report = dict(source=SOURCE, base_reference=BASE,
                   source_faces=98, source_area=source.Area,
                   result_faces=98, result_volume_mm3=result.Volume,
-                  local_c1_gap_mm=left_gap, fits=fit,
+                  local_c1_gap_mm=left_gap, restored_curved_surface_gap_mm=curved_gap, fits=fit,
                   preserved_fastener_faces=seats, preserved_exterior_faces=exterior,
                   assembly_intersections_mm3=intersections, native_supports_preserved=True,
                   outer_contour_changed=False, bop_checked=True, single_closed_solid=True,
