@@ -6,6 +6,8 @@ The immutable pre-wedge feature is used to avoid accumulating additions.
 from pathlib import Path
 import json
 import math
+import subprocess
+import tempfile
 import FreeCAD as App
 import Part
 
@@ -174,3 +176,44 @@ def apply_cached(doc,root):
             for key,value in settings.items():setattr(view,key,value)
         for old in body.Group:old.Visibility=old==obj
     return report
+
+
+def verify_rims(root,doc):
+    """Batch classifier/ray checks on six levels of every modified ceiling."""
+    from wrist_solid import compile_helper
+    root=Path(root)
+    report=json.loads((root/'base-bridge-wedges-report.json').read_text())
+    p=report['parameters'];original=doc.getObject(p['geometry_source']).Shape
+    ref=doc.getObject('Socket_'+p['reference_socket']).Placement
+    m=ref.Rotation.multVec(App.Vector(1,0,0))
+    records={};lines=[]
+    for row in report['sockets']:
+        key=row['socket'];pose=doc.getObject('Socket_'+key).Placement
+        x=pose.Rotation.multVec(App.Vector(1,0,0))
+        records[key]=dict(offset=row['wall_plane_offset_mm'],valid_samples=0,
+                          open=[],minimum_material_mm=100.)
+        for z in [-.05,-.75,-1.45,-1.55,-2.25,-2.95]:
+            halfy=7 if z>=-1.5 else 7+(-z-1.5)
+            for j in range(31):
+                y=-halfy+.02+(2*halfy-.04)*j/30
+                old=pose.multVec(App.Vector(p['right_wall_x'],y,z))
+                point=old+x*((row['wall_plane_offset_mm']-m.dot(old))/m.dot(x))
+                lines.append(key+' '+' '.join(str(v) for v in [y,z,*old,*point,*x]))
+    with tempfile.TemporaryDirectory(prefix='bridge-rim-check-') as work:
+        work=Path(work)
+        original.exportBrep(str(work/'source.brep'))
+        (work/'points.txt').write_text('\n'.join(lines)+'\n')
+        binary=compile_helper(root,work,source='base_bridge_probe_occt.cpp')
+        process=subprocess.run([str(binary),str(work/'source.brep'),
+            str(root/'Reference/Base-Bridge-Wedges/BaseBridgeWedges.brep'),
+            str(work/'points.txt')],capture_output=True,text=True,check=True)
+    for line in process.stdout.splitlines():
+        key,y,z,inside,width=line.split();row=records[key]
+        row['valid_samples']+=1
+        if inside=='0':row['open'].append([float(y),float(z)])
+        elif float(width)>0:row['minimum_material_mm']=min(row['minimum_material_mm'],float(width))
+    for key,row in records.items():
+        assert row['valid_samples']>0 and not row['open'],(key,row)
+        assert row['minimum_material_mm']>=p['rim_width']-1e-5,(key,row)
+    (root/'base-bridge-wedges-rim-probes.json').write_text(json.dumps(records,indent=2)+'\n')
+    return records
