@@ -1,0 +1,10 @@
+from pathlib import Path
+import sys
+import FreeCAD as App
+
+root = Path(App.ActiveDocument.FileName).parent
+sys.path.insert(0, str(root))
+from thumb_m3_insert import apply_cached
+
+apply_cached(App.ActiveDocument, root)
+App.ActiveDocument.save()

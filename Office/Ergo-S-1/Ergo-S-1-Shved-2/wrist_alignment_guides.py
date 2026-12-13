@@ -224,4 +224,7 @@ def apply_cached(doc, root):
     if doc.getObject('WristHeatSetSeats') is not None:
         from wrist_insert_seats import apply_cached as apply_seats
         apply_seats(doc, root)
+    if doc.getObject('ThumbM3HeatSetSeat') is not None:
+        from thumb_m3_insert import apply_cached as apply_thumb_insert
+        apply_thumb_insert(doc, root)
     return report

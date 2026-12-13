@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "source_cache": "Reference/Wrist-Alignment-Guides/ThumbBody.brep",
+  "insert": {
+    "part": "Stanley Dodge Ultrasert II 6075-3BR038 / M3 x 0.5",
+    "length": 3.8,
+    "body_diameter": 5.56,
+    "manufacturer_minimum_hole_depth": 4.57,
+    "manufacturer_minimum_boss_diameter": 11.13,
+    "source": "https://catalog2.sef.ao.sbd-prod.com/en-GB/catalog-eu/6075-3br038/p"
+  },
+  "parameters": {
+    "extension": 3.3,
+    "mouth_boss_radius": 5.565,
+    "seat_small_diameter": 5.05,
+    "seat_mouth_diameter": 5.31,
+    "seat_depth": 4.6,
+    "seat_included_angle": 8.0,
+    "bolt_clearance": 3.4
+  },
+  "axis": [
+    -0.4578171563096915,
+    0.30811148218424633,
+    0.8339488988749456
+  ],
+  "original_outside_plane_point": [
+    122.53817129091846,
+    94.04410735402182,
+    25.34986732860177
+  ],
+  "countersunk_head_plane_point": [
+    120.0110333894597,
+    95.74487412034136,
+    29.953241931717436
+  ],
+  "print_plane": {
+    "normal": [
+      -0.06526051994650367,
+      -0.17930180493491107,
+      0.9816271834476646
+    ],
+    "offset": 9.17112830541965
+  },
+  "assembly_checks": {
+    "Base": "Reference/Wrist-Alignment-Guides/Body.brep",
+    "Wrist": "Reference/Wrist-Insert-Seats/WristHeatSetSeats.brep"
+  }
+}
