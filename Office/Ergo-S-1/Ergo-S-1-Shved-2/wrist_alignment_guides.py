@@ -130,6 +130,18 @@ def rebuild_cache(root):
         volume = abs(result[a].common(result[b]).Volume)
         assert volume < 1e-5, (a, b, volume)
         report['intersections_mm3'][a+' / '+b] = volume
+    if tools['ThumbBody'] and not additions['ThumbBody']:
+        thumb_locator = next(q for q in recipe['locators'] if q['panel'] == 'ThumbBody')
+        n = App.Vector(*thumb_locator['normal'])
+        plane = n.dot(App.Vector(*thumb_locator['center']))
+        aligned = result['ThumbBody'].copy()
+        aligned.transformShape(App.Rotation(n, App.Vector(0, 0, 1)).toMatrix())
+        excess = aligned.BoundBox.ZMax-plane
+        assert excess < 1e-5
+        report['thumb_print_plane'] = {
+            'normal': list(n), 'offset_mm': plane,
+            'maximum_protrusion_mm': max(0., excess),
+            'no_added_material_outside_original_body': True}
     removed = source['WristBody'].cut(result['WristBody'])
     added = result['WristBody'].cut(source['WristBody'])
     report['reserved_insert_regions'] = {}
