@@ -8,6 +8,7 @@
     "plate_depth": 3.0,
     "rim_width": 2.0,
     "original_half_patch_y": 8.2,
+    "minimum_half_rim_footprint_y": 8.55,
     "terminal_extension": 1.0,
     "preserve_all_original_switch_clearances": true
   },
@@ -22,9 +23,9 @@
     "volume": 26633.109089986126
   },
   "result": {
-    "faces": 681,
-    "area": 25425.760200522047,
-    "volume": 26474.807728269785
+    "faces": 770,
+    "area": 25446.012637635948,
+    "volume": 26487.064058334945
   },
   "sockets": [
     {
@@ -32,22 +33,22 @@
       "wall_plane_offset_mm": 30.9116009479981,
       "maximum_cut_mm": 2.522848466954699,
       "right_faces": [
-        531
+        626
       ],
       "top_edges": [
-        1284
+        1613
       ],
-      "maximum_projection_angle_deg": 3.8911642991327146e-14
+      "maximum_projection_angle_deg": 4.8885091939305686e-14
     },
     {
       "socket": "C1_R2",
       "wall_plane_offset_mm": 26.27607217074032,
       "maximum_cut_mm": 1.677368871205294,
       "right_faces": [
-        450
+        530
       ],
       "top_edges": [
-        1064
+        1321
       ],
       "maximum_projection_angle_deg": 9.359873149472405e-15
     },
@@ -56,10 +57,10 @@
       "wall_plane_offset_mm": 25.18347572177219,
       "maximum_cut_mm": 0.716005804484796,
       "right_faces": [
-        516
+        614
       ],
       "top_edges": [
-        1247
+        1567
       ],
       "maximum_projection_angle_deg": 6.359746037688301e-14
     },
@@ -68,10 +69,10 @@
       "wall_plane_offset_mm": 26.27607217074024,
       "maximum_cut_mm": 1.6773688712053012,
       "right_faces": [
-        543
+        609
       ],
       "top_edges": [
-        1314
+        1558
       ],
       "maximum_projection_angle_deg": 3.8007664202391976e-14
     },
@@ -80,10 +81,10 @@
       "wall_plane_offset_mm": 49.846061516865525,
       "maximum_cut_mm": 1.4591325313130326,
       "right_faces": [
-        336
+        398
       ],
       "top_edges": [
-        781
+        964
       ],
       "maximum_projection_angle_deg": 2.99199057110933e-14
     },
@@ -92,34 +93,34 @@
       "wall_plane_offset_mm": 48.57309406543729,
       "maximum_cut_mm": 0.9471219157763285,
       "right_faces": [
-        325
+        379
       ],
       "top_edges": [
-        761
+        920
       ],
-      "maximum_projection_angle_deg": 1.2442852551248407e-13
+      "maximum_projection_angle_deg": 1.263175490973874e-13
     },
     {
       "socket": "C2_R3",
       "wall_plane_offset_mm": 48.119816757438095,
       "maximum_cut_mm": 0.5556666646230675,
       "right_faces": [
-        386
+        384
       ],
       "top_edges": [
-        900
+        933
       ],
-      "maximum_projection_angle_deg": 1.521779406078126e-14
+      "maximum_projection_angle_deg": 1.3846894439784751e-14
     },
     {
       "socket": "C2_R4",
       "wall_plane_offset_mm": 48.873028920551754,
       "maximum_cut_mm": 1.1047162798439252,
       "right_faces": [
-        494
+        465
       ],
       "top_edges": [
-        1261
+        1133
       ],
       "maximum_projection_angle_deg": 8.56397577816202e-14
     },
@@ -128,10 +129,10 @@
       "wall_plane_offset_mm": 50.10329342590982,
       "maximum_cut_mm": 1.3691522597724464,
       "right_faces": [
-        538
+        620
       ],
       "top_edges": [
-        1301
+        1579
       ],
       "maximum_projection_angle_deg": 4.027291452866865e-14
     },
@@ -140,10 +141,10 @@
       "wall_plane_offset_mm": 69.61261631249899,
       "maximum_cut_mm": 0.8039164427779927,
       "right_faces": [
-        193
+        203
       ],
       "top_edges": [
-        406
+        440
       ],
       "maximum_projection_angle_deg": 8.537117197907437e-14
     },
@@ -152,10 +153,10 @@
       "wall_plane_offset_mm": 68.86022724513082,
       "maximum_cut_mm": 0.5650574347447287,
       "right_faces": [
-        180
+        197
       ],
       "top_edges": [
-        387
+        426
       ],
       "maximum_projection_angle_deg": 6.180964324370397e-14
     },
@@ -164,10 +165,10 @@
       "wall_plane_offset_mm": 68.4617676037005,
       "maximum_cut_mm": 0.2966933157690624,
       "right_faces": [
-        268
+        262
       ],
       "top_edges": [
-        643
+        595
       ],
       "maximum_projection_angle_deg": 1.0707624807822678e-13
     },
@@ -176,10 +177,10 @@
       "wall_plane_offset_mm": 68.63661808729132,
       "maximum_cut_mm": 0.4474610947748828,
       "right_faces": [
-        354
+        394
       ],
       "top_edges": [
-        916
+        954
       ],
       "maximum_projection_angle_deg": 1.803580639671323e-14
     },
@@ -188,10 +189,10 @@
       "wall_plane_offset_mm": 69.23477831771896,
       "maximum_cut_mm": 0.7018514672296621,
       "right_faces": [
-        487
+        550
       ],
       "top_edges": [
-        1278
+        1376
       ],
       "maximum_projection_angle_deg": 3.486821655803582e-14
     },
@@ -212,10 +213,10 @@
       "wall_plane_offset_mm": 110.98298309090632,
       "maximum_cut_mm": 0.5524419293522441,
       "right_faces": [
-        25
+        44
       ],
       "top_edges": [
-        68
+        74
       ],
       "maximum_projection_angle_deg": 3.5734343322210676e-14
     },
@@ -224,10 +225,10 @@
       "wall_plane_offset_mm": 111.1063065313868,
       "maximum_cut_mm": 0.29258807273918236,
       "right_faces": [
-        76
+        125
       ],
       "top_edges": [
-        207
+        224
       ],
       "maximum_projection_angle_deg": 4.7031698554389564e-14
     },
@@ -236,10 +237,10 @@
       "wall_plane_offset_mm": 111.08209690568108,
       "maximum_cut_mm": 0.44227666997904547,
       "right_faces": [
-        166
+        218
       ],
       "top_edges": [
-        420
+        463
       ],
       "maximum_projection_angle_deg": 5.783471491197256e-15
     },
@@ -248,10 +249,10 @@
       "wall_plane_offset_mm": 110.74702215261662,
       "maximum_cut_mm": 0.6890624623167629,
       "right_faces": [
-        260
+        345
       ],
       "top_edges": [
-        673
+        804
       ],
       "maximum_projection_angle_deg": 2.129413905157002e-14
     },
@@ -260,10 +261,10 @@
       "wall_plane_offset_mm": 131.26540717483934,
       "maximum_cut_mm": 1.9727183329666833,
       "right_faces": [
-        72
+        77
       ],
       "top_edges": [
-        129
+        140
       ],
       "maximum_projection_angle_deg": 1.2579636692365493e-13
     },
@@ -272,10 +273,10 @@
       "wall_plane_offset_mm": 132.2215789777208,
       "maximum_cut_mm": 1.319908896866048,
       "right_faces": [
-        130
+        167
       ],
       "top_edges": [
-        329
+        364
       ],
       "maximum_projection_angle_deg": 4.480060704211751e-14
     },
@@ -284,10 +285,10 @@
       "wall_plane_offset_mm": 132.30367316622903,
       "maximum_cut_mm": 0.760788675474372,
       "right_faces": [
-        216
+        283
       ],
       "top_edges": [
-        560
+        654
       ],
       "maximum_projection_angle_deg": 1.0336545798396164e-13
     },
@@ -296,17 +297,17 @@
       "wall_plane_offset_mm": 132.1077322139677,
       "maximum_cut_mm": 1.4540030679440545,
       "right_faces": [
-        314
+        410
       ],
       "top_edges": [
-        812
+        1001
       ],
       "maximum_projection_angle_deg": 1.2191755776418635e-13
     }
   ],
   "changed_sockets": 23,
   "unchanged_reference_sockets": 5,
-  "added_rim_material_mm3": 341.43148582562327,
+  "added_rim_material_mm3": 353.68791749352346,
   "added_intersections_mm3": {
     "WristBody": 0.0,
     "ThumbBody": 0.0
