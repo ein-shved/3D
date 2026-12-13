@@ -1,0 +1,140 @@
+{
+  "C1_R1": {
+    "offset": 30.9116009479981,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C1_R2": {
+    "offset": 26.27607217074032,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C1_R3": {
+    "offset": 25.18347572177219,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C1_R4": {
+    "offset": 26.27607217074024,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C2_R1": {
+    "offset": 49.846061516865525,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C2_R2": {
+    "offset": 48.57309406543729,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C2_R3": {
+    "offset": 48.119816757438095,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C2_R4": {
+    "offset": 48.873028920551754,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C2_R5": {
+    "offset": 50.10329342590982,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C3_R1": {
+    "offset": 69.61261631249899,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C3_R2": {
+    "offset": 68.86022724513082,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C3_R3": {
+    "offset": 68.4617676037005,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C3_R4": {
+    "offset": 68.63661808729132,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C3_R5": {
+    "offset": 69.23477831771896,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C5_R1": {
+    "offset": 110.48928980307727,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C5_R2": {
+    "offset": 110.98298309090632,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C5_R3": {
+    "offset": 111.1063065313868,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C5_R4": {
+    "offset": 111.08209690568108,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C5_R5": {
+    "offset": 110.74702215261662,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C6_R1": {
+    "offset": 131.26540717483934,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C6_R2": {
+    "offset": 132.2215789777208,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C6_R3": {
+    "offset": 132.30367316622903,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  },
+  "C6_R4": {
+    "offset": 132.1077322139677,
+    "valid_samples": 186,
+    "open": [],
+    "minimum_material_mm": 2.0
+  }
+}
