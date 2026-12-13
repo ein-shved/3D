@@ -9,6 +9,25 @@ SOURCE = 'BaseLeftPlaneTrim'
 FEATURE = 'BaseLeftSurfaceRestore'
 
 
+def restored_faces(doc, shape):
+    support = doc.BaseC1R4Wedge.Shape.Faces[35]
+    normal = support.normalAt(0, 0)
+    offset = normal.dot(support.CenterOfMass)
+    planes = [i for i, f in enumerate(shape.Faces, 1)
+              if isinstance(f.Surface, Part.Plane)
+              and abs(abs(f.normalAt(0, 0).dot(normal))-1) < 1e-10
+              and abs(normal.dot(f.CenterOfMass)-offset) < 1e-6]
+    assert len(planes) == 1
+    old_curve_center = doc.BaseLeftPlaneTrim.Shape.Faces[99].CenterOfMass
+    curves = [(f.CenterOfMass-old_curve_center).Length for f in shape.Faces
+              if isinstance(f.Surface, Part.OffsetSurface)]
+    assert curves
+    curve_index = min((i for i, f in enumerate(shape.Faces, 1)
+                       if isinstance(f.Surface, Part.OffsetSurface)),
+                      key=lambda i: (shape.Faces[i-1].CenterOfMass-old_curve_center).Length)
+    return planes+[curve_index]
+
+
 def rebuild_cache(root, doc):
     import MeshPart
     root = Path(root)
@@ -60,14 +79,6 @@ def rebuild_cache(root, doc):
         preserved.append(dict(feature=entry['feature'], result_edge=matches[0], angle_deg=angle))
     intrusion = abs(result.common(doc.AllSwitchCutouts.Shape).Volume)
     assert intrusion < 1e-5, intrusion
-    # Highlight the continuous replacement surfaces adjoining the old notches.
-    repaired = []
-    for index in [144, 100]:
-        old = source.Faces[index-1]
-        near = [(f.distToShape(old)[0], i) for i, f in enumerate(faces, 1)
-                if f.Area > old.Area*.5 and (f.CenterOfMass-old.CenterOfMass).Length < 30]
-        near.sort()
-        repaired.extend(i for distance, i in near[:3] if distance < 1e-5)
     report = dict(source=SOURCE, reference_uncleared='UnclearedLanding.brep',
                   source_faces=len(source.Faces), source_area=source.Area,
                   result_faces=len(faces), result_volume_mm3=result.Volume,
@@ -77,7 +88,7 @@ def rebuild_cache(root, doc):
                   preserved_bridge_edges=preserved, preserved_round_faces=len(rounds),
                   socket_clearance_intrusion_mm3=intrusion,
                   assembly_intersections_mm3=intersections,
-                  repaired_face_candidates=sorted(set(repaired)),
+                  restored_faces=restored_faces(doc, result),
                   bop_checked=True, single_closed_solid=True, mesh_closed=True,
                   mesh_self_intersections=False, wrist_modified=False, thumb_modified=False,
                   sliced=False)
