@@ -5,10 +5,8 @@
     "original_right_boundary": 8.5,
     "opening_right_boundary": 7.3,
     "original_rim": 1.2,
-    "right_rim": 2.1,
-    "right_rim_overrides": {
-      "C1_R1": 2.2
-    },
+    "right_rim": 2.2,
+    "right_rim_overrides": {},
     "plate_depth": 3.0,
     "half_patch_y": 8.2,
     "terminal_extension": 1.0,
@@ -22,8 +20,8 @@
   },
   "result": {
     "faces": 615,
-    "area": 25350.162233177496,
-    "volume": 26628.02780486192
+    "area": 25350.368900412413,
+    "volume": 26628.811764577044
   },
   "source_face_mapping": [
     1,
@@ -712,7 +710,7 @@
     "WristBody": 0.0,
     "ThumbBody": 0.0
   },
-  "volume_change_mm3": 11.636402560459828,
+  "volume_change_mm3": 12.420362275584921,
   "wrist_modified": false,
   "thumb_modified": false,
   "bop_checked": true,
