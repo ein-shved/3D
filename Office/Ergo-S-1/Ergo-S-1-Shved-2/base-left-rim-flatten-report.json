@@ -1,0 +1,130 @@
+{
+  "source": "BaseLeftSurfaceRestore",
+  "source_faces": 617,
+  "source_area": 25638.61502546353,
+  "result_faces": 615,
+  "result_volume_mm3": 26921.034979697448,
+  "merged_source_faces": [
+    608,
+    615,
+    617
+  ],
+  "merged_top_face": 608,
+  "print_landing_face": 615,
+  "adjusted_front_face": 132,
+  "corner_old": [
+    12.0758521048529,
+    116.275634381252,
+    1.89099327420973
+  ],
+  "corner_new": [
+    12.043411728645404,
+    115.87224458524581,
+    1.9608199630223107
+  ],
+  "maximum_shave_mm": 0.12456291924532792,
+  "removed_volume_mm3": 1.985874529906141,
+  "preserved_bridge_edges": [
+    {
+      "feature": "BaseC1R1Wedge",
+      "result_edge": 631
+    },
+    {
+      "feature": "BaseC1R2Wedge",
+      "result_edge": 605
+    },
+    {
+      "feature": "BaseC1R4Wedge",
+      "result_edge": 331
+    },
+    {
+      "feature": "BaseC2R1Wedge",
+      "result_edge": 847
+    },
+    {
+      "feature": "BaseC2R2Wedge",
+      "result_edge": 516
+    },
+    {
+      "feature": "BaseC2R3Wedge",
+      "result_edge": 286
+    },
+    {
+      "feature": "BaseC2R4Wedge",
+      "result_edge": 94
+    },
+    {
+      "feature": "BaseC2R5Wedge",
+      "result_edge": 27
+    },
+    {
+      "feature": "BaseC3R2Wedge",
+      "result_edge": 816
+    },
+    {
+      "feature": "BaseC3R3Wedge",
+      "result_edge": 487
+    },
+    {
+      "feature": "BaseC3R4Wedge",
+      "result_edge": 360
+    },
+    {
+      "feature": "BaseC3R5Wedge",
+      "result_edge": 119
+    },
+    {
+      "feature": "BaseC5R1Wedge",
+      "result_edge": 1378
+    },
+    {
+      "feature": "BaseC5R2Wedge",
+      "result_edge": 1232
+    },
+    {
+      "feature": "BaseC5R3Wedge",
+      "result_edge": 994
+    },
+    {
+      "feature": "BaseC5R4Wedge",
+      "result_edge": 705
+    },
+    {
+      "feature": "BaseC5R5Wedge",
+      "result_edge": 568
+    },
+    {
+      "feature": "BaseC6R1Wedge",
+      "result_edge": 1157
+    },
+    {
+      "feature": "BaseC6R2Wedge",
+      "result_edge": 1195
+    },
+    {
+      "feature": "BaseC6R3Wedge",
+      "result_edge": 1143
+    },
+    {
+      "feature": "BaseC6R4Wedge",
+      "result_edge": 919
+    },
+    {
+      "feature": "BaseBridgeWedgeTrial",
+      "result_edge": 1084
+    }
+  ],
+  "preserved_round_faces": 12,
+  "assembly_intersections_mm3": {
+    "WristBody": 0.0,
+    "ThumbBody": 0.0
+  },
+  "print_plane_preserved": true,
+  "wrist_modified": false,
+  "thumb_modified": false,
+  "bop_checked": true,
+  "single_closed_solid": true,
+  "mesh_closed": true,
+  "mesh_self_intersections": false,
+  "sliced": false
+}
