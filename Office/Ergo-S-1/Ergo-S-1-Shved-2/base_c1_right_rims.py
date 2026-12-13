@@ -21,8 +21,7 @@ def rebuild_cache(root,doc):
     source=doc.getObject(p['source']).Shape
     vertices,edges,faces=source.Vertexes,source.Edges,source.Faces
     keys=[doc.getObject('Socket_C1_R'+str(i)) for i in range(1,5)]
-    displacement=p['right_rim']-p['original_rim']
-    shift=keys[0].Placement.Rotation.multVec(App.Vector(displacement,0,0))
+    def rim(key):return p.get('right_rim_overrides',{}).get(key.Label,p['right_rim'])
     anchors=[]
     for vertex in vertices:
         for row,key in enumerate(keys,1):
@@ -31,11 +30,12 @@ def rebuild_cache(root,doc):
             ymax=p['half_patch_y']+p['join_overlap_allowance']+(p['terminal_extension'] if row==1 else 0)
             if (abs(q.x-p['original_right_boundary'])<1e-5 and
                     (abs(q.z)<1e-5 or abs(q.z+p['plate_depth'])<1e-5) and ymin<=q.y<=ymax):
-                anchors.append(vertex.Point);break
+                shift=key.Placement.Rotation.multVec(App.Vector(rim(key)-p['original_rim'],0,0))
+                anchors.append((vertex.Point,shift));break
     assert len(anchors)==16
     moved={};cluster_count=0;maximum_cluster_distance=0
     for vertex in vertices:
-        distance,point=min(((vertex.Point-a).Length,a) for a in anchors)
+        distance,point,shift=min(((vertex.Point-a).Length,a,shift) for a,shift in anchors)
         if distance<p['junction_cleanup_radius']:
             moved[vertex.hashCode()]=point+shift
             if distance>1e-6:
@@ -111,8 +111,8 @@ def rebuild_cache(root,doc):
     mesh=MeshPart.meshFromShape(Shape=result,LinearDeflection=.05,AngularDeflection=.16,Relative=False)
     assert mesh.isSolid() and not mesh.hasSelfIntersections()
     # Each cell has the same 3-mm thickness and a new right rim boundary.
-    boundary=p['opening_right_boundary']+p['right_rim']
     for key in keys:
+        boundary=p['opening_right_boundary']+rim(key)
         inv=key.Placement.inverse()
         points=[inv.multVec(v.Point) for v in result.Vertexes]
         border=[q for q in points if abs(q.x-boundary)<1e-5 and
@@ -159,10 +159,11 @@ def apply_cached(doc,root):
         appearance=[materials[i-1] if len(materials)>1 else materials[0] for i in report['source_face_mapping']]
     obj=doc.getObject('BaseC1RightRims')
     if obj is None:obj=body.newObject('PartDesign::Feature','BaseC1RightRims')
-    obj.Shape,obj.Label=shape,'База — правые полки C1 2,1 мм, согласованные грани'
+    obj.Shape,obj.Label=shape,'База — правая полка C1_R1 2,2 мм; остальные C1 2,1 мм'
     for prop,kind,value in [('Source','App::PropertyLink',source),
             ('RightRimWidth','App::PropertyLength',report['parameters']['right_rim']),
             ('PreviousRightRimWidth','App::PropertyLength',report['parameters']['original_rim']),
+            ('C1R1RightRimWidth','App::PropertyLength',report['parameters'].get('right_rim_overrides',{}).get('C1_R1',report['parameters']['right_rim'])),
             ('WristModified','App::PropertyBool',False),('BOPChecked','App::PropertyBool',True)]:
         if prop not in obj.PropertiesList:obj.addProperty(kind,prop,'C1 rims')
         setattr(obj,prop,value);obj.setEditorMode(prop,1)
@@ -172,7 +173,4 @@ def apply_cached(doc,root):
             view.ShapeAppearance=appearance
             for key,value in settings.items():setattr(view,key,value)
         for old in body.Group:old.Visibility=old==obj
-    if doc.getObject('BaseC1R1Wedge') is not None:
-        from base_c1_r1_wedge import apply_cached as apply_c1_wedge
-        apply_c1_wedge(doc,root)
     return report
