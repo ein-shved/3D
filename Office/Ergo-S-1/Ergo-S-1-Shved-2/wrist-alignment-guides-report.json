@@ -251,5 +251,15 @@
       "removed_mm3": 0.0,
       "distance_to_recess_mm": 33.68209043364598
     }
+  },
+  "thumb_print_plane": {
+    "normal": [
+      -0.06526051994650367,
+      -0.17930180493491107,
+      0.9816271834476646
+    ],
+    "offset_mm": 9.17112830541965,
+    "maximum_protrusion_mm": 3.552713678800501e-15,
+    "no_added_material_outside_original_body": true
   }
 }
