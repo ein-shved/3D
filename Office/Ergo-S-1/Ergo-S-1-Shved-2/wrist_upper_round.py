@@ -319,9 +319,8 @@ def tangent_report(source, result, fillet):
     from wrist_refine import same_support
     details = []
     for number in [35, 18, 52, 33, 32]:
-        matches = [f for f in result.Faces if same_support(f, source.Faces[number-1])]
-        if number == 33:
-            matches = [f for f in result.Faces if same_support(f, side_support(source))]
+        reference = side_support(source) if number == 33 else source.Faces[number-1]
+        matches = [f for f in result.Faces if same_support(f, reference)]
         assert len(matches) == 1
         face = matches[0]
         edges = [e for e in face.Edges if any(e.isSame(q) for q in fillet.Edges)]

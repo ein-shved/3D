@@ -357,4 +357,7 @@ def apply_cached(doc, root):
         for old in body.Group:
             old.Visibility = old == obj
         body.Visibility = True
+    if doc.getObject('WristUpperRound') is not None:
+        from wrist_upper_round import apply_cached as apply_upper_round
+        apply_upper_round(doc, root)
     return report

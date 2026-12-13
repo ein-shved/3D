@@ -1,0 +1,8 @@
+from pathlib import Path
+import sys, importlib
+root = Path(App.ActiveDocument.FileName).parent
+sys.path.insert(0, str(root))
+import wrist_upper_round
+importlib.reload(wrist_upper_round)
+wrist_upper_round.apply_cached(App.ActiveDocument, root)
+App.ActiveDocument.save()
