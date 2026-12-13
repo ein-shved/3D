@@ -1,0 +1,63 @@
+{
+  "source": {
+    "faces": 106,
+    "area": 28837.17976358864,
+    "volume": 55425.461593599226
+  },
+  "result": {
+    "faces": 106,
+    "area": 28837.172614684605,
+    "volume": 55355.64210735083
+  },
+  "datum": "WristSideTangentPlane",
+  "datum_origin": [
+    1.5857214584664392,
+    52.73874011427836,
+    16.539481144510862
+  ],
+  "datum_normal": [
+    -0.9929521785979152,
+    0.02592218358146423,
+    -0.11564606096198468
+  ],
+  "planar_faces": [
+    {
+      "face": 92,
+      "surface": "Plane",
+      "maximum_datum_error_mm": 7.563394355258879e-15
+    },
+    {
+      "face": 104,
+      "surface": "Plane",
+      "maximum_datum_error_mm": 7.299716386910404e-15
+    },
+    {
+      "face": 105,
+      "surface": "Plane",
+      "maximum_datum_error_mm": 5.773159728050814e-15
+    },
+    {
+      "face": 106,
+      "surface": "Plane",
+      "maximum_datum_error_mm": 7.563394355258879e-15
+    }
+  ],
+  "retrimmed_neighbour_faces": [
+    63,
+    64,
+    65,
+    79,
+    81,
+    82,
+    83
+  ],
+  "single_closed_solid": true,
+  "bop_checked": true,
+  "mesh_closed": true,
+  "mesh_self_intersections": false,
+  "sliced": false,
+  "kernel_output": "maximum_curve_fit_error_mm=0.00474229\nmaximum_vertex_move_mm=0.000821456\nplanar_faces=4\n",
+  "reference_mesh_volume_mm3": 55417.71875,
+  "result_mesh_volume_mm3": 55417.59765625,
+  "mesh_volume_change_mm3": -0.12109375
+}
