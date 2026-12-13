@@ -9,11 +9,11 @@ import base_bridge_wedge_trial as trial
 SOURCE = 'BaseC2R5Wedge'
 
 
-def parameters(row, source):
-    return dict(target='C3_R%d' % row, source_name=source,
-                feature_name='BaseC3R%dWedge' % row, reference='C4_R3',
-                cache_name='Base-C3-Column-Wedges',
-                report_name='base-c3-r%d-wedge-report.json' % row)
+def parameters(row, source, column=3):
+    return dict(target='C%d_R%d' % (column, row), source_name=source,
+                feature_name='BaseC%dR%dWedge' % (column, row), reference='C4_R3',
+                cache_name='Base-C%d-Column-Wedges' % column,
+                report_name='base-c%d-r%d-wedge-report.json' % (column, row))
 
 
 def edge_match(shape, edge):
@@ -24,17 +24,20 @@ def edge_match(shape, edge):
     return matches[0]
 
 
-def rebuild_cache(root, doc):
+def rebuild_column(root, doc, column, source_name, previous_report_name, rows,
+                   retained_rows=()):
+    """Shared C3/C5 construction, retaining the already validated source."""
     root = Path(root)
-    stock = doc.getObject(SOURCE).Shape
-    previous = json.loads((root/'base-c2-column-wedges-report.json').read_text())
+    initial_source = source_name
+    stock = doc.getObject(initial_source).Shape
+    previous = json.loads((root/previous_report_name).read_text())
     landing = stock.Faces[previous['print_landing_face']-1]
     bed_normal = landing.normalAt(0, 0)
     ref_x = doc.Socket_C4_R3.Placement.Rotation.multVec(App.Vector(1, 0, 0))
-    steps = [dict(socket='C3_R1', row=1, cut=False, reason='original trial retained')]
-    source_name = SOURCE
-    for row in range(2, 6):
-        pose = doc.getObject('Socket_C3_R%d' % row).Placement
+    steps = [dict(socket='C%d_R%d' % (column, row), row=row, cut=False,
+                  reason='original trial retained') for row in retained_rows]
+    for row in rows:
+        pose = doc.getObject('Socket_C%d_R%d' % (column, row)).Placement
         inv = pose.inverse()
         normal = pose.Rotation.multVec(App.Vector(0, 0, 1))
         x = pose.Rotation.multVec(App.Vector(1, 0, 0))
@@ -51,7 +54,7 @@ def rebuild_cache(root, doc):
         assert lower, row
         side = 1 if slope > 0 else -1
         anchor = max(lower, key=lambda p: side*p.y)
-        kw = parameters(row, source_name)
+        kw = parameters(row, source_name, column)
         cut = trial.rebuild_cache(root, doc, through_stock=True, prismatic=True,
                                   anchor_local=tuple(anchor), **kw)
         trial.apply_cached(doc, root, **kw)
@@ -65,11 +68,11 @@ def rebuild_cache(root, doc):
         cut.update(lower_anchor_preserved=True, rim_before_cut_mm=1.2,
                    anchor_end='front' if side > 0 else 'rear', print_plane_angle_deg=angle)
         (root/kw['report_name']).write_text(json.dumps(cut, indent=2)+'\n')
-        steps.append(dict(socket='C3_R%d' % row, row=row, cut=True, parameters=kw,
+        steps.append(dict(socket='C%d_R%d' % (column, row), row=row, cut=True, parameters=kw,
                           anchor_local=tuple(anchor), maximum_cut_mm=cut['maximum_cut_mm'],
                           print_plane_angle_deg=angle))
         source_name = kw['feature_name']
-        print('CUT C3_R%d' % row, cut['maximum_cut_mm'], 'angle', angle, flush=True)
+        print('CUT C%d_R%d' % (column, row), cut['maximum_cut_mm'], 'angle', angle, flush=True)
     final = doc.getObject(source_name).Shape
     landing_matches = [i for i, f in enumerate(final.Faces, 1)
                        if abs(f.Area-landing.Area) < 1e-5
@@ -97,19 +100,25 @@ def rebuild_cache(root, doc):
                      for name in ['WristBody', 'ThumbBody']}
     assert all(v < 1e-5 for v in intersections.values()), intersections
     assert abs(final.cut(stock).Volume) < 1e-5
-    report = dict(source=SOURCE, reference='C4_R3', rims_widened=False, steps=steps,
+    report = dict(source=initial_source, reference='C4_R3', rims_widened=False, steps=steps,
                   final_feature=source_name, final_faces=len(final.Faces),
                   final_volume_mm3=final.Volume, print_landing_face=landing_matches[0],
                   original_c3_r1_edge=first_edge_index, preserved_bridge_edges=preserved,
                   preserved_round_faces=len(rounds), assembly_intersections_mm3=intersections,
                   wrist_modified=False, thumb_modified=False, sliced=False)
-    (root/'base-c3-column-wedges-report.json').write_text(json.dumps(report, indent=2)+'\n')
+    (root/('base-c%d-column-wedges-report.json' % column)).write_text(json.dumps(report, indent=2)+'\n')
     return report
 
 
-def apply_cached(doc, root):
+def rebuild_cache(root, doc):
+    return rebuild_column(root, doc, column=3, source_name=SOURCE,
+                          previous_report_name='base-c2-column-wedges-report.json',
+                          rows=range(2, 6), retained_rows=(1,))
+
+
+def apply_cached(doc, root, column=3):
     root = Path(root)
-    report = json.loads((root/'base-c3-column-wedges-report.json').read_text())
+    report = json.loads((root/('base-c%d-column-wedges-report.json' % column)).read_text())
     for step in report['steps']:
         if not step['cut']:
             continue
