@@ -29,5 +29,8 @@
   "volume_mm3": 591.9839999999964,
   "valid": true,
   "single_solid": true,
-  "production_modified": false
+  "production_modified": false,
+  "history_depth_edit_checked": true,
+  "mesh_closed": true,
+  "mesh_self_intersections": false
 }
