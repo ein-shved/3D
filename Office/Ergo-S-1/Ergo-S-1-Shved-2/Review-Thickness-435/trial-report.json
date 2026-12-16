@@ -1,0 +1,33 @@
+{
+  "socket": "C4_R5",
+  "plate_depth_mm": 4.35,
+  "latch_land_mm": 1.5,
+  "bevel_width_mm": 1.2,
+  "bevel_angle_deg": 45,
+  "bevel_end_depth_mm": 2.7,
+  "vertical_extension_mm": 1.65,
+  "source_edge": "BaseLeftRimFlatten.Edge474",
+  "stop_local_y_mm": 8.2,
+  "native_history": [
+    "StockSideProfile",
+    "StockPad",
+    "Cut_Entry",
+    "Cut_Latch",
+    "Cut_BevelEnd",
+    "Cut_Exit",
+    "SwitchCutout",
+    "SocketTrial"
+  ],
+  "bevel_faces": [
+    14,
+    16
+  ],
+  "front_vertical_faces": [
+    20
+  ],
+  "faces": 20,
+  "volume_mm3": 591.9839999999964,
+  "valid": true,
+  "single_solid": true,
+  "production_modified": false
+}
